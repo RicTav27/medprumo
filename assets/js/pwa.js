@@ -11,7 +11,7 @@ if('serviceWorker' in navigator){
   /* Depois de atualizar: aviso com botão para ver as novidades. Compara com a última versão aberta neste aparelho */
   addEventListener('load',()=>{try{
     const old=localStorage.getItem('mpv');localStorage.setItem('mpv',APP_VERSION);
-    if(!old||old===APP_VERSION)return;
+    if(!old||old===APP_VERSION||!/^\d+\.\d+\.\d+$/.test(old))return;
     const d=document.createElement('div');d.className='upd';d.setAttribute('role','status');
     d.innerHTML='<span>App atualizado para a versão '+APP_VERSION+'</span><button type="button" data-a="y">Novidades</button><button type="button" data-a="n" aria-label="Fechar aviso">×</button>';
     d.onclick=e=>{const a=e.target.closest('button');if(!a)return;d.remove();if(a.dataset.a==='y')novidades(null,old)};

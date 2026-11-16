@@ -1,5 +1,5 @@
-const APP_VERSION='0.14.0';
-const CHANGES=[["0.14.0","2026-11-12",["Tela Instalar refeita: passo a passo com desenhos, aberta já no aparelho em uso","O app se atualiza sozinho e avisa o que mudou","Novidades em formato de notas de versão","Queimaduras: regra dos 9 da criança ajustada por ano de idade","Silverman-Andersen: faixas pelo Ministério da Saúde","Cortes e textos conferidos nas fontes originais: PECARN, Canadian CT Head, AIMS65, FIB-4, Ranson e Ventilação mecânica","Dosagem mais simples: botões e campos lado a lado em Dose por peso, Gotas, Ampolas de eletrólitos e Infusão contínua","Infusão contínua: dose e vazão na mesma tela","Gotas: aviso de que o tamanho da gota muda com o tipo de líquido"]],["0.13.0","2026-11-11",["Seção Dosagem: dose por peso, gotas, diluição, ampolas de eletrólitos, gotejamento e infusão contínua","O app abre na hora pela cópia salva, mesmo com internet lenta","Corrigido: cor da barra do sistema com o tema do app diferente do aparelho","Corrigido: idade nas Curvas OMS no dia em que a criança completa 2 anos"]],["0.12.0","2026-11-09",["Critérios de Steurer (cardiologia)","Tela Ferramentas com busca e filtros por tipo e especialidade","Favoritos: arraste o ícone para mudar a ordem","Busca da tela inicial inclui Medicamentos e CID-10","Busca aceita siglas e nomes populares","Abertura e busca mais rápidas","Tema escuro mais escuro","Resultados lidos por leitores de tela","Corrigido: seta de voltar em Medicamentos, Favoritos e CID-10"]],["0.11.1","2026-11-08",["Suplementação de ferro, PECARN e Canadian C-spine mostram só o que se aplica","Busca aceita termos com ou sem hífen"]],["0.11.0","2026-11-07",["Suplementação de ferro (pediatria, SBP 2026)"]],["0.10.0","2026-11-03",["Calculadoras e escores guardam os dados ao atualizar a página","Fontes hospedadas no próprio app, sem enviar dados ao Google","Duke-ISCVID e VIRSTA revisados","Corrigido: estreptococos típicos no Duke-ISCVID"]],["0.9.2","2026-11-01",["Tela Novidades com a lista completa de cada versão"]],["0.9.1","2026-11-01",["Regra dos 9 escolhe adulto ou criança pela idade","Lund-Browder com fator, diurese e manutenção para criança de até 30 kg","Corrigido: seta de voltar repetia páginas no histórico"]],["0.9.0","2026-10-31",["Infectologia: Dengue, Duke-ISCVID, VIRSTA, HANDOC, DENOVA, LRINEC e Pitt bacteremia score","Pediatria: PECARN do lactente febril, Critérios de Kocher e Bacterial Meningitis Score","Oncologia: CISNE"]],["0.8.0","2026-10-30",["Índice tornozelo-braquial (ITB)","Descrição da ferramenta abaixo do título","Interpretações com uma frase por linha","Botão de tema só na tela inicial"]],["0.7.1","2026-10-29",["Corrigido: ritmo e metrônomo da RCP perdidos ao atualizar a página","Corrigido: som e tela acesa do cronômetro não voltavam ao atualizar","Corrigido: busca apagada ao voltar ou atualizar a página"]],["0.7.0","2026-10-28",["Escala de Lawton e Brody, TUG, MAN completa e Controle da asma (GINA)","RCP com ritmos chocável e não chocável e doses sugeridas","RCP com contagem da adrenalina e alerta de checagem de ritmo","Cronômetro com tela acesa enquanto roda"]],["0.6.1","2026-10-27",["Removido o bipe de ventilação do cronômetro de RCP","Textos revisados em QT corrigido, icterícia neonatal, Fugulin e AUB-HAS2","Corrigido: nome repetido na classe Terapia coronariana"]],["0.6.0","2026-10-26",["Compartilhar o app por QR code e link","MELD com mortalidade em 3 meses","Cortes e interpretação revisados em várias ferramentas","Dinâmica uterina com tela acesa e médias dos últimos 30 min","Corrigido: metrônomo tocava vários bipes ao voltar ao app"]],["0.5.0","2026-10-25",["Medicamentos com lista CMED de 09/10/2026 e classe farmacológica","Tipo de receita revisado pela legislação vigente","CID-10 com os códigos de covid-19","Explicações dentro dos itens de HEART, BISAP, PECARN, TIMI, SOFA-2 e Aldrete"]],["0.4.0","2026-10-22",["33 novas ferramentas","Especialidade Oncologia","Opção Nenhum se aplica nos escores por critérios","Layout para tablet e modo paisagem"]],["0.3.0","2026-10-21",["Instruções de aplicação em MEEM, 10-CS, NIHSS, Glasgow, RASS e CIWA-Ar","Indicação de versão beta"]],["0.2.0","2026-10-20",["13 novas ferramentas","Especialidade Fisioterapia","SAPS 3 no lugar do SAPS II","Tratamento inicial conforme o GOLD 2026","Nova identidade visual e novos ícones","Licença PolyForm Noncommercial"]],["0.1.0","2026-10-19",["Lançamento com 137 calculadoras e escores, Medicamentos, CID-10, cronômetro e uso offline"]]];
+const APP_VERSION='0.14.1';
+const CHANGES=[["0.14.1","2026-11-16",["Corrigido: Glasgow e idade de adulto aceitam só número inteiro","Corrigido: Gasometria e TTKG com etiqueta em todos os casos","Corrigido: copiar link e registro da RCP em navegadores sem cópia automática"]],["0.14.0","2026-11-12",["Tela Instalar refeita: passo a passo com desenhos, aberta já no aparelho em uso","O app se atualiza sozinho e avisa o que mudou","Novidades em formato de notas de versão","Queimaduras: regra dos 9 da criança ajustada por ano de idade","Silverman-Andersen: faixas pelo Ministério da Saúde","Cortes e textos conferidos nas fontes originais: PECARN, Canadian CT Head, AIMS65, FIB-4, Ranson e Ventilação mecânica","Dosagem mais simples: botões e campos lado a lado em Dose por peso, Gotas, Ampolas de eletrólitos e Infusão contínua","Infusão contínua: dose e vazão na mesma tela","Gotas: aviso de que o tamanho da gota muda com o tipo de líquido"]],["0.13.0","2026-11-11",["Seção Dosagem: dose por peso, gotas, diluição, ampolas de eletrólitos, gotejamento e infusão contínua","O app abre na hora pela cópia salva, mesmo com internet lenta","Corrigido: cor da barra do sistema com o tema do app diferente do aparelho","Corrigido: idade nas Curvas OMS no dia em que a criança completa 2 anos"]],["0.12.0","2026-11-09",["Critérios de Steurer","Tela Ferramentas com busca e filtros por tipo e especialidade","Favoritos: arraste o ícone para mudar a ordem","Busca da tela inicial inclui Medicamentos e CID-10","Busca aceita siglas e nomes populares","Abertura e busca mais rápidas","Tema escuro mais escuro","Resultados lidos por leitores de tela","Corrigido: seta de voltar em Medicamentos, Favoritos e CID-10"]],["0.11.1","2026-11-08",["Suplementação de ferro, PECARN e Canadian C-spine mostram só o que se aplica","Busca aceita termos com ou sem hífen"]],["0.11.0","2026-11-07",["Suplementação de ferro pela SBP 2026"]],["0.10.0","2026-11-03",["Calculadoras e escores guardam os dados ao atualizar a página","Fontes hospedadas no próprio app, sem enviar dados ao Google","Duke-ISCVID e VIRSTA revisados","Corrigido: estreptococos típicos no Duke-ISCVID"]],["0.9.2","2026-11-01",["Tela Novidades com a lista completa de cada versão"]],["0.9.1","2026-11-01",["Regra dos 9 escolhe adulto ou criança pela idade","Lund-Browder com fator, diurese e manutenção para criança de até 30 kg","Corrigido: seta de voltar repetia páginas no histórico"]],["0.9.0","2026-10-31",["Infectologia: Dengue, Duke-ISCVID, VIRSTA, HANDOC, DENOVA, LRINEC e Pitt bacteremia score","Pediatria: PECARN do lactente febril, Critérios de Kocher e Bacterial Meningitis Score","Oncologia: CISNE"]],["0.8.0","2026-10-30",["Índice tornozelo-braquial, ITB","Descrição da ferramenta abaixo do título","Interpretações com uma frase por linha","Botão de tema só na tela inicial"]],["0.7.1","2026-10-29",["Corrigido: ritmo e metrônomo da RCP perdidos ao atualizar a página","Corrigido: som e tela acesa do cronômetro não voltavam ao atualizar","Corrigido: busca apagada ao voltar ou atualizar a página"]],["0.7.0","2026-10-28",["Escala de Lawton e Brody, TUG, MAN completa e Controle da asma pelo GINA","RCP com ritmos chocável e não chocável e doses sugeridas","RCP com contagem da adrenalina e alerta de checagem de ritmo","Cronômetro com tela acesa enquanto roda"]],["0.6.1","2026-10-27",["Removido o bipe de ventilação do cronômetro de RCP","Textos revisados em QT corrigido, icterícia neonatal, Fugulin e AUB-HAS2","Corrigido: nome repetido na classe Terapia coronariana"]],["0.6.0","2026-10-26",["Compartilhar o app por QR code e link","MELD com mortalidade em 3 meses","Cortes e interpretação revisados em várias ferramentas","Dinâmica uterina com tela acesa e médias dos últimos 30 min","Corrigido: metrônomo tocava vários bipes ao voltar ao app"]],["0.5.0","2026-10-25",["Medicamentos com lista CMED de 09/10/2026 e classe farmacológica","Tipo de receita revisado pela legislação vigente","CID-10 com os códigos de covid-19","Explicações dentro dos itens de HEART, BISAP, PECARN, TIMI, SOFA-2 e Aldrete"]],["0.4.0","2026-10-22",["Novas ferramentas: Ottawa tornozelo e pé, Ottawa joelho, Canadian C-spine, Aldrete e Kroulik, Rockall, AIMS65, Maddrey, Lille, FOUR, ASPECTS, CPIS, SIC, Índice ROX, Candida score, PREVENT, CRUSADE, Sgarbossa, 4PEPS, 4Ts, Genebra revisado, Rodwell, Finnegan, Classificação do RN, Icterícia SBP 2021, Icterícia AAP 2022, Glasgow pediátrico, HAM-A, HAM-D, GDS-15, Edimburgo, ECOG, Karnofsky e Taxa metabólica basal","Especialidade Oncologia","Opção Nenhum se aplica nos escores por critérios","Layout para tablet e modo paisagem"]],["0.3.0","2026-10-21",["Instruções de aplicação em MEEM, 10-CS, NIHSS, Glasgow, RASS e CIWA-Ar","Indicação de versão beta"]],["0.2.0","2026-10-20",["Novas ferramentas: MRC, IMS, IRRS, Mecânica ventilatória, FLACC, NIPS, Escala de Norton, Humpty Dumpty, AUDIT, HSI, Carga tabágica, T-ACE e Escore de mottling","Especialidade Fisioterapia","SAPS 3 no lugar do SAPS II","Tratamento inicial conforme o GOLD 2026","Nova identidade visual e novos ícones","Licença PolyForm Noncommercial"]],["0.1.0","2026-10-19",["Lançamento com 137 calculadoras e escores, Medicamentos, CID-10, cronômetro e uso offline"]]];
 const CONTATO='ricardotaveira123@gmail.com';
 const DISC='Não substitui o julgamento clínico, confira antes de usar',DISCH=`<span class="dl">${DISC}</span>`;
 /* MedPrumo: aplicação */
@@ -30,6 +30,9 @@ function out(state,big,unit,pill,note,rows){
   /* Singular com 1 ponto, e nota sempre com ponto final */
   if(unit==='pontos'&&/^[−-]?1(,0)?$/.test(String(big)))unit='ponto';
   if(note&&/[\wÀ-ÿ%)°₂]$/.test(note))note+='.';
+  /* Número cru vira texto com vírgula, milhar e sinal de menos tipográfico */
+  const nf=v=>typeof v==='number'&&isFinite(v)?fmt(v,Number.isInteger(v)?0:Math.min(2,(String(v).split('.')[1]||'').length)):v;
+  big=nf(big);if(rows)rows=rows.map(r=>[r[0],nf(r[1])]);
   const el=$('out');el.style.setProperty('--state',S[state]);el.dataset.state=state;
   el.innerHTML=`${big===''?'':`<div class="big">${big}<small>${unit||''}</small></div>`}${pill?`<span class="pill">${pill}</span>`:''}${note?`<p class="note">${note}</p>`:''}${rows?`<div class="rows">${rows.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>`:''}`;
 }
@@ -118,7 +121,7 @@ const TOOLS=[
   const g=142*Math.pow(Math.min(r,1),a)*Math.pow(Math.max(r,1),-1.2)*Math.pow(0.9938,age)*(s==='F'?1.012:1);
   const st=g>=90?['G1','ok']:g>=60?['G2','ok']:g>=45?['G3a','warn']:g>=30?['G3b','warn']:g>=15?['G4','bad']:['G5','bad'];
   const md=175*Math.pow(cr,-1.154)*Math.pow(age,-0.203)*(s==='F'?.742:1);
-  out(st[1],fmt(g,0),'mL/min/1,73 m²','KDIGO '+st[0],`Cr ${fmt(cr,2)} mg/dL, ${age} anos, ${s==='F'?'feminino':'masculino'}`,[['CKD-EPI 2021',fmt(g,0)],['MDRD (sem raça)',fmt(md,0)+(md>60?', impreciso &gt; 60':'')]]);
+  out(st[1],fmt(g,0),'mL/min/1,73 m²','KDIGO '+st[0],`Cr ${fmt(cr,2)} mg/dL, ${fmt(age,0)} anos, ${s==='F'?'feminino':'masculino'}`,[['CKD-EPI 2021',fmt(g,0)],['MDRD (sem raça)',fmt(md,0)+(md>60?', impreciso &gt; 60':'')]]);
  },
  how:()=>`<p>Creatinina, sem coeficiente de raça.</p><p><code>142 × min(Cr/κ,1)^α × max(Cr/κ,1)^−1,200 × 0,9938^idade × 1,012 [se F]</code></p><p>κ = 0,7 (F) ou 0,9 (M). α = −0,241 (F) ou −0,302 (M).</p>
  ${table(['KDIGO','mL/min/1,73 m²'],[['G1','≥ 90'],['G2','60 a 89'],['G3a','45 a 59'],['G3b','30 a 44'],['G4','15 a 29'],['G5','&lt; 15']])}
@@ -597,7 +600,7 @@ const TOOLS=[
  calc(){const n=num('adn'),w=num('adw'),f=+$('adf').value,s=+$('ads').value,k=num('adk')||($('ads').value==='130'?4:0),t=num('adt');
   if(!(n>0&&w>0))return out('acc','','','','Informe sódio e peso.');
   const d=(s+k-n)/(f*w+1);if(!(d>0))return out('warn','','','Solução inadequada','Na da solução ≤ Na sérico: não eleva o sódio.');
-  const rows=[['ΔNa por 1 L',fmt(d,1)+' mEq/L']];if(t>0)rows.push([`Volume para +${t} mEq/L`,fmt(t/d*1000,0)+' mL']);
+  const rows=[['ΔNa por 1 L',fmt(d,1)+' mEq/L']];if(t>0)rows.push([`Volume para +${fmt(t,Number.isInteger(t)?0:1)} mEq/L`,fmt(t/d*1000,0)+' mL']);
   out(t>8?'bad':'acc',fmt(d,1),'mEq/L por litro','Estimativa',t>8?'Alvo &gt; 8 mEq/L em 24 h: risco de desmielinização osmótica.':'Fórmula não considera diurese nem outras perdas.',rows)},
  how:()=>`<p><code>ΔNa = (Na sol + K sol − Na sérico) ÷ (água corporal + 1)</code></p><p>Água corporal = peso × fração.</p><p>Limite usual: até 8 mEq/L em 24 h.</p>`},
 
@@ -707,7 +710,8 @@ const TOOLS=[
     else{dx='Sem distúrbio evidente';st='ok'}
   }
   if(na>0&&cl>0){const ag=na-(cl+hc);rows.push(['Ânion gap',fmt(ag,1)]);if(al>0)rows.push(['AG corrigido (albumina)',fmt(ag+2.5*(4-al),1)])}
-  out(st,fmt(ph,2),'pH',dx.split(' + ')[0].split(' (')[0].split(' compensada')[0].split(' aguda')[0].split(' crônica')[0],dx,rows);
+  const lb=dx.startsWith('pH normal:')?'Distúrbio misto':dx.split(' + ')[0].split(' (')[0].split(' compensada')[0].split(' aguda')[0].split(' crônica')[0];
+  out(st,fmt(ph,2),'pH',lb,dx===lb?'':dx,rows);
  },
  how:()=>`<p>Referência: pH 7,35 a 7,45, pCO₂ 35 a 45, HCO₃⁻ 22 a 26.</p>
  <p><b>Acidose metabólica (Winter):</b> pCO₂ = 1,5 × HCO₃⁻ + 8 (±2).</p><p><b>Alcalose metabólica:</b> pCO₂ = 0,7 × HCO₃⁻ + 20 (±5).</p>
@@ -742,7 +746,7 @@ const TOOLS=[
  src:'ARDS Network, NEJM 2000, protocolo de ventilação da ARDSNet',
  form:()=>`<div class="form">${field('vmh','Altura (cm)','170')}${seg('vms',SEX)}</div>`,
  calc(){const h=num('vmh'),s=segVal('vms');if(!(h>100))return out('acc','','','','Informe a altura.');
-  const p=(s==='F'?45.5:50)+.91*(h-152.4);
+  const p=(s==='F'?45.5:50)+.91*(h-152.4);if(!(p>0))return out('acc','','','','Altura baixa demais para a fórmula, que é de adultos.');
   out('acc',fmt(p,1),'kg','Peso predito','Usar peso predito, não o peso real.',[['VC 4 mL/kg',fmt(4*p,0)+' mL'],['VC 6 mL/kg (alvo)',fmt(6*p,0)+' mL'],['VC 8 mL/kg',fmt(8*p,0)+' mL'],['Platô','≤ 30 cmH₂O'],['Oxigenação','SpO₂ 88 a 95%, PaO₂ 55 a 80']])},
  how:()=>`<p><code>Homem = 50 + 0,91 × (altura − 152,4)</code><br><code>Mulher = 45,5 + 0,91 × (altura − 152,4)</code></p><p>SDRA: VC 6 mL/kg de peso predito (faixa 4 a 8). Platô ≤ 30 cmH₂O.</p>`},
 
@@ -776,7 +780,7 @@ const TOOLS=[
  calc(){const uk=num('tku'),pk=num('tkp'),uo=num('tkuo'),po=num('tkpo'),una=num('tkna');
   if(!(uk>0&&pk>0&&uo>0&&po>0))return out('acc','','','','Preencha os campos.');
   const t=uk*po/(pk*uo);const inval=uo<=300||(una>0&&una<=25);
-  let lab='',st='acc';if(pk>5){lab=t<7?'Baixo para hipercalemia':'Resposta renal adequada';st=t<7?'warn':'ok'}else if(pk<3.5){lab=t>3?'Perda renal de K':'Perda extrarrenal provável';st=t>3?'warn':'ok'}
+  let lab='',st='acc';if(pk>5){lab=t<7?'Baixo para hipercalemia':'Resposta renal adequada';st=t<7?'warn':'ok'}else if(pk<3.5){lab=t>3?'Perda renal de K':'Perda extrarrenal provável';st=t>3?'warn':'ok'}else lab='K⁺ plasmático normal'
   out(inval?'warn':st,fmt(t,1),'',inval?'Inválido':lab,inval?'Válido só com Osm urinária &gt; 300 e Na urinário &gt; 25.':'TTKG normal ≈ 8 a 9 em dieta habitual.')},
  how:()=>`<p><code>TTKG = (K urina × Osm plasma) ÷ (K plasma × Osm urina)</code></p>${table(['Situação','Esperado'],[['Hipercalemia','&gt; 10, &lt; 7 sugere deficiência mineralocorticoide'],['Hipocalemia','&lt; 3, &gt; 3 sugere perda renal']])}<p>Validade questionada na literatura. Interpretar com cautela.</p>`},
 
@@ -2621,9 +2625,14 @@ function fSheetBody(){
 function fPaint(){const d=document.querySelector('.fsheet .fsb');if(!d)return;const sc=d.querySelector('.fsc'),y=sc?sc.scrollTop:0;d.innerHTML=fSheetBody();const n=d.querySelector('.fsc');if(n)n.scrollTop=y}
 function fClose(){const d=document.querySelector('.fsheet');if(!d)return;d.remove();const o=document.querySelector('.fopen');if(o)o.focus()}
 function fOpen(){document.querySelector('.dlg')?.remove();const d=document.createElement('div');d.className='dlg fsheet';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Filtros');
-  d.innerHTML=`<div class="fsb">${fSheetBody()}</div>`;document.body.appendChild(d);const x=d.querySelector('.fsx');if(x)x.focus()}
+  d._close=fClose;d.innerHTML=`<div class="fsb">${fSheetBody()}</div>`;document.body.appendChild(d);const x=d.querySelector('.fsx');if(x)x.focus()}
 function fToggle(k,v){if(!v)return setQ(k,'');const a=(typeof QS[k]==='string'?QS[k]:'').split('|').filter(Boolean);setQ(k,(a.includes(v)?a.filter(x=>x!==v):[...a,v]).join('|'))}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')fClose()});
+/* Caixas por cima da tela: Esc fecha e o Tab não sai da caixa */
+document.addEventListener('keydown',e=>{const d=document.querySelector('.dlg');if(!d)return;
+  if(e.key==='Escape'){e.preventDefault();d._close?d._close():d.remove();return}
+  if(e.key!=='Tab')return;const f=[...d.querySelectorAll('button,a[href],input,select,textarea')].filter(x=>!x.disabled&&!x.closest('[hidden]'));if(!f.length)return;
+  const a=f[0],z=f[f.length-1],c=document.activeElement,out=!d.contains(c);
+  if(e.shiftKey&&(c===a||out)){e.preventDefault();z.focus()}else if(!e.shiftKey&&(c===z||out)){e.preventDefault();a.focus()}});
 document.addEventListener('click',e=>{
   const c=e.target.closest&&e.target.closest('.fchip,.fclear,.fopen,.fpill,.fdone,.fsx,.fsheet');if(!c||location.hash!=='#esp')return;
   if(c.classList.contains('fsheet')){if(e.target===c)fClose();return}
@@ -2664,7 +2673,7 @@ function homeBody(q){
   <footer class="hfoot"><a href="#sobre">${ICON.info.replace('<svg ','<svg width="16" height="16" ')}Sobre o app <span aria-hidden="true">›</span></a>${DISCH}</footer>`;
 }
 function homeBind(){
-  $('app').querySelectorAll('.cid').forEach(b=>b.onclick=()=>cidCopy(b.dataset.c,b));
+  $('app').querySelectorAll('.cid').forEach(b=>b.onclick=()=>cidCopy(b.dataset.c));
   $('app').querySelectorAll('.vall').forEach(a=>a.addEventListener('click',()=>{const k=a.dataset.k;setQ(k,$('q').value);KEEPQ=k}));
 }
 /* Busca digitada: troca só o que fica abaixo da caixa (a caixa, o teclado e a rolagem ficam como estão) */
@@ -2754,15 +2763,16 @@ const crOn=()=>CR.s.run||CR.r.run||!!CR.u.cur;
 const tgl=(id,label,on,sub)=>`<button type="button" class="tgl" id="${id}" aria-pressed="${on}"><span class="sw"></span><span><b>${label}</b>${sub?`<small>${sub}</small>`:''}</span></button>`;
 
 /* Confirmação antes de apagar */
-function askConfirm(title,msg,yes,fn){document.querySelector('.dlg')?.remove();const d=document.createElement('div');d.className='dlg';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
-  d.innerHTML=`<div class="dlgb"><b>${title}</b><p>${msg}</p><div class="btns"><button type="button" data-a="n">Cancelar</button><button type="button" class="danger" data-a="y">${yes}</button></div></div>`;
-  d.onclick=e=>{const a=e.target.closest('button')?.dataset.a;if(e.target===d||a==='n')d.remove();else if(a==='y'){d.remove();fn()}};
+function askConfirm(title,msg,yes,fn){document.querySelector('.dlg')?.remove();const op=document.activeElement,d=document.createElement('div');d.className='dlg';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','dlgt');
+  d.innerHTML=`<div class="dlgb"><b id="dlgt">${title}</b><p>${msg}</p><div class="btns"><button type="button" data-a="n">Cancelar</button><button type="button" class="danger" data-a="y">${yes}</button></div></div>`;
+  d._close=()=>{d.remove();if(op&&op.isConnected)op.focus()};
+  d.onclick=e=>{const a=e.target.closest('button')?.dataset.a;if(e.target===d||a==='n')d._close();else if(a==='y'){d._close();fn()}};
   document.body.appendChild(d);d.querySelector('[data-a="n"]').focus()}
 /* Caixa por cima da tela: fecha no X, tocando fora ou com Esc */
 function showBox(title,html,opener){document.querySelector('.dlg')?.remove();const d=document.createElement('div');d.className='dlg';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',title);
   d.innerHTML=`<div class="dlgb box"><div class="boxh"><b>${title}</b><button type="button" class="boxx" aria-label="Fechar">×</button></div><div class="boxc">${html}</div></div>`;
-  const close=()=>{d.remove();removeEventListener('keydown',esc);opener?.focus()},esc=e=>{if(e.key==='Escape')close()};
-  d.onclick=e=>{if(e.target===d||e.target.closest('.boxx'))close()};addEventListener('keydown',esc);
+  const close=d._close=()=>{d.remove();if(opener&&opener.isConnected)opener.focus()};
+  d.onclick=e=>{if(e.target===d||e.target.closest('.boxx'))close()};
   document.body.appendChild(d);d.querySelector('.boxx').focus()}
 function cron(){
   bar('Cronômetros','');
@@ -2821,7 +2831,7 @@ function cronRCP(){
     rlog(!prev?`Ritmo ${RITN[k]}`:prev===k?`Ritmo mantido: ${RITN[k]}`:`Mudança de ritmo: ${RITN[prev]} → ${RITN[k]}`)});
   $('cp2').onclick=()=>{const txt=r.log.map(l=>`${mmss(l.t)}  ${l.txt}`).join('\n')||'Sem registros';
     const b=$('cp2'),back=()=>setTimeout(()=>{if(b.isConnected)b.textContent='Copiar'},2000);
-    navigator.clipboard?.writeText(txt).then(()=>{b.textContent='Copiado';back()},()=>{b.textContent='Não copiou';back()}).catch(()=>{});};
+    copyText(txt,()=>{b.textContent='Copiado';back()},()=>{b.textContent='Não copiou';back()})};
   $('rz').onclick=()=>askConfirm('Tem certeza que quer terminar?','O tempo, as drogas e o registro da RCP serão apagados.','Terminar e zerar',()=>{Object.assign(r,{t0:0,acc:0,run:false,cyc:0,alerted:false,alert10:false,adr:[],ami:[],shock:0,log:[],rit:'',lastRit:'',ritT:0,lastShock:0,amiS:0});MET.on=false;metSync();awake();cron()});
   CRON_PAINT=()=>{
     const e=elapsed(r),left=120000-(e-r.cyc);
@@ -2885,8 +2895,11 @@ function cronDU(){
 
 const cidCat=c=>c.slice(0,3);
 const cidChap=c=>CID10_CAP.findIndex(([a,b])=>cidCat(c)>=a&&cidCat(c)<=b);
-function cidCopy(t,el){const done=()=>{toast('Copiado: '+t.split(' - ')[0])};
-  try{navigator.clipboard.writeText(t).then(done,()=>toast('Não foi possível copiar'))}catch(e){toast('Não foi possível copiar')}}
+/* Copiar texto. Sem a API (navegador antigo, app aberto dentro de outro app): cópia pelo campo de texto escondido */
+function copyText(t,ok,no=()=>toast('Não foi possível copiar')){
+  const old=()=>{try{const x=document.createElement('textarea');x.value=t;x.setAttribute('readonly','');x.className='vh';document.body.appendChild(x);x.select();const r=document.execCommand('copy');x.remove();r?ok():no()}catch(e){no()}};
+  try{navigator.clipboard.writeText(t).then(ok,old)}catch(e){old()}}
+function cidCopy(t){copyText(t,()=>toast('Copiado: '+t.split(' - ')[0]))}
 function toast(m){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1600)}
 const CID_SIN={
 'avc':['acidente vascular cerebral','infarto cerebral','hemorragia intracerebral'],'derrame cerebral':['acidente vascular cerebral','infarto cerebral','hemorragia intracerebral'],'ave':['acidente vascular cerebral'],
@@ -2941,7 +2954,7 @@ function cid10(view=''){
   <div class="stack">${body}</div>
   <footer>CID-10 oficial do DATASUS, com os códigos de covid-19 do Ministério da Saúde.</footer>`;
   const qi=$('cq');qi.addEventListener('input',()=>{setQ('cid10',qi.value);typed(()=>{const p=qi.selectionStart,v=qi.value;cid10(v.trim()?'q:'+v:'');const n=$('cq');n.focus();n.setSelectionRange(p,p)})});
-  $('app').querySelectorAll('.cid').forEach(b=>b.onclick=()=>cidCopy(b.dataset.c,b));
+  $('app').querySelectorAll('.cid').forEach(b=>b.onclick=()=>cidCopy(b.dataset.c));
 }
 
 const FORMX=[['SOL GOT OFT','colírio'],['SOL GOT','solução em gotas'],['COM REV LIB PROL','comprimido revestido de liberação prolongada'],['COM LIB PROL','comprimido de liberação prolongada'],['COM REV LIB','comprimido revestido de liberação modificada'],['COM REV','comprimido revestido'],['COM ORODISP','comprimido orodispersível'],['COM SUBL','comprimido sublingual'],['COM MAST','comprimido mastigável'],['COM EFEV','comprimido efervescente'],['COM','comprimido'],['CAP GEL DURA','cápsula gelatinosa dura'],['CAP GEL MOLE','cápsula gelatinosa mole'],['CAP DURA LIB','cápsula dura de liberação modificada'],['CAP DURA','cápsula dura'],['CAP MOLE','cápsula mole'],['CAP','cápsula'],['DRG','drágea'],['PO LIOF SOL INJ','pó liofilizado para solução injetável'],['PÓ LIOF SOL INJ','pó liofilizado para solução injetável'],['PO SOL INJ','pó para solução injetável'],['PO SUS OR','pó para suspensão oral'],['PO SOL OR','pó para solução oral'],['PO EFEV','pó efervescente'],['SOL INJ','solução injetável'],['SOL DIL INFUS','solução para diluição e infusão'],['SOL INFUS','solução para infusão'],['SOL GOT OR','solução oral em gotas'],['SOL GOT OFT','colírio'],['SOL OFT','solução oftálmica'],['SOL OR','solução oral'],['SOL NAS','solução nasal'],['SOL INAL','solução para inalação'],['SOL TOP','solução tópica'],['SOL CAPI','solução capilar'],['SUS OR','suspensão oral'],['SUS INJ','suspensão injetável'],['SUS SPR NAS','spray nasal'],['XPE','xarope'],['ELX','elixir'],['EMU','emulsão'],['CREM DERM','creme'],['CREM VAG','creme vaginal'],['CREM','creme'],['POM DERM','pomada'],['POM','pomada'],['GEL','gel'],['ADES TRANSD','adesivo transdérmico'],['SUP','supositório'],['GRAN','granulado'],['AER','aerossol']];
@@ -3062,7 +3075,7 @@ function shareBox(opener){
   showBox('Compartilhar',`<div class="qrbox">${QR_SVG}<span class="note">Aponte a câmera do celular para abrir o app</span></div>
   <div class="lnkbox"><span class="lnk">${SITE.replace('https://','').replace('.io/','.io/<wbr>').replace('27.','27.<wbr>')}</span><button type="button" class="cpy" id="cpy">Copiar link</button></div>${navigator.share?'<button type="button" class="cpy shnat" id="shnat">Enviar por outro app</button>':''}`,opener);
   $('cpy').onclick=()=>{const ok=()=>{$('cpy').textContent='Copiado';toast('Link copiado')};
-    try{navigator.clipboard.writeText(SITE).then(ok,()=>toast('Não foi possível copiar'))}catch(e){toast('Não foi possível copiar')}};
+    copyText(SITE,ok)};
   const n=$('shnat');if(n)n.onclick=()=>navigator.share({title:'MedPrumo',text:'Calculadoras, escores, medicamentos e CID-10',url:SITE}).catch(()=>{});
 }
 let INSTALL_EVT=null,INST_TAB='';
@@ -3126,7 +3139,7 @@ function instalar(){bar('Instalar o app','');
   ${T[tab]()}`}
   <details class="srcs safe"><summary>É seguro?</summary><ul>${SAFE}</ul></details>`;
   document.querySelectorAll('.itabs button').forEach(b=>b.onclick=()=>{INST_TAB=b.dataset.t;instalar();document.querySelector('.itabs [aria-pressed="true"]')?.focus()});
-  const c=$('icpy');if(c)c.onclick=()=>{try{navigator.clipboard.writeText(SITE).then(()=>toast('Link copiado'),()=>toast('Não foi possível copiar'))}catch(e){toast('Não foi possível copiar')}};
+  const c=$('icpy');if(c)c.onclick=()=>copyText(SITE,()=>toast('Link copiado'));
   const b=$('ibtn');if(b)b.onclick=async()=>{const e=INSTALL_EVT;if(!e)return;e.prompt();await e.userChoice.catch(()=>{});INSTALL_EVT=null;instalar()};
 }
 const GRIP='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.8"/><circle cx="15" cy="6" r="1.8"/><circle cx="9" cy="12" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="9" cy="18" r="1.8"/><circle cx="15" cy="18" r="1.8"/></svg>';
@@ -3311,13 +3324,15 @@ const LIM={goc:[.001,100000],gon:[1,100],gog:[.0001,100000],god:[.0001,100000],m
  vmh:[100,250],lrb:[.1,20],lra:[.1,30],lrd:[0,20],lrh:[0,168],feu:[0,3000],fep:[.1,3000],feuc:[1,1000],fepc:[.1,30],
  tku:[0,300],tkp:[1,15],tkuo:[20,1500],tkpo:[200,450],tkna:[0,400],lpp:[0,10],lps:[1,15],llp:[1,20000],lls:[10,10000],lln:[50,1000],
  psa:[18,120],gage:[18,120],ghr:[20,300],gsbp:[40,300],gcr:[.1,20],ai5:[.1,200],ai6:[0,100],ai7:[0,1000],lwa:[0,120],lww:[.3,400],nfr:[1,80],nsp:[50,100],npa:[30,300],nfc:[20,250],nt:[25,45],bur:[1,700],bhb:[1,25],bpa:[30,300],awn:[100,200],awt:[100,200],aww:[.3,400],vti:[.25,6],vtau:[4,72],vc1:[.1,200],vt1:[0,24],vc2:[.1,200],vdt:[.25,48],fba:[18,120],fbs:[1,10000],fbl:[1,10000],fbp:[1,2000]};
+/* Só número inteiro: Glasgow e idade em anos de adulto (os escores contam anos completos; idade que aceita 0 aceita fração de ano) */
+const INTF=['ap14','s3g'],isInt=(id,lab)=>INTF.includes(id)||/^Idade(:| \()\s?anos/.test(lab)&&limOf(id)[0]>=1;
 const fmtL=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:4}).replace(/^-/,'−');
 function validate(){const bad=[];
   $('app').querySelectorAll('input.num').forEach(i=>{const L=limOf(i.id),v=i.value.trim();
     if(v===''||i.closest('[hidden]')){i.classList.remove('bad');i.removeAttribute('aria-invalid');return}
-    const n=numOf(i),ok=isFinite(n)&&n>=L[0]&&n<=L[1];
+    const lab=(i.closest('label')?.textContent||'Campo').trim(),int=isInt(i.id,lab),n=numOf(i),ok=isFinite(n)&&n>=L[0]&&n<=L[1]&&(!int||Number.isInteger(n));
     i.classList.toggle('bad',!ok);ok?i.removeAttribute('aria-invalid'):i.setAttribute('aria-invalid','true');
-    if(!ok){const lab=(i.closest('label')?.textContent||'Campo').trim();bad.push(`<b>${lab}</b>: aceito de ${fmtL(L[0])} a ${fmtL(L[1])}`)}});
+    if(!ok)bad.push(`<b>${lab}</b>: aceito ${int?'número inteiro ':''}de ${fmtL(L[0])} a ${fmtL(L[1])}`)});
   $('app').querySelectorAll('input[type=date]').forEach(i=>{const d=parseDay(i.value),ok=!i.value||(d&&d.getFullYear()>1900&&daysBetween(d,new Date())>-400);
     i.classList.toggle('bad',!ok);if(!ok)bad.push(`<b>${(i.closest('label')?.textContent||'Data').trim()}</b>: data inválida`)});
   return bad}

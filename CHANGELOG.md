@@ -3,6 +3,11 @@
 Formato de notas de versão (Keep a Changelog + SemVer), em lista única por versão: primeiro o que é novo, depois melhorias, por fim correções (com "Corrigido:").
 Itens curtos (uma linha, sem detalhes), no máximo 12 por versão, só o que muda para quem usa o app.
 
+## 0.14.1 Beta (16/11/2026)
+- Corrigido: Glasgow e idade de adulto aceitam só número inteiro
+- Corrigido: Gasometria e TTKG com etiqueta em todos os casos
+- Corrigido: copiar link e registro da RCP em navegadores sem cópia automática
+
 ## 0.14.0 Beta (12/11/2026)
 - Tela Instalar refeita: passo a passo com desenhos, aberta já no aparelho em uso
 - O app se atualiza sozinho e avisa o que mudou
@@ -21,7 +26,7 @@ Itens curtos (uma linha, sem detalhes), no máximo 12 por versão, só o que mud
 - Corrigido: idade nas Curvas OMS no dia em que a criança completa 2 anos
 
 ## 0.12.0 Beta (09/11/2026)
-- Critérios de Steurer (cardiologia)
+- Critérios de Steurer
 - Tela Ferramentas com busca e filtros por tipo e especialidade
 - Favoritos: arraste o ícone para mudar a ordem
 - Busca da tela inicial inclui Medicamentos e CID-10
@@ -36,7 +41,7 @@ Itens curtos (uma linha, sem detalhes), no máximo 12 por versão, só o que mud
 - Busca aceita termos com ou sem hífen
 
 ## 0.11.0 Beta (07/11/2026)
-- Suplementação de ferro (pediatria, SBP 2026)
+- Suplementação de ferro pela SBP 2026
 
 ## 0.10.0 Beta (03/11/2026)
 - Calculadoras e escores guardam os dados ao atualizar a página
@@ -58,7 +63,7 @@ Itens curtos (uma linha, sem detalhes), no máximo 12 por versão, só o que mud
 - Oncologia: CISNE
 
 ## 0.8.0 Beta (30/10/2026)
-- Índice tornozelo-braquial (ITB)
+- Índice tornozelo-braquial, ITB
 - Descrição da ferramenta abaixo do título
 - Interpretações com uma frase por linha
 - Botão de tema só na tela inicial
@@ -69,7 +74,7 @@ Itens curtos (uma linha, sem detalhes), no máximo 12 por versão, só o que mud
 - Corrigido: busca apagada ao voltar ou atualizar a página
 
 ## 0.7.0 Beta (28/10/2026)
-- Escala de Lawton e Brody, TUG, MAN completa e Controle da asma (GINA)
+- Escala de Lawton e Brody, TUG, MAN completa e Controle da asma pelo GINA
 - RCP com ritmos chocável e não chocável e doses sugeridas
 - RCP com contagem da adrenalina e alerta de checagem de ritmo
 - Cronômetro com tela acesa enquanto roda
@@ -93,7 +98,7 @@ Itens curtos (uma linha, sem detalhes), no máximo 12 por versão, só o que mud
 - Explicações dentro dos itens de HEART, BISAP, PECARN, TIMI, SOFA-2 e Aldrete
 
 ## 0.4.0 Beta (22/10/2026)
-- 33 novas ferramentas
+- Novas ferramentas: Ottawa tornozelo e pé, Ottawa joelho, Canadian C-spine, Aldrete e Kroulik, Rockall, AIMS65, Maddrey, Lille, FOUR, ASPECTS, CPIS, SIC, Índice ROX, Candida score, PREVENT, CRUSADE, Sgarbossa, 4PEPS, 4Ts, Genebra revisado, Rodwell, Finnegan, Classificação do RN, Icterícia SBP 2021, Icterícia AAP 2022, Glasgow pediátrico, HAM-A, HAM-D, GDS-15, Edimburgo, ECOG, Karnofsky e Taxa metabólica basal
 - Especialidade Oncologia
 - Opção Nenhum se aplica nos escores por critérios
 - Layout para tablet e modo paisagem
@@ -103,7 +108,7 @@ Itens curtos (uma linha, sem detalhes), no máximo 12 por versão, só o que mud
 - Indicação de versão beta
 
 ## 0.2.0 Beta (20/10/2026)
-- 13 novas ferramentas
+- Novas ferramentas: MRC, IMS, IRRS, Mecânica ventilatória, FLACC, NIPS, Escala de Norton, Humpty Dumpty, AUDIT, HSI, Carga tabágica, T-ACE e Escore de mottling
 - Especialidade Fisioterapia
 - SAPS 3 no lugar do SAPS II
 - Tratamento inicial conforme o GOLD 2026

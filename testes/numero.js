@@ -17,7 +17,7 @@ setTimeout(()=>{const P=w.eval('pnum');let fail=0;
  console.log('tabela:',casos.length,'casos,',fail,'falhas');
  // 2. Em todas as ferramentas: digitar com ponto de milhar dá o mesmo resultado que sem ponto
  const d=w.document,LIM=w.eval('LIM');let comp=0,f2=0;
- const preencher=app=>{app.querySelectorAll('input.num').forEach(i=>{const l=LIM[i.id]||[0,1];const v=(l[0]+l[1])/2*0.3+l[0]*0.7;i.value=String(+v.toFixed(2)).replace('.',',')});
+ const preencher=app=>{app.querySelectorAll('input.num').forEach(i=>{const l=LIM[i.id]||[0,1];let v=(l[0]+l[1])/2*0.3+l[0]*0.7;if(w.eval('isInt')(i.id,(i.closest('label')?.textContent||'').trim()))v=Math.round(v);i.value=String(+v.toFixed(2)).replace('.',',')});
   app.querySelectorAll('input[type=date]').forEach(i=>{if(!i.value)i.value='2026-03-01'});
   app.querySelectorAll('.po').forEach(po=>{const bs=po.querySelectorAll('button');bs[Math.min(1,bs.length-1)].click()});
   const nm=new Set();app.querySelectorAll('input[type=radio]').forEach(r=>{if(!nm.has(r.name)){nm.add(r.name);r.checked=true}});
