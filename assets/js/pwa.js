@@ -1,7 +1,10 @@
 /* Registro do service worker (uso offline) */
 if('serviceWorker' in navigator){
   const sw=navigator.serviceWorker,had=!!sw.controller;
-  addEventListener('load',()=>sw.register('sw.js').catch(()=>{}));
+  /* Primeira visita: registra depois que a página baixou CID-10 e medicamentos, para a instalação conferir esses arquivos
+     (304) em vez de baixar tudo de novo. Com o app já guardado, registra logo (confere se há versão nova) */
+  addEventListener('load',()=>{const reg=()=>{sw.register('sw.js').catch(()=>{})};
+    if(had||typeof loadData!=='function')reg();else loadData(['cid','med']).then(reg,reg)});
   /* Versão nova instalada com o app aberto: atualiza sozinho (os campos preenchidos voltam, ver app.js).
      Na tela de cronômetros espera a saída da tela, para não interromper a contagem */
   let going=false;

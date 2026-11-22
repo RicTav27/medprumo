@@ -194,7 +194,7 @@ try:
 
         # 8. Service worker
         sw = open(os.path.join(ROOT, 'sw.js'), encoding='utf-8').read()
-        check("instalação do service worker ignora o cache HTTP (cache:'reload')", "cache:'reload'" in sw)
+        check("instalação do service worker confere cada arquivo com o servidor (cache:'no-cache')", "cache:'no-cache'" in sw and "cache:'reload'" not in sw and "'force-cache'" not in sw)
         abrir(BASE, 2500)
         pg.reload()
         pg.wait_for_timeout(1200)

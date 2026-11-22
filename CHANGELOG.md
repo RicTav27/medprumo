@@ -3,6 +3,9 @@
 Formato de notas de versão (Keep a Changelog + SemVer), em lista única por versão: primeiro o que é novo, depois melhorias, por fim correções (com "Corrigido:").
 Itens curtos (uma linha, sem detalhes), no máximo 12 por versão, só o que muda para quem usa o app.
 
+## 0.14.2 Beta (22/11/2026)
+- Corrigido: busca que voltava para a lista ao tocar rápido num resultado
+
 ## 0.14.1 Beta (16/11/2026)
 - Corrigido: Glasgow e idade de adulto aceitam só número inteiro
 - Corrigido: Gasometria e TTKG com etiqueta em todos os casos
