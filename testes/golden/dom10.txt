@@ -2,7 +2,7 @@ got       21gotas/minMacrogotas500 mL em 8 h.Microgotas63 microgotas/minBomba de
    pts: 
 holl      1.600mL/diaManutençãoVolume de manutenção em 24 h.Por hora (4-2-1)65 mL/hPor dia ÷ 2466,7 mL/h
    pts: 
-cort      40,0mgPrednisona equivalenteHidrocortisona160,0 mgPrednisona40,0 mgPrednisolona40,0 mgMetilprednisolona32,0 mgDexametasona6,00 mg
+cort      10,0mgPrednisona equivalenteCortisona50,0 mgHidrocortisona40,0 mgPrednisona10,0 mgPrednisolona10,0 mgMetilprednisolona8,0 mgDexametasona1,50
    pts: ||
 pam       93mmHg≥ 65Pressão de pulso 40 mmHg.
    pts: 

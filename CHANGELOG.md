@@ -3,6 +3,20 @@
 Formato de notas de versão (Keep a Changelog + SemVer), em lista única por versão: primeiro o que é novo, depois melhorias, por fim correções (com "Corrigido:").
 Itens curtos (uma linha, sem detalhes), no máximo 12 por versão, só o que muda para quem usa o app.
 
+## 0.15.0 Beta (28/11/2026)
+- Novas ferramentas: FOIS, Penetração-aspiração (PAS), EAT-10, IHO-S, CPO-D e ceo-d, Escala de Berg, Teste de caminhada de 6 minutos
+- Novas especialidades: Fonoaudiologia e Odontologia
+- Campos numéricos não aceitam letras e mostram teclado só de números quando o valor é inteiro
+- Ponto e vírgula valem como decimal nos campos; mil se digita sem ponto
+- TGO/AST e TGP/ALT com os nomes usados no Brasil
+- Versões brasileiras conferidas nas fontes: RASS, CAM-ICU, Morse, Barthel, Katz e Capurro
+- Fontes e textos conferidos nos originais: Ranson, SOFA, GRACE e Icterícia (SBP 2021)
+- Katz mostra o número de funções dependentes
+- Corticoides: cortisona e betametasona
+- Icterícia (SBP 2021): aviso de exsanguineotransfusão imediata
+- Corrigido: NEWS2 com frequência de monitorização errada
+- Corrigido: Barthel contava andador como ajuda
+
 ## 0.14.2 Beta (22/11/2026)
 - Corrigido: busca que voltava para a lista ao tocar rápido num resultado
 
