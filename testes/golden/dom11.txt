@@ -1,4 +1,4 @@
-spesi     2pontosAlto riscoMaior mortalidade em 30 dias.
+spesi     2pontosAlto riscoMortalidade em 30 dias de 10,9% na derivação e 8,9% na validação.
 westley   5/ 17Moderado
 ich       4/ 6Mortalidade em 30 dias: 97%Dado da coorte original.
 hunt      IIIGrau IIIDoença sistêmica grave ou vasoespasmo importante: somar 1 grau.

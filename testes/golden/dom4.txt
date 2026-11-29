@@ -8,7 +8,7 @@ rass       +4RASSAgitaçãoSeguir com CAM-ICU para rastrear delirium.
 camicu     Marque os erros no teste das letras, ou Nenhum erro.
 braden     12/ 23Risco altoQuanto menor, maior o risco.
 morse      100/ 125Risco alto
-padua      11/ 20Alto riscoRisco de TEV em paciente clínico internado.
+padua      11/ 20Alto riscoNo estudo original, TEV em 90 dias de 11,0% sem profil
 caprini    39pontosRisco Alto
 ciwa       10/ 67Abstinência Moderada
 agualivre  Alvo inválidoNa alvo deve ser menor que o atual.

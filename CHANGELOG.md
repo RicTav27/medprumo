@@ -3,6 +3,17 @@
 Formato de notas de versão (Keep a Changelog + SemVer), em lista única por versão: primeiro o que é novo, depois melhorias, por fim correções (com "Corrigido:").
 Itens curtos (uma linha, sem detalhes), no máximo 12 por versão, só o que muda para quem usa o app.
 
+## 0.16.0 Beta (29/11/2026)
+- Novas ferramentas: Avaliação Subjetiva Global (ASG), Índice de choque
+- Nova especialidade: Nutrição
+- Queimaduras: limiar de reposição e diurese pelo ATLS 11ª edição
+- NEXUS, Canadian C-spine, PCR pediátrica e Glasgow pediátrico: notas do ATLS 11ª edição
+- qSOFA, PAM, Controle da asma, Albuminúria, AIR, HEART e Mecânica ventilatória com diretrizes de 2024 a 2026
+- CURB-65, sPESI, Padua, Sódio corrigido, Holliday-Segar e Apfel com informações das fontes originais
+- Corrigido: Sepse (ILAS) sem o lactato na definição de choque séptico
+- Corrigido: Correção do sódio e Mecânica ventilatória com limites desatualizados
+- Corrigido: BISAP, Fração de excreção, HEART e Child-Pugh com valores que não estavam nas fontes originais
+
 ## 0.15.0 Beta (28/11/2026)
 - Novas ferramentas: FOIS, Penetração-aspiração (PAS), EAT-10, IHO-S, CPO-D e ceo-d, Escala de Berg, Teste de caminhada de 6 minutos
 - Novas especialidades: Fonoaudiologia e Odontologia
