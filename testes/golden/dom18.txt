@@ -15,5 +15,5 @@ OK   Ainda não indicadoIniciar aos 30 dias de vida.
 OK   Fora da tabelaA diretriz só define dose para peso ao nascer < 2.500 g. Individualizar.
 OK   30 a 60mg/dia3 a 6 mg/kg/diaFerro elementar. A diretriz não define dose máxima.EsquemaDose única ou fracionadaDuração3 a 6 meses, até normalizar Hb e estoquesHemograma30 a 45 dias após o inícioResposta esperadaHb ≥ 1,0 g/dL acima 
 OK   30mg/dia3 mg/kg/diaDesnutrição grave: iniciar com 3 mg/kg/dia de ferro elementar na fase de reabilitação.EsquemaDose única ou fracionadaDuração3 a 6 meses, até normalizar Hb e estoquesHemograma30 a 45 dias após o inícioResposta es
-OK   Informe o peso atual.
+OK   Faltam itensPreencha os itens que faltam.
 errors [] fail 0

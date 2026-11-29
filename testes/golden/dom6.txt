@@ -1,2 +1,2 @@
-nihss sample Faltam itensPreencha: 1b. Perguntas (mês, idade),  | pts label: +2
-bad [] errors []
+nihss sample Faltam itensPreencha os itens que faltam. | pts label: +2
+bad [["camicu","Faltam itensPreencha os itens que faltam."]] errors []

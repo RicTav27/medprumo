@@ -21,5 +21,5 @@ setTimeout(()=>{const d=w.document;const txt=()=>d.getElementById('out').textCon
  run(1,{fri:'5',frp:'4',frn:'2600'},[],['Fora da tabela']);
  run(2,{frp:'10'},[],['30 a 60','3 a 6 mg/kg/dia','30 a 45 dias']);
  run(2,{frp:'10'},['frd'],['30','3 mg/kg/dia','Desnutrição grave']);
- run(2,{},[],['Informe o peso']);
+ run(2,{},[],['Faltam itens']);
  console.log('errors',errs,'fail',fail);process.exit(fail||errs.length?1:0)},300);

@@ -7,7 +7,7 @@ OK   cspine    Regra negativaBaixo risco e rotação de 45° para os dois lados:
 OK   cspine    Regra positivaNão consegue rodar 45° para os dois lados.
 OK   cspine    Regra positivaNenhum fator de baixo risco. A rotação não pode ser testada com segurança.
 OK   rockall   4/ 7Mortalidade 24,6%Escore pré-endoscopia, coorte original.
-OK   rockall   Faltam itensPreencha: Diagnóstico endoscópico, Sinal de sangramento recente.
+OK   rockall   Faltam itensPreencha os itens que faltam.
 OK   rockall   7/ 11Mortalidade 27%Coorte original de derivação.Ressan­gramento43,8%Mortalidade27%
 OK   rockall   11/ 11Mortalidade 41,1%Coorte original de derivação.Ressan­gramento41,8%Mortalidade41,1%
 OK   aims65    0/ 5Mortalidade 0,3%Mortalidade hospitalar no estudo original.
