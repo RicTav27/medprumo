@@ -21,6 +21,38 @@ for line in (ROOT / 'CHANGELOG.md').read_text(encoding='utf-8').splitlines():
         raise SystemExit(f'CHANGELOG.md: sem subtítulos, usar lista única por versão: {line}')
     elif line.startswith('- ') and log:
         log[-1][2].append(line[2:].strip())
+# Regras de escrita do CHANGELOG, conferidas em todas as versões
+# Nome de ferramenta do app pode ter ano ou parêntese, ex.: Icterícia (SBP 2021)
+NOMES = sorted(set(re.findall(r"name:'([^']*)'", (ROOT / 'assets/js/app.js').read_text(encoding='utf-8'))), key=len, reverse=True)
+def checar_notas(v, itens):
+    erro = lambda msg: SystemExit(f'CHANGELOG.md {v}: {msg}')
+    if not itens:
+        raise erro('versão sem itens')
+    if len(itens) > 8:
+        raise erro(f'{len(itens)} itens, máximo 8 (agrupar a mesma ideia)')
+    ordem = []
+    for x in itens:
+        y = x
+        for n in NOMES:
+            y = y.replace(n, 'FERRAMENTA')
+        if re.search(r'\betc\.|\bincluindo\b|\be outros\b|—', x):
+            raise erro(f'"etc.", "incluindo", "e outros" ou travessão: {x}')
+        if x.endswith('.'):
+            raise erro(f'item com ponto final: {x}')
+        if re.search(r'\((?![A-ZÁÉÍÓÚÂÊÔÃÕÇ]{2,}\))', y):
+            raise erro(f'parêntese só para sigla de ferramenta, ex.: (ASG): {x}')
+        if re.search(r'\b(19|20)\d\d\b|\d+ª edição', y):
+            raise erro(f'sem ano nem edição de fonte (fica no rodapé da ferramenta): {x}')
+        if re.match(r'Corrigid[oa]s?\b(?!: )', x):
+            raise erro(f'correção começa com "Corrigido: ": {x}')
+        ordem.append(0 if x.startswith('Novas ferramentas: ') else 3 if x.startswith('Corrigido: ')
+                     else 2 if x.startswith('Fontes atualizadas: ') else 1)
+    if sum(o == 0 for o in ordem) > 1 or sum(o == 2 for o in ordem) > 1:
+        raise erro('uma linha só de "Novas ferramentas: " e de "Fontes atualizadas: "')
+    if ordem != sorted(ordem):
+        raise erro('ordem: Novas ferramentas, novidades e melhorias, Fontes atualizadas, Corrigido')
+for v, _, itens in log:
+    checar_notas(v, itens)
 app = ROOT / 'assets/js/app.js'
 js = app.read_text(encoding='utf-8')
 js = re.sub(r"^const APP_VERSION='[^']*';$", f"const APP_VERSION='{log[0][0]}';", js, count=1, flags=re.M)
