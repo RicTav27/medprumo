@@ -44,6 +44,8 @@ Roda `tools/version.py` (versão e hash do cache em `sw.js`), gera o bundle, rod
 | `node cron.js "$PWD/medcalc.html"` (e `cron2` a `cron16`) | mexeu no cronômetro; a saída varia em 1 s, comparar a olho. O `cron17` é o que roda no `checar.py` |
 | `python3 fmtaudit.py "$PWD/medcalc.html" shoot.py` | auditoria de formatação (saída longa) |
 | `node dump.js`, `node medchk.js [nomes]` | exportar textos para revisão; consultar a base de medicamentos |
+| `python3 anticon.py` | mexeu na Escolha da anticoncepção: confere cada categoria contra a tabela da OMS (MEC 6ª ed.) |
+| `python3 anticon_ordem.py [semente] [casos]` | mexeu na Escolha da anticoncepção: ordem aleatória e trocas no meio dão o mesmo resultado |
 
 ## Cuidado
 - Não regravar `medcalc.html` enquanto o `checar.py` roda.
