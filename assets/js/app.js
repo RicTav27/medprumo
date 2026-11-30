@@ -398,7 +398,7 @@ const TOOLS=[
  how:()=>`<p>Risco muito baixo só sem nenhum critério. Os 2 casos perdidos na validação tinham menos de 2 meses.</p>`},
 
 {id:'pedem',cat:'Pediatria',name:'Doses e TOT na PCR pediátrica',sub:'Peso, drogas e tubo na PCR pediátrica',
- src:'PALS 2025 (AHA), fórmulas APLS, ATLS 11ª ed. e MSD Manual (TOT)',
+ src:'PALS 2025 (AHA), fórmulas APLS, ATLS 11ª ed.; TOT com cuff: ILCOR 2010 (Circulation 2010;122:S466) e Duracher et al., Paediatr Anaesth 2008',
  form:()=>`<div class="form">${field('pa','Idade: anos','3','min="0" max="17"')}${field('pm','Idade: meses','0','min="0" max="11"')}<div class="full">${field('pw','Peso medido se disponível (kg)','')}</div></div>`,
  calc(){
   const a=num('pa')||0,mo=num('pm')||0,pw=num('pw');
@@ -407,7 +407,7 @@ const TOOLS=[
   const w=pw>0?pw:est;if(!w)return out('warn','','','Informe o peso','Fórmula APLS vale até 12 anos.');
   const f=(x,d=1)=>fmt(x,d);
   const adr=Math.min(.01*w,1),ami=Math.min(5*w,300);
-  let tot;if(tm<12)tot='3,5 sem cuff, 3,0 com cuff (&gt; 3,5 kg)';else if(a<=8){const ar=Math.round(a);tot=`${f(ar/4+4,1)} sem cuff, ${f(ar/4+3.5,1)} com cuff`}else tot='Fórmula vale até 8 anos';
+  let tot;if(tm<12)tot='3,5 sem cuff, 3,0 com cuff (≥ 3,5 kg)';else if(a<2)tot=`${f(a/4+4,2)} sem cuff, 3,5 com cuff`;else if(a<=8)tot=`${f(a/4+4,2)} sem cuff, ${f(a/4+3.5,2)} com cuff`;else tot='Fórmula vale até 8 anos';
   out('acc',f(w,1),'kg',pw>0?'Peso medido':'Peso estimado (APLS)',pw>0?'':'Estimativa imprecisa. Preferir peso real ou fita por estatura.',[
    ['Adrenalina IV/IO (0,01 mg/kg)',`${f(adr,2)} mg = ${f(adr*10,1)} mL (0,1 mg/mL)`],
    ['Amiodarona (5 mg/kg)',`${f(ami,0)} mg`],
@@ -419,7 +419,7 @@ const TOOLS=[
  how:()=>`<p><b>Peso estimado (APLS):</b> &lt; 1 ano = 0,5 × meses + 4, 1 a 5 anos = 2 × idade + 8, 6 a 12 anos = 3 × idade + 7.</p>
  <p><b>PALS 2025:</b> adrenalina 0,01 mg/kg IV/IO (máx. 1 mg) a cada 3 a 5 min. Amiodarona 5 mg/kg (máx. 300 mg), repetir até 3 doses. Lidocaína 1 mg/kg. Choque 2 J/kg, depois 4, depois ≥ 4 J/kg (máx. 10 J/kg ou adulto).</p>
  
- <p><b>TOT (1 a 8 anos):</b> sem cuff = idade/4 + 4, com cuff = idade/4 + 3,5.</p><p>O ATLS 11ª ed. prefere tubo com cuff em todas as idades na intubação de emergência.</p>`},
+ <p><b>TOT com cuff (ILCOR 2010):</b> 3,0 mm de 3,5 kg a menos de 1 ano, 3,5 mm de 1 a 2 anos, depois idade/4 + 3,5.</p><p><b>TOT sem cuff (1 a 8 anos):</b> idade/4 + 4.</p><p>A fórmula dá um valor exato; os tubos vêm de 0,5 em 0,5 mm. Se o tubo encontrar resistência, usar um 0,5 mm menor (ILCOR 2010).</p><p>O ATLS 11ª ed. prefere tubo com cuff em todas as idades na intubação de emergência.</p>`},
 
 {id:'oms',cat:'Pediatria',name:'Curvas OMS',sub:'Crescimento de 0 a 19 anos (escore-z)',
  src:'OMS 2006 (0 a 5 a) e 2007 (5 a 19 a), tabelas LMS oficiais (WHO anthro), Ministério da Saúde',
@@ -578,12 +578,12 @@ const TOOLS=[
  how:()=>`<p><code>ClCr = (140 − idade) × peso ÷ (72 × Cr) × 0,85 [se F]</code></p><p>Obesidade: o peso real superestima o ClCr.</p>`},
 
 {id:'osm',cat:'Laboratório',name:'Osmolaridade sérica',sub:'Osmolaridade e gap osmolar (álcoois tóxicos)',
- src:'Fórmula clássica com ureia (mg/dL)',
+ src:'Kraut & Kurtz, Clin J Am Soc Nephrol 2008 (fórmula com BUN ÷ 2,8; no app, ureia ÷ 6)',
  form:()=>`<div class="form">${field('osn','Na⁺ (mEq/L)','140')}${field('osg','Glicose (mg/dL)','100')}${field('osu','Ureia (mg/dL)','30')}${field('osmm','Osm medida (mOsm/kg) [opcional]','')}</div>`,
  calc(){const n=num('osn'),g=num('osg'),u=num('osu'),m=num('osmm');if(!(n>0&&g>0&&u>=0))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
   const c=2*n+g/18+u/6,rows=[['Calculada',fmt(c,0)]];if(m>0)rows.push(['Gap osmolar',fmt(m-c,0)]);
-  out('acc',fmt(c,0),'mOsm/kg','Calculada',m>0?(m-c>10?'Gap &gt; 10: sugere osmóis não medidos (álcoois tóxicos, manitol).':m-c< -10?'Gap muito negativo: confira os valores e as unidades.':'Gap até 10: sem sinal de osmóis não medidos.'):'',rows)},
- how:()=>`<p><code>Osm = 2 × Na + glicose ÷ 18 + ureia ÷ 6</code></p><p>Laudo com BUN em vez de ureia: BUN ÷ 2,8.</p><p><code>Gap = osm medida − calculada</code></p><p>Gap &gt; 10 é considerado elevado.</p>`},
+  out('acc',fmt(c,0),'mOsm/kg','Calculada',m>0?(m-c>20?'Gap &gt; 20: sugere acúmulo de álcool tóxico (metanol, etilenoglicol).':m-c>10?'Gap acima de 10: osmóis não medidos. Cetoacidose, acidose lática, insuficiência renal e hiponatremia no paciente grave também elevam o gap, em geral até 15 a 20.':m-c< -10?'Gap muito negativo: confira os valores e as unidades.':'Gap até 10: sem sinal de osmóis não medidos.'):'',rows)},
+ how:()=>`<p><code>Osm = 2 × Na + glicose ÷ 18 + ureia ÷ 6</code></p><p>Laudo com BUN em vez de ureia: BUN ÷ 2,8.</p><p><code>Gap = osm medida − calculada</code></p><p>Normal: medida até 10 acima da calculada.</p><p>Cetoacidose, acidose lática, insuficiência renal e hiponatremia no paciente grave também elevam o gap, em geral até 15 a 20.</p><p>Gap &gt; 20 indica acúmulo de um dos álcoois.</p><p>Gap normal não exclui intoxicação por álcool tóxico.</p>`},
 
 {id:'adrogue',cat:'Laboratório',name:'Correção do sódio',sub:'Efeito de 1 L de solução no sódio',
  src:'Fórmula: Adrogué & Madias, NEJM 2000; limites de correção: Spasovski et al., Eur J Endocrinol 2014 (ESE, ESICM, ERBP)',
@@ -3412,7 +3412,7 @@ function ffApply(root,a){if(!ffOk(a))return false;let n=0;
   return n>0}
 function tool(t){
   bar(t.name,'esp',t.sub);
-  $('app').innerHTML=`${t.form()}<div class="result" aria-live="polite" id="out"></div>
+  $('app').innerHTML=`<div class="tf">${t.form()}</div><div class="result" aria-live="polite" id="out"></div>
   <details><summary>${SCORES.includes(t.id)?'Pontuação e interpretação':'Como é calculado'}</summary>${lines(t.how())}</details>
   <p class="src">Fonte: ${t.src}</p>
   <footer>${DISCH}</footer>`;
@@ -3443,6 +3443,8 @@ function tool(t){
   run();
   if(FRESTORE){const a=ffAll()[t.id];if(a)ffApply($('app'),a)}
   FRESTORE=false;ready=true;ffPut(t.id,ffGrab($('app')));window.scrollTo(0,0);
+  /* Tela larga ou celular deitado: formulário à esquerda e resultado fixo à direita (CSS .split) */
+  A.classList.add('split');
 }
 /* Itens obrigatórios ainda não escolhidos: listas, grupos de opção e botões de seleção */
 function missing(){const m=[],lab=el=>((p=>{if(!p)return '';const c=p.cloneNode(true);c.querySelectorAll('.pln').forEach(x=>x.remove());return c.textContent})(el.closest('.pick')?.querySelector('.pl'))||el.closest('label')?.textContent||el.closest('fieldset')?.querySelector('legend')?.textContent||'item').trim();
@@ -3483,7 +3485,7 @@ function hit(h){try{
   const p='/'+(h.startsWith('med-')?'med':h.startsWith('cid10-')?'cid10':PAGES.includes(h)||TOOLS.some(t=>t.id===h)?h:'');
   new Image().src=`https://${GC_CODE}.goatcounter.com/count?p=${encodeURIComponent(p)}&rnd=${Math.random().toString(36).slice(2)}`;
 }catch(e){}}
-function route(){document.querySelector('.dlg')?.remove();
+function route(){document.querySelector('.dlg')?.remove();$('app').classList.remove('split');
   CRON_PAINT=null;clearTimeout(TYPED); // busca digitada pendente não redesenha a tela anterior por cima da nova
   const h=location.hash.slice(1);
   const need=h.startsWith('med')||h==='sobre'?['med']:h.startsWith('cid10')?['cid']:h==='oms'?['gs']:[];
@@ -3540,6 +3542,8 @@ function keepCase(root){root.querySelectorAll('label,legend,.sec,.pill,.ssub').f
   ns.forEach(n=>{const f=document.createElement('span');f.innerHTML=n.textContent.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(SYM,'<span class="sym">$1</span>');n.replaceWith(f)})})}
 /* Um só observador da página: aviso de rodapé, espaço inquebrável e símbolos */
 new MutationObserver(ms=>{const app=$('app');if(ms.some(m=>m.target===app))ensureDisc();
+  /* Telas que usam duas colunas no celular deitado e em tela larga: barra e conteúdo na mesma largura (CSS body.wide) */
+  document.body.classList.toggle('wide',!!app.querySelector(':scope>.tf,:scope>.stack>a.item,.group>a.item,:scope>#cv'));
   for(const m of ms)for(const x of m.addedNodes)if(x.nodeType===1)glue(x);else if(x.nodeType===3&&x.parentElement)glue(x.parentElement);
   keepCase(app)}).observe($('app'),{childList:true,subtree:true});
 route();GOBACK=false;

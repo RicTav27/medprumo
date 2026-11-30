@@ -1,7 +1,7 @@
-/* Fontes hospedadas no app (subconjunto latin, @fontsource 5.3.0, licença SIL OFL 1.1 em assets/fonts/*.txt): nenhuma requisição a outro site */
+/* Fontes hospedadas no app (licença SIL OFL 1.1 em assets/fonts/*.txt): nenhuma requisição a outro site.
+   Subconjunto latin + ≤ ≥ ≠ ≈ √ Δ, gerado com pyftsubset dos originais: Atkinson Hyperlegible 1.006 (googlefonts/atkinson-hyperlegible) e Barlow Condensed 1.422 (jpt/barlow) */
 @font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/atkinson-hyperlegible-latin-400.woff2") format("woff2")}
 @font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:700;font-display:swap;src:url("../fonts/atkinson-hyperlegible-latin-700.woff2") format("woff2")}
-@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:600;font-display:swap;src:url("../fonts/barlow-condensed-latin-600.woff2") format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url("../fonts/barlow-condensed-latin-700.woff2") format("woff2")}
 
 /* Layout: ficha de plantão. Tela inicial = busca + lista por sistema. Ferramenta = formulário, resultado destacado, "como é calculado". */
@@ -264,7 +264,7 @@ body.nobar .hfoot{margin-top:auto;padding-top:0;gap:4px}
 fieldset:has(input[type=radio]) .opt{padding:11px 12px;border-top:1px solid var(--line);border-radius:0;gap:8px}
 fieldset:has(input[type=radio]) legend+.opt{border-top:0}
 fieldset .opt input[type=radio]{position:absolute;opacity:0;pointer-events:none}
-fieldset:has(input[type=radio]) .opt b{order:2;margin-left:auto;font:italic 700 .95rem var(--body);color:var(--muted);min-width:0}
+fieldset:has(input[type=radio]) .opt b{order:2;margin-left:auto;font:700 .95rem var(--body);color:var(--muted);min-width:0}
 fieldset .opt:has(input[type=radio]:checked){background:var(--accent);color:var(--surface);border-radius:0}
 fieldset .opt:has(input[type=radio]:checked) b{color:var(--surface)}
 fieldset .opt:has(input[type=radio]:focus-visible){outline:2px solid var(--accent);outline-offset:-2px}
@@ -659,3 +659,24 @@ body.nobar .hcards.one .chev{font-size:clamp(1.6rem,calc(var(--h1,1vh)*3.6),2.3r
 /* Área de toque de 40 px sem mudar o tamanho visível */
 .hfoot a,.inst,button.ver{position:relative}
 .hfoot a::after,.inst::after,button.ver::after{content:"";position:absolute;inset:-4px 0}
+/* Formulário da ferramenta: um bloco só, para o resultado ficar ao lado em tela larga */
+.tf{display:grid;gap:16px;min-width:0}
+/* Celular deitado (altura baixa) e telas largas: duas colunas onde ajuda (ferramenta, listas, cronômetros) */
+@media (orientation:landscape) and (max-height:500px) and (min-width:600px),(min-width:900px){
+body.wide:not(.nobar) #app{max-width:1040px}
+body.wide:not(.nobar) #bar .bar{padding-left:max(16px,env(safe-area-inset-left,0px),calc((100% - 1040px)/2));padding-right:max(16px,env(safe-area-inset-right,0px),calc((100% - 1040px)/2))}
+#app.split{grid-template-columns:minmax(0,1fr) minmax(260px,.72fr);align-items:start;column-gap:20px}
+#app.split>*{grid-column:1/-1}#app.split>.tf{grid-column:1}
+#app.split>#out{grid-column:2;grid-row:1;position:sticky;top:calc(var(--barh,64px) + 12px);max-height:calc(var(--hpx,100vh) - var(--barh,64px) - 24px);overflow:auto}
+body.wide:not(.nobar) #app>.stack:not(#cv),body.wide:not(.nobar) .group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
+body.wide:not(.nobar) #app>.stack:not(#cv)>:not(a.item),body.wide:not(.nobar) .group>:not(a.item){grid-column:1/-1}
+#cv{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row dense;column-gap:20px;align-items:start}
+#cv>*{grid-column:2}
+#cv>.watch,#cv>.cyc,#cv>.btns,#cv>.tgl,#cv>.contr,#cv>.wl{grid-column:1}#cv>#du{grid-row:span 3}
+}
+@media (orientation:landscape) and (max-height:500px) and (min-width:600px){
+:root{--barh:52px}
+.bar{padding-block:6px}.bar a{font-size:1.5rem}
+body:not(.nobar) .wrap{padding-top:12px}
+.watch,.watch.big{font-size:3.4rem;padding:4px 0}
+}
