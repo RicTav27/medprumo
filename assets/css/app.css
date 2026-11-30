@@ -60,6 +60,8 @@ table{border-collapse:collapse;width:100%;font-size:.85rem}
 td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
 td.k{font-family:var(--mono);white-space:nowrap}
 fieldset{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0;background:var(--surface)}
+fieldset fieldset,fieldset>.form+div{margin-top:12px}
+fieldset>.note+.full,fieldset>.full+.full{margin-top:10px}
 legend{font:700 1rem var(--display);letter-spacing:.06em;text-transform:uppercase;padding:0 6px}
 .opt{display:flex;gap:10px;align-items:center;padding:7px 2px;font-family:var(--body);font-size:.95rem;text-transform:none;letter-spacing:0;color:var(--fg);font-weight:400;cursor:pointer}
 .opt input{width:auto;accent-color:var(--accent)}

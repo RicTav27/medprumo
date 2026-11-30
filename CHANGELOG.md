@@ -3,6 +3,14 @@
 Formato de notas de versão (Keep a Changelog + SemVer), em lista única por versão: primeiro o que é novo, depois melhorias, por fim correções (com "Corrigido:").
 Itens curtos (uma linha, sem detalhes), no máximo 12 por versão, só o que muda para quem usa o app.
 
+## 0.17.0 Beta (30/11/2026)
+- Novas ferramentas: PAINAD, Escala FRAIL, Escore de Nugent, Marshall modificado
+- Aviso único de itens faltando em todas as ferramentas
+- Relação P/F, Phoenix, APACHE II e Marshall modificado avisam quando a PaO₂ é impossível para a FiO₂
+- Maddrey, Westley e Glasgow pediátrico com fontes atualizadas
+- Corrigido: LDL-c, Peso ideal, Teste de caminhada de 6 minutos e QTc mostravam valores negativos
+- Corrigido: Cálcio corrigido aceitava valor em mmol/L
+
 ## 0.16.0 Beta (29/11/2026)
 - Novas ferramentas: Avaliação Subjetiva Global (ASG), Índice de choque
 - Nova especialidade: Nutrição

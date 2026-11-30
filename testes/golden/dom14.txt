@@ -12,7 +12,7 @@ OK   rockall   7/ 11Mortalidade 27%Coorte original de derivação.Ressan­gramen
 OK   rockall   11/ 11Mortalidade 41,1%Coorte original de derivação.Ressan­gramento41,8%Mortalidade41,1%
 OK   aims65    0/ 5Mortalidade 0,3%Mortalidade hospitalar no estudo original.
 OK   aims65    5/ 5Mortalidade 31,8%Mortalidade hospitalar no estudo original.
-OK   maddrey   41,8Hepatite alcoólica graveCorte: ≥ 32.
+OK   maddrey   41,8Hepatite alcoólica graveNo ACG 2024, FD ≥ 32 prevê mortalidade de cerca de 20% a 50% em 30 dias.
 OK   lille     0,31Resposta (< 0,45)Sobrevida em 6 meses de 85% no estudo original.
 OK   lille     0,36Resposta (< 0,45)Sobrevida em 6 meses de 85% no estudo original.
 OK   four      15/ 16FOUR 15Menor pontuação, maior gravidade.Ocular (E)4Motor (M)3Tronco (B)4Respiração (R)4

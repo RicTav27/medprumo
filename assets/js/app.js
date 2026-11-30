@@ -1,5 +1,5 @@
-const APP_VERSION='0.16.0';
-const CHANGES=[["0.16.0","2026-11-29",["Novas ferramentas: Avaliação Subjetiva Global (ASG), Índice de choque","Nova especialidade: Nutrição","Queimaduras: limiar de reposição e diurese pelo ATLS 11ª edição","NEXUS, Canadian C-spine, PCR pediátrica e Glasgow pediátrico: notas do ATLS 11ª edição","qSOFA, PAM, Controle da asma, Albuminúria, AIR, HEART e Mecânica ventilatória com diretrizes de 2024 a 2026","CURB-65, sPESI, Padua, Sódio corrigido, Holliday-Segar e Apfel com informações das fontes originais","Corrigido: Sepse (ILAS) sem o lactato na definição de choque séptico","Corrigido: Correção do sódio e Mecânica ventilatória com limites desatualizados","Corrigido: BISAP, Fração de excreção, HEART e Child-Pugh com valores que não estavam nas fontes originais"]],["0.15.0","2026-11-28",["Novas ferramentas: FOIS, Penetração-aspiração (PAS), EAT-10, IHO-S, CPO-D e ceo-d, Escala de Berg, Teste de caminhada de 6 minutos","Novas especialidades: Fonoaudiologia e Odontologia","Campos numéricos não aceitam letras e mostram teclado só de números quando o valor é inteiro","Ponto e vírgula valem como decimal nos campos; mil se digita sem ponto","TGO/AST e TGP/ALT com os nomes usados no Brasil","Versões brasileiras conferidas nas fontes: RASS, CAM-ICU, Morse, Barthel, Katz e Capurro","Fontes e textos conferidos nos originais: Ranson, SOFA, GRACE e Icterícia (SBP 2021)","Katz mostra o número de funções dependentes","Corticoides: cortisona e betametasona","Icterícia (SBP 2021): aviso de exsanguineotransfusão imediata","Corrigido: NEWS2 com frequência de monitorização errada","Corrigido: Barthel contava andador como ajuda"]],["0.14.2","2026-11-22",["Corrigido: busca que voltava para a lista ao tocar rápido num resultado"]],["0.14.1","2026-11-16",["Corrigido: Glasgow e idade de adulto aceitam só número inteiro","Corrigido: Gasometria e TTKG com etiqueta em todos os casos","Corrigido: copiar link e registro da RCP em navegadores sem cópia automática"]],["0.14.0","2026-11-12",["Tela Instalar refeita: passo a passo com desenhos, aberta já no aparelho em uso","O app se atualiza sozinho e avisa o que mudou","Novidades em formato de notas de versão","Queimaduras: regra dos 9 da criança ajustada por ano de idade","Silverman-Andersen: faixas pelo Ministério da Saúde","Cortes e textos conferidos nas fontes originais: PECARN, Canadian CT Head, AIMS65, FIB-4, Ranson e Ventilação mecânica","Dosagem mais simples: botões e campos lado a lado em Dose por peso, Gotas, Ampolas de eletrólitos e Infusão contínua","Infusão contínua: dose e vazão na mesma tela","Gotas: aviso de que o tamanho da gota muda com o tipo de líquido"]],["0.13.0","2026-11-11",["Seção Dosagem: dose por peso, gotas, diluição, ampolas de eletrólitos, gotejamento e infusão contínua","O app abre na hora pela cópia salva, mesmo com internet lenta","Corrigido: cor da barra do sistema com o tema do app diferente do aparelho","Corrigido: idade nas Curvas OMS no dia em que a criança completa 2 anos"]],["0.12.0","2026-11-09",["Critérios de Steurer","Tela Ferramentas com busca e filtros por tipo e especialidade","Favoritos: arraste o ícone para mudar a ordem","Busca da tela inicial inclui Medicamentos e CID-10","Busca aceita siglas e nomes populares","Abertura e busca mais rápidas","Tema escuro mais escuro","Resultados lidos por leitores de tela","Corrigido: seta de voltar em Medicamentos, Favoritos e CID-10"]],["0.11.1","2026-11-08",["Suplementação de ferro, PECARN e Canadian C-spine mostram só o que se aplica","Busca aceita termos com ou sem hífen"]],["0.11.0","2026-11-07",["Suplementação de ferro pela SBP 2026"]],["0.10.0","2026-11-03",["Calculadoras e escores guardam os dados ao atualizar a página","Fontes hospedadas no próprio app, sem enviar dados ao Google","Duke-ISCVID e VIRSTA revisados","Corrigido: estreptococos típicos no Duke-ISCVID"]],["0.9.2","2026-11-01",["Tela Novidades com a lista completa de cada versão"]],["0.9.1","2026-11-01",["Regra dos 9 escolhe adulto ou criança pela idade","Lund-Browder com fator, diurese e manutenção para criança de até 30 kg","Corrigido: seta de voltar repetia páginas no histórico"]],["0.9.0","2026-10-31",["Infectologia: Dengue, Duke-ISCVID, VIRSTA, HANDOC, DENOVA, LRINEC e Pitt bacteremia score","Pediatria: PECARN do lactente febril, Critérios de Kocher e Bacterial Meningitis Score","Oncologia: CISNE"]],["0.8.0","2026-10-30",["Índice tornozelo-braquial, ITB","Descrição da ferramenta abaixo do título","Interpretações com uma frase por linha","Botão de tema só na tela inicial"]],["0.7.1","2026-10-29",["Corrigido: ritmo e metrônomo da RCP perdidos ao atualizar a página","Corrigido: som e tela acesa do cronômetro não voltavam ao atualizar","Corrigido: busca apagada ao voltar ou atualizar a página"]],["0.7.0","2026-10-28",["Escala de Lawton e Brody, TUG, MAN completa e Controle da asma pelo GINA","RCP com ritmos chocável e não chocável e doses sugeridas","RCP com contagem da adrenalina e alerta de checagem de ritmo","Cronômetro com tela acesa enquanto roda"]],["0.6.1","2026-10-27",["Removido o bipe de ventilação do cronômetro de RCP","Textos revisados em QT corrigido, icterícia neonatal, Fugulin e AUB-HAS2","Corrigido: nome repetido na classe Terapia coronariana"]],["0.6.0","2026-10-26",["Compartilhar o app por QR code e link","MELD com mortalidade em 3 meses","Cortes e interpretação revisados em várias ferramentas","Dinâmica uterina com tela acesa e médias dos últimos 30 min","Corrigido: metrônomo tocava vários bipes ao voltar ao app"]],["0.5.0","2026-10-25",["Medicamentos com lista CMED de 09/10/2026 e classe farmacológica","Tipo de receita revisado pela legislação vigente","CID-10 com os códigos de covid-19","Explicações dentro dos itens de HEART, BISAP, PECARN, TIMI, SOFA-2 e Aldrete"]],["0.4.0","2026-10-22",["Novas ferramentas: Ottawa tornozelo e pé, Ottawa joelho, Canadian C-spine, Aldrete e Kroulik, Rockall, AIMS65, Maddrey, Lille, FOUR, ASPECTS, CPIS, SIC, Índice ROX, Candida score, PREVENT, CRUSADE, Sgarbossa, 4PEPS, 4Ts, Genebra revisado, Rodwell, Finnegan, Classificação do RN, Icterícia SBP 2021, Icterícia AAP 2022, Glasgow pediátrico, HAM-A, HAM-D, GDS-15, Edimburgo, ECOG, Karnofsky e Taxa metabólica basal","Especialidade Oncologia","Opção Nenhum se aplica nos escores por critérios","Layout para tablet e modo paisagem"]],["0.3.0","2026-10-21",["Instruções de aplicação em MEEM, 10-CS, NIHSS, Glasgow, RASS e CIWA-Ar","Indicação de versão beta"]],["0.2.0","2026-10-20",["Novas ferramentas: MRC, IMS, IRRS, Mecânica ventilatória, FLACC, NIPS, Escala de Norton, Humpty Dumpty, AUDIT, HSI, Carga tabágica, T-ACE e Escore de mottling","Especialidade Fisioterapia","SAPS 3 no lugar do SAPS II","Tratamento inicial conforme o GOLD 2026","Nova identidade visual e novos ícones","Licença PolyForm Noncommercial"]],["0.1.0","2026-10-19",["Lançamento com 137 calculadoras e escores, Medicamentos, CID-10, cronômetro e uso offline"]]];
+const APP_VERSION='0.17.0';
+const CHANGES=[["0.17.0","2026-11-30",["Novas ferramentas: PAINAD, Escala FRAIL, Escore de Nugent, Marshall modificado","Aviso único de itens faltando em todas as ferramentas","Relação P/F, Phoenix, APACHE II e Marshall modificado avisam quando a PaO₂ é impossível para a FiO₂","Maddrey, Westley e Glasgow pediátrico com fontes atualizadas","Corrigido: LDL-c, Peso ideal, Teste de caminhada de 6 minutos e QTc mostravam valores negativos","Corrigido: Cálcio corrigido aceitava valor em mmol/L"]],["0.16.0","2026-11-29",["Novas ferramentas: Avaliação Subjetiva Global (ASG), Índice de choque","Nova especialidade: Nutrição","Queimaduras: limiar de reposição e diurese pelo ATLS 11ª edição","NEXUS, Canadian C-spine, PCR pediátrica e Glasgow pediátrico: notas do ATLS 11ª edição","qSOFA, PAM, Controle da asma, Albuminúria, AIR, HEART e Mecânica ventilatória com diretrizes de 2024 a 2026","CURB-65, sPESI, Padua, Sódio corrigido, Holliday-Segar e Apfel com informações das fontes originais","Corrigido: Sepse (ILAS) sem o lactato na definição de choque séptico","Corrigido: Correção do sódio e Mecânica ventilatória com limites desatualizados","Corrigido: BISAP, Fração de excreção, HEART e Child-Pugh com valores que não estavam nas fontes originais"]],["0.15.0","2026-11-28",["Novas ferramentas: FOIS, Penetração-aspiração (PAS), EAT-10, IHO-S, CPO-D e ceo-d, Escala de Berg, Teste de caminhada de 6 minutos","Novas especialidades: Fonoaudiologia e Odontologia","Campos numéricos não aceitam letras e mostram teclado só de números quando o valor é inteiro","Ponto e vírgula valem como decimal nos campos; mil se digita sem ponto","TGO/AST e TGP/ALT com os nomes usados no Brasil","Versões brasileiras conferidas nas fontes: RASS, CAM-ICU, Morse, Barthel, Katz e Capurro","Fontes e textos conferidos nos originais: Ranson, SOFA, GRACE e Icterícia (SBP 2021)","Katz mostra o número de funções dependentes","Corticoides: cortisona e betametasona","Icterícia (SBP 2021): aviso de exsanguineotransfusão imediata","Corrigido: NEWS2 com frequência de monitorização errada","Corrigido: Barthel contava andador como ajuda"]],["0.14.2","2026-11-22",["Corrigido: busca que voltava para a lista ao tocar rápido num resultado"]],["0.14.1","2026-11-16",["Corrigido: Glasgow e idade de adulto aceitam só número inteiro","Corrigido: Gasometria e TTKG com etiqueta em todos os casos","Corrigido: copiar link e registro da RCP em navegadores sem cópia automática"]],["0.14.0","2026-11-12",["Tela Instalar refeita: passo a passo com desenhos, aberta já no aparelho em uso","O app se atualiza sozinho e avisa o que mudou","Novidades em formato de notas de versão","Queimaduras: regra dos 9 da criança ajustada por ano de idade","Silverman-Andersen: faixas pelo Ministério da Saúde","Cortes e textos conferidos nas fontes originais: PECARN, Canadian CT Head, AIMS65, FIB-4, Ranson e Ventilação mecânica","Dosagem mais simples: botões e campos lado a lado em Dose por peso, Gotas, Ampolas de eletrólitos e Infusão contínua","Infusão contínua: dose e vazão na mesma tela","Gotas: aviso de que o tamanho da gota muda com o tipo de líquido"]],["0.13.0","2026-11-11",["Seção Dosagem: dose por peso, gotas, diluição, ampolas de eletrólitos, gotejamento e infusão contínua","O app abre na hora pela cópia salva, mesmo com internet lenta","Corrigido: cor da barra do sistema com o tema do app diferente do aparelho","Corrigido: idade nas Curvas OMS no dia em que a criança completa 2 anos"]],["0.12.0","2026-11-09",["Critérios de Steurer","Tela Ferramentas com busca e filtros por tipo e especialidade","Favoritos: arraste o ícone para mudar a ordem","Busca da tela inicial inclui Medicamentos e CID-10","Busca aceita siglas e nomes populares","Abertura e busca mais rápidas","Tema escuro mais escuro","Resultados lidos por leitores de tela","Corrigido: seta de voltar em Medicamentos, Favoritos e CID-10"]],["0.11.1","2026-11-08",["Suplementação de ferro, PECARN e Canadian C-spine mostram só o que se aplica","Busca aceita termos com ou sem hífen"]],["0.11.0","2026-11-07",["Suplementação de ferro pela SBP 2026"]],["0.10.0","2026-11-03",["Calculadoras e escores guardam os dados ao atualizar a página","Fontes hospedadas no próprio app, sem enviar dados ao Google","Duke-ISCVID e VIRSTA revisados","Corrigido: estreptococos típicos no Duke-ISCVID"]],["0.9.2","2026-11-01",["Tela Novidades com a lista completa de cada versão"]],["0.9.1","2026-11-01",["Regra dos 9 escolhe adulto ou criança pela idade","Lund-Browder com fator, diurese e manutenção para criança de até 30 kg","Corrigido: seta de voltar repetia páginas no histórico"]],["0.9.0","2026-10-31",["Infectologia: Dengue, Duke-ISCVID, VIRSTA, HANDOC, DENOVA, LRINEC e Pitt bacteremia score","Pediatria: PECARN do lactente febril, Critérios de Kocher e Bacterial Meningitis Score","Oncologia: CISNE"]],["0.8.0","2026-10-30",["Índice tornozelo-braquial, ITB","Descrição da ferramenta abaixo do título","Interpretações com uma frase por linha","Botão de tema só na tela inicial"]],["0.7.1","2026-10-29",["Corrigido: ritmo e metrônomo da RCP perdidos ao atualizar a página","Corrigido: som e tela acesa do cronômetro não voltavam ao atualizar","Corrigido: busca apagada ao voltar ou atualizar a página"]],["0.7.0","2026-10-28",["Escala de Lawton e Brody, TUG, MAN completa e Controle da asma pelo GINA","RCP com ritmos chocável e não chocável e doses sugeridas","RCP com contagem da adrenalina e alerta de checagem de ritmo","Cronômetro com tela acesa enquanto roda"]],["0.6.1","2026-10-27",["Removido o bipe de ventilação do cronômetro de RCP","Textos revisados em QT corrigido, icterícia neonatal, Fugulin e AUB-HAS2","Corrigido: nome repetido na classe Terapia coronariana"]],["0.6.0","2026-10-26",["Compartilhar o app por QR code e link","MELD com mortalidade em 3 meses","Cortes e interpretação revisados em várias ferramentas","Dinâmica uterina com tela acesa e médias dos últimos 30 min","Corrigido: metrônomo tocava vários bipes ao voltar ao app"]],["0.5.0","2026-10-25",["Medicamentos com lista CMED de 09/10/2026 e classe farmacológica","Tipo de receita revisado pela legislação vigente","CID-10 com os códigos de covid-19","Explicações dentro dos itens de HEART, BISAP, PECARN, TIMI, SOFA-2 e Aldrete"]],["0.4.0","2026-10-22",["Novas ferramentas: Ottawa tornozelo e pé, Ottawa joelho, Canadian C-spine, Aldrete e Kroulik, Rockall, AIMS65, Maddrey, Lille, FOUR, ASPECTS, CPIS, SIC, Índice ROX, Candida score, PREVENT, CRUSADE, Sgarbossa, 4PEPS, 4Ts, Genebra revisado, Rodwell, Finnegan, Classificação do RN, Icterícia SBP 2021, Icterícia AAP 2022, Glasgow pediátrico, HAM-A, HAM-D, GDS-15, Edimburgo, ECOG, Karnofsky e Taxa metabólica basal","Especialidade Oncologia","Opção Nenhum se aplica nos escores por critérios","Layout para tablet e modo paisagem"]],["0.3.0","2026-10-21",["Instruções de aplicação em MEEM, 10-CS, NIHSS, Glasgow, RASS e CIWA-Ar","Indicação de versão beta"]],["0.2.0","2026-10-20",["Novas ferramentas: MRC, IMS, IRRS, Mecânica ventilatória, FLACC, NIPS, Escala de Norton, Humpty Dumpty, AUDIT, HSI, Carga tabágica, T-ACE e Escore de mottling","Especialidade Fisioterapia","SAPS 3 no lugar do SAPS II","Tratamento inicial conforme o GOLD 2026","Nova identidade visual e novos ícones","Licença PolyForm Noncommercial"]],["0.1.0","2026-10-19",["Lançamento com 137 calculadoras e escores, Medicamentos, CID-10, cronômetro e uso offline"]]];
 const CONTATO='ricardotaveira123@gmail.com';
 const DISC='Não substitui o julgamento clínico, confira antes de usar',DISCH=`<span class="dl">${DISC}</span>`;
 /* MedPrumo: aplicação */
@@ -131,7 +131,7 @@ const TOOLS=[
   const ag=na-(cl+h);const rows=[['AG medido',fmt(ag,1)]];
   let big=ag,lab='AG';
   if(alb>0){const c=ag+2.5*(4-alb);rows.push(['AG corrigido (albumina)',fmt(c,1)]);big=c;lab='AG corrigido';}
-  out('acc',fmt(big,1),'mEq/L',lab,'Comparar com a faixa de referência do seu laboratório (varia com o método).',rows);
+  out('acc',fmt(big,1),'mEq/L',lab,(ag<0?'AG medido negativo: confira os valores digitados. ':'')+'Comparar com a faixa de referência do seu laboratório (varia com o método).',rows);
  },
  how:()=>`<p><code>AG = Na⁺ − (Cl⁻ + HCO₃⁻)</code></p><p><code>AG corrigido = AG + 2,5 × (4,0 − albumina g/dL)</code></p><p>Hipoalbuminemia reduz o AG e pode mascarar acidose com AG elevado.</p><p>Faixa normal depende do laboratório.</p>`},
 
@@ -162,13 +162,13 @@ const TOOLS=[
  calc(){
   const ct=num('ct'),hdl=num('hdl'),tg=num('tg');
   if([ct,hdl,tg].some(isNaN))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
-  const nh=ct-hdl;if(nh<=0)return out('bad','','','Valores inválidos','HDL maior ou igual ao colesterol total.');
+  const nh=ct-hdl;if(nh<=0)return out('neu','','','Valores inválidos','HDL maior ou igual ao colesterol total.');
   const f=mhFactor(tg,nh),mh=nh-tg/f;
   const sam=ct/0.948-hdl/0.971-(tg/8.56+(tg*nh)/2140-(tg*tg)/16100)-9.44;
   const fr=nh-tg/5;
-  const rows=[['Não-HDL-c',fmt(nh,0)],['Martin/Hopkins',fmt(mh,0)+` (fator ${fmt(f,1)})`],['Sampson',tg<800?fmt(sam,0):'inválido (TG ≥ 800)'],['Friedewald',tg<400?fmt(fr,0):'inválido (TG ≥ 400)']];
+  const pv=v=>v>0?fmt(v,0):'inválido (resultado ≤ 0)';const rows=[['Não-HDL-c',fmt(nh,0)],['Martin/Hopkins',pv(mh)+` (fator ${fmt(f,1)})`],['Sampson',tg<800?pv(sam):'inválido (TG ≥ 800)'],['Friedewald',tg<400?pv(fr):'inválido (TG ≥ 400)']];
   if(tg>800)return out('warn',fmt(nh,0),'mg/dL','Usar não-HDL-c','TG &gt; 800 mg/dL: Martin pode subestimar o LDL-c. SBC 2025 usa o não-HDL-c nessa faixa.',rows);
-  out(tg>=400?'warn':'acc',fmt(mh,0),'mg/dL','Martin/Hopkins',tg>=400?'TG ≥ 400: estimativa menos precisa. O LDL direto é mais preciso.':'Método recomendado pela SBC 2025 para todos.',rows);
+  if(!(mh>0))return out('neu','','','Valores incoerentes','LDL-c estimado ≤ 0. Confira os valores digitados.',rows); out(tg>=400?'warn':'acc',fmt(mh,0),'mg/dL','Martin/Hopkins',tg>=400?'TG ≥ 400: estimativa menos precisa. O LDL direto é mais preciso.':'Método recomendado pela SBC 2025 para todos.',rows);
  },
  how:()=>`<p><b>Martin/Hopkins:</b> <code>LDL = CT − HDL − TG ÷ fator</code>. Fator por faixa de TG e não-HDL.</p>
  <p><b>SBC 2025:</b> Martin/Hopkins para todos. TG &gt; 800: não-HDL-c.</p>
@@ -184,7 +184,7 @@ const TOOLS=[
   const lim=s==='F'?460:450;
   const st=baz>=500?['QTc ≥ 500: alto risco','bad']:baz>=lim?['Prolongado','warn']:baz<=390?['Curto','warn']:['Normal','ok'];
   out(st[1],fmt(baz,0),'ms (Bazett)',st[0],`RR ${fmt(rr,2)} s`+(fc>100||fc<60?', FC fora de 60 a 100: Bazett distorce, comparar com Fridericia':''),
-   [['Bazett',fmt(baz,0)],['Fridericia',fmt(fri,0)],['Framingham',fmt(fra,0)],['Hodges',fmt(hod,0)]]);
+   [['Bazett',fmt(baz,0)],['Fridericia',fmt(fri,0)],['Framingham',fra>0?fmt(fra,0):'inválido (resultado ≤ 0)'],['Hodges',fmt(hod,0)]]);
  },
  how:()=>`<p>RR em segundos = 60 ÷ FC.</p><p><code>Bazett = QT ÷ √RR</code><br><code>Fridericia = QT ÷ ∛RR</code><br><code>Framingham = QT + 154 × (1 − RR)</code><br><code>Hodges = QT + 1,75 × (FC − 60)</code></p>
  ${table(['QTc (ms)','Interpretação'],[['≥ 450 H / ≥ 460 M','Prolongado'],['≥ 500','Risco de torsades'],['≤ 390','Curto']])}
@@ -349,9 +349,9 @@ const TOOLS=[
   const dum=parseDay($('dum').value),ref=parseDay($('dref').value);
   if(!dum||!ref)return out('acc','','','Faltam itens','Preencha os itens que faltam.');
   const ig=daysBetween(dum,ref),dpp=addDays(dum,280);
-  if(ig<0)return out('bad','','','Data inválida','DUM posterior à data de referência.');
-  if(ig>315)return out('bad','','','Data inválida','IG pela DUM acima de 45 semanas. Confira a DUM.');
-  const dus0=parseDay($('dus').value);if(dus0&&(daysBetween(dum,dus0)<0||daysBetween(dus0,ref)<0))return out('bad','','','Data inválida','USG deve estar entre a DUM e a data de referência.');
+  if(ig<0)return out('neu','','','Data inválida','DUM posterior à data de referência.');
+  if(ig>315)return out('neu','','','Data inválida','IG pela DUM acima de 45 semanas. Confira a DUM.');
+  const dus0=parseDay($('dus').value);if(dus0&&(daysBetween(dum,dus0)<0||daysBetween(dus0,ref)<0))return out('neu','','','Data inválida','USG deve estar entre a DUM e a data de referência.');
   const rows=[['IG pela DUM',sd(ig)],['DPP pela DUM',brDate(dpp)]];
   const dus=parseDay($('dus').value),w=num('usw'),d=num('usd')||0;
   if(!dus||!(w>0))return out('acc',sd(ig),'',`DPP ${brDate(dpp)}`,'Sem USG: datação pela DUM.',rows);
@@ -429,7 +429,7 @@ const TOOLS=[
  calc(){
   const sx=segVal('osx'),bd=parseDay($('obd').value),dm=parseDay($('odm').value);
   if(!bd||!dm)return out('acc','','','Faltam itens','Preencha os itens que faltam.');
-  const days=daysBetween(bd,dm);if(days<0)return out('warn','','','Datas inválidas','Medida antes do nascimento.');
+  const days=daysBetween(bd,dm);if(days<0)return out('neu','','','Datas inválidas','Medida antes do nascimento.');
   const wt=num('owt'),ht0=num('oht'),hc=num('ohc'),pos=segVal('opos');
   const [y1,m1,d1]=$('obd').value.split('-').map(Number),[y2,m2,d2]=$('odm').value.split('-').map(Number),mo=(y2-y1)*12+(m2-m1)-(d2<d1?1:0),pm=n=>n===1?'1 mês':n+' meses';
   const ageTxt=mo<24?pm(mo):`${Math.floor(mo/12)} anos${mo%12?' e '+pm(mo%12):''}`;
@@ -582,7 +582,7 @@ const TOOLS=[
  form:()=>`<div class="form">${field('osn','Na⁺ (mEq/L)','140')}${field('osg','Glicose (mg/dL)','100')}${field('osu','Ureia (mg/dL)','30')}${field('osmm','Osm medida (mOsm/kg) [opcional]','')}</div>`,
  calc(){const n=num('osn'),g=num('osg'),u=num('osu'),m=num('osmm');if(!(n>0&&g>0&&u>=0))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
   const c=2*n+g/18+u/6,rows=[['Calculada',fmt(c,0)]];if(m>0)rows.push(['Gap osmolar',fmt(m-c,0)]);
-  out('acc',fmt(c,0),'mOsm/kg','Calculada',m>0?(m-c>10?'Gap &gt; 10: sugere osmóis não medidos (álcoois tóxicos, manitol).':'Gap até 10: sem sinal de osmóis não medidos.'):'',rows)},
+  out('acc',fmt(c,0),'mOsm/kg','Calculada',m>0?(m-c>10?'Gap &gt; 10: sugere osmóis não medidos (álcoois tóxicos, manitol).':m-c< -10?'Gap muito negativo: confira os valores e as unidades.':'Gap até 10: sem sinal de osmóis não medidos.'):'',rows)},
  how:()=>`<p><code>Osm = 2 × Na + glicose ÷ 18 + ureia ÷ 6</code></p><p>Laudo com BUN em vez de ureia: BUN ÷ 2,8.</p><p><code>Gap = osm medida − calculada</code></p><p>Gap &gt; 10 é considerado elevado.</p>`},
 
 {id:'adrogue',cat:'Laboratório',name:'Correção do sódio',sub:'Efeito de 1 L de solução no sódio',
@@ -593,7 +593,7 @@ const TOOLS=[
   ${field('adk','K⁺ na solução (mEq/L)','0')}${field('adt','Alvo de subida (mEq/L)','6')}</div>`,
  calc(){const n=num('adn'),w=num('adw'),f=+$('adf').value,s=+$('ads').value,k=num('adk')||($('ads').value==='130'?4:0),t=num('adt');
   if(!(n>0&&w>0))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
-  const d=(s+k-n)/(f*w+1);if(!(d>0))return out('warn','','','Solução inadequada','Na da solução ≤ Na sérico: não eleva o sódio.');
+  const d=(s+k-n)/(f*w+1);if(!(d>0))return out('neu','','','Solução inadequada','Na da solução ≤ Na sérico: não eleva o sódio.');
   const rows=[['ΔNa por 1 L',fmt(d,1)+' mEq/L']];if(t>0)rows.push([`Volume para +${fmt(t,Number.isInteger(t)?0:1)} mEq/L`,fmt(t/d*1000,0)+' mL']);
   out(t>10?'bad':t>8?'warn':'acc',fmt(d,1),'mEq/L por litro','Estimativa',t>10?'Alvo acima de 10 mEq/L nas primeiras 24 h: risco de desmielinização osmótica.':t>8?'Acima de 8 mEq/L só nas primeiras 24 h. Depois, até 8 mEq/L a cada 24 h.':'Fórmula não considera diurese nem outras perdas.',rows)},
  how:()=>`<p><code>ΔNa = (Na sol + K sol − Na sérico) ÷ (água corporal + 1)</code></p><p>Água corporal = peso × fração.</p><p>Limite (diretriz europeia 2014): até 10 mEq/L nas primeiras 24 h e até 8 mEq/L a cada 24 h seguintes.</p>`},
@@ -726,7 +726,7 @@ const TOOLS=[
   const mg=num('ifm'),ml=num('ifv'),w=num('ifw'),x=num('ifx'),q=num('ifr');
   if(!(mg>0&&ml>0))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
   const c=mg/ml,rows=[['Concentração',`${fmt(c*1000,1)} µg/mL (${fmt(c,3)} mg/mL)`]];
-  if(kg&&!(w>0))return out('acc','','','','Informe o peso.',rows);
+  if(kg&&!(w>0))return out('acc','','','Faltam itens','Preencha os itens que faltam.',rows);
   const dose=!(q>0)||(IFL==='x'&&x>0);
   if(dose&&!(x>0))return out('acc','','','','Informe a dose ou a vazão.',rows);
   const toMgH={ugkgmin:d=>d*w*60/1000,ugmin:d=>d*60/1000,mgkgh:d=>d*w,mgh:d=>d}[u];
@@ -834,6 +834,17 @@ const TOOLS=[
  form:()=>`<fieldset><legend>Critérios</legend>${chk('bs1','BUN &gt; 25 mg/dL (ureia &gt; 53)')}${chk('bs2',nt('I: alteração do estado mental','Desorientação, letargia, sonolência, estupor ou coma'))}${chk('bs3',nt('SIRS (≥ 2 critérios)','T &lt; 36 ou &gt; 38 °C, FR &gt; 20 ou PaCO₂ &lt; 32, FC &gt; 90, leucócitos &lt; 4.000 ou &gt; 12.000 ou &gt; 10% bastões'),1)}${chk('bs4','A: idade &gt; 60 anos',1)}${chk('bs5','P: derrame pleural (radiografia ou TC)')}</fieldset>`,
  calc(){const t=pts(['bs1','bs2','bs3','bs4','bs5']);out(t>=3?'bad':'ok',t,'/ 5',t>=3?'Alto risco':'Baixo risco',t>=3?'No estudo original, mortalidade de 5% a 20%.':t===2?'No estudo original, mortalidade de cerca de 2%.':'No estudo original, mortalidade abaixo de 1%.')},
  how:()=>`<p>1 ponto por critério, nas primeiras 24 h.</p>${table(['BISAP','Mortalidade (Wu 2008)'],[['0 a 1','&lt; 1%'],['2','Cerca de 2%'],['3 a 5','5% a 20%']])}<p>Mortalidade sobe de forma acentuada a partir de 3 pontos.</p>`},
+
+{id:'marshall',cat:'Gastroenterologia',name:'Marshall modificado',sub:'Falência orgânica na pancreatite aguda (Atlanta 2012)',
+ src:'Marshall et al., Crit Care Med 1995; Banks et al., Gut 2013 (classificação de Atlanta revisada)',
+ form:()=>`${segd('mscv','Cardiovascular (sem inotrópico)',[['0','PAS &gt; 90 mmHg'],['1','PAS &lt; 90, responde a volume'],['2','PAS &lt; 90, não responde a volume'],['3','PAS &lt; 90 e pH &lt; 7,3'],['4','PAS &lt; 90 e pH &lt; 7,2']])}<div class="form">${field('msp','PaO₂ (mmHg)','')}${field('msf','FiO₂ (%)','')}${field('msc','Creatinina (mg/dL)','')}</div>`,
+ calc(){const p=num('msp'),f=num('msf'),c=num('msc'),cv=+segVal('mscv');if(!(p>0&&f>0&&c>0))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
+  if(p>f/100*713)return out('neu','','','Valores incoerentes','PaO₂ acima do possível para essa FiO₂. Confira os valores.');
+  const r=p/(f/100),sr=r>400?0:r>300?1:r>200?2:r>101?3:4,sc=c<1.4?0:c<1.9?1:c<=3.6?2:c<=4.9?3:4;
+  const S=[['Respiratório',sr,'respiratória'],['Renal',sc,'renal'],['Cardiovascular',cv,'cardiovascular']],fo=S.filter(s=>s[1]>=2).map(s=>s[2]);
+  const rows=[['PaO₂/FiO₂',fmt(r,0)],...S.map(s=>[s[0],s[1]])];
+  out(fo.length?'bad':'ok',fo.length,fo.length===1?'sistema':'sistemas',fo.length?'Falência orgânica':'Sem falência orgânica',fo.length?`Falência ${fo.join(', ')}. Persistente se durar mais de 48 h.`:'Nenhum sistema com 2 pontos ou mais.',rows)},
+ how:()=>`${table(['Pontos','PaO₂/FiO₂','Creatinina (mg/dL)'],[['0','&gt; 400','&lt; 1,4'],['1','301 a 400','1,4 a 1,8'],['2','201 a 300','1,9 a 3,6'],['3','101 a 200','3,6 a 4,9'],['4','≤ 101','&gt; 4,9']])}<p>Falência orgânica: 2 pontos ou mais em qualquer sistema.</p><p>Creatinina de 3,6 aparece em duas faixas na fonte e aqui conta 2 pontos.</p><p>Na doença renal crônica, pontuar pela piora em relação à creatinina basal.</p><p>FiO₂ sem ventilação mecânica: ar ambiente 21%, 2 L/min 25%, 4 L/min 30%, 6 a 8 L/min 40%, 9 a 10 L/min 50%.</p><p><b>Atlanta 2012:</b> leve sem falência orgânica nem complicações.</p><p>Moderadamente grave com falência transitória (&lt; 48 h) ou complicações locais ou sistêmicas.</p><p>Grave com falência persistente (&gt; 48 h).</p>`},
 
 {id:'katz',cat:'Geriatria',name:'Índice de Katz',sub:'Independência nas atividades básicas',
  src:'Katz et al., JAMA 1963; versão brasileira: Lino et al., Cad Saúde Pública 2008',
@@ -1004,7 +1015,7 @@ const TOOLS=[
  src:'UCSF Hospital Handbook',
  form:()=>`<div class="form">${field('awn','Na⁺ atual (mEq/L)','')}${field('awt','Na⁺ alvo (mEq/L)','')}${field('aww','Peso (kg)','')}<div class="full">${sel('awf','Água corporal',[['_0.6','Homem (0,6)'],['_0.5','Mulher (0,5)']])}</div></div>`,
  calc(){const n=num('awn'),t=num('awt'),w=num('aww'),f=+$('awf').value.slice(1);if([n,t,w].some(isNaN))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
-  if(t>=n)return out('warn','','','Alvo inválido','Na alvo deve ser menor que o atual.');
+  if(t>=n)return out('neu','','','Alvo inválido','Na alvo deve ser menor que o atual.');
   const d=f*w*(n/t-1);out(n-t>10?'bad':'acc',fmt(d,1),'L','Déficit',n-t>10?'Queda &gt; 10 mEq/L em 24 h: risco de edema cerebral.':`≈ ${fmt(d*1000/24,0)} mL/h em 24 h, além das perdas.`)},
  how:()=>`<p><code>Déficit = água corporal × (Na atual ÷ Na alvo − 1)</code></p><p>Fórmula não considera perdas em curso.</p>`},
 
@@ -1055,8 +1066,8 @@ const TOOLS=[
  form:()=>`<div class="form">${field('vti','Tempo de infusão (h)','')}${field('vtau','Intervalo entre doses (h)','')}${field('vc1','Nível 1 (mg/L)','')}${field('vt1','Do fim da infusão ao nível 1 (h)','')}${field('vc2','Nível 2 (mg/L)','')}${field('vdt','Entre nível 1 e nível 2 (h)','')}</div>`,
  calc(){const ti=num('vti'),tau=num('vtau'),c1=num('vc1'),t1=num('vt1'),c2=num('vc2'),dt=num('vdt');
   if([ti,tau,c1,t1,c2,dt].some(isNaN))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
-  if(c2>=c1)return out('warn','','','Níveis inválidos','O nível 2 deve ser menor que o nível 1.');
-  if(t1+dt+ti>tau)return out('warn','','','Tempos inválidos','Coletas fora do intervalo entre doses.');
+  if(c2>=c1)return out('neu','','','Níveis inválidos','O nível 2 deve ser menor que o nível 1.');
+  if(t1+dt+ti>tau)return out('neu','','','Tempos inválidos','Coletas fora do intervalo entre doses.');
   const k=Math.log(c1/c2)/dt,cmax=c1*Math.exp(k*t1),cmin=cmax*Math.exp(-k*(tau-ti));
   const auc=(ti*(cmax+cmin)/2+(cmax-cmin)/k)*(24/tau);
   out(auc<400?'warn':auc>600?'bad':'ok',fmt(auc,0),'mg·h/L',auc<400?'Abaixo do alvo':auc>600?'Acima do alvo':'No alvo','Alvo 400 a 600 (MIC 1). Exige estado de equilíbrio.',[['Kel',fmt(k,3)+' h⁻¹'],['Meia-vida',fmt(Math.log(2)/k,1)+' h'],['Cmax extrapolado',fmt(cmax,1)+' mg/L'],['Cmin extrapolado',fmt(cmin,1)+' mg/L']])},
@@ -1145,7 +1156,7 @@ const TOOLS=[
  form:()=>`${segd('dkb','A dose da bula é',[['d','mg/kg por dose'],['p','mg/kg por dia']])}<div id="dkwf" hidden>${segd('dkf','Doses por dia',[['1','1'],['2','2'],['3','3'],['4','4'],['6','6']],-1,'g5')}</div><div class="form">${field('dkw','Peso (kg)','')}${field('dkd','Dose (mg/kg)','')}${field('dkc','Concentração do produto (mg/mL) [opcional]','')}</div>`,
  sync(){const b=segVal('dkb');$('dkwf').hidden=b!=='p';const u=document.querySelector('#dkd')?.closest('label')?.querySelector('.u');if(u)u.textContent=b==='p'?'(mg/kg/dia)':b==='d'?'(mg/kg/dose)':'(mg/kg)'},
  calc(){const w=num('dkw'),d=num('dkd'),c=num('dkc'),b=segVal('dkb'),f=b==='p'?+segVal('dkf'):1;
-  if(!b||(b==='p'&&!f))return out('acc','','','','Escolha se a dose da bula é por dose ou por dia.');
+  if(!b||(b==='p'&&!f))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
   if(!(w>0&&d>0))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
   const t=w*d,pd=t/f,r=[];const W=fmt(w,w%1?1:0),D=fmt(d,d%1?2:0);
   if(b==='p'){r.push(['Total por dia',fmt(t,t<10?2:1)+' mg'],['Intervalo',`${24/f} em ${24/f} h`]);if(c>0)r.push(['Volume por dose a '+fmt(c,c%1?2:0)+' mg/mL',fmt(pd/c,2)+' mL']);
@@ -1159,7 +1170,7 @@ const TOOLS=[
  form:()=>`<p class="note">O tamanho da gota muda com o tipo de líquido (aquosa, oleosa, alcoólica, suspensão) e com o frasco. Usar as gotas por mL do rótulo.</p>${segd('gou','Unidade da dose',[['mg','mg'],['ui','UI']],0)}${segd('gob','O rótulo informa',[['c','mg por mL'],['g','mg por gota']],0)}<div id="gow1"><div class="form">${field('goc','Concentração (mg/mL)','')}${field('gon','Gotas por mL','')}</div></div><div id="gow2" hidden><div class="form">${field('gog','Quantidade por gota (mg/gota)','')}</div></div><div class="form">${field('god','Dose desejada (mg)','')}</div>`,
  sync(){const b=segVal('gob'),U=segVal('gou')==='ui'?'UI':'mg';$('gow1').hidden=b!=='c';$('gow2').hidden=b!=='g';document.querySelectorAll('#gob button').forEach(x=>{x.textContent=U+(x.dataset.v==='c'?' por mL':' por gota')});
   [['goc','('+U+'/mL)'],['gog','('+U+'/gota)'],['god','('+U+')']].forEach(([id,t])=>{const e=document.querySelector('#'+id)?.closest('label')?.querySelector('.u');if(e)e.textContent=t})},
- calc(){const U=segVal('gou')==='ui'?'UI':'mg',b=segVal('gob'),x=num('god');if(!b||!segVal('gou'))return out('acc','','','','Escolha a unidade e o que o rótulo informa.');
+ calc(){const U=segVal('gou')==='ui'?'UI':'mg',b=segVal('gob'),x=num('god');if(!b||!segVal('gou'))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
   let pg,vg;if(b==='c'){const c=num('goc'),n=num('gon');if(!(c>0&&n>0))return out('acc','','','Faltam itens','Preencha os itens que faltam.');pg=c/n;vg=1/n}
   else{pg=num('gog');if(!(pg>0))return out('acc','','','Faltam itens','Preencha os itens que faltam.')}
   if(!(x>0))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
@@ -1183,7 +1194,7 @@ const TOOLS=[
  src:'Apresentações registradas na CMED/ANVISA; rótulos (gliconato de cálcio: Fresenius Kabi e Isofarma 0,465 mEq/mL; Blau 0,496 mEq/mL); massa molar (IUPAC). Não sugere dose',
  form:()=>`${segd('mqs','Eletrólito',AMPG.map((g,i)=>[i,g[0].replace(/ \(.*| [\d,]+%$/,'').replace('Outra concentração','Outra')]))}${AMPG.map((g,i)=>g[1].length>1?`<div id="mqw${i}" hidden>${segd('mqp'+i,'Concentração',g[1].map(k=>[k,AMP[k][0].split(' ').pop()]),-1,g[1].length>2?'g3':'')}</div>`:'').join('')}<div id="mqw" hidden><div class="form">${field('mqc','Concentração do rótulo (mEq/mL)','')}</div></div><div class="form">${field('mqe','Dose (mEq)','')}${field('mql','Volume (mL)','')}<label id="mqgl">${unitLab('Massa do sal (mg)')}${numIn('mqg')}</label></div><p class="note">Preencha um dos valores para ver os outros. Ao digitar em um campo, os outros são apagados.</p>`,
  sync(){const v=segVal('mqs'),gi=v!=null?+v:-1;AMPG.forEach((g,i)=>{const w=$('mqw'+i);if(w)w.hidden=i!==gi});$('mqw').hidden=!(gi>=0&&AMPG[gi][1][0]===AMP.length-1);const a=mqPick(),nm=!!a&&!a[2];$('mqgl').style.display=nm?'none':'';if(nm)$('mqg').value=''},
- calc(){const a=mqPick();if(!a)return out('acc','','','','Escolha o eletrólito e a concentração.');
+ calc(){const a=mqPick();if(!a)return out('acc','','','Faltam itens','Preencha os itens que faltam.');
   const k=a[1]??num('mqc');if(!(k>0))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
   const V={e:num('mqe'),v:num('mql'),m:a[2]?num('mqg'):NaN},ok=Object.keys(V).filter(q=>V[q]>0);
   if(!ok.length)return out('acc','','','',a[2]?'Informe a dose, o volume ou a massa do sal.':'Informe a dose ou o volume.');
@@ -1207,7 +1218,7 @@ const TOOLS=[
  src:'SBP 2026 (Recomendações para o tratamento e prevenção da deficiência de ferro e anemia ferropriva em lactentes), Ministério da Saúde (PNSF)',
  form:()=>`<div class="stack">${sel('frs','Situação',[['_T','Profilaxia: termo, peso adequado'],['_P','Profilaxia: prematuro ou baixo peso'],['_D','Tratamento da anemia ferropriva']])}</div><div class="form"><div id="frwa" hidden>${field('fri','Idade (meses)')}</div><div id="frwp" hidden>${field('frp','Peso atual (kg)')}</div><div id="frwn" hidden>${field('frn','Peso ao nascer (g)')}</div></div><div id="frwd" hidden><fieldset><legend>Gravidade</legend>${chk0('frd','Desnutrição grave')}</fieldset></div>`,
  sync(){const m=$('frs').value;$('frwa').hidden=!(m==='_T'||m==='_P');$('frwp').hidden=!(m==='_P'||m==='_D');$('frwn').hidden=m!=='_P';$('frwd').hidden=m!=='_D'},
- calc(){const m=$('frs').value;if(!m)return out('acc','','','','Escolha a situação.');
+ calc(){const m=$('frs').value;if(!m)return out('acc','','','Faltam itens','Preencha os itens que faltam.');
   const a=num('fri'),w=num('frp'),n=num('frn');
   if(m==='_T'){if(!(a>=0))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
    const R=[['1º ciclo','6 a 9 meses'],['Pausa','9 a 12 meses'],['2º ciclo','12 a 15 meses']];
@@ -1234,7 +1245,7 @@ const TOOLS=[
 {id:'cort',cat:'Farmacologia',name:'Corticoides',sub:'Conversão de dose entre corticoides',
  src:'Liu et al., Allergy Asthma Clin Immunol 2013 (Tabela 3)',
  form:()=>`<div class="stack">${sel('cod','Corticoide em uso',[['_25','Cortisona'],['_20','Hidrocortisona'],['_5','Prednisona'],['_5p','Prednisolona'],['_4','Metilprednisolona'],['_0.75','Dexametasona'],['_0.6','Betametasona']])}<div class="form">${field('cdd','Dose (mg)','')}</div></div>`,
- calc(){const e=parseFloat($('cod').value.slice(1)),d=num('cdd');if(!(e>0))return out('acc','','','','Escolha o corticoide.');if(!(d>0))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
+ calc(){const e=parseFloat($('cod').value.slice(1)),d=num('cdd');if(!(e>0))return out('acc','','','Faltam itens','Preencha os itens que faltam.');if(!(d>0))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
   const u=d/e;const L=[['Cortisona',25],['Hidrocortisona',20],['Prednisona',5],['Prednisolona',5],['Metilprednisolona',4],['Dexametasona',0.75],['Betametasona',0.6]];
   out('acc',fmt(u*5,1),'mg','Prednisona equivalente','',L.map(([n,q])=>[n,fmt(u*q,q<1?2:1)+' mg']))},
  how:()=>`${table(['Corticoide','Dose equivalente','Meia-vida biológica'],[['Cortisona','25 mg','Curta (8 a 12 h)'],['Hidrocor&shy;tisona','20 mg','Curta (8 a 12 h)'],['Prednisona','5 mg','Interme&shy;diária (12 a 36 h)'],['Prednisolona','5 mg','Interme&shy;diária (12 a 36 h)'],['Metilpredni&shy;solona','4 mg','Interme&shy;diária (12 a 36 h)'],['Dexameta&shy;sona','0,75 mg','Longa (36 a 72 h)'],['Betame&shy;tasona','0,6 mg','Longa (36 a 72 h)']])}<p>Doses equivalentes por via oral ou intravenosa.</p><p>Equivale só o efeito glicocorticoide. Hidrocortisona tem efeito mineralocorticoide relevante. Dexametasona quase nenhum.</p>`},
@@ -1242,7 +1253,7 @@ const TOOLS=[
 {id:'pam',cat:'Cardiologia',name:'PAM',sub:'Pressão de perfusão e alvo no choque',
  src:'Fórmula clássica, alvo em choque séptico: Surviving Sepsis Campaign 2026 (Prescott et al., Crit Care Med 2026), ILAS',
  form:()=>`<div class="form">${field('pms','PAS (mmHg)','')}${field('pmd','PAD (mmHg)','')}</div>`,
- calc(){const s=num('pms'),d=num('pmd');if(!(s>0&&d>0))return out('acc','','','Faltam itens','Preencha os itens que faltam.');if(d>=s)return out('bad','','','Valores incoerentes','PAD deve ser menor que PAS.');
+ calc(){const s=num('pms'),d=num('pmd');if(!(s>0&&d>0))return out('acc','','','Faltam itens','Preencha os itens que faltam.');if(d>=s)return out('neu','','','Valores incoerentes','PAD deve ser menor que PAS.');
   const p=(s+2*d)/3;out(p<65?'bad':'ok',fmt(p,0),'mmHg',p<65?'Abaixo de 65':'≥ 65',`Pressão de pulso ${fmt(s-d,0)} mmHg`)},
  how:()=>`<p><code>PAM = (PAS + 2 × PAD) ÷ 3</code></p><p>Choque séptico: alvo inicial de PAM ≥ 65 mmHg.</p>`},
 
@@ -1250,8 +1261,8 @@ const TOOLS=[
  src:'Devine 1974, peso ajustado com fator 0,4',
  form:()=>`<div class="form">${field('pih','Altura (cm)','')}${field('piw','Peso real (kg)','')}${seg('pis',SEX)}</div>`,
  calc(){const h=num('pih'),w=num('piw'),s=segVal('pis');if(!(h>0&&w>0))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
-  const i=(s==='F'?45.5:50)+.91*(h-152.4);const a=i+.4*(w-i);const r=w/i*100;
-  out('acc',fmt(i,1),'kg','Peso ideal',r>=120?'Peso real ≥ 120% do ideal.':'',[['Peso ajustado',fmt(a,1)+' kg'],['Peso real / ideal',fmt(r,0)+'%']])},
+  const i=(s==='F'?45.5:50)+.91*(h-152.4);if(!(i>0))return out('neu','','','Fora da faixa','Altura baixa demais para a fórmula, que é de adultos.');const a=i+.4*(w-i);const r=w/i*100;
+  out('acc',fmt(i,1),'kg','Peso ideal',[h<152.4?'Fórmula de Devine definida a partir de 152,4 cm (5 pés)':'',r>=120?'Peso real ≥ 120% do ideal':''].filter(Boolean).join('. '),[['Peso ajustado',fmt(a,1)+' kg'],['Peso real / ideal',fmt(r,0)+'%']])},
  how:()=>`<p><code>Homem = 50 + 0,91 × (altura − 152,4)</code><br><code>Mulher = 45,5 + 0,91 × (altura − 152,4)</code><br><code>Ajustado = ideal + 0,4 × (real − ideal)</code></p><p>Válido para altura ≥ 152 cm. Usado em doses de aminoglicosídeos, anestésicos e ventilação.</p>`},
 
 {id:'cl24',cat:'Nefrologia',name:'ClCr urina 24 h',sub:'Função renal medida na urina de 24 h',
@@ -1280,7 +1291,7 @@ const TOOLS=[
 {id:'ganz',cat:'Farmacologia',name:'Ferro (Ganzoni)',sub:'Dose total de ferro EV',
  src:'Ganzoni, Schweiz Med Wochenschr 1970',
  form:()=>`<div class="form">${field('gzw','Peso (kg)','')}${field('gza','Hb atual (g/dL)','')}${field('gzt','Hb alvo (g/dL)','')}</div>`,
- calc(){const w=num('gzw'),a=num('gza'),t=num('gzt');if(!(w>0&&a>0&&t>0))return out('acc','','','Faltam itens','Preencha os itens que faltam.');if(t<=a)return out('bad','','','Alvo inválido','Hb alvo deve ser maior que a atual.');
+ calc(){const w=num('gzw'),a=num('gza'),t=num('gzt');if(!(w>0&&a>0&&t>0))return out('acc','','','Faltam itens','Preencha os itens que faltam.');if(t<=a)return out('neu','','','Alvo inválido','Hb alvo deve ser maior que a atual.');
   const st=w>=35?500:15*w;const d=w*(t-a)*2.4+st;
   out('acc',fmt(d,0),'mg','Ferro elementar total','Dividir conforme dose máxima do produto.',[['Hemoglobina',fmt(w*(t-a)*2.4,0)+' mg'],['Estoque',fmt(st,0)+' mg']])},
  how:()=>`<p><code>Déficit = peso × (Hb alvo − Hb atual) × 2,4 + estoque</code></p><p>Estoque: 500 mg se ≥ 35 kg. 15 mg/kg se &lt; 35 kg. Alvo usual: 15 g/dL (≥ 35 kg) e 13 g/dL (&lt; 35 kg).</p>`},
@@ -1361,7 +1372,7 @@ const TOOLS=[
  how:()=>`<p>1 ponto por critério. 0 = baixo risco. ≥ 1 = alto risco de mortalidade em 30 dias.</p><p>Não usar em TEP com instabilidade hemodinâmica, que já é alto risco.</p>`},
 
 {id:'westley',cat:'Pediatria',name:'Westley',sub:'Gravidade do crupe',
- src:'Westley et al., Am J Dis Child 1978',
+ src:'Westley et al., Am J Dis Child 1978; faixas: Cutrera et al., Ital J Pediatr 2017',
  form:()=>`<div class="stack">
   ${sel('wy1','Nível de consciência',[['0','Normal'],['5','Desorientado']])}
   ${sel('wy2','Cianose',[['0','Ausente'],['4','Com agitação'],['5','Em repouso']])}
@@ -1369,9 +1380,9 @@ const TOOLS=[
   ${sel('wy4','Entrada de ar',[['0','Normal'],['1','Diminuída'],['2','Muito diminuída']])}
   ${sel('wy5','Retrações',[['0','Ausentes'],['1','Leves'],['2','Moderadas'],['3','Graves']])}</div>`,
  calc(){const t=sumSel(['wy1','wy2','wy3','wy4','wy5']);
-  const g=t<=2?['Leve','ok']:t<=7?['Moderado','warn']:t<=11?['Grave','bad']:['Insuficiência respiratória iminente','bad'];
+  const g=t<=2?['Leve','ok']:t<=5?['Moderado','warn']:t<=11?['Grave','bad']:['Insuficiência respiratória iminente','bad'];
   out(g[1],t,'/ 17',g[0],'')},
- how:()=>`${table(['Westley','Gravidade'],[['≤ 2','Leve'],['3 a 7','Moderado'],['8 a 11','Grave'],['≥ 12','Insuficiência respiratória iminente']])}`},
+ how:()=>`${table(['Westley','Gravidade'],[['≤ 2','Leve'],['3 a 5','Moderado'],['6 a 11','Grave'],['≥ 12','Insuficiência respiratória iminente']])}<p>As faixas não estão no artigo original e variam entre as fontes.</p><p>A Sociedade Canadense de Pediatria (2026) classifica a gravidade pela clínica, sem pontos.</p>`},
 
 {id:'ich',cat:'Neurologia',name:'ICH Score',sub:'Mortalidade na hemorragia intracerebral',
  src:'Hemphill et al., Stroke 2001',
@@ -1441,8 +1452,8 @@ const TOOLS=[
  how:()=>`<p>10 perguntas respondidas pelo paciente, de 0 a 4 pontos cada (total de 0 a 40).</p><p>Escore ≥ 3 indica risco de disfagia: encaminhar para avaliação fonoaudiológica da deglutição.</p>`},
 {id:'ohis',cat:'Odontologia',name:'IHO-S',sub:'Índice de higiene oral simplificado',
  src:'Greene & Vermillion, J Am Dent Assoc 1964;68:7-13 (tradução do app)',
- form:()=>{const S=['Molar superior direito (vestibular)','Incisivo central superior direito (vestibular)','Molar superior esquerdo (vestibular)','Molar inferior esquerdo (lingual)','Incisivo central inferior esquerdo (vestibular)','Molar inferior direito (lingual)'],O=[['x','Aus.'],['0','0'],['1','1'],['2','2'],['3','3']];
-  return `<p class="note">Escolha Aus. na superfície não examinada, por dente ausente. É preciso examinar ao menos 2 das 6 superfícies.</p>${S.map((t,i)=>`<fieldset><legend>${t}</legend>${segd('oh'+i+'d','Debris',O,0,'g5')}${segd('oh'+i+'c','Cálculo',O,0,'g5')}</fieldset>`).join('')}`},
+ form:()=>{const S=[['Molar superior direito','vestibular'],['Incisivo central superior direito','vestibular'],['Molar superior esquerdo','vestibular'],['Molar inferior esquerdo','lingual'],['Incisivo central inferior esquerdo','vestibular'],['Molar inferior direito','lingual']],O=[['x','Aus.'],['0','0'],['1','1'],['2','2'],['3','3']];
+  return `<p class="note">Escolha Aus. na superfície não examinada, por dente ausente. É preciso examinar ao menos 2 das 6 superfícies.</p>${S.map(([t,f],i)=>`<fieldset><legend>${t}</legend><p class="note">Face ${f}.</p>${segd('oh'+i+'d','Debris',O,0,'g5')}${segd('oh'+i+'c','Cálculo',O,0,'g5')}</fieldset>`).join('')}`},
  calc(){const A=k=>[0,1,2,3,4,5].map(i=>segVal('oh'+i+k)).filter(v=>v!=='x').map(Number),d=A('d'),c=A('c');
   if(d.length<2||c.length<2)return out('acc','','','','Marque ao menos 2 superfícies de debris e 2 de cálculo.');
   const di=d.reduce((a,b)=>a+b,0)/d.length,ci=c.reduce((a,b)=>a+b,0)/c.length;
@@ -1453,7 +1464,7 @@ const TOOLS=[
  src:'Klein & Palmer 1937; critérios da OMS usados no SB Brasil (Ministério da Saúde)',
  form:()=>`${segd('cpt','Dentição',[['p','Permanente (CPO-D)'],['d','Decídua (ceo-d)']])}<div id="cpw1" hidden><div class="form">${field('cpoc','Cariados (dentes)','')}${field('cpop','Perdidos por cárie (dentes)','')}${field('cpoo','Obturados (dentes)','')}</div></div><div id="cpw2" hidden><div class="form">${field('ceoc','Cariados (dentes)','')}${field('ceoe','Extração indicada (dentes)','')}${field('ceoo','Obturados (dentes)','')}</div></div>`,
  sync(){const t=segVal('cpt');$('cpw1').hidden=t!=='p';$('cpw2').hidden=t!=='d'},
- calc(){const t=segVal('cpt');if(!t)return out('acc','','','','Escolha a dentição.');
+ calc(){const t=segVal('cpt');if(!t)return out('acc','','','Faltam itens','Preencha os itens que faltam.');
   const v=(t==='p'?['cpoc','cpop','cpoo']:['ceoc','ceoe','ceoo']).map(num);
   if(v.some(x=>isNaN(x)))return out('acc','','','','Informe os três valores (use 0 quando não houver).');
   const s=v[0]+v[1]+v[2],mx=t==='p'?32:20;
@@ -1518,7 +1529,7 @@ const TOOLS=[
  sync(){let ok=true;for(let n=1;n<=4;n++){const f=$('bgf'+n),v=document.querySelector(`input[name="bg${n}"]:checked`)?.value;f.disabled=!ok;if(!ok)f.querySelectorAll('input').forEach(r=>r.checked=false);ok=ok&&v==='n'}},
  calc(){const v=[1,2,3,4].map(n=>document.querySelector(`input[name="bg${n}"]:checked`)?.value),f=v.indexOf('s');
   if(f>=0)return out('bad','','','Taquicardia ventricular',`Critério ${f+1} positivo.`+(f<3?' Os passos seguintes não precisam ser avaliados.':''));
-  const k=v.indexOf(undefined);if(k>=0)return out('acc','','','',`Responda o passo ${k+1}.`);
+  const k=v.indexOf(undefined);if(k>=0)return out('acc','','','Faltam itens','Preencha os itens que faltam.');
   out('warn','','','TSV com aberrância','Nenhum critério de TV presente.')},
  how:()=>`${table(['Passo','Critério','Se sim'],[['1','Ausência de RS em todas as precordiais','TV'],['2','RS &gt; 100 ms (início do R ao nadir do S) em alguma precordial','TV'],['3','Dissociação AV','TV'],['4','Morfologia de TV em V1-V2 e V6','TV']])}<p>Nenhum positivo: TSV com condução aberrante. Na série original: sensibilidade 98,7% e especificidade 96,5%.</p>`},
 
@@ -1528,7 +1539,7 @@ const TOOLS=[
  sync(){let ok=true;for(let n=1;n<=3;n++){const f=$('stf'+n),v=document.querySelector(`input[name="st${n}"]:checked`)?.value;f.disabled=!ok;if(!ok)f.querySelectorAll('input').forEach(r=>r.checked=false);ok=ok&&v==='n'}},
  calc(){const v=[1,2,3].map(n=>document.querySelector(`input[name="st${n}"]:checked`)?.value),f=v.indexOf('s');
   if(f>=0)return out('bad','','','Taquicardia ventricular',`Critério ${f+1} positivo.`+(f<2?' Os passos seguintes não precisam ser avaliados.':''));
-  const k=v.indexOf(undefined);if(k>=0)return out('acc','','','',`Responda o passo ${k+1}.`);
+  const k=v.indexOf(undefined);if(k>=0)return out('acc','','','Faltam itens','Preencha os itens que faltam.');
   out('warn','','','Taquicardia pré-excitada','Nenhum critério de TV presente.')},
  how:()=>`${table(['Passo','Critério','Se sim'],[['1','QRS predominantemente negativo em V4 a V6','TV'],['2','Complexo QR em uma ou mais de V2 a V6','TV'],['3','Relação AV diferente de 1:1','TV']])}<p>Nenhum positivo: taquicardia pré-excitada.</p><p>Série original: 149 TV e 118 taquicardias pré-excitadas regulares, todas com mecanismo comprovado por estudo eletrofisiológico. Sensibilidade 75% e especificidade 100% para TV.</p><p>Validada só em TV com doença coronariana (89% com infarto antigo) e em pré-excitadas sem cardiopatia estrutural. Fibrilação atrial pré-excitada não foi incluída.</p>`},
 
@@ -1563,6 +1574,25 @@ const TOOLS=[
   out(v<=3?'ok':v<=4?'warn':'bad',v,'/ 9',v<=3?'Não frágil':v===4?'Fragilidade muito leve':'Frágil','Avaliar como estava 2 semanas antes da doença aguda.')},
  how:()=>`<p>≥ 5: frágil. Não validada em &lt; 65 anos nem em incapacidade estável (por exemplo, paralisia cerebral).</p>`},
 
+{id:'painad',cat:'Geriatria',name:'PAINAD',sub:'Dor na demência avançada',
+ src:'Warden et al., J Am Med Dir Assoc 2003; versão brasileira: Valera et al., Rev Esc Enferm USP 2014',
+ form:()=>`<div class="stack">
+  ${sel('pn1','Respiração (independente da vocalização)',[['0','Normal'],['1','Dificuldade ocasional para respirar, curto período de hiperventilação'],['2','Respiração ruidosa e com dificuldade, longo período de hiperventilação, respiração de Cheyne-Stokes']])}
+  ${sel('pn2','Vocalização negativa',[['0','Nenhuma'],['1','Resmungos ou gemidos ocasionais, fala baixa ou em tom baixo, de conteúdo desaprovador ou negativo'],['2','Chamados perturbadores repetitivos, resmungos ou gemidos altos, choro']])}
+  ${sel('pn3','Expressão facial',[['0','Sorrindo ou inexpressiva'],['1','Triste, assustada, franzida'],['2','Careta']])}
+  ${sel('pn4','Linguagem corporal',[['0','Relaxada'],['1','Tensa, andar angustiado ou aflito de um lado para o outro, inquietação'],['2','Rígida, punhos cerrados, joelhos encolhidos, puxar ou empurrar para longe, comportamento agressivo']])}
+  ${sel('pn5','Consolabilidade',[['0','Sem necessidade de consolar'],['1','Distraído ou tranquilizado por voz ou toque'],['2','Incapaz de ser consolado, distraído ou tranquilizado']])}</div>`,
+ calc(){const t=sumSel(['pn1','pn2','pn3','pn4','pn5']);const g=t===0?['Sem sinais de dor','ok']:t<=3?['Dor leve','ok']:t<=6?['Dor moderada','warn']:['Dor intensa','bad'];
+  out(g[1],t,'/ 10',g[0],'Faixas citadas na versão brasileira, sem validação própria. Reavaliar após a analgesia.')},
+ how:()=>`<p>5 itens, de 0 a 2 pontos cada.</p><p>Para quem não consegue relatar a dor.</p><p>Quanto maior o escore, maior a intensidade da dor.</p>${table(['PAINAD','Dor'],[['1 a 3','Leve'],['4 a 6','Moderada'],['7 a 10','Intensa']])}<p>As faixas vêm dos autores da escala original e não foram comprovadas na literatura, segundo a versão brasileira.</p>`},
+
+{id:'frail',cat:'Geriatria',name:'Escala FRAIL',sub:'Rastreio de fragilidade no idoso',
+ src:'Morley et al., J Nutr Health Aging 2012; Aprahamian et al., J Am Med Dir Assoc 2017; SBD e SBGG 2025',
+ form:()=>`<fieldset><legend>Critérios</legend>${chk('fr1',nt('Fadiga','Cansado todo o tempo ou a maior parte do tempo nas últimas 4 semanas'))}${chk('fr2',nt('Resistência','Dificuldade para subir 10 degraus sem descansar, sozinho e sem apoio'))}${chk('fr3',nt('Deambulação','Dificuldade para andar várias centenas de metros, sozinho e sem apoio'))}${chk('fr4',nt('Perda de peso','≥ 5% do peso em 12 meses'))}</fieldset><fieldset><legend>Doenças diagnosticadas por médico</legend>${FRAIL_D.map((d,i)=>chk0('frd'+i,d)).join('')}</fieldset>`,
+ calc(){const n=FRAIL_D.filter((_,i)=>$('frd'+i).checked).length,d=n>=5?1:0,t=pts(['fr1','fr2','fr3','fr4'])+d;
+  out(t>=3?'bad':t>=1?'warn':'ok',t,'/ 5',t>=3?'Frágil':t>=1?'Pré-frágil':'Robusto',`Doenças: ${n} de 11${d?' (pontua a partir de 5)':''}.`)},
+ how:()=>`<p>1 ponto por componente: fadiga, resistência, deambulação, doenças e perda de peso.</p><p>Doenças: 1 ponto com 5 ou mais das 11 da lista.</p>${table(['FRAIL','Classificação'],[['0','Robusto'],['1 a 2','Pré-frágil'],['3 a 5','Frágil']])}<p>A diretriz brasileira de diabetes no idoso sugere a FRAIL e classifica ≥ 3 como frágil.</p>`},
+
 {id:'tkcole',cat:'Gastroenterologia',name:'Tokyo: colecistite aguda',sub:'Diagnóstico e gravidade da colecistite (TG18)',
  src:'Yokoe et al., Tokyo Guidelines 2018, J Hepatobiliary Pancreat Sci 2018',
  form:()=>`<fieldset><legend>A. Sinais locais</legend>${chk0('tc1','Murphy positivo')}${chk0('tc2','Massa, dor ou defesa em hipocôndrio direito')}</fieldset>
@@ -1596,6 +1626,7 @@ const TOOLS=[
  form:()=>`<div class="form">${field('pfp','PaO₂ (mmHg)','')}${field('pff','FiO₂ (%)','')}${field('pfs','SpO₂ (%) [opcional]','')}${field('pfe','PEEP (cmH₂O) [opcional]','')}</div>`,
  calc(){const pa=num('pfp'),fi=num('pff'),sp=num('pfs'),pe=num('pfe');if(!(fi>0))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
   const f=fi/100,rows=[];
+  if(pa>f*713)return out('neu','','','Valores incoerentes','PaO₂ acima do possível para essa FiO₂. Confira os valores.');
   if(!(pa>0)&&!(sp>0))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
   if(sp>0){rows.push(['S/F',sp<=97?fmt(sp/f,0):'SpO₂ &gt; 97%: não usar']);}
   if(!(pa>0))return out('acc',sp<=97?fmt(sp/f,0):'','','S/F',sp<=97?(sp/f<=315?'S/F ≤ 315: critério de oxigenação da definição global de SDRA.':'S/F &gt; 315.'):'S/F só é válida com SpO₂ ≤ 97%.');
@@ -1641,6 +1672,7 @@ const TOOLS=[
   <fieldset><legend>Infecção</legend>${chk0('pxi','Infecção suspeita ou confirmada')}</fieldset>`,
  calc(){const ag=+$('px0').value.slice(1),sup=+$('px1').value.slice(1),pa=num('pxp'),sp=num('pxs'),fi=num('pxf'),lac=num('pxl'),map=num('pxm');
   let r=0;const f=fi/100;
+  if(pa>0&&f>0&&pa>f*713)return out('neu','','','Valores incoerentes','PaO₂ acima do possível para essa FiO₂. Confira os valores.');
   if(sup>0&&f>0){const pf=pa>0?pa/f:NaN,sf=!(pa>0)&&sp>0&&sp<=97?sp/f:NaN;
    const lv=!isNaN(pf)?(pf<100?3:pf<200?2:pf<400?1:0):!isNaN(sf)?(sf<148?3:sf<220?2:sf<292?1:0):0;
    r=sup===2?lv:Math.min(lv,1)}
@@ -1684,7 +1716,7 @@ const TOOLS=[
  form:()=>`<div class="form">${field('gwp','Peso pré-gestacional (kg)','')}${field('gwh','Altura (cm)','')}${field('gwa','Peso atual (kg) [opcional]','')}</div>`,
  calc(){const w=num('gwp'),h=num('gwh')/100,a=num('gwa');if(!(w>0&&h>0))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
   const b=w/(h*h);const c=b<18.5?['Baixo peso','9,7 a 12,2']:b<25?['Eutrofia','8,0 a 12,0']:b<30?['Sobrepeso','7,0 a 9,0']:['Obesidade','5,0 a 7,2'];
-  const rows=[['IMC pré-gestacional',fmt(b,1)+' kg/m²']];if(a>0)rows.push(['Ganho até agora',fmt(a-w,1)+' kg']);
+  const rows=[['IMC pré-gestacional',fmt(b,1)+' kg/m²']];if(a>0)rows.push([a>=w?'Ganho até agora':'Perda até agora',fmt(Math.abs(a-w),1)+' kg']);
   out('acc',c[1],'kg',c[0],'Ganho total recomendado até 40 semanas.',rows)},
  how:()=>`${table(['IMC pré-gestacional','Categoria','Ganho total (kg)'],[['&lt; 18,5','Baixo peso','9,7 a 12,2'],['18,5 a 24,9','Eutrofia','8,0 a 12,0'],['25 a 29,9','Sobrepeso','7,0 a 9,0'],['≥ 30','Obesidade','5,0 a 7,2']])}<p>Curvas brasileiras de ganho de peso (Kac 2021), adotadas pelo Ministério da Saúde. Gestação única, adulta.</p>`},
 
@@ -1701,6 +1733,14 @@ const TOOLS=[
  form:()=>`<fieldset><legend>Critérios</legend>${chk('am1','Corrimento branco-acinzentado, fino e homogêneo')}${chk('am2','pH vaginal &gt; 4,5')}${chk('am3','Teste das aminas (KOH 10%) positivo')}${chk('am4','Células-guia (clue cells) &gt; 20% na microscopia')}</fieldset>`,
  calc(){const t=pts(['am1','am2','am3','am4']);out(t>=3?'bad':'ok',t,'/ 4',t>=3?'Vaginose bacteriana':'Critérios insuficientes','Diagnóstico com 3 ou mais dos 4 critérios.')},
  how:()=>`<p>3 de 4 critérios confirmam vaginose bacteriana.</p>`},
+
+{id:'nugent',cat:'Ginecologia',name:'Escore de Nugent',sub:'Vaginose bacteriana pelo Gram do conteúdo vaginal',
+ src:'Nugent et al., J Clin Microbiol 1991; Protocolo Brasileiro para IST 2020 (Carvalho et al., Epidemiol Serv Saúde 2021)',
+ form:()=>{const q=[['0','0'],['1','&lt; 1'],['2','1 a 4'],['3','5 a 30'],['4','&gt; 30']];
+  return `<p class="note">Média de morfotipos por campo de imersão (1.000×).</p>${segd('ng1','Lactobacilos (bastonetes Gram-positivos grandes)',q,-1,'g5')}${segd('ng2','Gardnerella e Bacteroides (bastonetes pequenos Gram-variáveis ou Gram-negativos)',q,-1,'g5')}${segd('ng3','Bastonetes curvos Gram-variáveis (Mobiluncus)',q,-1,'g5')}`},
+ calc(){const a=+segVal('ng1'),b=+segVal('ng2'),c=+segVal('ng3'),pl=4-a,pg=b,pm=c===0?0:c<=2?1:2,t=pl+pg+pm;
+  out(t>=7?'bad':t>=4?'warn':'ok',t,'/ 10',t>=7?'Vaginose bacteriana':t>=4?'Intermediário':'Normal','',[['Lactobacilos',pl],['Gardnerella e Bacteroides',pg],['Bastonetes curvos',pm]])},
+ how:()=>`${table(['Por campo','Lactobacilos','Gardnerella e Bacteroides','Bastonetes curvos'],[['0','4','0','0'],['&lt; 1','3','1','1'],['1 a 4','2','2','1'],['5 a 30','1','3','2'],['&gt; 30','0','4','2']])}${table(['Nugent','Resultado'],[['0 a 3','Normal'],['4 a 6','Intermediário (microbiota alterada)'],['7 a 10','Vaginose bacteriana']])}<p>O protocolo brasileiro considera o Nugent o padrão-ouro.</p>`},
 
 {id:'rotterdam',cat:'Ginecologia',name:'Critérios de Rotterdam',sub:'Diagnóstico de síndrome dos ovários policísticos',
  src:'Rotterdam ESHRE/ASRM 2003, diretriz internacional de SOP 2023',
@@ -1891,7 +1931,7 @@ const TOOLS=[
   <div class="stack">${sel('apc','Doença crônica grave ou imunossupressão',[['0','Não'],['2','Sim, pós-operatório eletivo'],['5','Sim, clínico ou pós-operatório de urgência']])}</div>`,
  calc(){const g=i=>num(i);const ids=Array.from({length:15},(_,i)=>'ap'+(i+1)).filter(i=>i!=='ap6'&&i!=='ap7');if(ids.some(i=>isNaN(g(i))))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
   const T=g('ap1'),M=g('ap2'),H=g('ap3'),F=g('ap4'),fi=g('ap5'),pa=g('ap6'),aa=g('ap7'),ph=g('ap8'),na=g('ap9'),k=g('ap10'),cr=g('ap11'),ht=g('ap12'),wb=g('ap13'),gc=g('ap14'),age=g('ap15');
-  let ox;if(fi>=50){if(isNaN(aa))return out('acc','','','','FiO₂ ≥ 50%: informe o gradiente A-a.');ox=aa>=500?4:aa>=350?3:aa>=200?2:0}else{if(isNaN(pa))return out('acc','','','','FiO₂ &lt; 50%: informe a PaO₂.');ox=pa>70?0:pa>=61?1:pa>=55?3:4}
+  let ox;if(fi>=50){if(isNaN(aa))return out('acc','','','','FiO₂ ≥ 50%: informe o gradiente A-a.');if(aa>fi/100*713)return out('neu','','','Valores incoerentes','Gradiente A-a acima do possível para essa FiO₂. Confira os valores.');ox=aa>=500?4:aa>=350?3:aa>=200?2:0}else{if(isNaN(pa))return out('acc','','','','FiO₂ &lt; 50%: informe a PaO₂.');if(pa>fi/100*713)return out('neu','','','Valores incoerentes','PaO₂ acima do possível para essa FiO₂. Confira os valores.');ox=pa>70?0:pa>=61?1:pa>=55?3:4}
   const pT=T>=41?4:T>=39?3:T>=38.5?1:T>=36?0:T>=34?1:T>=32?2:T>=30?3:4;
   const pM=M>=160?4:M>=130?3:M>=110?2:M>=70?0:M>=50?2:4;
   const pH_=H>=180?4:H>=140?3:H>=110?2:H>=70?0:H>=55?2:H>=40?3:4;
@@ -1954,10 +1994,10 @@ const TOOLS=[
  src:'Britto et al., Braz J Phys Ther 2013;17(6):556-63',
  form:()=>`<div class="form">${field('tca','Idade (anos)','')}${seg('tcsx',SEX)}${field('tcw','Peso (kg)','')}${field('tch','Altura (cm)','')}${field('tcd','Distância percorrida (m) [opcional]','')}${field('tcf1','FC no início (bpm) [opcional]','')}${field('tcf2','FC no fim (bpm) [opcional]','')}</div>`,
  calc(){const a=num('tca'),w=num('tcw'),h=num('tch'),sx=segVal('tcsx'),d=num('tcd'),f1=num('tcf1'),f2=num('tcf2');
-  if(!sx)return out('acc','','','','Escolha o sexo.');if([a,w,h].some(isNaN))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
-  const g=sx==='M'?1:0,imc=w/(h/100)**2,p1=890.46-6.11*a+0.0345*a*a+48.87*g-4.87*imc,rows=[['Previsto (equação 1)',fmt(p1,0)+' m'],['IMC',fmt(imc,1)+' kg/m²']];
-  let p2=NaN;if(!isNaN(f1)&&!isNaN(f2)){p2=356.658-2.303*a+36.648*g+1.704*h+1.365*(f2-f1);rows.push(['Previsto (equação 2, com ΔFC)',fmt(p2,0)+' m'])}
-  const pr=isNaN(p2)?p1:p2,eq=isNaN(p2)?'equação 1':'equação 2',fx=a<19||a>79?' Idade fora da faixa do estudo (19 a 79 anos).':'';
+  if(!sx)return out('acc','','','Faltam itens','Preencha os itens que faltam.');if([a,w,h].some(isNaN))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
+  const g=sx==='M'?1:0,imc=w/(h/100)**2,p1=890.46-6.11*a+0.0345*a*a+48.87*g-4.87*imc,rows=[['Previsto (equação 1)',p1>0?fmt(p1,0)+' m':'inválido (resultado ≤ 0)'],['IMC',fmt(imc,1)+' kg/m²']];
+  let p2=NaN;if(!isNaN(f1)&&!isNaN(f2)){p2=356.658-2.303*a+36.648*g+1.704*h+1.365*(f2-f1);rows.push(['Previsto (equação 2, com ΔFC)',p2>0?fmt(p2,0)+' m':'inválido (resultado ≤ 0)'])}
+  const pr=isNaN(p2)?p1:p2,eq=isNaN(p2)?'equação 1':'equação 2',fx=a<19||a>79?' Idade fora da faixa do estudo (19 a 79 anos).':'';if(!(pr>0))return out('neu','','','Valores incoerentes','Distância prevista ≤ 0. Confira peso, altura e idade.',rows);
   if(!isNaN(d)){rows.unshift(['Percorrido',fmt(d,0)+' m']);return out('acc',fmt(d/pr*100,0),'% do previsto','Percorrido em relação ao previsto',`Pela ${eq}.${fx}`,rows)}
   out('acc',fmt(pr,0),'m','Distância prevista',`Pela ${eq}.${fx}`,rows)},
  how:()=>`<p><b>Equação 1:</b> <code>890,46 − 6,11 × idade + 0,0345 × idade² + 48,87 × sexo − 4,87 × IMC</code></p><p><b>Equação 2:</b> <code>356,658 − 2,303 × idade + 36,648 × sexo + 1,704 × altura (cm) + 1,365 × ΔFC</code></p><p>Sexo: masculino = 1, feminino = 0. ΔFC = FC no fim − FC no início.</p><p>A equação 2 explica mais da variação da distância (R² 0,62 contra 0,46). O app usa a equação 2 quando as duas FC são informadas.</p><p>Amostra brasileira de 19 a 79 anos. O estudo não define limite inferior do normal.</p>`},
@@ -1985,7 +2025,7 @@ const TOOLS=[
  src:'Fórmulas clássicas de mecânica respiratória; driving pressure: Posicionamento conjunto AMIB e SBPT sobre ventilação mecânica, J Bras Pneumol 2025, e Amato et al., N Engl J Med 2015',
  form:()=>`<p class="note">Em modo controlado a volume, com pausa inspiratória.</p><div class="form">${field('mv1','Volume corrente (mL)','')}${field('mv2','PEEP (cmH₂O)','')}${field('mv3','Pressão de platô (cmH₂O)','')}${field('mv4','Pressão de pico (cmH₂O) [opcional]','')}${field('mv5','Fluxo (L/min) [opcional]','')}</div>`,
  calc(){const vt=num('mv1'),pe=num('mv2'),pl=num('mv3'),pk=num('mv4'),fl=num('mv5');
-  if([vt,pe,pl].some(isNaN))return out('acc','','','Faltam itens','Preencha os itens que faltam.');if(pl<=pe)return out('bad','','','Valores incoerentes','O platô deve ser maior que a PEEP.');
+  if([vt,pe,pl].some(isNaN))return out('acc','','','Faltam itens','Preencha os itens que faltam.');if(pl<=pe)return out('neu','','','Valores incoerentes','O platô deve ser maior que a PEEP.');
   const dp=pl-pe,rows=[['Complacência estática',fmt(vt/dp,0)+' mL/cmH₂O']];
   if(!isNaN(pk)&&!isNaN(fl)&&fl>0&&pk>=pl)rows.push(['Resistência',fmt((pk-pl)/(fl/60),1)+' cmH₂O/L/s']);
   out(dp>15?'bad':'ok',fmt(dp,0),'cmH₂O','Driving pressure',dp>15?'Acima de 15 cmH₂O: AMIB e SBPT (2025) sugerem considerar manter ≤ 15 na SDRA.':'',rows)},
@@ -2111,11 +2151,11 @@ const TOOLS=[
  how:()=>`<p>1 ponto por fator: Albumina &lt; 3,0, INR &gt; 1,5, estado Mental alterado, PAS ≤ 90, idade &gt; 65.</p><p>Mortalidade hospitalar no estudo original: 0,3% sem nenhum fator e 31,8% com os 5.</p>`},
 
 {id:'maddrey',cat:'Hepatologia',name:'Maddrey',sub:'Gravidade da hepatite alcoólica',
- src:'Maddrey et al., Gastroenterology 1978, Carithers et al., Ann Intern Med 1989',
+ src:'Maddrey et al., Gastroenterology 1978, Carithers et al., Ann Intern Med 1989; ACG 2024 (Jophlin et al., Am J Gastroenterol)',
  form:()=>`<div class="form">${field('mdp','TP do paciente (s)','')}${field('mdc','TP controle (s)','')}${field('mdb','Bilirrubina total (mg/dL)','')}</div>`,
  calc(){const p=num('mdp'),c=num('mdc'),b=num('mdb');if([p,c,b].some(isNaN))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
-  const df=4.6*(p-c)+b;out(df>=32?'bad':'ok',fmt(df,1),'',df>=32?'Hepatite alcoólica grave':'Abaixo do corte de gravidade','Corte: ≥ 32.')},
- how:()=>`<p><code>FD = 4,6 × (TP paciente − TP controle) + bilirrubina (mg/dL)</code></p><p><b>≥ 32:</b> hepatite alcoólica grave.</p>`},
+  const df=4.6*(p-c)+b;out(df>=32?'bad':'ok',fmt(df,1),'',df>=32?'Hepatite alcoólica grave':'Abaixo do corte de gravidade',(p<c?'TP do paciente menor que o controle: a diferença entra negativa na fórmula. ':'')+(df>=32?'No ACG 2024, FD ≥ 32 prevê mortalidade de cerca de 20% a 50% em 30 dias.':'Corte: ≥ 32.'))},
+ how:()=>`<p><code>FD = 4,6 × (TP paciente − TP controle) + bilirrubina (mg/dL)</code></p><p><b>≥ 32:</b> hepatite alcoólica grave.</p><p>Com TP do paciente menor que o controle, o FD pode ficar negativo; continua abaixo do corte.</p><p><b>ACG 2024:</b> o MELD &gt; 20 também define a forma grave e prediz melhor a mortalidade de curto prazo.</p>`},
 
 {id:'lille',cat:'Hepatologia',name:'Lille',sub:'Resposta ao corticoide na hepatite alcoólica',
  src:'Louvet et al., Hepatology 2007',
@@ -2366,14 +2406,14 @@ const TOOLS=[
  how:()=>`<p><code>ROX = (SpO₂ ÷ FiO₂) ÷ FR</code>, FiO₂ em fração.</p>${table(['Tempo','Maior risco de falha','Menor risco'],[['2 h','&lt; 2,85','≥ 4,88'],['6 h','&lt; 3,47','≥ 4,88'],['12 h','&lt; 3,85','≥ 4,88']])}<p>Validado em pneumonia com insuficiência respiratória hipoxêmica.</p>`},
 
 {id:'gcsped',cat:'Pediatria',name:'Glasgow pediátrico',sub:'Nível de consciência no lactente',
- src:'James, Anas & Perkin 1985, Morray et al., Crit Care Med 1984, MSD Manual; ATLS 11ª ed. (Tabela 11-5)',
+ src:'James, Anas & Perkin 1985, Morray et al., Crit Care Med 1984; ATLS 11ª ed. (Tabela 11-5); SBP, Guia Prático de TCE 2017',
  form:()=>`<p class="note">Criança que já fala: usar a escala de Glasgow padrão.</p><div class="stack">
   ${radios('po','Abertura ocular',[['4','Espontânea'],['3','Ao estímulo'],['2','Só à dor'],['1','Ausente']])}
   ${radios('pv','Resposta verbal',[['5','Balbucia ou murmura'],['4','Choro irritado'],['3','Chora à dor'],['2','Geme à dor'],['1','Ausente']])}
   ${radios('pm','Resposta motora',[['6','Movimento espontâneo e com propósito'],['5','Retira ao toque'],['4','Retira à dor'],['3','Flexão anormal (decorticação)'],['2','Extensão (descerebração)'],['1','Ausente']])}</div>`,
  calc(){const v=n=>+document.querySelector(`input[name="${n}"]:checked`).value,O=v('po'),V=v('pv'),M=v('pm'),t=O+V+M,g=t>=13?['Leve','ok']:t>=9?['Moderado','warn']:['Grave','bad'];
   out(g[1],t,'/ 15','TCE '+g[0].toLowerCase(),`O${O} V${V} M${M}`)},
- how:()=>`${table(['Glasgow','Gravidade no TCE'],[['13 a 15','Leve'],['9 a 12','Moderado'],['3 a 8','Grave']])}<p>Na criança intubada ou que não fala, a resposta motora é o componente mais importante.</p><p><b>ATLS 11ª ed.</b> (Tabela 11-5), menores de 4 anos, só a resposta verbal muda:</p>${table(['Resposta verbal','V'],[['Palavras apropriadas ou sorriso social, fixa e segue','5'],['Chora, mas consola','4'],['Persistentemente irritável','3'],['Inquieto, agitado','2'],['Nenhuma','1']])}`},
+ how:()=>`${table(['Glasgow','Gravidade no TCE'],[['13 a 15','Leve'],['9 a 12','Moderado'],['3 a 8','Grave']])}<p>Na criança intubada ou que não fala, a resposta motora é o componente mais importante.</p><p>Faixas de gravidade do ATLS 11ª ed. O guia da SBP de 2017 usa leve ≥ 14 e grave ≤ 8.</p><p><b>ATLS 11ª ed.</b> (Tabela 11-5), menores de 4 anos, só a resposta verbal muda:</p>${table(['Resposta verbal','V'],[['Palavras apropriadas ou sorriso social, fixa e segue','5'],['Chora, mas consola','4'],['Persistentemente irritável','3'],['Inquieto, agitado','2'],['Nenhuma','1']])}`},
 {id:'ictsbp',cat:'Neonatologia',name:'Icterícia (SBP 2021)',sub:'Indicação de fototerapia e exsanguineotransfusão (SBP)',
  src:'SBP, Manual de Orientação nº 10, Hiperbilirrubinemia indireta no período neonatal, 2021 (Tabela 9, baseada na AAP 2004; Tabela 10, baseada em Maisels et al., J Perinatol 2012)',
  form:()=>`<div class="full"><label>Idade gestacional ao nascer</label><div class="seg" id="icgrp"><button type="button" data-v="p" aria-pressed="false">&lt; 35 s</button><button type="button" data-v="t" aria-pressed="false">35 a 37s6d</button><button type="button" data-v="a" aria-pressed="false">≥ 38 s</button></div></div>
@@ -2420,11 +2460,11 @@ const TOOLS=[
  form:()=>{const G=[['_0','0 (normal)'],['_1','1+ (leve)'],['_2','2+ (moderada)'],['_3','3+ (grave)']];
   return `<fieldset><legend>1. Alteração no peso</legend><div class="form">${field('asgw0','Peso há 6 meses (kg) [opcional]','')}${field('asgw1','Peso atual (kg) [opcional]','')}</div>${sel('asgw2','Nas últimas 2 semanas',[['_a','Aumento'],['_s','Sem alteração'],['_d','Diminuição']])}</fieldset>
   <fieldset><legend>2. Ingestão alimentar</legend>${sel('asgi','Ingestão',[['_s','Sem alteração'],['_a','Alterada']])}<div id="asgiw" hidden><div class="form">${field('asgid','Duração (semanas)','')}</div>${sel('asgit','Tipo',[['_1','Dieta sólida subótima'],['_2','Dieta líquida completa'],['_3','Líquidos hipocalóricos'],['_4','Inanição']])}</div></fieldset>
-  <fieldset><legend>3. Sintomas gastrintestinais por mais de 2 semanas</legend>${['Náusea','Vômitos','Diarreia','Anorexia'].map((t,i)=>chk0('asgs'+i,t)).join('')}</fieldset>
+  <fieldset><legend>3. Sintomas gastrintestinais</legend><p class="note">Presentes por mais de 2 semanas.</p>${['Náusea','Vômitos','Diarreia','Anorexia'].map((t,i)=>chk0('asgs'+i,t)).join('')}</fieldset>
   <fieldset><legend>4. Capacidade funcional</legend>${sel('asgf','Capacidade',[['_s','Sem disfunção (capacidade completa)'],['_d','Com disfunção']])}<div id="asgfw" hidden><div class="form">${field('asgfd','Duração (semanas)','')}</div>${sel('asgft','Tipo',[['_1','Trabalho subótimo'],['_2','Ambulatório'],['_3','Acamado']])}</div></fieldset>
   <fieldset><legend>5. Doença e demanda metabólica</legend>${sel('asgm','Demanda metabólica (estresse)',[['_0','Sem estresse'],['_1','Estresse baixo'],['_2','Estresse moderado'],['_3','Estresse elevado']])}</fieldset>
-  <fieldset><legend>6. Exame físico</legend>${[['asge0','Perda de gordura subcutânea (tríceps, tórax)'],['asge1','Perda muscular (quadríceps, deltoide)'],['asge2','Edema de tornozelo'],['asge3','Edema sacral'],['asge4','Ascite']].map(([i,t])=>sel(i,t,G)).join('')}</fieldset>
-  <fieldset><legend>7. Classificação (julgamento do avaliador)</legend>${sel('asgc','Avaliação subjetiva global',[['_A','A: bem nutrido'],['_B','B: moderadamente desnutrido ou com suspeita de desnutrição'],['_C','C: gravemente desnutrido']])}</fieldset>`},
+  <fieldset><legend>6. Exame físico</legend><p class="note">Gordura subcutânea: tríceps e tórax. Músculo: quadríceps e deltoide.</p>${[['asge0','Perda de gordura subcutânea'],['asge1','Perda muscular'],['asge2','Edema de tornozelo'],['asge3','Edema sacral'],['asge4','Ascite']].map(([i,t])=>sel(i,t,G)).join('')}</fieldset>
+  <fieldset><legend>7. Classificação</legend>${sel('asgc','Julgamento do avaliador',[['_A','A: bem nutrido'],['_B','B: moderadamente desnutrido ou com suspeita de desnutrição'],['_C','C: gravemente desnutrido']])}</fieldset>`},
  sync(){$('asgiw').hidden=$('asgi').value!=='_a';$('asgfw').hidden=$('asgf').value!=='_d'},
  calc(){const c=$('asgc').value.slice(1),w0=num('asgw0'),w1=num('asgw1'),rows=[];
   if(!isNaN(w0)&&!isNaN(w1)){const p=(w0-w1)/w0*100;rows.push(['Variação do peso em 6 meses',(p>=0?'Perda de ':'Ganho de ')+fmt(Math.abs(p),1)+'%'])}
@@ -2441,7 +2481,8 @@ const TOOLS=[
  how:()=>`<p><b>Mifflin-St Jeor:</b> <code>10 × peso + 6,25 × altura − 5 × idade + 5</code> (homem) ou <code>− 161</code> (mulher).</p><p><b>Harris-Benedict revisada:</b> homem <code>88,362 + 13,397 × peso + 4,799 × altura − 5,677 × idade</code>. Mulher <code>447,593 + 9,247 × peso + 3,098 × altura − 4,330 × idade</code>.</p><p>Mifflin derivada em adultos de 19 a 78 anos, com peso normal e obesidade.</p>`}
 ];
 const CATS=['Antropometria', 'Cardiologia', 'Cirurgia', 'Endocrinologia', 'Enfermagem', 'Farmacologia', 'Fisioterapia', 'Fonoaudiologia', 'Gastroenterologia', 'Geriatria', 'Ginecologia', 'Hepatologia', 'Infectologia', 'Laboratório', 'Nefrologia', 'Neonatologia', 'Neurologia', 'Nutrição', 'Obstetrícia', 'Odontologia', 'Oncologia', 'Pediatria', 'Pneumologia', 'Psiquiatria', 'Terapia intensiva', 'Trauma', 'Vascular'];
-const SCORE_IDS=['fois','pas','eat10','berg','ohis','sgarbossa','quatrots','genebra','ecog','karnofsky','gds15','epds','gcsped','ottawat','ottawaj','cspine','rockall','aims65','four','aspects','cpis','sic','candida','rodwell','finnegan','aldrete','crusade','peps4','hama','hamd','ramsay','eva','borg','flebite','fugulin','charlson','mnasf','nrs','cirsg','carg','nyha','lpp','gold','tencs','mmrc','epworth','forrest','mfi5','timist','apache2','saps3','mottling','mrc','ims','irrs','flacc','nips','norton','humpty','audit','tace','hsi','pbf','amsel','rotterdam','ferriman','tkcole','tkcolang','bps','wfns','fisher','phoenix','spesi','westley','ich','hunt','rankin','killip','stopbang','cage','auditc','mascc','cfs','phq9','gad7','fager','findrisc','meem','grace','air','vsg','aub','ilas','news2','blatch','abcd2','cchr','nexus','pecarn','rass','camicu','sofa2','braden','morse','padua','caprini','ciwa','silverman','capurro','rcri','asa','apfel','gcs','qsofa','sofa','curb','psi','light','heart','timi','meld','child','fib4','ranson','bisap','nihss','apgar','bishop','snap','wellsp','perc','wellst','cha','hasbled','centor','alvarado','katz','barthel','lawton','tug','man','ginactl','virsta','dengue','duke','handoc','denova','lrinec','pitt','pecarnfi','kocher','bms','cisne'];
+const FRAIL_D=['Hipertensão','Diabetes','Câncer (exceto de pele não melanoma)','Doença pulmonar crônica','Infarto','Insuficiência cardíaca','Angina','Asma','Artrite','AVC','Doença renal'];
+const SCORE_IDS=['painad','frail','nugent','marshall','fois','pas','eat10','berg','ohis','sgarbossa','quatrots','genebra','ecog','karnofsky','gds15','epds','gcsped','ottawat','ottawaj','cspine','rockall','aims65','four','aspects','cpis','sic','candida','rodwell','finnegan','aldrete','crusade','peps4','hama','hamd','ramsay','eva','borg','flebite','fugulin','charlson','mnasf','nrs','cirsg','carg','nyha','lpp','gold','tencs','mmrc','epworth','forrest','mfi5','timist','apache2','saps3','mottling','mrc','ims','irrs','flacc','nips','norton','humpty','audit','tace','hsi','pbf','amsel','rotterdam','ferriman','tkcole','tkcolang','bps','wfns','fisher','phoenix','spesi','westley','ich','hunt','rankin','killip','stopbang','cage','auditc','mascc','cfs','phq9','gad7','fager','findrisc','meem','grace','air','vsg','aub','ilas','news2','blatch','abcd2','cchr','nexus','pecarn','rass','camicu','sofa2','braden','morse','padua','caprini','ciwa','silverman','capurro','rcri','asa','apfel','gcs','qsofa','sofa','curb','psi','light','heart','timi','meld','child','fib4','ranson','bisap','nihss','apgar','bishop','snap','wellsp','perc','wellst','cha','hasbled','centor','alvarado','katz','barthel','lawton','tug','man','ginactl','virsta','dengue','duke','handoc','denova','lrinec','pitt','pecarnfi','kocher','bms','cisne'];
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/([a-z0-9])-(?=[a-z0-9])/g,'$1');
 
 const KW={
@@ -2520,6 +2561,10 @@ const KW={
 "ims":"ims mobilidade uti fisioterapia mobilizacao precoce icu mobility scale",
 "irrs":"irrs tobin indice respiracao rapida superficial desmame ventilacao fisioterapia",
 "mecvent":"mecanica ventilatoria driving pressure complacencia resistencia plato peep ventilacao fisioterapia",
+"painad":"painad dor demencia idoso nao verbal alzheimer",
+"frail":"frail fragilidade idoso rastreio morley",
+"nugent":"nugent vaginose bacteriana gram gardnerella mobiluncus",
+"marshall":"marshall falencia organica pancreatite atlanta",
 "flacc":"flacc dor crianca pediatria enfermagem",
 "nips":"nips dor recem nascido rn neonatal enfermagem",
 "norton":"norton lesao por pressao escara ulcera enfermagem",
@@ -3377,7 +3422,7 @@ function tool(t){
   const run=(ev)=>{run0(ev);if(ready)ffPut(t.id,ffGrab($('app')))};
   const run0=(ev)=>{if(ev)touched=true;if(t.sync)t.sync();
     if(!touched)return out('acc','','','','Preencha os dados para calcular.');
-    const bad=validate();if(bad.length)return out('neu','','','Valor fora do limite','Corrija o campo destacado:<br>'+bad.join('<br>'));
+    const bad=validate();if(bad.length)return out('neu','','','Valor fora do limite',(bad.length>1?'Corrija os campos destacados:':'Corrija o campo destacado:')+'<br>'+bad.join('<br>'));
     const miss=missing();if(miss.length)return out('acc','','','Faltam itens','Preencha os itens que faltam.');
     try{t.calc()}catch(e){out('bad','','','Não foi possível calcular','Confira os valores digitados.')}};
   $('app').querySelectorAll('input.num').forEach(i=>{const L=LIM[i.id]||[0,100000];i.min=L[0];i.max=L[1];if(isInt(i.id,(i.closest('label')?.textContent||'').trim()))i.inputMode='numeric'});
@@ -3407,7 +3452,7 @@ function missing(){const m=[],lab=el=>((p=>{if(!p)return '';const c=p.cloneNode(
   $('app').querySelectorAll('.seg').forEach(s=>{if(!s.closest('[hidden]')&&!s.querySelector('[aria-pressed="true"]'))m.push(s.parentElement.querySelector('label')?.textContent||'Seleção')});
   return m}
 /* Limites de digitação (plausibilidade física, não são valores de referência clínica) */
-const LIM={icfc:[20,300],icps:[20,300],asgw0:[20,300],asgw1:[20,300],asgid:[0,52],asgfd:[0,52],tca:[18,100],tcw:[20,300],tch:[100,230],tcd:[1,1500],tcf1:[30,220],tcf2:[30,250],cpoc:[0,32],cpop:[0,32],cpoo:[0,32],ceoc:[0,20],ceoe:[0,20],ceoo:[0,20],goc:[.001,100000],gon:[1,100],gog:[.0001,100000],god:[.0001,100000],mqe:[.001,100000],mql:[.001,5000],mqg:[.001,1000000],mqc:[.001,20],dlq:[.001,100000],dlv:[.1,5000],dld:[.001,100000],dkw:[.3,400],dkd:[.001,10000],dkc:[.001,1000],fri:[0,60],frp:[.3,60],frn:[300,6000],lr1:[0,1000],lr2:[0,200000],lr3:[1,25],lr4:[90,200],lr5:[0.1,20],lr6:[10,2000],pf2:[0,100000],pf3:[0,500],itbbd:[30,300],itbbe:[30,300],itbtd:[0,350],itbpd:[0,350],itbte:[0,350],itbpe:[0,350],tugs:[1,300],tmw:[20,400],tmh:[100,250],tma:[18,120],iab:[0,40],iah:[0,400],icb:[0,40],ich:[0,336],icc:[22,40],rxs:[50,100],rxf:[21,100],rxr:[1,80],mdp:[5,200],mdc:[5,60],mdb:[.1,80],lia:[18,120],lial:[.5,7],lib0:[.1,80],lib7:[.1,80],lipt:[5,200],rcs:[22,45],rcd:[0,6],rcw:[200,7000],pva:[30,79],pvtc:[130,320],pvhd:[20,100],pvsb:[90,180],pvim:[18.5,39.9],pvtf:[15,140],crh:[10,70],crc:[1,250],crf:[20,300],crp:[40,300],ap1:[20,45],ap2:[10,250],ap3:[0,300],ap4:[0,80],ap5:[21,100],ap6:[20,700],ap7:[0,700],ap8:[6.5,8],ap9:[90,200],ap10:[1,10],ap11:[.1,20],ap12:[5,80],ap13:[0,200],ap14:[3,15],ap15:[14,120],s3g:[3,15],s3sb:[0,300],s3hr:[0,300],s3tp:[20,45],s3cr:[.1,30],s3b:[.1,80],s3w:[0,500],s3p:[0,2000],s3ph:[6.5,8],gdv:[5,150],ir1:[1,100],ir2:[10,3000],mv1:[10,3000],mv2:[0,40],mv3:[1,80],mv4:[1,100],mv5:[1,200],am1:[1,200],am2:[1,90],gdeo:[0,5000],il1:[0,30],il2:[0,30],il3:[0,30],il4:[0,30],ilb:[0,30],gwp:[25,250],gwh:[120,210],gwa:[25,250],hdb:[10,120],hdc:[50,400],hda:[40,450],hdf:[5,90],pfp:[20,700],pff:[21,100],pfs:[50,100],pfe:[0,30],pxp:[20,700],pxs:[50,100],pxf:[21,100],pxl:[0,30],pxm:[5,200],icg:[22,42],icd:[0,6],icw:[0,260],gtv:[1,10000],gtt:[.1,72],hsw:[.5,200],cdd:[.01,5000],pms:[40,300],pmd:[10,250],pih:[100,250],piw:[20,400],cuc:[1,1000],cuv:[50,10000],cpc:[.1,20],raa:[0,20000],rac2:[1,1000],hog:[20,1000],hoi:[.1,1000],gzw:[1,300],gza:[1,25],gzt:[5,20],fda:[18,120],fdw:[20,400],fdh:[100,250],fdc:[40,250],cr:[.1,20],age:[0,120],na:[100,200],cl:[50,160],hco3:[1,70],alb:[.5,7],cat:[2,20],alb2:[.5,7],na2:[100,200],gli:[20,3000],
+const LIM={msp:[20,700],msf:[21,100],msc:[.1,30],icfc:[20,300],icps:[20,300],asgw0:[20,300],asgw1:[20,300],asgid:[0,52],asgfd:[0,52],tca:[18,100],tcw:[20,300],tch:[100,230],tcd:[1,1500],tcf1:[30,220],tcf2:[30,250],cpoc:[0,32],cpop:[0,32],cpoo:[0,32],ceoc:[0,20],ceoe:[0,20],ceoo:[0,20],goc:[.001,100000],gon:[1,100],gog:[.0001,100000],god:[.0001,100000],mqe:[.001,100000],mql:[.001,5000],mqg:[.001,1000000],mqc:[.001,20],dlq:[.001,100000],dlv:[.1,5000],dld:[.001,100000],dkw:[.3,400],dkd:[.001,10000],dkc:[.001,1000],fri:[0,60],frp:[.3,60],frn:[300,6000],lr1:[0,1000],lr2:[0,200000],lr3:[1,25],lr4:[90,200],lr5:[0.1,20],lr6:[10,2000],pf2:[0,100000],pf3:[0,500],itbbd:[30,300],itbbe:[30,300],itbtd:[0,350],itbpd:[0,350],itbte:[0,350],itbpe:[0,350],tugs:[1,300],tmw:[20,400],tmh:[100,250],tma:[18,120],iab:[0,40],iah:[0,400],icb:[0,40],ich:[0,336],icc:[22,40],rxs:[50,100],rxf:[21,100],rxr:[1,80],mdp:[8,200],mdc:[8,20],mdb:[.1,80],lia:[18,120],lial:[.5,7],lib0:[.1,80],lib7:[.1,80],lipt:[5,200],rcs:[22,45],rcd:[0,6],rcw:[200,7000],pva:[30,79],pvtc:[130,320],pvhd:[20,100],pvsb:[90,180],pvim:[18.5,39.9],pvtf:[15,140],crh:[10,70],crc:[1,250],crf:[20,300],crp:[40,300],ap1:[20,45],ap2:[10,250],ap3:[0,300],ap4:[0,80],ap5:[21,100],ap6:[20,700],ap7:[0,700],ap8:[6.5,8],ap9:[90,200],ap10:[1,10],ap11:[.1,20],ap12:[5,80],ap13:[0,200],ap14:[3,15],ap15:[14,120],s3g:[3,15],s3sb:[0,300],s3hr:[0,300],s3tp:[20,45],s3cr:[.1,30],s3b:[.1,80],s3w:[0,500],s3p:[0,2000],s3ph:[6.5,8],gdv:[5,150],ir1:[1,100],ir2:[10,3000],mv1:[10,3000],mv2:[0,40],mv3:[1,80],mv4:[1,100],mv5:[1,200],am1:[1,200],am2:[1,90],gdeo:[0,5000],il1:[0,30],il2:[0,30],il3:[0,30],il4:[0,30],ilb:[0,30],gwp:[25,250],gwh:[120,210],gwa:[25,250],hdb:[10,120],hdc:[50,400],hda:[40,450],hdf:[5,90],pfp:[20,700],pff:[21,100],pfs:[50,100],pfe:[0,30],pxp:[20,700],pxs:[50,100],pxf:[21,100],pxl:[0,30],pxm:[5,200],icg:[22,42],icd:[0,6],icw:[0,260],gtv:[1,10000],gtt:[.1,72],hsw:[.5,200],cdd:[.01,5000],pms:[40,300],pmd:[10,250],pih:[100,250],piw:[20,400],cuc:[1,1000],cuv:[50,10000],cpc:[.1,20],raa:[0,20000],rac2:[1,1000],hog:[20,1000],hoi:[.1,1000],gzw:[1,300],gza:[1,25],gzt:[5,20],fda:[18,120],fdw:[20,400],fdh:[100,250],fdc:[40,250],cr:[.1,20],age:[0,120],na:[100,200],cl:[50,160],hco3:[1,70],alb:[.5,7],cat:[3.5,20],alb2:[.5,7],na2:[100,200],gli:[20,3000],
  ct:[30,1500],hdl:[5,250],tg:[10,10000],qt:[150,800],fc:[20,300],d1:[-50,50],avf:[-50,50],wt:[.3,400],ht:[25,250],
  bil:[.1,80],crm:[.1,20],inr:[.5,20],nam:[100,200],albm:[.5,7],usw:[4,42],usd:[0,6],pa:[0,17],pm:[0,11],pw:[.3,200],
  owt:[.3,250],oht:[35,230],ohc:[20,70],scw:[.3,400],sch:[25,250],qw:[.3,400],qa:[0,120],cga:[18,120],cgw:[20,400],cgc:[.1,20],
