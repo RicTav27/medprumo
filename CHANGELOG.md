@@ -3,6 +3,13 @@
 Notas de versão (Keep a Changelog + SemVer), em lista única por versão, no máximo 8 itens de uma linha, só o que muda para quem usa o app.
 Ordem: "Novas ferramentas: ...", outras novidades e melhorias, "Fontes atualizadas: ...", por fim "Corrigido: ...".
 
+## 0.18.0 Beta (01/12/2026)
+- Novas ferramentas: Escolha da anticoncepção
+- App funciona deitado, com duas colunas no celular deitado e em tela larga
+- Aviso de app atualizado some sozinho
+- Fontes atualizadas: Doses e TOT na PCR pediátrica e Osmolaridade sérica
+- Corrigido: tamanho do tubo com cuff de 1 a 2 anos na PCR pediátrica
+
 ## 0.17.0 Beta (30/11/2026)
 - Novas ferramentas: PAINAD, Escala FRAIL, Escore de Nugent, Marshall modificado
 - Aviso único de itens faltando em todas as ferramentas
