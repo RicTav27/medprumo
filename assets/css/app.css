@@ -381,6 +381,7 @@ button,a.item,a.hcard,a.htile,a.slink,.po button,.seg button,.opt{touch-action:m
 a.item:active,a.hcard:active,a.htile:active,a.slink:active,button.item:active{background:var(--accent-soft)}
 .po button:active,.seg button:active,.btns button:active{opacity:.75}
 #bar{padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+body.nobar #bar{padding-top:0}
 body.nobar .wrap{padding-top:calc(env(safe-area-inset-top,0px) + clamp(10px,calc(var(--h1,1vh)*2),20px));padding-bottom:calc(env(safe-area-inset-bottom,0px) + clamp(10px,calc(var(--h1,1vh)*2),20px))}
 .wrap{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
 .dlg{padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px))}

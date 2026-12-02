@@ -693,7 +693,7 @@ const TOOLS=[
  how:()=>`${table(['Alvarado','Interpretação'],[['≤ 4','Improvável'],['5 a 6','Compatível'],['7 a 8','Provável'],['9 a 10','Muito provável']])}<p>Pior desempenho em mulheres em idade fértil.</p><p><b>WSES 2020:</b> útil para excluir, não para confirmar. Preferir <b>AIR</b> ou AAS.</p>`},
 
 {id:'gaso',cat:'Laboratório',name:'Gasometria',sub:'Interpretação do distúrbio ácido-base',
- src:'Albert, Dell & Winters, Ann Intern Med 1967 (fórmula de Winter), Narins & Emmett, Medicine 1980 (compensações e AG), Kraut & Madias, Clin J Am Soc Nephrol 2007 (AG e delta-delta), Palmer & Clegg, Nephrol Dial Transplant 2024 (compensações), Yee et al., Kidney360 2022 (equações de compensação), Rastegar, J Am Soc Nephrol 2007 (razão ΔAG/ΔHCO₃⁻), SBN, Acidose metabólica, 2021 (AG, delta-delta e AG urinário), MSD Manual 2025, Wrenn, Ann Emerg Med 1990 (delta gap), Carmody & Norwood, Postgrad Med J 2012, Garrubba & Truscott, JAAPA 2016, regras de Boston, Figge et al., Crit Care Med 1998 (AG corrigido), Deranged Physiology, LITFL',
+ src:'Albert, Dell & Winters, Ann Intern Med 1967 (fórmula de Winter), Narins & Emmett, Medicine 1980 (compensações e AG), Kraut & Madias, Clin J Am Soc Nephrol 2007 (AG e delta-delta), Palmer & Clegg, Nephrol Dial Transplant 2024 (compensações), Yee et al., Kidney360 2022 (equações de compensação), Rastegar, J Am Soc Nephrol 2007 (razão ΔAG/ΔHCO₃⁻), SBN, Acidose metabólica, 2021 (AG, delta-delta e AG urinário), MSD Manual 2025 (corte de HCO₃⁻ com pH normal), Emmett, Clin J Am Soc Nephrol 2020 (corte de HCO₃⁻ com pH alcalino), Wrenn, Ann Emerg Med 1990 (delta gap), Carmody & Norwood, Postgrad Med J 2012, Garrubba & Truscott, JAAPA 2016, regras de Boston, Figge et al., Crit Care Med 1998 (AG corrigido), Deranged Physiology, LITFL',
  form:()=>`<div class="form">${field('gph','pH','7.28')}${field('gpc','pCO₂ (mmHg)','30')}${field('ghc','HCO₃⁻ (mEq/L)','14')}${field('gna','Na⁺ (mEq/L) [opcional]','138')}${field('gcl','Cl⁻ (mEq/L) [opcional]','104')}${field('gal','Albumina (g/dL) [opcional]','4')}</div>`,
  calc(){
   const ph=num('gph'),pc=num('gpc'),hc=num('ghc'),na=num('gna'),cl=num('gcl'),al=num('gal');
@@ -715,7 +715,7 @@ const TOOLS=[
     else dx='Alcalemia sem padrão claro';
   }else{
     if(hc<22&&pc<35)dx='pH normal: acidose metabólica + alcalose respiratória';
-    else if(hc>28&&pc>45)dx='pH normal: alcalose metabólica + acidose respiratória';
+    else if(hc>28&&pc>45)dx='pH normal: possível alcalose metabólica + acidose respiratória';
     else{dx='Sem distúrbio evidente';st='ok'}
   }
   if(na>0&&cl>0){const ag=na-(cl+hc);rows.push(['Ânion gap',fmt(ag,1)+(ag>12?' (elevado)':ag<3?' (baixo)':' (normal)')]);if(al>0)rows.push(['AG corrigido (albumina)',fmt(ag+2.5*(4-al),1)]);
@@ -730,7 +730,12 @@ const TOOLS=[
  ${table(['Distúrbio respiratório','HCO₃⁻ a cada 10 mmHg de pCO₂'],[['Acidose aguda','+1'],['Acidose crônica','+3,5'],['Alcalose aguda','−2'],['Alcalose crônica','−5']])}
  <p>HCO₃⁻ fora da faixa esperada: distúrbio metabólico associado.</p>
  <p>Alcalose respiratória crônica: o app usa −5 por 10 mm Hg (Narins e Emmett 1980). Yee et al. (Kidney360 2022) dão −4,1 por 10 mm Hg.</p>
- <p>Alcalose metabólica com pH normal só é apontada com HCO₃⁻ arterial maior que 28 (MSD Manual 2025). No sangue venoso, o CO₂ total passa de 30.</p>
+ <p>Com pH acima de 7,45, HCO₃⁻ acima de 26 (limite superior da referência) já classifica o componente como metabólico, porque o pH confirma a alcalose.</p>
+ <p>Emmett (Clin J Am Soc Nephrol 2020) usa mais de 30 e o MSD Manual (2025) mais de 28 para definir o distúrbio isolado.</p>
+ <p>Com pH normal e pCO₂ acima de 45, HCO₃⁻ arterial maior que 28 pode indicar alcalose metabólica associada (MSD Manual 2025).</p>
+ <p>O mesmo valor também pode ser só compensação de acidose respiratória crônica.</p>
+ <p>Nenhuma diretriz define esse corte, e o MSD Manual não é diretriz formal.</p>
+ <p>No sangue venoso, o CO₂ total passa de 30.</p>
  <p><b>Ânion gap:</b> normal de 3 a 12 (SBN 2021); varia com o laboratório. Com HCO₃⁻ de 24 ou mais, delta gap (ΔAG − ΔHCO₃⁻) maior que 6 indica acidose de AG elevado + alcalose metabólica. O app usa os valores de Wrenn (Ann Emerg Med 1990): AG normal 15 e HCO₃⁻ normal 25, e limite de ± 6 (1,96 DP do laboratório dele). A SBN não define delta gap, e o limite de 6 só vale com esses valores. Paulson, citado por Rastegar (2007), usou ± 8: especificidade de 97% e sensibilidade de 27%. Com AG normal e HCO₃⁻ baixo, o AG urinário (Na⁺ + K⁺ − Cl⁻ na urina) separa perda digestiva, negativo, de acidose tubular renal, positivo (SBN 2021).</p>
  <p><b>Delta-delta (SBN 2021):</b> (AG − 10) ÷ (24 − HCO₃⁻), calculado com AG maior que 12 e HCO₃⁻ menor que 24. De 1,0 a 1,6: acidose de AG elevado isolada. Menor que 1,0: associada a acidose de AG normal. Maior que 2: associada a alcalose metabólica. Entre 1,6 e 2: a fonte não classifica. Acima de 2 também pode ser HCO₃⁻ basal alto, como na hipercapnia crônica. A razão tem faixa ampla entre pacientes (Rastegar 2007; Kraut e Madias 2007); usar como pista, não como diagnóstico isolado. Rastegar recomenda usar o AG corrigido pela albumina e comparar com o AG basal do próprio paciente, quando conhecido.</p>`},
 
