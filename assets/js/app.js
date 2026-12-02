@@ -397,7 +397,7 @@ const TOOLS=[
  calc(){const t=['bm1','bm2','bm3','bm4','bm5'].filter(i=>$(i).checked).length;t?out('bad',t,'/ 5 critérios','Não é baixo risco','Tratar como possível meningite bacteriana.'):out('ok',0,'/ 5 critérios','Risco muito baixo','Meningite bacteriana em 0,1% na validação (VPN 99,9%).')},
  how:()=>`<p>Risco muito baixo só sem nenhum critério. Os 2 casos perdidos na validação tinham menos de 2 meses.</p>`},
 
-{id:'pedem',cat:'Pediatria',name:'Doses e TOT na PCR pediátrica',sub:'Peso, drogas e tubo na PCR pediátrica',
+{id:'pedem',cat:'Pediatria',name:'Doses e TOT na PCR pediátrica',sub:'Peso, medicamentos e tubo na PCR pediátrica',
  src:'PALS 2025 (AHA), fórmulas APLS, ATLS 11ª ed.; TOT com cuff: ILCOR 2010 (Circulation 2010;122:S466) e Duracher et al., Paediatr Anaesth 2008',
  form:()=>`<div class="form">${field('pa','Idade: anos','3','min="0" max="17"')}${field('pm','Idade: meses','0','min="0" max="11"')}<div class="full">${field('pw','Peso medido se disponível (kg)','')}</div></div>`,
  calc(){
@@ -461,7 +461,7 @@ const TOOLS=[
  <p>5 a 19 anos: OMS 2007, interpolação mensal. Peso/idade só até 10 anos.</p>
  ${table(['Indicador (MS)','Ponto de corte'],[['P/I &lt; 5 a','&lt; −2 baixo, &gt; +2 elevado'],['E/I','&lt; −2 baixa estatura'],['IMC/I 5 a 19 a','&lt; −2 magreza, +1 a +2 sobrepeso, &gt; +2 obesidade']])}`},
 
-{id:'sc',cat:'Antropometria',name:'Superfície corporal',sub:'Superfície corporal para dose de drogas',
+{id:'sc',cat:'Antropometria',name:'Superfície corporal',sub:'Superfície corporal para dose de medicamentos',
  src:'Mosteller, NEJM 1987, DuBois & DuBois 1916',
  form:()=>`<div class="form">${field('scw','Peso (kg)','70')}${field('sch','Altura (cm)','170')}</div>`,
  calc(){const w=num('scw'),h=num('sch');if(!(w>0&&h>0))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
@@ -643,20 +643,20 @@ const TOOLS=[
   if(c('dk1')||M>=2||M>=1&&m>=3||m>=5)return out('bad','','','Endocardite definida',c('dk1')?'Critério patológico presente.':'',rows);
   if(['dk12','dk13','dk14'].some(c))return out('ok','','','Endocardite rejeitada','Critério de exclusão presente.',rows);
   if(M>=1&&m>=1||m>=3)return out('warn','','','Endocardite possível','',rows);
-  out('ok','','','Endocardite rejeitada','Não preenche critérios de possível.',rows)},
+  out('ok','','','Endocardite rejeitada','Não preenche critérios de endocardite possível.',rows)},
  how:()=>`${table(['Classificação','Critérios'],[['Definida','Patológico, ou 2 maiores, ou 1 maior + 3 menores, ou 5 menores'],['Possível','1 maior + 1 menor, ou 3 menores'],['Rejeitada','Diagnóstico alternativo firme, resolução com &lt; 4 dias de antibiótico, sem evidência em cirurgia ou necropsia após &lt; 4 dias, ou não preenche possível']])}<p><b>Microrganismos típicos (≥ 2 hemoculturas):</b> S. aureus, S. lugdunensis, E. faecalis, todos os estreptococos exceto S. pneumoniae e S. pyogenes, Granulicatella, Abiotrophia, Gemella e grupo HACEK (Haemophilus spp., A. actinomycetemcomitans, C. hominis, E. corrodens e K. kingae).</p><p><b>Típicos só com material protético intracardíaco:</b> estafilococos coagulase-negativos, C. striatum, C. jeikeium, S. marcescens, P. aeruginosa, C. acnes, micobactérias não tuberculosas (especialmente M. chimaerae) e Candida spp.</p><p><b>Outros critérios microbiológicos maiores:</b> PCR ou sequenciamento no sangue para Coxiella burnetii, Bartonella spp. ou Tropheryma whipplei. Coxiella: IgG fase I &gt; 1:800 ou isolamento em uma hemocultura. Bartonella: IgG ≥ 1:800 por imunofluorescência.</p>`},
 
 {id:'handoc',cat:'Infectologia',name:'HANDOC',sub:'Endocardite na bacteremia por estreptococo não β-hemolítico',
  src:'Sunnerhagen et al., Clin Infect Dis 2018',
  form:()=>`<div class="stack">${sel('hd2','A. Grupo do estreptococo',[['1','S. mutans, S. bovis ou S. sanguinis'],['0','S. mitis, S. salivarius ou outro'],['-1','S. anginosus']])}</div><fieldset><legend>Critérios</legend>${chk('hd1','H: sopro cardíaco ou valvopatia (incluindo prótese)')}${chk('hd3','N: ≥ 2 hemoculturas positivas')}${chk('hd4','D: sintomas há ≥ 7 dias')}${chk('hd5','O: só uma espécie nas hemoculturas')}${chk('hd6','C: aquisição comunitária')}</fieldset>`,
  calc(){const t=pts(['hd1','hd3','hd4','hd5','hd6'])+(+$('hd2').value);
-  t>=3?out('bad',fmt(t,0),'/ 6','Ecocardiograma indicado','≥ 3 pontos: risco de endocardite.'):out('ok',fmt(t,0),'/ 6','Baixo risco','≤ 2 pontos: eco pode ser dispensado se não houver outra suspeita.')},
+  t>=3?out('bad',fmt(t,0),'/ 6','Ecocardiograma indicado','≥ 3 pontos: risco de endocardite.'):out('ok',fmt(t,0),'/ 6','Baixo risco','≤ 2 pontos: ecocardiograma pode ser dispensado se não houver outra suspeita.')},
  how:()=>`<p>Total de −1 a 6. Corte ≥ 3: sensibilidade de 100% nas coortes de derivação e validação.</p><p>Êmbolos sépticos indicam eco independentemente do escore.</p>`},
 
 {id:'denova',cat:'Infectologia',name:'DENOVA',sub:'Endocardite na bacteremia por E. faecalis',
  src:'Berge et al., Infection 2019',
  form:()=>`<p class="note">Bacteremia monomicrobiana por Enterococcus faecalis.</p><fieldset><legend>Critérios</legend>${chk('dn1','D: sintomas há ≥ 7 dias')}${chk('dn2','E: embolização (clínica ou imagem)')}${chk('dn3','N: ≥ 2 hemoculturas positivas')}${chk('dn4','O: origem da infecção desconhecida')}${chk('dn5','V: valvopatia predisponente (nativa, prótese ou endocardite prévia)')}${chk('dn6','A: sopro à ausculta')}</fieldset>`,
- calc(){const t=pts(['dn1','dn2','dn3','dn4','dn5','dn6']);t>=3?out('bad',t,'/ 6','Eco transesofágico indicado','≥ 3 critérios: risco de endocardite.'):out('ok',t,'/ 6','Baixo risco','&lt; 3 critérios: eco transesofágico pode ser dispensado.')},
+ calc(){const t=pts(['dn1','dn2','dn3','dn4','dn5','dn6']);t>=3?out('bad',t,'/ 6','Ecocardiograma transesofágico indicado','≥ 3 critérios: risco de endocardite.'):out('ok',t,'/ 6','Baixo risco','&lt; 3 critérios: ecocardiograma transesofágico pode ser dispensado.')},
  how:()=>`<p>Corte ≥ 3: sensibilidade de 100% e especificidade de 83 a 85% no estudo original.</p>`},
 
 {id:'lrinec',cat:'Infectologia',name:'LRINEC',sub:'Suspeita de fasciíte necrosante',
@@ -734,7 +734,7 @@ const TOOLS=[
  <p><b>Ânion gap:</b> normal de 3 a 12 (SBN 2021); varia com o laboratório. Com HCO₃⁻ de 24 ou mais, delta gap (ΔAG − ΔHCO₃⁻) maior que 6 indica acidose de AG elevado + alcalose metabólica. O app usa os valores de Wrenn (Ann Emerg Med 1990): AG normal 15 e HCO₃⁻ normal 25, e limite de ± 6 (1,96 DP do laboratório dele). A SBN não define delta gap, e o limite de 6 só vale com esses valores. Paulson, citado por Rastegar (2007), usou ± 8: especificidade de 97% e sensibilidade de 27%. Com AG normal e HCO₃⁻ baixo, o AG urinário (Na⁺ + K⁺ − Cl⁻ na urina) separa perda digestiva, negativo, de acidose tubular renal, positivo (SBN 2021).</p>
  <p><b>Delta-delta (SBN 2021):</b> (AG − 10) ÷ (24 − HCO₃⁻), calculado com AG maior que 12 e HCO₃⁻ menor que 24. De 1,0 a 1,6: acidose de AG elevado isolada. Menor que 1,0: associada a acidose de AG normal. Maior que 2: associada a alcalose metabólica. Entre 1,6 e 2: a fonte não classifica. Acima de 2 também pode ser HCO₃⁻ basal alto, como na hipercapnia crônica. A razão tem faixa ampla entre pacientes (Rastegar 2007; Kraut e Madias 2007); usar como pista, não como diagnóstico isolado. Rastegar recomenda usar o AG corrigido pela albumina e comparar com o AG basal do próprio paciente, quando conhecido.</p>`},
 
-{id:'infusao',cat:'Terapia intensiva',name:'Infusão contínua',sub:'Vazão ou dose de drogas em infusão',
+{id:'infusao',cat:'Terapia intensiva',name:'Infusão contínua',sub:'Vazão ou dose de medicamentos em infusão',
  src:'Cálculo de concentração (sem diluições pré-definidas)',
  form:()=>{const b=(v,t)=>`<button type="button" data-v="${v}" aria-pressed="false">${t}</button>`;
   return `<p class="sec">1. Solução</p><div class="form">${field('ifm','Quantidade da droga (mg)','')}${field('ifv','Volume total (mL)','')}</div>
@@ -763,7 +763,7 @@ const TOOLS=[
  form:()=>`<div class="form">${field('vmh','Altura (cm)','170')}${seg('vms',SEX)}</div>`,
  calc(){const h=num('vmh'),s=segVal('vms');if(!(h>100))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
   const p=(s==='F'?45.5:50)+.91*(h-152.4);if(!(p>0))return out('acc','','','','Altura baixa demais para a fórmula, que é de adultos.');
-  out('acc',fmt(p,1),'kg','Peso predito','Usar peso predito, não o peso real.',[['VC 4 mL/kg',fmt(4*p,0)+' mL'],['VC 6 mL/kg (alvo)',fmt(6*p,0)+' mL'],['VC 8 mL/kg',fmt(8*p,0)+' mL'],['Platô','≤ 30 cmH₂O'],['Oxigenação','SpO₂ 88 a 95%, PaO₂ 55 a 80']])},
+  out('acc',fmt(p,1),'kg','Peso predito','Usar peso predito, não o peso real.',[['VC 4 mL/kg',fmt(4*p,0)+' mL'],['VC 6 mL/kg (alvo)',fmt(6*p,0)+' mL'],['VC 8 mL/kg',fmt(8*p,0)+' mL'],['Platô','≤ 30 cmH₂O'],['Oxigenação','SpO₂ 88 a 95%, PaO₂ 55 a 80 mmHg']])},
  how:()=>`<p><code>Homem = 50 + 0,91 × (altura − 152,4)</code><br><code>Mulher = 45,5 + 0,91 × (altura − 152,4)</code></p><p>SDRA: VC 6 mL/kg de peso predito (faixa 4 a 8). Platô ≤ 30 cmH₂O.</p>`},
 
 {id:'lra',cat:'Nefrologia',name:'LRA (KDIGO)',sub:'Diagnóstico e estágio da lesão renal aguda',
@@ -989,7 +989,7 @@ const TOOLS=[
   <fieldset><legend>4. Pensamento</legend><p class="note">Toque em cada resposta errada.</p>${errs('cm4',['Pedra flutua na água?','Há peixes no mar?','1 kg pesa mais que 2 kg?','Martelo serve para pregar prego?','Comando: mostrar 2 dedos e repetir com a outra mão'])}</fieldset>`,
  calc(){const f1=segVal('cm1')==='1',e2=errVal('cm2'),r=+$('cm3').value,e4=errVal('cm4');
   if(r<=-4)return out('acc','','','Não avaliável','RASS −4 ou −5: reavaliar quando mais desperto.');
-  if(!f1)return out('ok','Negativo','','Sem delirium','Característica 1 ausente.');
+  if(!f1)return out('ok','Negativo','','Sem delirium','Sem início agudo nem curso flutuante.');
   if(isNaN(e2))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
   if(e2<=2)return out('ok','Negativo','','Sem delirium','Desatenção ausente (≤ 2 erros).');
   if(r!==0)return out('bad','Positivo','','Delirium','Características 1 + 2 + 3 (RASS ≠ 0).');
@@ -1083,7 +1083,7 @@ const TOOLS=[
  calc(){const t=sumSel(['s21','s22','s23','s24','s25','s26']);out(t>=2?'bad':'ok',t,'/ 24','SOFA-2','Pior valor de cada sistema em 24 h.')},
  how:()=>`<p>6 sistemas de 0 a 4. Usar o pior valor de cada sistema em 24 h.</p><p><b>Cardiovascular só com dopamina:</b> ≤ 20 = 2, &gt; 20 a 40 = 3, &gt; 40 = 4.</p><p><b>Cardiovascular sem vasoativo disponível:</b> PAM 60 a 69 = 1, 50 a 59 = 2, 40 a 49 = 3, &lt; 40 = 4.</p>`},
 
-{id:'vanco',cat:'Farmacologia',name:'AUC de vancomicina',sub:'Exposição à vancomicina por 2 níveis',
+{id:'vanco',cat:'Farmacologia',name:'AUC de vancomicina',sub:'Exposição à vancomicina por 2 dosagens séricas',
  src:'Método de Sawchuk-Zaske, Pai et al., Adv Drug Deliv Rev 2014, consenso ASHP/IDSA (Rybak et al., Am J Health Syst Pharm 2020)',
  form:()=>`<div class="form">${field('vti','Tempo de infusão (h)','')}${field('vtau','Intervalo entre doses (h)','')}${field('vc1','Nível 1 (mg/L)','')}${field('vt1','Do fim da infusão ao nível 1 (h)','')}${field('vc2','Nível 2 (mg/L)','')}${field('vdt','Entre nível 1 e nível 2 (h)','')}</div>`,
  calc(){const ti=num('vti'),tau=num('vtau'),c1=num('vc1'),t1=num('vt1'),c2=num('vc2'),dt=num('vdt');
@@ -1180,7 +1180,7 @@ const TOOLS=[
   if(!(x>0))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
   const g=x/pg,gi=Math.round(g),Q=v=>fmt(v,v>=100?0:v>=10?1:2),r=[['Conta exata',fmt(g,g<1?2:1)+' gotas'],['Cada gota',Q(pg)+' '+U]];
   if(vg)r.push(['Volume',fmt(g*vg,2)+' mL']);
-  if(gi<1)return out('warn',fmt(g,2),'gota','Menos de 1 gota','A dose é menor que 1 gota deste produto. Conferir a dose ou usar outra apresentação.',r);
+  if(gi<1)return out('warn',fmt(g,2),'gota','Menos de 1 gota','A dose é menor que 1 gota deste produto. Confira a dose ou use outra apresentação.',r);
   r.push(['Dose com '+fmt(gi,0)+(gi===1?' gota':' gotas'),Q(gi*pg)+' '+U]);
   out('acc',fmt(gi,0),gi===1?'gota':'gotas','Gotas por dose',`${Q(x)} ${U} por dose. Arredondado para a gota inteira mais próxima.`,r)},
  how:()=>`<p><code>Quantidade por gota = concentração (por mL) ÷ gotas por mL</code><br><code>Gotas = dose ÷ quantidade por gota</code></p><p>O tamanho da gota muda com o conta-gotas de cada frasco e com a formulação (aquosa, oleosa, alcoólica ou suspensão). Por isso não existe um número fixo de gotas por mL para cada tipo de solução. Usar sempre as gotas por mL ou a quantidade por gota declaradas no rótulo do produto em uso. Não usar 20 gotas por mL como regra. Suspensão: agitar antes de usar. A ferramenta só calcula: não sugere dose.</p>`},
@@ -1261,7 +1261,7 @@ const TOOLS=[
   const p=(s+2*d)/3;out(p<65?'bad':'ok',fmt(p,0),'mmHg',p<65?'Abaixo de 65':'≥ 65',`Pressão de pulso ${fmt(s-d,0)} mmHg`)},
  how:()=>`<p><code>PAM = (PAS + 2 × PAD) ÷ 3</code></p><p>Choque séptico: alvo inicial de PAM ≥ 65 mmHg.</p>`},
 
-{id:'pid',cat:'Antropometria',name:'Peso ideal e ajustado',sub:'Peso para dose de drogas e ventilação',
+{id:'pid',cat:'Antropometria',name:'Peso ideal e ajustado',sub:'Peso para dose de medicamentos e ventilação',
  src:'Devine 1974, peso ajustado com fator 0,4',
  form:()=>`<div class="form">${field('pih','Altura (cm)','')}${field('piw','Peso real (kg)','')}${seg('pis',SEX)}</div>`,
  calc(){const h=num('pih'),w=num('piw'),s=segVal('pis');if(!(h>0&&w>0))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
@@ -1435,7 +1435,7 @@ const TOOLS=[
  calc(){const t=pts(['cg1','cg2','cg3','cg4']);out(t>=2?'bad':'ok',t,'/ 4',t>=2?'Positivo':'Negativo',t>=2?'≥ 2: rastreio positivo.':'')},
  how:()=>`<p>≥ 2 respostas positivas sugerem uso problemático ou dependência.</p>`},
 
-{id:'fois',cat:'Fonoaudiologia',name:'FOIS',sub:'Nível de ingesta oral funcional',
+{id:'fois',cat:'Fonoaudiologia',name:'FOIS',sub:'Nível de ingestão oral funcional',
  src:'Crary et al., Arch Phys Med Rehabil 2005;86:1516-20 (tradução do app)',
  form:()=>radios('fo','Alimentação atual',[['1','Nada por via oral','1'],['2','Dependente de sonda, com tentativas mínimas de alimento ou líquido por via oral','2'],['3','Dependente de sonda, com ingestão oral consistente de alimento ou líquido','3'],['4','Dieta oral total de uma única consistência','4'],['5','Dieta oral total com múltiplas consistências, mas com preparo especial ou compensações','5'],['6','Dieta oral total com múltiplas consistências sem preparo especial, mas com restrição de alguns alimentos','6'],['7','Dieta oral total sem restrições','7']]),
  calc(){const v=+document.querySelector('input[name="fo"]:checked').value;out(v<=3?'bad':v<=6?'warn':'ok',v,'/ 7','FOIS '+v,v<=3?'Níveis 1 a 3: dependência de sonda.':v<=6?'Níveis 4 a 6: dieta oral total com restrições.':'Nível 7: dieta oral total sem restrições.')},
@@ -2895,7 +2895,7 @@ function homeUpdate(q){const lab=document.querySelector('.hsearch');if(!lab||!$(
 function home(q=''){
   $('bar').innerHTML='';setTitle('');document.body.classList.add('nobar');
   $('app').innerHTML=`<header class="hhead"><h1 class="vh">MedPrumo</h1><div class="brand"><a class="hname" href="#sobre" aria-label="MedPrumo: sobre o app"><span class="hlogo">${LOGO}</span><b>Med<em>Prumo</em></b></a>${isInstalled()?'':`<a class="inst" href="#instalar">${ICON.dl}<span>Instalar</span></a>`}</div><button type="button" class="thm2" aria-label="Trocar tema">${themeIcon()}</button></header>
-  <label class="search hsearch" aria-label="Pesquisar">${ICON.search}<input id="q" type="search" placeholder="Buscar ferramenta, remédio, doença" value="${escH(q)}" autocomplete="off">${SCLR}</label>
+  <label class="search hsearch" aria-label="Pesquisar">${ICON.search}<input id="q" type="search" placeholder="Ferramenta, medicamento, doença" value="${escH(q)}" autocomplete="off">${SCLR}</label>
 ${homeBody(q)}`;
   $('app').querySelector('.thm2').onclick=()=>toggleTheme();
   homeBind();
@@ -3424,7 +3424,7 @@ function sobre(){
   <p class="lead">Calculadoras, escores, medicamentos e <span class="nw">CID-10</span>. Grátis, sem anúncios e offline.</p>
   <div class="dev2"><div><span class="note">Desenvolvido por</span><b>Ricardo Jardim T. Privado</b><span class="note">Acadêmico de medicina</span></div></div>
   <div class="slinks">${shareRow()}${row('#instalar','inst','Instalar o app')}</div>
-  <div class="slinks">${row(mail,'mail','Erros ou sugestões',0,'Enviar por e-mail')}${row('https://github.com/RicTav27/medprumo/issues/new','gh','Abrir no GitHub',1)}</div>
+  <div class="slinks">${row(mail,'mail','Erros ou sugestões',0,'Enviar por e-mail')}${row('https://github.com/RicTav27/medprumo/issues/new','gh','Relatar no GitHub',1)}</div>
   <details class="srcs safe"><summary>É seguro?</summary><ul>${SAFE}</ul></details>
   <details class="srcs"><summary>Fontes</summary><p class="ssub">Bases de dados</p><div class="plist"><div><b>Medicamentos:</b> lista CMED/ANVISA (${MED.pub.replace('Publicada em ','').replace(/\s\d+h\d+min\.?/,'')}), classe farmacológica pela ATC/OMS</div><div><b>Receitas:</b> Portaria SVS/MS 344/1998 consolidada e IN 360/2025</div><div><b>CID-10:</b> tabela oficial DATASUS, com os códigos de covid-19 do Ministério da Saúde</div><div><b>Crescimento:</b> tabelas LMS oficiais da OMS</div></div><p class="ssub">Ferramentas</p>${[...TOOLS].sort((a,b)=>a.name.localeCompare(b.name,'pt')).map(t=>`<p class="src"><b>${t.name}:</b> ${t.src}</p>`).join('')}</details>
   <p class="thanks">Código-fonte disponível para uso sem fins lucrativos (PolyForm Noncommercial 1.0.0).</p>
