@@ -192,7 +192,7 @@ const TOOLS=[
 
 {id:'eixo',cat:'Cardiologia',name:'Eixo cardíaco',sub:'Desvio do eixo elétrico no ECG',
  src:'Método do sistema hexaxial, convenção AHA/ACCF/HRS',
- form:()=>`<div class="form">${field('d1','DI: R − (Q+S) (mm)','6')}${field('avf','aVF: R − (Q+S) (mm)','8')}</div>`,
+ form:()=>`<p class="note">Em cada derivação: R − (Q + S), em mm.</p><div class="form">${field('d1','QRS em DI (mm)','6')}${field('avf','QRS em aVF (mm)','8')}</div>`,
  calc(){
   const i=num('d1'),f=num('avf');
   if(isNaN(i)||isNaN(f)||(i===0&&f===0))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
@@ -344,7 +344,7 @@ const TOOLS=[
 {id:'ig',cat:'Obstetrícia',name:'IG e DPP',sub:'Idade gestacional e data provável do parto',
  src:'ACOG Committee Opinion 700 (2017), Practice Bulletin 175',
  form:()=>{const t=new Date();return `<div class="form">${dateField('dum','DUM','')}${dateField('dref','Data de referência',isoDay(t))}</div>
-  <fieldset><legend>USG [opcional]</legend><div class="form">${dateField('dus','Data do USG','')}<div></div>${field('usw','IG no USG: semanas','7','min="4" max="42"')}${field('usd','IG no USG: dias','3','min="0" max="6"')}</div></fieldset>`},
+  <fieldset><legend>USG [opcional]</legend><div class="form">${dateField('dus','Data do USG','')}</div><fieldset><legend>IG no USG</legend><div class="form">${field('usw','Semanas','7','min="4" max="42"')}${field('usd','Dias','3','min="0" max="6"')}</div></fieldset></fieldset>`},
  calc(){
   const dum=parseDay($('dum').value),ref=parseDay($('dref').value);
   if(!dum||!ref)return out('acc','','','Faltam itens','Preencha os itens que faltam.');
@@ -399,7 +399,7 @@ const TOOLS=[
 
 {id:'pedem',cat:'Pediatria',name:'Doses e TOT na PCR pediátrica',sub:'Peso, medicamentos e tubo na PCR pediátrica',
  src:'PALS 2025 (AHA), fórmulas APLS, ATLS 11ª ed.; TOT com cuff: ILCOR 2010 (Circulation 2010;122:S466) e Duracher et al., Paediatr Anaesth 2008',
- form:()=>`<div class="form">${field('pa','Idade: anos','3','min="0" max="17"')}${field('pm','Idade: meses','0','min="0" max="11"')}<div class="full">${field('pw','Peso medido se disponível (kg)','')}</div></div>`,
+ form:()=>`<fieldset><legend>Idade</legend><div class="form">${field('pa','Anos','3','min="0" max="17"')}${field('pm','Meses','0','min="0" max="11"')}</div></fieldset><div class="form"><div class="full">${field('pw','Peso medido (kg) [opcional]','')}</div></div>`,
  calc(){
   const a=num('pa')||0,mo=num('pm')||0,pw=num('pw');
   const tm=a*12+mo;if(!(tm>=0)||(a===0&&mo===0&&!(pw>0)))return out('acc','','','','Informe idade ou peso.');
@@ -781,7 +781,7 @@ const TOOLS=[
 
 {id:'fe',cat:'Nefrologia',name:'Fração de excreção',sub:'Causa pré-renal ou renal na LRA',
  src:'Espinel, JAMA 1976 (FENa); Carvounis et al., Kidney Int 2002 (FEureia)',
- form:()=>`<div class="form"><div class="full">${sel('fes','Substância',[['Na','Sódio'],['Ur','Ureia'],['K','Potássio'],['P','Fósforo']],0,1)}</div>${field('feu','Urina: substância','20')}${field('fep','Plasma: substância','138')}${field('feuc','Urina: creatinina (mg/dL)','80')}${field('fepc','Plasma: creatinina (mg/dL)','2')}</div>`,
+ form:()=>`<div class="form"><div class="full">${sel('fes','Substância',[['Na','Sódio'],['Ur','Ureia'],['K','Potássio'],['P','Fósforo']],0,1)}</div></div><fieldset><legend>Urina</legend><div class="form">${field('feu','Substância','20')}${field('feuc','Creatinina (mg/dL)','80')}</div></fieldset><fieldset><legend>Plasma</legend><div class="form">${field('fep','Substância','138')}${field('fepc','Creatinina (mg/dL)','2')}</div></fieldset>`,
  calc(){const s=$('fes').value,u=num('feu'),p=num('fep'),uc=num('feuc'),pc=num('fepc');
   if(!(u>=0&&p>0&&uc>0&&pc>0))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
   const f=u*pc/(p*uc)*100;let lab='FE'+s,note='Usar mesma unidade na urina e no plasma.',st='acc';
@@ -1563,7 +1563,7 @@ const TOOLS=[
 
 {id:'idcor',cat:'Pediatria',name:'Idade corrigida',sub:'Idade para avaliar o prematuro',
  src:'Cálculo padrão: idade cronológica menos as semanas que faltaram para 40',
- form:()=>`<div class="form">${field('icg','IG ao nascer: semanas','')}${field('icd','IG ao nascer: dias','')}${field('icw','Idade cronológica: semanas','')}</div>`,
+ form:()=>`<fieldset><legend>IG ao nascer</legend><div class="form">${field('icg','Semanas','')}${field('icd','Dias','')}</div></fieldset><div class="form"><div class="full">${field('icw','Idade cronológica (semanas)','')}</div></div>`,
  calc(){const g=num('icg'),d=num('icd')||0,c=num('icw');if(isNaN(g)||isNaN(c))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
   const ig=g+d/7;if(ig>=37)return out('ok','','','A termo','Nasceu com ≥ 37 semanas. Não precisa corrigir.');
   const falta=40-ig,cor=c-falta;
@@ -2313,7 +2313,7 @@ const TOOLS=[
 
 {id:'rnclass',cat:'Neonatologia',name:'Classificação do RN',sub:'Idade gestacional, peso e adequação do RN',
  src:'Villar et al., Lancet 2014 e 2016 (INTERGROWTH-21st), tabelas do pacote gigs (LSHTM), OMS 2012, ACOG 2013',
- form:()=>`<div class="form">${field('rcs','IG: semanas','')}${field('rcd','IG: dias','')}${field('rcw','Peso ao nascer (g)','')}${seg('rcsx',SEX)}</div>`,
+ form:()=>`<fieldset><legend>IG ao nascer</legend><div class="form">${field('rcs','Semanas','')}${field('rcd','Dias','')}</div></fieldset><div class="form"><div class="full">${field('rcw','Peso ao nascer (g)','')}</div>${seg('rcsx',SEX)}</div>`,
  calc(){const w=num('rcs'),d=num('rcd')||0,p=num('rcw'),sx=segVal('rcsx');if(isNaN(w)||isNaN(p))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
   if(d>6||d<0||d%1||w%1)return out('acc','','','','Semanas e dias inteiros (dias de 0 a 6).');
   const g=w*7+d,ig=g<196?'Pré-termo extremo':g<224?'Muito pré-termo':g<238?'Pré-termo moderado':g<259?'Pré-termo tardio':g<273?'Termo precoce':g<287?'Termo completo':g<294?'Termo tardio':'Pós-termo';
@@ -3613,7 +3613,7 @@ window.addEventListener('hashchange',e=>{const old=new URL(e.oldURL).hash||'#',h
   let back=NAV.length>1&&NAV[NAV.length-2]===h;if(REPL){REPL=false;NAV[NAV.length-1]=h;back=true}else if(back)NAV.pop();else NAV.push(h);
   GOBACK=back;route();GOBACK=false;const y=back?(POS[h]||0):0;requestAnimationFrame(()=>window.scrollTo(0,y))});
 /* Títulos em maiúsculas não podem mudar símbolos: pH, PaO₂, Na⁺ ficam como escritos */
-const SYM=/(?<![A-Za-zÀ-ÿ])(pH|pCO₂|PaO₂|PaCO₂|FiO₂|SpO₂|SaO₂|Na⁺|Cl⁻|Ca²⁺|Mg²⁺|HbA1c|TFGe|ClCr)(?![a-zà-ÿ])/g;
+const SYM=/(?<![A-Za-zÀ-ÿ])(pH|pCO₂|PaO₂|PaCO₂|FiO₂|SpO₂|SaO₂|Na⁺|Cl⁻|Ca²⁺|Mg²⁺|HbA1c|TFGe|ClCr|aVF)(?![a-zà-ÿ])/g;
 function keepCase(root){root.querySelectorAll('label,legend,.sec,.pill,.ssub').forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];let n;
   while(n=w.nextNode())if(!n.parentElement.closest('.sym,.u')&&(SYM.lastIndex=0,SYM.test(n.textContent)))ns.push(n);
   ns.forEach(n=>{const f=document.createElement('span');f.innerHTML=n.textContent.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(SYM,'<span class="sym">$1</span>');n.replaceWith(f)})})}
