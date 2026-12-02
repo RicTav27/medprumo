@@ -14,7 +14,7 @@
 {"id":"ohis","name":"IHO-S","nums":[],"pre":[],"prp":["Aus.","Aus.","Aus.","Aus.","Aus.","Aus.","Aus.","Aus.","Aus.","Aus.","Aus.","Aus."],"selv":[]}
 {"id":"phoenix","name":"Phoenix","nums":["PaO₂ (mmHg)","SpO₂ se sem gasometria (%)","FiO₂ (%)","Lactato (mmol/L)","PAM (mmHg)"],"pre":[],"prp":[],"selv":[]}
 {"id":"gold","name":"GOLD (DPOC)","nums":["VEF₁ pós-BD (% do previsto)","Eosinófilos (/µL) [opcional]"],"pre":[],"prp":[],"selv":[]}
-{"id":"apache2","name":"APACHE II","nums":["Temperatura (°C)","PAM (mmHg)","FC (bpm)","FR (irpm)","FiO₂ (%)","PaO₂ se FiO₂ < 50% (mmHg)","Gradiente A-a se FiO₂ ≥ 50% (mmHg)","pH arterial","Sódio (mEq/L)","Potássio (mEq/L)","Creatinina (mg/dL)","Hematócrito (%)","Leucócitos (×10³/µL)","Glasgow","Idade (anos)"],"pre":[],"prp":[],"selv":[]}
+{"id":"apache2","name":"APACHE II","nums":["Temperatura retal (°C)","PAM (mmHg)","FC (bpm)","FR (irpm)","FiO₂ (%)","PaO₂ se FiO₂ < 50% (mmHg)","Gradiente A-a se FiO₂ ≥ 50% (mmHg)","pH arterial","Sódio (mEq/L)","Potássio (mEq/L)","Creatinina (mg/dL)","Hematócrito (%)","Leucócitos (×10³/µL)","Glasgow","Idade (anos)"],"pre":[],"prp":[],"selv":[]}
 {"id":"saps3","name":"SAPS 3","nums":["Glasgow (menor)","PAS (mmHg, menor)","FC (bpm, maior)","Temperatura (°C, maior)","Creatinina (mg/dL)","Bilirrubina total (mg/dL)","Leucócitos (×10³/µL)","Plaquetas (×10³/µL)","pH (menor)"],"pre":[],"prp":[],"selv":[]}
 {"id":"irrs","name":"IRRS (Tobin)","nums":["FR (irpm)","Volume corrente (mL)"],"pre":[],"prp":[],"selv":[]}
 {"id":"crusade","name":"CRUSADE","nums":["Hematócrito basal (%)","ClCr Cockcroft-Gault (mL/min)","FC na admissão (bpm)","PAS na admissão (mmHg)"],"pre":[],"prp":[],"selv":[]}

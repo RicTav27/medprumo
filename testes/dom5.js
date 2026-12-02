@@ -6,7 +6,7 @@ setTimeout(()=>{const d=w.document;
  console.log('LDL',t('ldl',{ct:200,hdl:50,tg:150}));
  console.log('MELD',t('meld',{bil:3.2,crm:1.4,inr:1.8,nam:131,albm:2.6},()=>d.querySelector('#sexm button[data-v="F"]').click()));
  console.log('GRACE',t('grace',{gage:72,ghr:95,gsbp:110,gcr:1.3,gkil:'20'},()=>d.querySelector('#grt button').click()));
- console.log('LUND',t('lund',{lwa:3,lww:15,lh:'1',lta:'0.5'},()=>d.querySelector('#lty button').click()));
+ console.log('LUND',t('queim',{qa:3,qw:15,lh:'1',lta:'0.5'},()=>{d.querySelector('#qmet button[data-v="l"]').click();d.querySelector('#qtype button').click()}));
  w.location.hash='#cid10';w.eval('route()');w.eval("cid10('infarto agudo')");console.log('CID',d.querySelectorAll('.cid').length,d.querySelector('.cid')?.textContent.slice(0,80));
  w.eval("cid10('J18')");console.log('CID J18',d.querySelectorAll('.cid').length);
  w.location.hash='';w.eval('route()');console.log('home has recentes?',d.body.innerHTML.includes('recentemente'),'Especialidades?',d.getElementById('app').textContent.includes('Especialidades'));

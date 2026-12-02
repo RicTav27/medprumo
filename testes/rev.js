@@ -16,8 +16,8 @@ setTimeout(()=>{const d=w.document;const o=()=>d.getElementById('out').textConte
  // Capurro máximo
  go('capurro');[['cpu1','24'],['cpu2','15'],['cpu3','15'],['cpu4','20'],['cpu5','20']].forEach(([k,v])=>pick(k,v));console.log('capurro max:',o());
  // Lund 20% adulto
- go('lund');val('lwa','30');seg('lty','T');val('lta','1');val('lad','1');val('lae','1');console.log('lund 21%:',o().slice(0,120));
- go('lund');val('lwa','30');seg('lty','T');val('lta','1');val('lfd','1');val('lfe','1');val('lg','1');console.log('lund 20%:',o().slice(0,120));
+ go('queim');seg('qmet','l');val('qw','30');val('qa','35');seg('qtype','T');val('lta','1');val('lad','1');val('lae','1');console.log('lund 21%:',o().slice(0,120));
+ go('queim');seg('qmet','l');val('qw','30');val('qa','35');seg('qtype','T');val('lta','1');val('lfd','1');val('lfe','1');val('lg','1');console.log('lund 20%:',o().slice(0,120));
  go('mottling');console.log('mott how ok:',/12% quando/.test(d.getElementById('app').textContent));
  go('ims');d.querySelector('input[name="im"][value="5"]').click();console.log('ims:',o());
  console.log('erros',errs);process.exit(0)},300);

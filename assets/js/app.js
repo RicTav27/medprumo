@@ -1,5 +1,5 @@
-const APP_VERSION='0.18.0';
-const CHANGES=[["0.18.0","2026-12-01",["Novas ferramentas: Escolha da anticoncepção","App funciona deitado, com duas colunas no celular deitado e em tela larga","Aviso de app atualizado some sozinho","Fontes atualizadas: Doses e TOT na PCR pediátrica e Osmolaridade sérica","Corrigido: tamanho do tubo com cuff de 1 a 2 anos na PCR pediátrica"]],["0.17.0","2026-11-30",["Novas ferramentas: PAINAD, Escala FRAIL, Escore de Nugent, Marshall modificado","Aviso único de itens faltando em todas as ferramentas","Relação P/F, Phoenix, APACHE II e Marshall modificado avisam quando a PaO₂ é impossível para a FiO₂","Fontes atualizadas: Maddrey, Westley e Glasgow pediátrico","Corrigido: LDL-c, Peso ideal, Teste de caminhada de 6 minutos e QTc mostravam valores negativos","Corrigido: Cálcio corrigido aceitava valor em mmol/L"]],["0.16.0","2026-11-29",["Novas ferramentas: Avaliação Subjetiva Global (ASG), Índice de choque","Nova especialidade: Nutrição","Fontes atualizadas: Queimaduras, NEXUS, Canadian C-spine, PCR pediátrica, Glasgow pediátrico, qSOFA, PAM, Controle da asma, Albuminúria, AIR, HEART, Mecânica ventilatória, CURB-65, sPESI, Padua, Sódio corrigido, Holliday-Segar e Apfel","Corrigido: Sepse (ILAS) sem o lactato na definição de choque séptico","Corrigido: limites e valores fora das fontes em Correção do sódio, Mecânica ventilatória, BISAP, Fração de excreção, HEART e Child-Pugh"]],["0.15.0","2026-11-28",["Novas ferramentas: FOIS, Penetração-aspiração (PAS), EAT-10, IHO-S, CPO-D e ceo-d, Escala de Berg, Teste de caminhada de 6 minutos","Novas especialidades: Fonoaudiologia e Odontologia","Campos numéricos sem letras, com teclado de números e ponto ou vírgula como decimal","TGO/AST e TGP/ALT com os nomes usados no Brasil","Katz mostra o número de funções dependentes","Corticoides: cortisona e betametasona","Fontes atualizadas: RASS, CAM-ICU, Morse, Barthel, Katz, Capurro, Ranson, SOFA, GRACE e Icterícia (SBP 2021)","Corrigido: frequência de monitorização do NEWS2 e andador contado como ajuda no Barthel"]],["0.14.2","2026-11-22",["Corrigido: busca voltava para a lista ao tocar rápido num resultado"]],["0.14.1","2026-11-16",["Corrigido: número inteiro em Glasgow e idade de adulto, etiqueta da Gasometria e do TTKG, copiar link e registro da RCP em alguns navegadores"]],["0.14.0","2026-11-12",["Tela Instalar refeita: passo a passo com desenhos, aberta já no aparelho em uso","O app se atualiza sozinho e mostra as novidades em notas de versão","Dosagem mais simples: botões e campos lado a lado em Dose por peso, Gotas, Ampolas de eletrólitos e Infusão contínua","Infusão contínua: dose e vazão na mesma tela","Gotas: aviso de que o tamanho da gota muda com o tipo de líquido","Fontes atualizadas: Queimaduras, Silverman-Andersen, PECARN, Canadian CT Head, AIMS65, FIB-4, Ranson e Ventilação mecânica"]],["0.13.0","2026-11-11",["Seção Dosagem: dose por peso, gotas, diluição, ampolas de eletrólitos, gotejamento e infusão contínua","O app abre na hora pela cópia salva, mesmo com internet lenta","Corrigido: cor da barra do sistema com tema diferente do aparelho e idade nas Curvas OMS no dia dos 2 anos"]],["0.12.0","2026-11-09",["Novas ferramentas: Critérios de Steurer","Tela Ferramentas com busca e filtros por tipo e especialidade","Favoritos: arraste o ícone para mudar a ordem","Busca da tela inicial inclui Medicamentos e CID-10 e aceita siglas e nomes populares","Abertura e busca mais rápidas","Tema escuro mais escuro","Resultados lidos por leitores de tela","Corrigido: seta de voltar em Medicamentos, Favoritos e CID-10"]],["0.11.1","2026-11-08",["Suplementação de ferro, PECARN e Canadian C-spine mostram só o que se aplica","Busca aceita termos com ou sem hífen"]],["0.11.0","2026-11-07",["Novas ferramentas: Suplementação de ferro"]],["0.10.0","2026-11-03",["Calculadoras e escores guardam os dados ao atualizar a página","Tipos de letra no próprio app, sem enviar dados ao Google","Fontes atualizadas: Duke-ISCVID e VIRSTA","Corrigido: estreptococos típicos no Duke-ISCVID"]],["0.9.2","2026-11-01",["Tela Novidades com a lista completa de cada versão"]],["0.9.1","2026-11-01",["Regra dos 9 escolhe adulto ou criança pela idade","Lund-Browder com fator, diurese e manutenção para criança","Corrigido: seta de voltar repetia páginas no histórico"]],["0.9.0","2026-10-31",["Novas ferramentas: Dengue, Duke-ISCVID, VIRSTA, HANDOC, DENOVA, LRINEC, Pitt bacteremia score, PECARN do lactente febril, Critérios de Kocher, Bacterial Meningitis Score e CISNE"]],["0.8.0","2026-10-30",["Novas ferramentas: Índice tornozelo-braquial (ITB)","Descrição da ferramenta abaixo do título","Interpretações com uma frase por linha","Botão de tema só na tela inicial"]],["0.7.1","2026-10-29",["Corrigido: RCP, cronômetro e busca perdiam o estado ao voltar ou atualizar a página"]],["0.7.0","2026-10-28",["Novas ferramentas: Escala de Lawton e Brody, TUG, MAN completa, Controle da asma (GINA)","RCP com ritmos chocável e não chocável, doses sugeridas, contagem da adrenalina e alerta de checagem de ritmo","Cronômetro com tela acesa enquanto roda"]],["0.6.1","2026-10-27",["Removido o bipe de ventilação do cronômetro de RCP","Textos revisados em QT corrigido, Icterícia neonatal, Fugulin e AUB-HAS2","Corrigido: nome repetido na classe Terapia coronariana"]],["0.6.0","2026-10-26",["Compartilhar o app por QR code e link","MELD com mortalidade em 3 meses","Dinâmica uterina com tela acesa e médias dos últimos 30 min","Cortes e interpretações revisados","Corrigido: metrônomo tocava vários bipes ao voltar ao app"]],["0.5.0","2026-10-25",["Medicamentos com a lista CMED de outubro e classe farmacológica","Tipo de receita revisado pela legislação vigente","CID-10 com os códigos de covid-19","Explicações dentro dos itens de HEART, BISAP, PECARN, TIMI, SOFA-2 e Aldrete"]],["0.4.0","2026-10-22",["Novas ferramentas: Ottawa tornozelo e pé, Ottawa joelho, Canadian C-spine, Aldrete e Kroulik, Rockall, AIMS65, Maddrey, Lille, FOUR, ASPECTS, CPIS, SIC, Índice ROX, Candida score, PREVENT, CRUSADE, Sgarbossa, 4PEPS, 4Ts, Genebra revisado, Rodwell, Finnegan, Classificação do RN, Icterícia (SBP 2021), Icterícia (AAP 2022), Glasgow pediátrico, HAM-A, HAM-D, GDS-15, Edimburgo, ECOG, Karnofsky e Taxa metabólica basal","Nova especialidade: Oncologia","Opção Nenhum se aplica nos escores por critérios","Layout para tablet e modo paisagem"]],["0.3.0","2026-10-21",["Instruções de aplicação em MEEM, 10-CS, NIHSS, Glasgow, RASS e CIWA-Ar","Indicação de versão beta"]],["0.2.0","2026-10-20",["Novas ferramentas: MRC, IMS, IRRS, Mecânica ventilatória, FLACC, NIPS, Escala de Norton, Humpty Dumpty, AUDIT, HSI, Carga tabágica, T-ACE e Escore de mottling","Nova especialidade: Fisioterapia","SAPS 3 no lugar do SAPS II","Nova identidade visual e novos ícones","Licença PolyForm Noncommercial","Fontes atualizadas: GOLD (DPOC)"]],["0.1.0","2026-10-19",["Lançamento com 137 calculadoras e escores, Medicamentos, CID-10, cronômetro e uso offline"]]];
+const APP_VERSION='0.19.0';
+const CHANGES=[["0.19.0","2026-12-02",["Queimaduras ganhou a escolha de Lund-Browder, com troca automática pela idade","Gasometria mostra o delta-delta e o delta gap","Fontes atualizadas: Queimaduras, Ânion gap, Gasometria, Déficit de água livre, Correção do sódio, APACHE II e Critérios de Light","Corrigido: limiar de reposição do Lund-Browder na criança, agora igual ao de Queimaduras"]],["0.18.0","2026-12-01",["Novas ferramentas: Escolha da anticoncepção","App funciona deitado, com duas colunas no celular deitado e em tela larga","Aviso de app atualizado some sozinho","Fontes atualizadas: Doses e TOT na PCR pediátrica e Osmolaridade sérica","Corrigido: tamanho do tubo com cuff de 1 a 2 anos na PCR pediátrica"]],["0.17.0","2026-11-30",["Novas ferramentas: PAINAD, Escala FRAIL, Escore de Nugent, Marshall modificado","Aviso único de itens faltando em todas as ferramentas","Relação P/F, Phoenix, APACHE II e Marshall modificado avisam quando a PaO₂ é impossível para a FiO₂","Fontes atualizadas: Maddrey, Westley e Glasgow pediátrico","Corrigido: LDL-c, Peso ideal, Teste de caminhada de 6 minutos e QTc mostravam valores negativos","Corrigido: Cálcio corrigido aceitava valor em mmol/L"]],["0.16.0","2026-11-29",["Novas ferramentas: Avaliação Subjetiva Global (ASG), Índice de choque","Nova especialidade: Nutrição","Fontes atualizadas: Queimaduras, NEXUS, Canadian C-spine, PCR pediátrica, Glasgow pediátrico, qSOFA, PAM, Controle da asma, Albuminúria, AIR, HEART, Mecânica ventilatória, CURB-65, sPESI, Padua, Sódio corrigido, Holliday-Segar e Apfel","Corrigido: Sepse (ILAS) sem o lactato na definição de choque séptico","Corrigido: limites e valores fora das fontes em Correção do sódio, Mecânica ventilatória, BISAP, Fração de excreção, HEART e Child-Pugh"]],["0.15.0","2026-11-28",["Novas ferramentas: FOIS, Penetração-aspiração (PAS), EAT-10, IHO-S, CPO-D e ceo-d, Escala de Berg, Teste de caminhada de 6 minutos","Novas especialidades: Fonoaudiologia e Odontologia","Campos numéricos sem letras, com teclado de números e ponto ou vírgula como decimal","TGO/AST e TGP/ALT com os nomes usados no Brasil","Katz mostra o número de funções dependentes","Corticoides: cortisona e betametasona","Fontes atualizadas: RASS, CAM-ICU, Morse, Barthel, Katz, Capurro, Ranson, SOFA, GRACE e Icterícia (SBP 2021)","Corrigido: frequência de monitorização do NEWS2 e andador contado como ajuda no Barthel"]],["0.14.2","2026-11-22",["Corrigido: busca voltava para a lista ao tocar rápido num resultado"]],["0.14.1","2026-11-16",["Corrigido: número inteiro em Glasgow e idade de adulto, etiqueta da Gasometria e do TTKG, copiar link e registro da RCP em alguns navegadores"]],["0.14.0","2026-11-12",["Tela Instalar refeita: passo a passo com desenhos, aberta já no aparelho em uso","O app se atualiza sozinho e mostra as novidades em notas de versão","Dosagem mais simples: botões e campos lado a lado em Dose por peso, Gotas, Ampolas de eletrólitos e Infusão contínua","Infusão contínua: dose e vazão na mesma tela","Gotas: aviso de que o tamanho da gota muda com o tipo de líquido","Fontes atualizadas: Queimaduras, Silverman-Andersen, PECARN, Canadian CT Head, AIMS65, FIB-4, Ranson e Ventilação mecânica"]],["0.13.0","2026-11-11",["Seção Dosagem: dose por peso, gotas, diluição, ampolas de eletrólitos, gotejamento e infusão contínua","O app abre na hora pela cópia salva, mesmo com internet lenta","Corrigido: cor da barra do sistema com tema diferente do aparelho e idade nas Curvas OMS no dia dos 2 anos"]],["0.12.0","2026-11-09",["Novas ferramentas: Critérios de Steurer","Tela Ferramentas com busca e filtros por tipo e especialidade","Favoritos: arraste o ícone para mudar a ordem","Busca da tela inicial inclui Medicamentos e CID-10 e aceita siglas e nomes populares","Abertura e busca mais rápidas","Tema escuro mais escuro","Resultados lidos por leitores de tela","Corrigido: seta de voltar em Medicamentos, Favoritos e CID-10"]],["0.11.1","2026-11-08",["Suplementação de ferro, PECARN e Canadian C-spine mostram só o que se aplica","Busca aceita termos com ou sem hífen"]],["0.11.0","2026-11-07",["Novas ferramentas: Suplementação de ferro"]],["0.10.0","2026-11-03",["Calculadoras e escores guardam os dados ao atualizar a página","Tipos de letra no próprio app, sem enviar dados ao Google","Fontes atualizadas: Duke-ISCVID e VIRSTA","Corrigido: estreptococos típicos no Duke-ISCVID"]],["0.9.2","2026-11-01",["Tela Novidades com a lista completa de cada versão"]],["0.9.1","2026-11-01",["Regra dos 9 escolhe adulto ou criança pela idade","Lund-Browder com fator, diurese e manutenção para criança","Corrigido: seta de voltar repetia páginas no histórico"]],["0.9.0","2026-10-31",["Novas ferramentas: Dengue, Duke-ISCVID, VIRSTA, HANDOC, DENOVA, LRINEC, Pitt bacteremia score, PECARN do lactente febril, Critérios de Kocher, Bacterial Meningitis Score e CISNE"]],["0.8.0","2026-10-30",["Novas ferramentas: Índice tornozelo-braquial (ITB)","Descrição da ferramenta abaixo do título","Interpretações com uma frase por linha","Botão de tema só na tela inicial"]],["0.7.1","2026-10-29",["Corrigido: RCP, cronômetro e busca perdiam o estado ao voltar ou atualizar a página"]],["0.7.0","2026-10-28",["Novas ferramentas: Escala de Lawton e Brody, TUG, MAN completa, Controle da asma (GINA)","RCP com ritmos chocável e não chocável, doses sugeridas, contagem da adrenalina e alerta de checagem de ritmo","Cronômetro com tela acesa enquanto roda"]],["0.6.1","2026-10-27",["Removido o bipe de ventilação do cronômetro de RCP","Textos revisados em QT corrigido, Icterícia neonatal, Fugulin e AUB-HAS2","Corrigido: nome repetido na classe Terapia coronariana"]],["0.6.0","2026-10-26",["Compartilhar o app por QR code e link","MELD com mortalidade em 3 meses","Dinâmica uterina com tela acesa e médias dos últimos 30 min","Cortes e interpretações revisados","Corrigido: metrônomo tocava vários bipes ao voltar ao app"]],["0.5.0","2026-10-25",["Medicamentos com a lista CMED de outubro e classe farmacológica","Tipo de receita revisado pela legislação vigente","CID-10 com os códigos de covid-19","Explicações dentro dos itens de HEART, BISAP, PECARN, TIMI, SOFA-2 e Aldrete"]],["0.4.0","2026-10-22",["Novas ferramentas: Ottawa tornozelo e pé, Ottawa joelho, Canadian C-spine, Aldrete e Kroulik, Rockall, AIMS65, Maddrey, Lille, FOUR, ASPECTS, CPIS, SIC, Índice ROX, Candida score, PREVENT, CRUSADE, Sgarbossa, 4PEPS, 4Ts, Genebra revisado, Rodwell, Finnegan, Classificação do RN, Icterícia (SBP 2021), Icterícia (AAP 2022), Glasgow pediátrico, HAM-A, HAM-D, GDS-15, Edimburgo, ECOG, Karnofsky e Taxa metabólica basal","Nova especialidade: Oncologia","Opção Nenhum se aplica nos escores por critérios","Layout para tablet e modo paisagem"]],["0.3.0","2026-10-21",["Instruções de aplicação em MEEM, 10-CS, NIHSS, Glasgow, RASS e CIWA-Ar","Indicação de versão beta"]],["0.2.0","2026-10-20",["Novas ferramentas: MRC, IMS, IRRS, Mecânica ventilatória, FLACC, NIPS, Escala de Norton, Humpty Dumpty, AUDIT, HSI, Carga tabágica, T-ACE e Escore de mottling","Nova especialidade: Fisioterapia","SAPS 3 no lugar do SAPS II","Nova identidade visual e novos ícones","Licença PolyForm Noncommercial","Fontes atualizadas: GOLD (DPOC)"]],["0.1.0","2026-10-19",["Lançamento com 137 calculadoras e escores, Medicamentos, CID-10, cronômetro e uso offline"]]];
 const CONTATO='ricardotaveira123@gmail.com';
 const DISC='Não substitui o julgamento clínico, confira antes de usar',DISCH=`<span class="dl">${DISC}</span>`;
 /* MedPrumo: aplicação */
@@ -123,7 +123,7 @@ const TOOLS=[
  <p><b>MDRD (IDMS):</b> <code>175 × Cr^−1,154 × idade^−0,203 × 0,742 [se F]</code>, sem fator racial.</p>`},
 
 {id:'ag',cat:'Laboratório',name:'Ânion gap',sub:'Investigação da acidose metabólica',
- src:'AG clássico; correção pela albumina: Figge et al., Crit Care Med 1998 (fator 2,5 por g/dL)',
+ src:'AG clássico; correção pela albumina: Figge et al., Crit Care Med 1998 (fator 2,5 por g/dL, albumina normal 4,0 g/dL), SBN, Acidose metabólica, 2021',
  form:()=>`<div class="form">${field('na','Na⁺ (mEq/L)','138')}${field('cl','Cl⁻ (mEq/L)','100')}${field('hco3','HCO₃⁻ (mEq/L)','14')}${field('alb','Albumina (g/dL)','2.5')}</div>`,
  calc(){
   const na=num('na'),cl=num('cl'),h=num('hco3'),alb=num('alb');
@@ -133,7 +133,7 @@ const TOOLS=[
   if(alb>0){const c=ag+2.5*(4-alb);rows.push(['AG corrigido (albumina)',fmt(c,1)]);big=c;lab='AG corrigido';}
   out('acc',fmt(big,1),'mEq/L',lab,(ag<0?'AG medido negativo: confira os valores digitados. ':'')+'Comparar com a faixa de referência do seu laboratório (varia com o método).',rows);
  },
- how:()=>`<p><code>AG = Na⁺ − (Cl⁻ + HCO₃⁻)</code></p><p><code>AG corrigido = AG + 2,5 × (4,0 − albumina g/dL)</code></p><p>Hipoalbuminemia reduz o AG e pode mascarar acidose com AG elevado.</p><p>Faixa normal depende do laboratório.</p>`},
+ how:()=>`<p><code>AG = Na⁺ − (Cl⁻ + HCO₃⁻)</code></p><p><code>AG corrigido = AG + 2,5 × (4,0 − albumina g/dL)</code></p><p>Albumina normal de 4,0 g/dL, como na Sociedade Brasileira de Nefrologia (2021). Estudos que aplicam a equação de Figge usam 4,4 g/dL (44 g/L) e outras fontes 4,5 (Lentz, Emerg Med Clin North Am 2023): o AG corrigido fica cerca de 1 mEq/L maior. O resumo de Figge (1998) não fixa o valor normal.</p><p>Hipoalbuminemia reduz o AG e pode mascarar acidose com AG elevado.</p><p>Faixa normal depende do laboratório.</p>`},
 
 {id:'ca',cat:'Laboratório',name:'Cálcio corrigido',sub:'Cálcio real na hipoalbuminemia',
  src:'Payne et al., BMJ 1973',
@@ -166,7 +166,7 @@ const TOOLS=[
   const f=mhFactor(tg,nh),mh=nh-tg/f;
   const sam=ct/0.948-hdl/0.971-(tg/8.56+(tg*nh)/2140-(tg*tg)/16100)-9.44;
   const fr=nh-tg/5;
-  const pv=v=>v>0?fmt(v,0):'inválido (resultado ≤ 0)';const rows=[['Não-HDL-c',fmt(nh,0)],['Martin/Hopkins',pv(mh)+` (fator ${fmt(f,1)})`],['Sampson',tg<800?pv(sam):'inválido (TG ≥ 800)'],['Friedewald',tg<400?pv(fr):'inválido (TG ≥ 400)']];
+  const pv=v=>v>0?fmt(v,0):'inválido (resultado ≤ 0)';const rows=[['Não-HDL-c',fmt(nh,0)],['Martin/Hopkins',pv(mh)+` (fator\u00a0${fmt(f,1)})`],['Sampson',tg<800?pv(sam):'inválido (TG ≥ 800)'],['Friedewald',tg<400?pv(fr):'inválido (TG ≥ 400)']];
   if(tg>800)return out('warn',fmt(nh,0),'mg/dL','Usar não-HDL-c','TG &gt; 800 mg/dL: Martin pode subestimar o LDL-c. SBC 2025 usa o não-HDL-c nessa faixa.',rows);
   if(!(mh>0))return out('neu','','','Valores incoerentes','LDL-c estimado ≤ 0. Confira os valores digitados.',rows); out(tg>=400?'warn':'acc',fmt(mh,0),'mg/dL','Martin/Hopkins',tg>=400?'TG ≥ 400: estimativa menos precisa. O LDL direto é mais preciso.':'Método recomendado pela SBC 2025 para todos.',rows);
  },
@@ -470,26 +470,41 @@ const TOOLS=[
  how:()=>`<p><code>Mosteller = √(altura cm × peso kg ÷ 3600)</code></p><p><code>DuBois = 0,007184 × peso^0,425 × altura^0,725</code></p><p>Mosteller é a mais usada.</p>`},
 
 {id:'queim',cat:'Trauma',name:'Queimaduras',sub:'Área queimada e reposição volêmica',
- src:'Regra dos 9 (Wallace 1951), regra pediátrica da ANZBA (EMSB, 19ª ed., 2024), ATLS 11ª ed., ABA 2023',
+ src:'Regra dos 9 (Wallace 1951), regra pediátrica da ANZBA (EMSB, 19ª ed., 2024), Lund & Browder, Surg Gynecol Obstet 1944, ATLS 11ª ed., Cartilha do Ministério da Saúde 2012, Coltro, Rev Bras Queimaduras 2025;24(1):2-3 (editorial de membro da SBQ, não é diretriz formal; atualização conforme o ATLS 11), ABA 2023',
  form:()=>{const segs=[['qh','Cabeça e pescoço'],['qma','Membro superior D'],['qmb','Membro superior E'],['qta','Tronco anterior'],['qtp','Tronco posterior'],['qia','Membro inferior D'],['qib','Membro inferior E'],['qp','Períneo']];
-  const fr=[['0','Nada'],['0.25','¼'],['0.5','½'],['0.75','¾'],['1','Todo']];
+  const R=[['lh','Cabeça'],['ln','Pescoço'],['lta','Tronco anterior'],['ltp','Tronco posterior'],['lbd','Nádega D'],['lbe','Nádega E'],['lg','Genitália'],['lad','Braço D'],['lae','Braço E'],['lfd','Antebraço D'],['lfe','Antebraço E'],['lmd','Mão D'],['lme','Mão E'],['lcd','Coxa D'],['lce','Coxa E'],['lpd','Perna D'],['lpe','Perna E'],['lpdd','Pé D'],['lpee','Pé E']];
+  const fr=[['0','Nada'],['0.25','¼'],['0.5','½'],['0.75','¾'],['1','Tudo']],frl=[['0','Nada'],['0.25','¼'],['0.5','½'],['0.75','¾'],['1','Tudo']];
+  const d=QPRE==='l'?1:0;QPRE='';QAUTO=d?'l':'';
   return `<div class="form">${field('qw','Peso (kg)','70')}${field('qa','Idade (anos)','35')}<div class="full"><label>Tipo</label><div class="seg" id="qtype"><button type="button" data-v="T" aria-pressed="false">Térmica</button><button type="button" data-v="E" aria-pressed="false">Elétrica</button></div></div>
 </div>
-  <div class="form">${segs.map((s,i)=>`<label>${s[1]}<select id="${s[0]}">${fr.map(f=>`<option value="${f[0]}" >${f[1]}</option>`).join('')}</select></label>`).join('')}</div>`},
+  ${segd('qmet','Como estimar a área',[['r','Regra dos 9'],['l','Lund-Browder']],d)}
+  <div id="qrn"${d?' hidden':''}><div class="form">${segs.map((s,i)=>`<label>${s[1]}<select id="${s[0]}">${fr.map(f=>`<option value="${f[0]}" >${f[1]}</option>`).join('')}</select></label>`).join('')}</div></div>
+  <div id="qlb"${d?'':' hidden'}><div class="form">${R.map(r=>`<label>${r[1]}<select id="${r[0]}" data-cfg="1">${frl.map(f=>`<option value="${f[0]}">${f[1]}</option>`).join('')}</select></label>`).join('')}</div></div>`},
+ sync(){const ag=num('qa');if(!isNaN(ag)){const c=ag<9?'l':'r';if(c!==QAUTO){QAUTO=c;document.querySelectorAll('#qmet button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===c)))}}
+  const m=segVal('qmet');$('qrn').hidden=m!=='r';$('qlb').hidden=m!=='l'},
  calc(){
-  const w=num('qw'),age=num('qa'),type=segVal('qtype');if(isNaN(age))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
-  const child=age<9,yr=Math.floor(age),hd=18-yr,mi=14+.5*yr;
-  const P=child?{qh:hd,qma:9,qmb:9,qta:18,qtp:18,qia:mi,qib:mi,qp:0}:{qh:9,qma:9,qmb:9,qta:18,qtp:18,qia:18,qib:18,qp:1};
-  const tb=Object.keys(P).reduce((s,k)=>s+P[k]*parseFloat($(k).value),0);
-  if(!(tb>0))return out('acc','0','%','','Marque as áreas com queimadura de 2º e 3º grau.');
-  const rows=[['Regra usada',child?`Infantil (cabeça ${hd}, cada MI ${fmt(mi,1).replace(',0','')})`:'Adulto (≥ 9 anos)']];
-  const fat=type==='E'?4:(age>=14?2:3);
+  const w=num('qw'),age=num('qa'),type=segVal('qtype'),met=segVal('qmet');if(isNaN(age)||!met)return out('acc','','','Faltam itens','Preencha os itens que faltam.');
+  let tb,rows;
+  if(met==='l'){
+   const col=age<1?0:age<5?1:age<10?2:age<15?3:age<16?4:5;
+   const P={lh:[19,17,13,11,9,7][col],ln:2,lta:13,ltp:13,lbd:2.5,lbe:2.5,lg:1,lad:4,lae:4,lfd:3,lfe:3,lmd:2.5,lme:2.5,lcd:[5.5,6.5,8,8.5,9,9.5][col],lce:[5.5,6.5,8,8.5,9,9.5][col],lpd:[5,5,5.5,6,6.5,7][col],lpe:[5,5,5.5,6,6.5,7][col],lpdd:3.5,lpee:3.5};
+   tb=Object.keys(P).reduce((s,k)=>s+P[k]*parseFloat($(k).value),0);
+   if(!(tb>0))return out('acc','0','% SCQ','','Marque as regiões queimadas.');
+   rows=[['Faixa da tabela',['&lt; 1 ano','1 a 4 anos','5 a 9 anos','10 a 14 anos','15 anos','Adulto'][col]]];
+  }else{
+   const child=age<9,yr=Math.floor(age),hd=18-yr,mi=14+.5*yr;
+   const P=child?{qh:hd,qma:9,qmb:9,qta:18,qtp:18,qia:mi,qib:mi,qp:0}:{qh:9,qma:9,qmb:9,qta:18,qtp:18,qia:18,qib:18,qp:1};
+   tb=Object.keys(P).reduce((s,k)=>s+P[k]*parseFloat($(k).value),0);
+   if(!(tb>0))return out('acc','0','% SCQ','','Marque as áreas com queimadura de 2º e 3º grau.');
+   rows=[['Regra usada',child?`Infantil (cabeça ${hd}, cada MI ${fmt(mi,1).replace(',0','')})`:'Adulto (≥ 9 anos)']];
+  }
+  const fat=type==='E'?4:(age>=13?2:3);
   const thr=20;
-  if(w>0){const tot=fat*w*tb;rows.push([`Fator (${type==='E'?'elétrica':age>=14?'≥ 14 anos':'≤ 13 anos'})`,fat+' mL/kg/%SCQ'],['Taxa inicial RL',fmt(tot/16,0)+' mL/h'],['Diurese alvo',type==='E'?fmt(w,0)+' a '+fmt(1.5*w,0)+' mL/h (1 a 1,5 mL/kg/h até a urina clarear)':age>=14?fmt(.5*w,0)+' mL/h (0,5 mL/kg/h)':fmt(w,0)+' mL/h (1 mL/kg/h)']);if(w<=30)rows.push(['Criança ≤ 30 kg','+ manutenção com glicose'])}
-  out(tb>=thr?'bad':'warn',fmt(tb,1),'% SCQ',tb>=thr?'Acima do limiar':'Abaixo do limiar',`Reposição formal pelo ATLS a partir de ${thr}% SCQ, em qualquer idade.${child?' Em crianças, a Lund-Browder ajusta melhor pela idade.':''}`,rows);
+  if(w>0){const tot=fat*w*tb;rows.push([`Fator (${type==='E'?'elétrica':age>=13?'≥ 13 anos':'< 13 anos'})`,fat+' mL/kg/%SCQ'],['Volume estimado em 24 h',fmt(tot,0)+' mL'],['Taxa inicial RL',fmt(tot/16,0)+' mL/h'],['Diurese alvo',type==='E'?fmt(w,0)+' a '+fmt(1.5*w,0)+' mL/h (1 a 1,5 mL/kg/h até a urina clarear)':age>=13?fmt(.5*w,0)+' mL/h (0,5 mL/kg/h)':fmt(w,0)+' mL/h (1 mL/kg/h)']);if(type==='E'?age<13:w<=30)rows.push([type==='E'?'Criança < 13 anos':'Criança ≤ 30 kg','+ manutenção com glicose'])}
+  out(tb>=thr?'bad':'warn',fmt(tb,1),'% SCQ',tb>=thr?'Acima do limiar':'Abaixo do limiar',`Reposição formal pelo ATLS a partir de ${thr}% SCQ, em qualquer idade.${met==='r'&&age<9?' Em crianças, o Lund-Browder ajusta melhor pela idade.':''}`,rows);
  },
- how:()=>`<p>Somar só 2º e 3º grau. 1º grau não entra. Palma do paciente com dedos ≈ 1%.</p><p>A regra é escolhida pela idade: infantil abaixo de 9 anos, quando as proporções ainda diferem do adulto.</p><p><b>Criança (ANZBA):</b> a cada ano de idade, tirar 1% da cabeça e somar 0,5% a cada membro inferior.</p><p>Entre 9 e 13 anos, a área usa a regra do adulto, mas a reposição segue o ATLS para criança (3 mL/kg/%SCQ).</p><p>O ATLS mostra só a criança pequena (cabeça 18%, cada membro inferior 14%), igual à ANZBA abaixo de 1 ano; o ajuste ano a ano vem da ANZBA.</p>${table(['Segmento','Adulto','&lt; 1 ano','5 anos'],[['Cabeça/pescoço','9','18','13'],['Cada MS','9','9','9'],['Tronco anterior','18','18','18'],['Tronco posterior','18','18','18'],['Cada MI','18','14','16,5'],['Períneo','1','-','-']])}
- <p><b>ATLS 11ª ed.:</b> reposição formal com SCQ ≥ 20%. ≥ 14 anos 2 mL × kg × %SCQ, ≤ 13 anos 3 mL, elétrica 4 mL. Taxa inicial = volume ÷ 16 (mL/h).</p><p>Antes de calcular a SCQ, se a queimadura parece ≥ 20%: iniciar RL a 125 mL/h até 5 anos, 250 mL/h de 6 a 12 anos e 500 mL/h a partir de 13 anos.</p><p>Diurese alvo: 0,5 mL/kg/h (30 a 50 mL/h) no adulto, 1 mL/kg/h na criança, 1 a 1,5 mL/kg/h na elétrica até a urina clarear.</p><p>Diurese abaixo do alvo → aumentar a taxa em 10% a 30%. Acima do alvo → reduzir 10% a 30%.</p><p><b>ABA 2023:</b> usa 2 mL/kg/%SCQ em adultos ≥ 20%.</p>`},
+ how:()=>`<p>Somar só 2º e 3º grau. 1º grau não entra. Palma do paciente com dedos ≈ 1%.</p><p>O método muda sozinho pela idade: Lund-Browder abaixo de 9 anos e Regra dos 9 a partir de 9 anos. Dá para trocar à mão.</p><p><b>Regra dos 9:</b> a regra é escolhida pela idade: infantil abaixo de 9 anos, quando as proporções ainda diferem do adulto.</p><p><b>Criança (ANZBA):</b> a cada ano de idade, tirar 1% da cabeça e somar 0,5% a cada membro inferior.</p><p>Entre 9 e 12 anos, a área usa a regra do adulto, mas a reposição segue o ATLS para criança (3 mL/kg/%SCQ).</p><p>O ATLS mostra só a criança pequena (cabeça 18%, cada membro inferior 14%), igual à ANZBA abaixo de 1 ano; o ajuste ano a ano vem da ANZBA.</p>${table(['Segmento','Adulto','&lt; 1 ano','5 anos'],[['Cabeça/pescoço','9','18','13'],['Cada MS','9','9','9'],['Tronco anterior','18','18','18'],['Tronco posterior','18','18','18'],['Cada MI','18','14','16,5'],['Períneo','1','-','-']])}
+ <p><b>Lund-Browder:</b> melhor em criança, porque cabeça, coxa e perna mudam com a idade.</p>${table(['Região variável','&lt; 1','1 a 4','5 a 9','10 a 14','15','Adulto'],[['Cabeça','19','17','13','11','9','7'],['Cada coxa','5,5','6,5','8','8,5','9','9,5'],['Cada perna','5','5','5,5','6','6,5','7']])}<p>Fixas: pescoço 2, tronco anterior 13, posterior 13, cada nádega 2,5, genitália 1, cada braço 4, antebraço 3, mão 2,5, pé 3,5.</p><p><b>ATLS 11ª ed.:</b> reposição formal com SCQ ≥ 20%. ≥ 13 anos 2 mL × kg × %SCQ, < 13 anos 3 mL, elétrica 4 mL, em 24 h.</p><p>Taxa inicial = volume ÷ 16 (mL/h). O ATLS usa a fórmula só para a taxa inicial e ajusta pela diurese, sem dar a metade do volume nas primeiras 8 h de forma rígida.</p><p>Antes de calcular a SCQ, se a queimadura parece ≥ 20%: iniciar RL a 125 mL/h até 5 anos, 250 mL/h de 6 a 12 anos e 500 mL/h a partir de 13 anos.</p><p>Diurese alvo: 0,5 mL/kg/h (30 a 50 mL/h) a partir de 13 anos, 1 mL/kg/h abaixo de 13 anos, 1 a 1,5 mL/kg/h na elétrica até a urina ficar sem pigmento.</p><p>Elétrica com urina de pigmento vermelho (texto do capítulo): meta de 100 mL/h no adulto e 2 mL/kg/h na criança.</p><p>Diurese abaixo do alvo → aumentar a taxa em 10% a 30%. Acima do alvo → reduzir 10% a 30%.</p><p><b>Brasil:</b> a Revista Brasileira de Queimaduras (2025) adota o ATLS 11: 2 mL × kg × %SCQ nas primeiras 16 h, reposição a partir de 20% SCQ e taxa inicial de 125 mL/h até 5 anos e 500 mL/h a partir de 13 anos. O Projeto Diretrizes AMB/CFM, anterior, ainda traz Parkland de 4 mL/kg/%SCQ. Não achei diretriz formal atual da Sociedade Brasileira de Queimaduras.</p><p><b>Ministério da Saúde (Cartilha 2012):</b> Parkland 2 a 4 mL/kg/%SCQ em crianças e adultos; idosos, renais crônicos e com ICC começam com 2 a 3 mL. 50% do volume nas primeiras 8 h, contadas da hora da queimadura, e 50% nas 16 h seguintes. Diurese de 0,5 a 1 mL/kg/h.</p><p><b>ABA 2023:</b> usa 2 mL/kg/%SCQ em adultos ≥ 20%.</p>`},
 
 {id:'snap',cat:'Psiquiatria',name:'SNAP-IV',sub:'Triagem de sintomas de TDAH',
  src:'MTA-SNAP-IV, versão brasileira (Mattos et al., 2006), ABDA',
@@ -586,7 +601,7 @@ const TOOLS=[
  how:()=>`<p><code>Osm = 2 × Na + glicose ÷ 18 + ureia ÷ 6</code></p><p>Laudo com BUN em vez de ureia: BUN ÷ 2,8.</p><p><code>Gap = osm medida − calculada</code></p><p>Normal: medida até 10 acima da calculada.</p><p>Cetoacidose, acidose lática, insuficiência renal e hiponatremia no paciente grave também elevam o gap, em geral até 15 a 20.</p><p>Gap &gt; 20 indica acúmulo de um dos álcoois.</p><p>Gap normal não exclui intoxicação por álcool tóxico.</p>`},
 
 {id:'adrogue',cat:'Laboratório',name:'Correção do sódio',sub:'Efeito de 1 L de solução no sódio',
- src:'Fórmula: Adrogué & Madias, NEJM 2000; limites de correção: Spasovski et al., Eur J Endocrinol 2014 (ESE, ESICM, ERBP)',
+ src:'Fórmula: Adrogué & Madias, NEJM 2000; limite de correção: Sociedade Brasileira de Nefrologia, Hiponatremia, 2021 (a diretriz europeia, Spasovski et al., Eur J Endocrinol 2014, aceita até 10)',
  form:()=>`<div class="form">${field('adn','Na⁺ sérico (mEq/L)','118')}${field('adw','Peso (kg)','60')}
   <div class="full">${sel('adf','Água corporal',[['0.6','Homem adulto / criança (0,6)'],['0.5','Mulher adulta / homem idoso (0,5)'],['0.45','Mulher idosa (0,45)']],1,1)}</div>
   <div class="full">${sel('ads','Solução',[['513','NaCl 3% (513)'],['154','NaCl 0,9% (154)'],['130','Ringer lactato (130 + K 4)'],['855','NaCl 5% (855)']],0,1)}</div>
@@ -595,8 +610,8 @@ const TOOLS=[
   if(!(n>0&&w>0))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
   const d=(s+k-n)/(f*w+1);if(!(d>0))return out('neu','','','Solução inadequada','Na da solução ≤ Na sérico: não eleva o sódio.');
   const rows=[['ΔNa por 1 L',fmt(d,1)+' mEq/L']];if(t>0)rows.push([`Volume para +${fmt(t,Number.isInteger(t)?0:1)} mEq/L`,fmt(t/d*1000,0)+' mL']);
-  out(t>10?'bad':t>8?'warn':'acc',fmt(d,1),'mEq/L por litro','Estimativa',t>10?'Alvo acima de 10 mEq/L nas primeiras 24 h: risco de desmielinização osmótica.':t>8?'Acima de 8 mEq/L só nas primeiras 24 h. Depois, até 8 mEq/L a cada 24 h.':'Fórmula não considera diurese nem outras perdas.',rows)},
- how:()=>`<p><code>ΔNa = (Na sol + K sol − Na sérico) ÷ (água corporal + 1)</code></p><p>Água corporal = peso × fração.</p><p>Limite (diretriz europeia 2014): até 10 mEq/L nas primeiras 24 h e até 8 mEq/L a cada 24 h seguintes.</p>`},
+  out(t>8?'bad':'acc',fmt(d,1),'mEq/L por litro','Estimativa',t>8?'Alvo acima de 8 mEq/L em 24 h: acima do limite da SBN, risco de desmielinização osmótica.':'Fórmula não considera diurese nem outras perdas.',rows)},
+ how:()=>`<p><code>ΔNa = (Na sol + K sol − Na sérico) ÷ (água corporal + 1)</code></p><p>Água corporal = peso × fração.</p><p><b>Sociedade Brasileira de Nefrologia (2021):</b> na hiponatremia crônica ou de duração desconhecida (mais de 48 h), subir 4 a 6 mEq/L nas primeiras 24 h, com limite de 8 mEq/L em 24 h, sobretudo se risco alto de desmielinização osmótica. Na aguda (menos de 48 h), 4 a 6 mEq/L em 4 a 6 h. Natremia a cada 6 h.</p><p>A diretriz europeia 2014 aceita até 10 mEq/L nas primeiras 24 h e 8 mEq/L a cada 24 h seguintes. O app usa o limite brasileiro.</p>`},
 
 {id:'virsta',cat:'Infectologia',name:'VIRSTA',sub:'Risco de endocardite na bacteremia por S. aureus',
  src:'Tubiana et al., J Infect 2016 (estudo VIRSTA)',
@@ -678,7 +693,7 @@ const TOOLS=[
  how:()=>`${table(['Alvarado','Interpretação'],[['≤ 4','Improvável'],['5 a 6','Compatível'],['7 a 8','Provável'],['9 a 10','Muito provável']])}<p>Pior desempenho em mulheres em idade fértil.</p><p><b>WSES 2020:</b> útil para excluir, não para confirmar. Preferir <b>AIR</b> ou AAS.</p>`},
 
 {id:'gaso',cat:'Laboratório',name:'Gasometria',sub:'Interpretação do distúrbio ácido-base',
- src:'Regras de Boston, fórmula de Winter, Deranged Physiology, LITFL',
+ src:'Albert, Dell & Winters, Ann Intern Med 1967 (fórmula de Winter), Narins & Emmett, Medicine 1980 (compensações e AG), Kraut & Madias, Clin J Am Soc Nephrol 2007 (AG e delta-delta), Palmer & Clegg, Nephrol Dial Transplant 2024 (compensações), Yee et al., Kidney360 2022 (equações de compensação), Rastegar, J Am Soc Nephrol 2007 (razão ΔAG/ΔHCO₃⁻), SBN, Acidose metabólica, 2021 (AG, delta-delta e AG urinário), MSD Manual 2025, Wrenn, Ann Emerg Med 1990 (delta gap), Carmody & Norwood, Postgrad Med J 2012, Garrubba & Truscott, JAAPA 2016, regras de Boston, Figge et al., Crit Care Med 1998 (AG corrigido), Deranged Physiology, LITFL',
  form:()=>`<div class="form">${field('gph','pH','7.28')}${field('gpc','pCO₂ (mmHg)','30')}${field('ghc','HCO₃⁻ (mEq/L)','14')}${field('gna','Na⁺ (mEq/L) [opcional]','138')}${field('gcl','Cl⁻ (mEq/L) [opcional]','104')}${field('gal','Albumina (g/dL) [opcional]','4')}</div>`,
  calc(){
   const ph=num('gph'),pc=num('gpc'),hc=num('ghc'),na=num('gna'),cl=num('gcl'),al=num('gal');
@@ -686,7 +701,7 @@ const TOOLS=[
   const rows=[];let dx,st='warn';
   const met=()=>{const e=1.5*hc+8;rows.push(['pCO₂ esperada (Winter)',`${fmt(e-2,1)} a ${fmt(e+2,1)}`]);return pc>e+2?' + acidose respiratória':pc<e-2?' + alcalose respiratória':' compensada'};
   const alk=()=>{const e=.7*hc+20;rows.push(['pCO₂ esperada',`${fmt(e-5,1)} a ${fmt(e+5,1)}`]);return pc>e+5?' + acidose respiratória':pc<e-5?' + alcalose respiratória':' compensada'};
-  const resp=(acid)=>{const d=Math.abs(pc-40)/10,a=acid?24+d:24-2*d,c=acid?24+4*d:24-5*d;rows.push(['HCO₃⁻ esperado agudo',fmt(a,1)],['HCO₃⁻ esperado crônico',fmt(c,1)]);
+  const resp=(acid)=>{const d=Math.abs(pc-40)/10,a=acid?24+d:24-2*d,c=acid?24+3.5*d:24-5*d;rows.push(['HCO₃⁻ esperado agudo',fmt(a,1)],['HCO₃⁻ esperado crônico',fmt(c,1)]);
     const lo=Math.min(a,c),hi=Math.max(a,c);if(hc<lo)return ' + acidose metabólica';if(hc>hi)return ' + alcalose metabólica';const da=Math.abs(hc-a),dc=Math.abs(hc-c);return da<=2&&da<=dc?' aguda':dc<=2?' crônica':' (entre aguda e crônica: crônica agudizada ou em compensação)'};
   if(ph<7.35){
     if(hc<22&&pc>45){dx='Acidose mista (metabólica + respiratória)';st='bad'}
@@ -700,17 +715,24 @@ const TOOLS=[
     else dx='Alcalemia sem padrão claro';
   }else{
     if(hc<22&&pc<35)dx='pH normal: acidose metabólica + alcalose respiratória';
-    else if(hc>26&&pc>45)dx='pH normal: alcalose metabólica + acidose respiratória';
+    else if(hc>28&&pc>45)dx='pH normal: alcalose metabólica + acidose respiratória';
     else{dx='Sem distúrbio evidente';st='ok'}
   }
-  if(na>0&&cl>0){const ag=na-(cl+hc);rows.push(['Ânion gap',fmt(ag,1)]);if(al>0)rows.push(['AG corrigido (albumina)',fmt(ag+2.5*(4-al),1)])}
+  if(na>0&&cl>0){const ag=na-(cl+hc);rows.push(['Ânion gap',fmt(ag,1)+(ag>12?' (elevado)':ag<3?' (baixo)':' (normal)')]);if(al>0)rows.push(['AG corrigido (albumina)',fmt(ag+2.5*(4-al),1)]);
+   if(ag<=12&&dx.startsWith('Acidose metabólica'))rows.push(['AG normal','acidose hiperclorêmica: o AG urinário separa perda digestiva (negativo) de ATR (positivo)']);
+   if(ag>12&&hc>=24&&ag+hc-40>6){rows.push(['Delta gap (ΔAG − ΔHCO₃⁻)',fmt(ag+hc-40,1)],['Delta gap indica','HCO₃⁻ não caiu: acidose de AG elevado + alcalose metabólica']);if(dx==='Sem distúrbio evidente'){dx='pH normal: acidose de AG elevado + alcalose metabólica';st='warn'}}
+   if(ag>12&&hc<24){const r=(ag-10)/(24-hc);rows.push(['Delta-delta (ΔAG ÷ ΔHCO₃⁻)',fmt(r,2)],['Delta-delta indica',r<1?'acidose de AG elevado + acidose de AG normal':r<=1.6?'acidose de AG elevado isolada':r<=2?'faixa de 1,6 a 2: a fonte não classifica':'acidose de AG elevado + alcalose metabólica'])}}
   const lb=dx.startsWith('pH normal:')?'Distúrbio misto':dx.split(' + ')[0].split(' (')[0].split(' compensada')[0].split(' aguda')[0].split(' crônica')[0];
   out(st,fmt(ph,2),'pH',lb,dx===lb?'':dx,rows);
  },
  how:()=>`<p>Referência: pH 7,35 a 7,45, pCO₂ 35 a 45, HCO₃⁻ 22 a 26.</p>
- <p><b>Acidose metabólica (Winter):</b> pCO₂ = 1,5 × HCO₃⁻ + 8 (±2).</p><p><b>Alcalose metabólica:</b> pCO₂ = 0,7 × HCO₃⁻ + 20 (±5).</p>
- ${table(['Distúrbio respiratório','HCO₃⁻ a cada 10 mmHg de pCO₂'],[['Acidose aguda','+1'],['Acidose crônica','+4'],['Alcalose aguda','−2'],['Alcalose crônica','−5']])}
- <p>HCO₃⁻ fora da faixa esperada: distúrbio metabólico associado.</p>`},
+ <p><b>Acidose metabólica (Winter):</b> pCO₂ = 1,5 × HCO₃⁻ + 8 (±2).</p><p><b>Alcalose metabólica:</b> pCO₂ = 0,7 × HCO₃⁻ + 20 (±5), inclinação de 0,7 mm Hg por mEq/L (Palmer & Clegg, Nephrol Dial Transplant 2024; Yee et al., Kidney360 2022). Narins e Emmett (1980) dão 0,6 mm Hg de pCO₂ por mEq/L de HCO₃⁻ e consideram suas fórmulas alternativas pouco confiáveis. A compensação varia entre pacientes: o app tolera ± 5, enquanto a revisão da NDT 2024 considera distúrbio misto com diferença maior que 2 a 3 mm Hg.</p>
+ ${table(['Distúrbio respiratório','HCO₃⁻ a cada 10 mmHg de pCO₂'],[['Acidose aguda','+1'],['Acidose crônica','+3,5'],['Alcalose aguda','−2'],['Alcalose crônica','−5']])}
+ <p>HCO₃⁻ fora da faixa esperada: distúrbio metabólico associado.</p>
+ <p>Alcalose respiratória crônica: o app usa −5 por 10 mm Hg (Narins e Emmett 1980). Yee et al. (Kidney360 2022) dão −4,1 por 10 mm Hg.</p>
+ <p>Alcalose metabólica com pH normal só é apontada com HCO₃⁻ arterial maior que 28 (MSD Manual 2025). No sangue venoso, o CO₂ total passa de 30.</p>
+ <p><b>Ânion gap:</b> normal de 3 a 12 (SBN 2021); varia com o laboratório. Com HCO₃⁻ de 24 ou mais, delta gap (ΔAG − ΔHCO₃⁻) maior que 6 indica acidose de AG elevado + alcalose metabólica. O app usa os valores de Wrenn (Ann Emerg Med 1990): AG normal 15 e HCO₃⁻ normal 25, e limite de ± 6 (1,96 DP do laboratório dele). A SBN não define delta gap, e o limite de 6 só vale com esses valores. Paulson, citado por Rastegar (2007), usou ± 8: especificidade de 97% e sensibilidade de 27%. Com AG normal e HCO₃⁻ baixo, o AG urinário (Na⁺ + K⁺ − Cl⁻ na urina) separa perda digestiva, negativo, de acidose tubular renal, positivo (SBN 2021).</p>
+ <p><b>Delta-delta (SBN 2021):</b> (AG − 10) ÷ (24 − HCO₃⁻), calculado com AG maior que 12 e HCO₃⁻ menor que 24. De 1,0 a 1,6: acidose de AG elevado isolada. Menor que 1,0: associada a acidose de AG normal. Maior que 2: associada a alcalose metabólica. Entre 1,6 e 2: a fonte não classifica. Acima de 2 também pode ser HCO₃⁻ basal alto, como na hipercapnia crônica. A razão tem faixa ampla entre pacientes (Rastegar 2007; Kraut e Madias 2007); usar como pista, não como diagnóstico isolado. Rastegar recomenda usar o AG corrigido pela albumina e comparar com o AG basal do próprio paciente, quando conhecido.</p>`},
 
 {id:'infusao',cat:'Terapia intensiva',name:'Infusão contínua',sub:'Vazão ou dose de drogas em infusão',
  src:'Cálculo de concentração (sem diluições pré-definidas)',
@@ -792,13 +814,13 @@ const TOOLS=[
  how:()=>`<p>Seis sistemas, 0 a 4 pontos cada. Vasopressores em µg/kg/min por ≥ 1 h.</p><p><b>Sepse (Sepsis-3):</b> aumento ≥ 2 pontos. Basal presumido 0 sem disfunção prévia.</p>`},
 
 {id:'light',cat:'Pneumologia',name:'Critérios de Light',sub:'Exsudato ou transudato no derrame pleural',
- src:'Light et al., Ann Intern Med 1972, RCEM Learning',
+ src:'Light et al., Ann Intern Med 1972; versão com 2/3 do limite superior da LDH: Light, N Engl J Med 2002',
  form:()=>`<div class="form">${field('lpp','Proteína pleural (g/dL)','3.8')}${field('lps','Proteína sérica (g/dL)','6.5')}${field('llp','LDH pleural (U/L)','260')}${field('lls','LDH sérica (U/L)','220')}${field('lln','LSN da LDH sérica (U/L)','240')}</div>`,
  calc(){const pp=num('lpp'),ps=num('lps'),lp=num('llp'),ls=num('lls'),ln=num('lln');
   if(!(pp>0&&ps>0&&lp>0&&ls>0))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
   const c1=pp/ps>.5,c2=lp/ls>.6,c3=ln>0&&lp>2/3*ln,ex=c1||c2||c3;
   out(ex?'warn':'ok',ex?'Exsudato':'Transudato','',(c1+c2+c3)+' de 3 critérios','Basta 1 critério para exsudato.',[['Proteína P/S',fmt(pp/ps,2)+(c1?' &gt; 0,5':'')],['LDH P/S',fmt(lp/ls,2)+(c2?' &gt; 0,6':'')],['LDH &gt; 2/3 LSN',ln>0?(c3?'sim':'não'):'-']])},
- how:()=>`<p>Exsudato se ≥ 1:</p>${table(['Critério','Corte'],[['Proteína pleural/sérica','&gt; 0,5'],['LDH pleural/sérica','&gt; 0,6'],['LDH pleural','&gt; 2/3 do LSN sérico']])}<p>Em uso de diurético, pode classificar transudatos como exsudato.</p>`},
+ how:()=>`<p>Exsudato se ≥ 1:</p>${table(['Critério','Corte'],[['Proteína pleural/sérica','&gt; 0,5'],['LDH pleural/sérica','&gt; 0,6'],['LDH pleural','&gt; 2/3 do LSN sérico']])}<p>No artigo original de 1972, o critério da LDH pleural era &gt; 200 UI (limite superior sérico do laboratório: 300 UI). A versão atual usa 2/3 do limite superior da LDH sérica de cada laboratório.</p><p>Em uso de diurético, pode classificar transudatos como exsudato.</p>`},
 
 {id:'psi',cat:'Pneumologia',name:'PSI / PORT',sub:'Mortalidade e local de tratamento da PAC',
  src:'Fine et al., NEJM 1997',
@@ -1012,12 +1034,12 @@ const TOOLS=[
  how:()=>`${table(['CIWA-Ar','Gravidade'],[['&lt; 8','Leve'],['8 a 14','Moderada'],['≥ 15','Grave']])}<p>Faixas variam entre fontes: algumas consideram leve até 10.</p>`},
 
 {id:'agualivre',cat:'Laboratório',name:'Déficit de água livre',sub:'Água para corrigir a hipernatremia',
- src:'UCSF Hospital Handbook',
- form:()=>`<div class="form">${field('awn','Na⁺ atual (mEq/L)','')}${field('awt','Na⁺ alvo (mEq/L)','')}${field('aww','Peso (kg)','')}<div class="full">${sel('awf','Água corporal',[['_0.6','Homem (0,6)'],['_0.5','Mulher (0,5)']])}</div></div>`,
+ src:'UCSF Hospital Handbook, Adrogué & Madias, NEJM 2000 (velocidade de correção)',
+ form:()=>`<div class="form">${field('awn','Na⁺ atual (mEq/L)','')}${field('awt','Na⁺ alvo (mEq/L)','')}${field('aww','Peso (kg)','')}<div class="full">${sel('awf','Água corporal',[['_0.6','Homem adulto ou criança (0,6)'],['_0.5','Mulher adulta ou homem idoso (0,5)'],['_0.45','Mulher idosa (0,45)']])}</div></div>`,
  calc(){const n=num('awn'),t=num('awt'),w=num('aww'),f=+$('awf').value.slice(1);if([n,t,w].some(isNaN))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
   if(t>=n)return out('neu','','','Alvo inválido','Na alvo deve ser menor que o atual.');
   const d=f*w*(n/t-1);out(n-t>10?'bad':'acc',fmt(d,1),'L','Déficit',n-t>10?'Queda &gt; 10 mEq/L em 24 h: risco de edema cerebral.':`≈ ${fmt(d*1000/24,0)} mL/h em 24 h, além das perdas.`)},
- how:()=>`<p><code>Déficit = água corporal × (Na atual ÷ Na alvo − 1)</code></p><p>Fórmula não considera perdas em curso.</p>`},
+ how:()=>`<p><code>Déficit = água corporal × (Na atual ÷ Na alvo − 1)</code></p><p>Fórmula não considera perdas em curso.</p><p>Adrogué e Madias (NEJM 2000) lembram que ela subestima o déficit na perda de líquido hipotônico e não serve quando se repõe Na⁺ e K⁺ junto. Nesses casos usar a ferramenta Correção do sódio.</p><p>Velocidade: até 10 mEq/L por dia. Hipernatremia de horas pode cair 1 mEq/L por hora. Em hipernatremia de duração longa ou desconhecida, no máximo 0,5 mEq/L por hora.</p><p>Esses limites vêm de consenso e de dados pediátricos. Estudos em adultos de 2025 não acharam mais mortalidade com correção mais rápida, e o AAFP (2023) aceita até 12 mEq/L em 24 h. O app mantém o limite conservador. Não achei recomendação de sociedade brasileira.</p>`},
 
 {id:'silverman',cat:'Neonatologia',name:'Silverman-Andersen',sub:'Desconforto respiratório do RN',
  src:'Silverman & Andersen, Pediatrics 1956, Ministério da Saúde (Atenção à Saúde do Recém-Nascido, 2014)',
@@ -1125,24 +1147,6 @@ const TOOLS=[
   out('ok','Sem critério','',`SIRS ${s}/4`,'Sem critério de alerta no momento.')},
  how:()=>`<p><b>ILAS:</b> mantém SIRS para triagem (alerta com ≥ 2 critérios). Sepse = infecção suspeita + disfunção orgânica.</p><p>Choque séptico (Sepsis-3): vasopressor para manter PAM ≥ 65 mmHg + lactato &gt; 2 mmol/L (18 mg/dL), sem hipovolemia.</p>`},
 
-{id:'lund',cat:'Trauma',name:'Queimaduras (Lund-Browder)',sub:'Área queimada ajustada pela idade',
- src:'Lund & Browder, Surg Gynecol Obstet 1944, reposição ATLS 11ª ed.',
- form:()=>{const fr=[['0','Nada'],['0.25','¼'],['0.5','½'],['0.75','¾'],['1','Toda']];
-  const R=[['lh','Cabeça'],['ln','Pescoço'],['lta','Tronco anterior'],['ltp','Tronco posterior'],['lbd','Nádega D'],['lbe','Nádega E'],['lg','Genitália'],['lad','Braço D'],['lae','Braço E'],['lfd','Antebraço D'],['lfe','Antebraço E'],['lmd','Mão D'],['lme','Mão E'],['lcd','Coxa D'],['lce','Coxa E'],['lpd','Perna D'],['lpe','Perna E'],['lpdd','Pé D'],['lpee','Pé E']];
-  return `<div class="form">${field('lwa','Idade (anos)','')}${field('lww','Peso (kg)','')}<div class="full"><label>Tipo</label><div class="seg" id="lty"><button type="button" data-v="T" aria-pressed="false">Térmica</button><button type="button" data-v="E" aria-pressed="false">Elétrica</button></div></div></div>
-  <p class="note">Marque a fração queimada (2º e 3º grau) de cada região.</p>
-  <div class="form">${R.map(r=>`<label>${r[1]}<select id="${r[0]}" data-cfg="1">${fr.map(f=>`<option value="${f[0]}">${f[1]}</option>`).join('')}</select></label>`).join('')}</div>`},
- calc(){const a=num('lwa'),w=num('lww'),ty=segVal('lty');if(isNaN(a))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
-  const col=a<1?0:a<5?1:a<10?2:a<15?3:a<16?4:5;
-  const P={lh:[19,17,13,11,9,7][col],ln:2,lta:13,ltp:13,lbd:2.5,lbe:2.5,lg:1,lad:4,lae:4,lfd:3,lfe:3,lmd:2.5,lme:2.5,lcd:[5.5,6.5,8,8.5,9,9.5][col],lce:[5.5,6.5,8,8.5,9,9.5][col],lpd:[5,5,5.5,6,6.5,7][col],lpe:[5,5,5.5,6,6.5,7][col],lpdd:3.5,lpee:3.5};
-  const tb=Object.keys(P).reduce((s,k)=>s+P[k]*parseFloat($(k).value),0);
-  if(!(tb>0))return out('acc','0','% SCQ','','Marque as regiões queimadas.');
-  const rows=[['Faixa da tabela',['&lt; 1 ano','1 a 4 anos','5 a 9 anos','10 a 14 anos','15 anos','Adulto'][col]]];
-  const thr=a>=14?20:10;
-  if(!isNaN(w)&&ty){const fat=ty==='E'?4:(a>=14?2:3),tot=fat*w*tb;rows.push([`Fator (${ty==='E'?'elétrica':a>=14?'≥ 14 anos':'≤ 13 anos'})`,fat+' mL/kg/%SCQ'],['Taxa inicial RL',fmt(tot/16,0)+' mL/h'],['Diurese alvo',a>=14?fmt(.5*w,0)+' mL/h (0,5 mL/kg/h)':fmt(w,0)+' mL/h (1 mL/kg/h)']);if(w<=30)rows.push(['Criança ≤ 30 kg','+ manutenção com glicose'])}
-  out(tb>=thr?'bad':'warn',fmt(tb,1),'% SCQ',tb>=thr?'Acima do limiar':'Abaixo do limiar',`Limiar de reposição do ATLS: ${thr}% SCQ (${a>=14?'adulto':'criança'}).`,rows)},
- how:()=>`${table(['Região variável','&lt; 1','1 a 4','5 a 9','10 a 14','15','Adulto'],[['Cabeça','19','17','13','11','9','7'],['Cada coxa','5,5','6,5','8','8,5','9','9,5'],['Cada perna','5','5','5,5','6','6,5','7']])}<p>Fixas: pescoço 2, tronco anterior 13, posterior 13, cada nádega 2,5, genitália 1, cada braço 4, antebraço 3, mão 2,5, pé 3,5.</p><p><b>ATLS 11ª ed.:</b> ≥ 14 anos 2 mL, ≤ 13 anos 3 mL, elétrica 4 mL × kg × %SCQ. Taxa inicial = volume ÷ 16 (mL/h).</p>`},
-
 {id:'got',cat:'Farmacologia',name:'Gotejamento',sub:'Velocidade do soro em gotas por minuto',
  src:'Fórmulas de enfermagem: 1 mL = 20 gotas = 60 microgotas',
  form:()=>`<div class="form">${field('gtv','Volume (mL)','')}${field('gtt','Tempo (h)','')}</div>`,
@@ -1203,7 +1207,7 @@ const TOOLS=[
   if(a[2])r.push(['Massa do sal',fmt(ml*a[2],ml*a[2]>=100?0:1)+' mg']);
   if(a[4])r.push([a[4][0],fmt(ml*a[4][1],2)+' '+a[4][2]]);
   const nm=a[0];const nt2=a[5]?' '+a[5]:'';d==='e'?out('acc',fmt(ml,ml<1?3:ml<10?2:1),'mL',nm,`Volume com ${fmt(x,x%1?1:0)} mEq${a[3]?' de '+a[3]:''}.`+nt2,r):out('acc',fmt(eq,eq<1?3:eq<10?2:1),'mEq',nm,`${a[3]||'Eletrólito'} em ${fmt(ml,ml%1?2:0)} mL.`+nt2,d==='m'?[['Volume',fmt(ml,2)+' mL']].concat(r):r)},
- how:()=>`<p><code>Volume (mL) = dose (mEq) ÷ concentração (mEq/mL)</code><br><code>mEq/mL = mg/mL × valência ÷ massa molar</code><br><code>Solução a X% = X × 10 mg/mL</code></p>${table(['Apresentação','mEq/mL','Origem'],AMP.slice(0,-1).map(a=>[a[0],fmt(a[1],a[1]<1?3:2)+' de '+a[3],a[6]]))}<p>Conferir sempre o rótulo do produto em uso. A ferramenta só calcula: não sugere dose, diluição nem velocidade de infusão.</p>`},
+ how:()=>`<p><code>Volume (mL) = dose (mEq) ÷ concentração (mEq/mL)</code><br><code>mEq/mL = mg/mL × valência ÷ massa molar</code><br><code>Solução a X% = X × 10 mg/mL</code></p>${table(['Apresentação','mEq/mL','Origem'],AMP.slice(0,-1).map(a=>[a[0],fmt(a[1],a[1]<1?3:2)+' de '+a[3],a[6]])).replace('class="tbl"','class="tbl nohy"')}<p>Conferir sempre o rótulo do produto em uso. A ferramenta só calcula: não sugere dose, diluição nem velocidade de infusão.</p>`},
 
 {id:'holl',cat:'Pediatria',name:'Holliday-Segar',sub:'Hidratação venosa de manutenção',
  src:'Holliday & Segar, Pediatrics 1957, AAP (Feld et al., Pediatrics 2018)',
@@ -1996,8 +2000,8 @@ const TOOLS=[
  how:()=>`${table(['TIMI','Mortalidade 30 dias'],[['0','0,8%'],['1','1,6%'],['2','2,2%'],['3','4,4%'],['4','7,3%'],['5','12,4%'],['6','16,1%'],['7','23,4%'],['8','26,8%'],['&gt; 8','35,9%']])}`},
 
 {id:'apache2',cat:'Terapia intensiva',name:'APACHE II',sub:'Gravidade nas primeiras 24 h de UTI',
- src:'Knaus et al., Crit Care Med 1985, tabela do MSD Manual',
- form:()=>`<p class="note">Usar o pior valor das primeiras 24 h.</p><div class="form">${field('ap1','Temperatura (°C)','')}${field('ap2','PAM (mmHg)','')}${field('ap3','FC (bpm)','')}${field('ap4','FR (irpm)','')}${field('ap5','FiO₂ (%)','')}${field('ap6','PaO₂ se FiO₂ &lt; 50% (mmHg)','')}${field('ap7','Gradiente A-a se FiO₂ ≥ 50% (mmHg)','')}${field('ap8','pH arterial','')}${field('ap9','Sódio (mEq/L)','')}${field('ap10','Potássio (mEq/L)','')}${field('ap11','Creatinina (mg/dL)','')}${field('ap12','Hematócrito (%)','')}${field('ap13','Leucócitos (×10³/µL)','')}${field('ap14','Glasgow','')}${field('ap15','Idade (anos)','')}</div>
+ src:'Knaus et al., Crit Care Med 1985 (tabela original conferida)',
+ form:()=>`<p class="note">Usar o pior valor das primeiras 24 h.</p><div class="form">${field('ap1','Temperatura retal (°C)','')}${field('ap2','PAM (mmHg)','')}${field('ap3','FC (bpm)','')}${field('ap4','FR (irpm)','')}${field('ap5','FiO₂ (%)','')}${field('ap6','PaO₂ se FiO₂ &lt; 50% (mmHg)','')}${field('ap7','Gradiente A-a se FiO₂ ≥ 50% (mmHg)','')}${field('ap8','pH arterial','')}${field('ap9','Sódio (mEq/L)','')}${field('ap10','Potássio (mEq/L)','')}${field('ap11','Creatinina (mg/dL)','')}${field('ap12','Hematócrito (%)','')}${field('ap13','Leucócitos (×10³/µL)','')}${field('ap14','Glasgow','')}${field('ap15','Idade (anos)','')}</div>
   <fieldset><legend>Rim</legend>${chk0('apr','Lesão renal aguda (dobra os pontos da creatinina)')}</fieldset>
   <div class="stack">${sel('apc','Doença crônica grave ou imunossupressão',[['0','Não'],['2','Sim, pós-operatório eletivo'],['5','Sim, clínico ou pós-operatório de urgência']])}</div>`,
  calc(){const g=i=>num(i);const ids=Array.from({length:15},(_,i)=>'ap'+(i+1)).filter(i=>i!=='ap6'&&i!=='ap7');if(ids.some(i=>isNaN(g(i))))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
@@ -2529,13 +2533,13 @@ const TOOLS=[
 {id:'asg',cat:'Nutrição',name:'Avaliação Subjetiva Global (ASG)',sub:'Estado nutricional pela história e pelo exame físico',
  src:'Detsky et al., JPEN 1987; versão em português: Barbosa-Silva & Barros, Arq Gastroenterol 2002 (Figura 1)',
  form:()=>{const G=[['_0','0 (normal)'],['_1','1+ (leve)'],['_2','2+ (moderada)'],['_3','3+ (grave)']];
-  return `<fieldset><legend>1. Alteração no peso</legend><div class="form">${field('asgw0','Peso há 6 meses (kg) [opcional]','')}${field('asgw1','Peso atual (kg) [opcional]','')}</div>${sel('asgw2','Nas últimas 2 semanas',[['_a','Aumento'],['_s','Sem alteração'],['_d','Diminuição']])}</fieldset>
-  <fieldset><legend>2. Ingestão alimentar</legend>${sel('asgi','Ingestão',[['_s','Sem alteração'],['_a','Alterada']])}<div id="asgiw" hidden><div class="form">${field('asgid','Duração (semanas)','')}</div>${sel('asgit','Tipo',[['_1','Dieta sólida subótima'],['_2','Dieta líquida completa'],['_3','Líquidos hipocalóricos'],['_4','Inanição']])}</div></fieldset>
-  <fieldset><legend>3. Sintomas gastrintestinais</legend><p class="note">Presentes por mais de 2 semanas.</p>${['Náusea','Vômitos','Diarreia','Anorexia'].map((t,i)=>chk0('asgs'+i,t)).join('')}</fieldset>
-  <fieldset><legend>4. Capacidade funcional</legend>${sel('asgf','Capacidade',[['_s','Sem disfunção (capacidade completa)'],['_d','Com disfunção']])}<div id="asgfw" hidden><div class="form">${field('asgfd','Duração (semanas)','')}</div>${sel('asgft','Tipo',[['_1','Trabalho subótimo'],['_2','Ambulatório'],['_3','Acamado']])}</div></fieldset>
-  <fieldset><legend>5. Doença e demanda metabólica</legend>${sel('asgm','Demanda metabólica (estresse)',[['_0','Sem estresse'],['_1','Estresse baixo'],['_2','Estresse moderado'],['_3','Estresse elevado']])}</fieldset>
-  <fieldset><legend>6. Exame físico</legend><p class="note">Gordura subcutânea: tríceps e tórax. Músculo: quadríceps e deltoide.</p>${[['asge0','Perda de gordura subcutânea'],['asge1','Perda muscular'],['asge2','Edema de tornozelo'],['asge3','Edema sacral'],['asge4','Ascite']].map(([i,t])=>sel(i,t,G)).join('')}</fieldset>
-  <fieldset><legend>7. Classificação</legend>${sel('asgc','Julgamento do avaliador',[['_A','A: bem nutrido'],['_B','B: moderadamente desnutrido ou com suspeita de desnutrição'],['_C','C: gravemente desnutrido']])}</fieldset>`},
+  return `<p class="sec">1. Alteração no peso</p><div class="form">${field('asgw0','Peso há 6 meses (kg) [opcional]','')}${field('asgw1','Peso atual (kg) [opcional]','')}</div>${sel('asgw2','Nas últimas 2 semanas',[['_a','Aumento'],['_s','Sem alteração'],['_d','Diminuição']])}
+  <p class="sec">2. Ingestão alimentar</p>${sel('asgi','Ingestão',[['_s','Sem alteração'],['_a','Alterada']])}<div id="asgiw" hidden><div class="stack gap16"><div class="form">${field('asgid','Duração (semanas)','')}</div>${sel('asgit','Tipo',[['_1','Dieta sólida subótima'],['_2','Dieta líquida completa'],['_3','Líquidos hipocalóricos'],['_4','Inanição']])}</div></div>
+  <p class="sec">3. Sintomas gastrintestinais</p><fieldset><legend>Presentes</legend><p class="note">Por mais de 2 semanas.</p>${['Náusea','Vômitos','Diarreia','Anorexia'].map((t,i)=>chk0('asgs'+i,t)).join('')}</fieldset>
+  <p class="sec">4. Capacidade funcional</p>${sel('asgf','Capacidade',[['_s','Sem disfunção (capacidade completa)'],['_d','Com disfunção']])}<div id="asgfw" hidden><div class="stack gap16"><div class="form">${field('asgfd','Duração (semanas)','')}</div>${sel('asgft','Tipo',[['_1','Trabalho subótimo'],['_2','Ambulatório'],['_3','Acamado']])}</div></div>
+  <p class="sec">5. Doença e demanda metabólica</p>${sel('asgm','Demanda metabólica (estresse)',[['_0','Sem estresse'],['_1','Estresse baixo'],['_2','Estresse moderado'],['_3','Estresse elevado']])}
+  <p class="sec">6. Exame físico</p><p class="note">Gordura subcutânea: tríceps e tórax. Músculo: quadríceps e deltoide.</p>${[['asge0','Perda de gordura subcutânea'],['asge1','Perda muscular'],['asge2','Edema de tornozelo'],['asge3','Edema sacral'],['asge4','Ascite']].map(([i,t])=>sel(i,t,G)).join('')}
+  <p class="sec">7. Classificação</p>${sel('asgc','Julgamento do avaliador',[['_A','A: bem nutrido'],['_B','B: moderadamente desnutrido ou com suspeita de desnutrição'],['_C','C: gravemente desnutrido']])}`},
  sync(){$('asgiw').hidden=$('asgi').value!=='_a';$('asgfw').hidden=$('asgf').value!=='_d'},
  calc(){const c=$('asgc').value.slice(1),w0=num('asgw0'),w1=num('asgw1'),rows=[];
   if(!isNaN(w0)&&!isNaN(w1)){const p=(w0-w1)/w0*100;rows.push(['Variação do peso em 6 meses',(p>=0?'Perda de ':'Ganho de ')+fmt(Math.abs(p),1)+'%'])}
@@ -2707,7 +2711,7 @@ const KW={
 "pedem":"emergencia pediatrica pediatria crianca pcr parada cardiaca dose peso broselow tubo",
 "oms":"curva crescimento pediatria percentil escore z peso altura crianca desnutricao",
 "sc":"superficie corporal quimioterapia mosteller",
-"queim":"queimadura queimado parkland regra dos nove scq",
+"queim":"queimadura queimado parkland regra dos nove scq lund browder crianca",
 "snap":"tdah deficit atencao hiperatividade crianca",
 "wellsp":"embolia pulmonar tep tromboembolismo",
 "perc":"embolia pulmonar tep tromboembolismo",
@@ -2774,8 +2778,7 @@ const KW={
 "air":"apendicite abdome agudo",
 "vsg":"pre operatorio cirurgia vascular risco pre-operatorio pre operatorio preoperatorio perioperatorio preop",
 "aub":"pre operatorio risco cirurgico pre-operatorio pre operatorio preoperatorio perioperatorio preop",
-"ilas":"sepse infeccao choque septico protocolo",
-"lund":"queimadura queimado crianca scq"
+"ilas":"sepse infeccao choque septico protocolo"
 };
 const SCORES=SCORE_IDS;
 /* Tipo de cada ferramenta (filtro da lista). Padrão: Escore se está em SCORE_IDS, senão Calculadora. */
@@ -2854,7 +2857,8 @@ document.addEventListener('click',e=>{
   else if('fc' in c.dataset){fToggle('fcat',c.dataset.fc)}
   toolsView();fPaint();window.scrollTo(0,y)});
 /* Favoritos salvos: só lista de textos (dado corrompido não trava a página) */
-const getFav=()=>{try{const f=JSON.parse(localStorage.getItem('fav')||'[]');return Array.isArray(f)?[...new Set(f.filter(x=>typeof x==='string'))]:[]}catch(e){return[]}};
+let QPRE='',QAUTO='';
+const getFav=()=>{try{const f=JSON.parse(localStorage.getItem('fav')||'[]');return Array.isArray(f)?[...new Set(f.filter(x=>typeof x==='string').map(x=>x==='lund'?'queim':x))]:[]}catch(e){return[]}};
 const setFav=f=>{try{localStorage.setItem('fav',JSON.stringify(f))}catch(e){}};
 /* Busca: palavras curtas casam pelo início da palavra (go acha GOLD). Ordem: nome, sinônimos, resto. */
 function searchTools(k){const ws=k.split(/\s+/).filter(Boolean),esc=w=>w.replace(/[^a-z0-9]/g,'');
@@ -3534,7 +3538,7 @@ const LIM={acid:[10,60],acfi:[0,20],msp:[20,700],msf:[21,100],msc:[.1,30],icfc:[
  gph:[6.5,8],gpc:[5,200],ghc:[1,70],gna:[100,200],gcl:[50,160],gal:[.5,7],ifm:[.001,100000],ifv:[1,2000],ifw:[.3,400],ifx:[.0001,10000],ifr:[.01,10000],
  vmh:[100,250],lrb:[.1,20],lra:[.1,30],lrd:[0,20],lrh:[0,168],feu:[0,3000],fep:[.1,3000],feuc:[1,1000],fepc:[.1,30],
  tku:[0,300],tkp:[1,15],tkuo:[20,1500],tkpo:[200,450],tkna:[0,400],lpp:[0,10],lps:[1,15],llp:[1,20000],lls:[10,10000],lln:[50,1000],
- psa:[18,120],gage:[18,120],ghr:[20,300],gsbp:[40,300],gcr:[.1,20],ai5:[.1,200],ai6:[0,100],ai7:[0,1000],lwa:[0,120],lww:[.3,400],nfr:[1,80],nsp:[50,100],npa:[30,300],nfc:[20,250],nt:[25,45],bur:[1,700],bhb:[1,25],bpa:[30,300],awn:[100,200],awt:[100,200],aww:[.3,400],vti:[.25,6],vtau:[4,72],vc1:[.1,200],vt1:[0,24],vc2:[.1,200],vdt:[.25,48],fba:[18,120],fbs:[1,10000],fbl:[1,10000],fbp:[1,2000]};
+ psa:[18,120],gage:[18,120],ghr:[20,300],gsbp:[40,300],gcr:[.1,20],ai5:[.1,200],ai6:[0,100],ai7:[0,1000],nfr:[1,80],nsp:[50,100],npa:[30,300],nfc:[20,250],nt:[25,45],bur:[1,700],bhb:[1,25],bpa:[30,300],awn:[100,200],awt:[100,200],aww:[.3,400],vti:[.25,6],vtau:[4,72],vc1:[.1,200],vt1:[0,24],vc2:[.1,200],vdt:[.25,48],fba:[18,120],fbs:[1,10000],fbl:[1,10000],fbp:[1,2000]};
 /* Só número inteiro: Glasgow e idade em anos de adulto (os escores contam anos completos; idade que aceita 0 aceita fração de ano) */
 const INTF=['acfi','ap14','s3g','cpoc','cpop','cpoo','ceoc','ceoe','ceoo'],isInt=(id,lab)=>INTF.includes(id)||/^Idade(:| \()\s?anos/.test(lab)&&limOf(id)[0]>=1;
 const fmtL=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:4}).replace(/^-/,'−');
@@ -3560,6 +3564,7 @@ function hit(h){try{
 function route(){document.querySelector('.dlg')?.remove();$('app').classList.remove('split');
   CRON_PAINT=null;clearTimeout(TYPED); // busca digitada pendente não redesenha a tela anterior por cima da nova
   const h=location.hash.slice(1);
+  if(h==='lund'){QPRE='l';location.replace('#queim');return}
   const need=h.startsWith('med')||h==='sobre'?['med']:h.startsWith('cid10')?['cid']:h==='oms'?['gs']:[];
   if(need.some(k=>!hasData(k))){const gb=GOBACK,again=()=>{if(location.hash.slice(1)!==h)return;GOBACK=gb;route();GOBACK=false};
     bar('','');$('app').innerHTML='<p class="note" role="status">Carregando…</p>';
