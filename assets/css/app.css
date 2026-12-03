@@ -688,3 +688,5 @@ body:not(.nobar) .wrap{padding-top:12px}
 :is(td,th):first-child{padding-left:0}:is(td,th):last-child{padding-right:0}
 .tbl.nohy :is(td,th){-webkit-hyphens:manual;hyphens:manual}
 @media (max-width:340px){th{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:9 4 4}}
+/* iPhone (app instalado ou Safari): o innerHeight gravado pode vir menor que a área visível; 100dvh acompanha a área real e o rodapé desce */
+@supports (height:100dvh){body.nobar .wrap{min-height:max(var(--hpx,0px),100dvh)}}

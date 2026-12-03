@@ -3,6 +3,9 @@
 Notas de versão (Keep a Changelog + SemVer), em lista única por versão, no máximo 8 itens de uma linha, só o que muda para quem usa o app.
 Ordem: "Novas ferramentas: ...", outras novidades e melhorias, "Fontes atualizadas: ...", por fim "Corrigido: ...".
 
+## 0.19.1 Beta (03/12/2026)
+- Corrigido: espaço sobrando no topo e embaixo da tela inicial no iPhone
+
 ## 0.19.0 Beta (02/12/2026)
 - Queimaduras ganhou a escolha de Lund-Browder, com troca automática pela idade
 - Gasometria mostra o delta-delta e o delta gap
