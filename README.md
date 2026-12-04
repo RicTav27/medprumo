@@ -65,6 +65,7 @@ Abra uma [issue](https://github.com/RicTav27/medprumo/issues/new) ou escreva par
 Código-fonte disponível para uso **sem fins lucrativos**, sob a [PolyForm Noncommercial 1.0.0](LICENSE.md).
 
 - **Pode:** ver, estudar, modificar e compartilhar para uso pessoal, ensino, pesquisa ou em instituições sem fins lucrativos, mantendo o aviso de autoria.
+- **Pode:** usar o app no atendimento e no trabalho clínico, inclusive em consultório, clínica ou hospital privado, sem cobrar pelo acesso ao app.
 - **Não pode:** usar para ganhar dinheiro (vender, cobrar acesso, colocar anúncios, usar em produto comercial) sem autorização do autor.
 - Para outros usos, escreva para ricardotaveira123@gmail.com.
 

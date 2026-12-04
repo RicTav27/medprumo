@@ -1,5 +1,7 @@
 Required Notice: Copyright 2026 Ricardo Jardim T. Privado (https://github.com/RicTav27/medprumo)
 
+Permissão adicional do autor / Additional permission: além dos usos abaixo, qualquer pessoa ou serviço de saúde, inclusive privado, pode usar o MedPrumo sem modificações no atendimento, no ensino e no trabalho clínico, desde que não cobre pelo acesso ao app nem o revenda. / Any person or health service, including private ones, may also use unmodified MedPrumo in patient care, teaching and clinical work, as long as they do not charge for access to it or resell it.
+
 # PolyForm Noncommercial License 1.0.0
 
 <https://polyformproject.org/licenses/noncommercial/1.0.0>
