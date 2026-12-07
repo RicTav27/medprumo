@@ -45,6 +45,6 @@ OK   hama      28/ 56Ansiedade grave
 OK   hama      0/ 56Sem ansiedade ou mínima
 OK   hamd      17/ 52Depressão moderada
 OK   hamd      0/ 52Sem depressão
-OK   meld      26MELDMortalidade em 3 meses na faixa: 19,6% (Wiesner 2003). Brasil: conferir na regra vigente do SNT qual versão do MELD a lista usa.MELD26MELD-Na (OPTN/EUA)29MELD 3.0in
-OK   meld      6MELDMortalidade em 3 meses na faixa: 1,9% (Wiesner 2003). Brasil: conferir na regra vigente do SNT qual versão do MELD a lista usa.MELD6MELD-Na (OPTN/EUA)6MELD 3.0inform
+OK   meld      26MELDMortalidade em 3 meses na faixa: 19,6% (Wiesner 2003).Brasil: conferir na regra vigente do SNT qual versão do MELD a lista usa.MELD26MELD-Na (OPTN/EUA)29MELD 3.0inf
+OK   meld      6MELDMortalidade em 3 meses na faixa: 1,9% (Wiesner 2003).Brasil: conferir na regra vigente do SNT qual versão do MELD a lista usa.MELD6MELD-Na (OPTN/EUA)6MELD 3.0informe
 errors [] fail 0

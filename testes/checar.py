@@ -24,7 +24,7 @@ HTMLF = os.path.join(T, 'medcalc.html')
 LINT_OK = [('no-cond-assign', '')]
 
 # Cores fora dos tokens já conhecidas: logo (svg), fundo translúcido das etiquetas, borda translúcida dos campos
-CORES_OK = r'\|(svg|path|rect):fill$|SPAN\.tag:backgroundColor$|INPUT:border\w*Color$'
+CORES_OK = r'\|(svg|path|rect):fill$|SPAN\.tag:backgroundColor$|INPUT:border\w*Color$|BUTTON\.rst:(color|backgroundColor|borderTopColor)$'
 
 itens, logs = [], []
 

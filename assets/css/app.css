@@ -48,6 +48,7 @@ input,select,code,td.k,.opt b,.cyc-top b,.drug .dc,.po button b,.lnk{font-varian
 .big small{font:400 .9rem var(--body);color:var(--muted);margin-left:6px}
 .pill{justify-self:start;font:700 .8rem var(--body);text-transform:uppercase;letter-spacing:.06em;padding:4px 10px;border-radius:99px;background:var(--state,var(--accent));color:var(--surface)}
 .note{font-size:.85rem;color:var(--muted);margin:0}
+.note+.note{margin-top:6px}
 .rows{display:grid;gap:4px;margin-top:4px}
 .rows div{display:flex;justify-content:space-between;gap:8px;font-size:.9rem;border-top:1px solid var(--line);padding-top:4px}
 .rows b{font-variant-numeric:tabular-nums;text-align:right}
@@ -287,8 +288,6 @@ fieldset:has(input[type=radio]) legend{margin-inline:14px}
 .ptags{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px}
 /* Botão e página de instalação */
 .brand{display:flex;align-items:center}
-.inst{display:inline-flex;align-items:center;gap:5px;text-decoration:none;color:var(--accent);background:var(--accent-soft);border-radius:99px;padding:5px 11px 5px 8px;font:700 .85rem var(--body)}
-.inst svg{width:16px;height:16px}
 .itabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .itabs button{font:700 .95rem var(--body);padding:11px 4px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:var(--r-sm);cursor:pointer}
 .itabs button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
@@ -373,7 +372,7 @@ label .u{text-transform:none;letter-spacing:0}
 .dlg{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:grid;place-items:center}
 .dlgb{background:var(--surface);color:var(--fg);border-radius:var(--r-md);padding:20px;max-width:340px;width:100%;display:grid;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .dlgb b{font-size:1.1rem}.dlgb p{margin:0;color:var(--muted);font-size:.95rem}
-.dlgb .btns{margin-top:6px}.btns button.danger{background:#b3261e;border-color:#b3261e;color:#fff}
+.dlgb .btns{margin-top:6px}.btns button.danger,.btns button.rst,.mini.rst{background:#b3261e;border-color:#b3261e;color:#fff}
 /* iPhone: área segura, toque e status bar */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 a,button,label,input,select,summary{-webkit-tap-highlight-color:transparent}
@@ -400,7 +399,7 @@ input.num{font-variant-numeric:tabular-nums}
 .slt{flex:1}
 .thanks{margin:0;font-size:.9rem;color:var(--muted);text-align:center;line-height:1.45}
 .hlogo{display:grid;flex:none}.hlogo svg{width:clamp(28px,calc(var(--h1,1vh)*4),34px);height:clamp(28px,calc(var(--h1,1vh)*4),34px);border-radius:var(--r-sm);display:block}
-.brand{gap:8px}.brand .inst{margin-left:4px}
+.brand{gap:8px}
 
 /* Tabelas largas rolam dentro do toggle, sem alargar a página */
 details{min-width:0;max-width:100%}
@@ -457,17 +456,18 @@ body.nobar .hcard:not(.half) .ht b{font-size:clamp(1.12rem,calc(var(--h1,1vh)*2.
 body.nobar .hcard:not(.half) .ht small{font-size:clamp(.84rem,calc(var(--h1,1vh)*1.9),.95rem)}
 body.nobar .hcard:not(.half) .hic{width:clamp(40px,calc(var(--h1,1vh)*7),58px);height:clamp(40px,calc(var(--h1,1vh)*7),58px)}
 .hcard.half .ht{flex:none}
-/* Nome do app abre Sobre; botão Instalar em destaque */
+/* Nome do app abre Sobre */
 .hname{display:flex;align-items:center;min-height:40px;gap:8px;text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent}
 .hname:active{opacity:.7}
 .brand{flex-wrap:nowrap;min-width:0}
-.brand .inst{background:var(--accent);color:var(--surface);padding:7px 13px 7px 10px;font:700 .9rem var(--body);box-shadow:0 1px 0 rgba(0,0,0,.08);white-space:nowrap;flex:none}
-.brand .inst svg{width:17px;height:17px}
-.brand .inst:active{opacity:.8}
+.inst{display:inline-flex;align-items:center;gap:5px;flex:none;margin-left:4px;text-decoration:none;color:var(--surface);background:var(--accent);border-radius:12px;padding:8px 13px 8px 10px;font:700 .9rem/1 var(--body);box-shadow:0 1px 0 rgba(0,0,0,.08);white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.inst:active{opacity:.85}
+.iit{display:flex;align-items:center}
+.iit svg{width:20px;height:20px}
 .hhead{gap:8px}
 .brand{flex:1 1 auto}
 body.nobar .brand:has(.inst) .hname b{font-size:clamp(1.45rem,calc(var(--h1,1vh)*3.6),1.8rem)}
-@media (max-width:350px){body.nobar .brand:has(.inst) .hname b{font-size:1.3rem}.hlogo svg{width:28px;height:28px}.brand .inst{padding:6px 10px 6px 8px;font-size:.8rem}.brand{gap:6px}}
+@media (max-width:350px){body.nobar .brand:has(.inst) .hname b{font-size:1.3rem}.hlogo svg{width:28px;height:28px}.inst{padding:7px 10px 7px 8px;font-size:.8rem}.iit svg{width:18px;height:18px}.brand{gap:6px}}
 @media (max-width:350px){.vshort body.nobar .hcard.half .hic{display:none}.vshort body.nobar .hcard.half{padding-inline:12px}.hcard.half .ht b{font-size:.95rem}}
 .hfoot{border-top:0}
 /* Computador: barra do topo alinhada com a coluna do conteúdo, e realce ao passar o mouse */

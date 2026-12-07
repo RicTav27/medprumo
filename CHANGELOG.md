@@ -3,6 +3,12 @@
 Notas de versão (Keep a Changelog + SemVer), em lista única por versão, no máximo 8 itens de uma linha, só o que muda para quem usa o app.
 Ordem: "Novas ferramentas: ...", outras novidades e melhorias, "Fontes atualizadas: ...", por fim "Corrigido: ...".
 
+## 0.20.0 Beta (07/12/2026)
+- Escolha da anticoncepção ganhou mais condições do critério de elegibilidade, a categoria "2 ou 3" e avisos para quem tem 40 anos ou mais
+- Notas dos resultados aparecem uma por linha em todas as ferramentas
+- Botão Instalar volta ao topo da tela inicial, com ícone e texto
+- Fontes atualizadas: Escolha da anticoncepção
+
 ## 0.19.1 Beta (03/12/2026)
 - Corrigido: espaço sobrando no topo e embaixo da tela inicial no iPhone
 
