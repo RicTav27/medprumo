@@ -1,7 +1,11 @@
 # Changelog
 
 Notas de versão (Keep a Changelog + SemVer), em lista única por versão, no máximo 8 itens de uma linha, só o que muda para quem usa o app.
-Ordem: "Novas ferramentas: ...", outras novidades e melhorias, "Fontes atualizadas: ...", por fim "Corrigido: ...".
+Ordem: "Novas ferramentas: ...", outras novidades e melhorias, "Fontes atualizadas: ...", por fim as correções ("Corrigido o ...", sem dois-pontos).
+
+## 0.21.0 Beta (08/12/2026)
+- Novas ferramentas: Manutenção venosa do adulto
+- Letra maior nas notas dos resultados e na descrição dos códigos da CID-10
 
 ## 0.20.0 Beta (07/12/2026)
 - Escolha da anticoncepção ganhou mais condições do critério de elegibilidade, a categoria "2 ou 3" e avisos para quem tem 40 anos ou mais
@@ -10,35 +14,35 @@ Ordem: "Novas ferramentas: ...", outras novidades e melhorias, "Fontes atualizad
 - Fontes atualizadas: Escolha da anticoncepção
 
 ## 0.19.1 Beta (03/12/2026)
-- Corrigido: espaço sobrando no topo e embaixo da tela inicial no iPhone
+- Corrigido o espaço sobrando no topo e embaixo da tela inicial no iPhone
 
 ## 0.19.0 Beta (02/12/2026)
 - Queimaduras ganhou a escolha de Lund-Browder, com troca automática pela idade
 - Gasometria mostra o delta-delta e o delta gap
 - Fontes atualizadas: Queimaduras, Ânion gap, Gasometria, Déficit de água livre, Correção do sódio, APACHE II e Critérios de Light
-- Corrigido: limiar de reposição do Lund-Browder na criança, agora igual ao de Queimaduras
+- Corrigido o limiar de reposição do Lund-Browder na criança, agora igual ao de Queimaduras
 
 ## 0.18.0 Beta (01/12/2026)
 - Novas ferramentas: Escolha da anticoncepção
 - App funciona deitado, com duas colunas no celular deitado e em tela larga
 - Aviso de app atualizado some sozinho
 - Fontes atualizadas: Doses e TOT na PCR pediátrica e Osmolaridade sérica
-- Corrigido: tamanho do tubo com cuff de 1 a 2 anos na PCR pediátrica
+- Corrigido o tamanho do tubo com cuff de 1 a 2 anos na PCR pediátrica
 
 ## 0.17.0 Beta (30/11/2026)
 - Novas ferramentas: PAINAD, Escala FRAIL, Escore de Nugent, Marshall modificado
 - Aviso único de itens faltando em todas as ferramentas
 - Relação P/F, Phoenix, APACHE II e Marshall modificado avisam quando a PaO₂ é impossível para a FiO₂
 - Fontes atualizadas: Maddrey, Westley e Glasgow pediátrico
-- Corrigido: LDL-c, Peso ideal, Teste de caminhada de 6 minutos e QTc mostravam valores negativos
-- Corrigido: Cálcio corrigido aceitava valor em mmol/L
+- Corrigidos os valores negativos em LDL-c, Peso ideal, Teste de caminhada de 6 minutos e QTc
+- Corrigido o Cálcio corrigido, que aceitava valor em mmol/L
 
 ## 0.16.0 Beta (29/11/2026)
 - Novas ferramentas: Avaliação Subjetiva Global (ASG), Índice de choque
 - Nova especialidade: Nutrição
 - Fontes atualizadas: Queimaduras, NEXUS, Canadian C-spine, PCR pediátrica, Glasgow pediátrico, qSOFA, PAM, Controle da asma, Albuminúria, AIR, HEART, Mecânica ventilatória, CURB-65, sPESI, Padua, Sódio corrigido, Holliday-Segar e Apfel
-- Corrigido: Sepse (ILAS) sem o lactato na definição de choque séptico
-- Corrigido: limites e valores fora das fontes em Correção do sódio, Mecânica ventilatória, BISAP, Fração de excreção, HEART e Child-Pugh
+- Corrigida a definição de choque séptico em Sepse (ILAS), que estava sem o lactato
+- Corrigidos limites e valores fora das fontes em Correção do sódio, Mecânica ventilatória, BISAP, Fração de excreção, HEART e Child-Pugh
 
 ## 0.15.0 Beta (28/11/2026)
 - Novas ferramentas: FOIS, Penetração-aspiração (PAS), EAT-10, IHO-S, CPO-D e ceo-d, Escala de Berg, Teste de caminhada de 6 minutos
@@ -48,13 +52,13 @@ Ordem: "Novas ferramentas: ...", outras novidades e melhorias, "Fontes atualizad
 - Katz mostra o número de funções dependentes
 - Corticoides: cortisona e betametasona
 - Fontes atualizadas: RASS, CAM-ICU, Morse, Barthel, Katz, Capurro, Ranson, SOFA, GRACE e Icterícia (SBP 2021)
-- Corrigido: frequência de monitorização do NEWS2 e andador contado como ajuda no Barthel
+- Corrigidos a frequência de monitorização do NEWS2 e o andador, que era contado como ajuda no Barthel
 
 ## 0.14.2 Beta (22/11/2026)
-- Corrigido: busca voltava para a lista ao tocar rápido num resultado
+- Corrigida a busca, que voltava para a lista ao tocar rápido num resultado
 
 ## 0.14.1 Beta (16/11/2026)
-- Corrigido: número inteiro em Glasgow e idade de adulto, etiqueta da Gasometria e do TTKG, copiar link e registro da RCP em alguns navegadores
+- Corrigidos o número inteiro em Glasgow e a idade de adulto, a etiqueta da Gasometria e do TTKG, o copiar link e o registro da RCP em alguns navegadores
 
 ## 0.14.0 Beta (12/11/2026)
 - Tela Instalar refeita: passo a passo com desenhos, aberta já no aparelho em uso
@@ -67,7 +71,7 @@ Ordem: "Novas ferramentas: ...", outras novidades e melhorias, "Fontes atualizad
 ## 0.13.0 Beta (11/11/2026)
 - Seção Dosagem: dose por peso, gotas, diluição, ampolas de eletrólitos, gotejamento e infusão contínua
 - O app abre na hora pela cópia salva, mesmo com internet lenta
-- Corrigido: cor da barra do sistema com tema diferente do aparelho e idade nas Curvas OMS no dia dos 2 anos
+- Corrigidos a cor da barra do sistema com tema diferente do aparelho e a idade nas Curvas OMS no dia dos 2 anos
 
 ## 0.12.0 Beta (09/11/2026)
 - Novas ferramentas: Critérios de Steurer
@@ -77,7 +81,7 @@ Ordem: "Novas ferramentas: ...", outras novidades e melhorias, "Fontes atualizad
 - Abertura e busca mais rápidas
 - Tema escuro mais escuro
 - Resultados lidos por leitores de tela
-- Corrigido: seta de voltar em Medicamentos, Favoritos e CID-10
+- Corrigida a seta de voltar em Medicamentos, Favoritos e CID-10
 
 ## 0.11.1 Beta (08/11/2026)
 - Suplementação de ferro, PECARN e Canadian C-spine mostram só o que se aplica
@@ -90,7 +94,7 @@ Ordem: "Novas ferramentas: ...", outras novidades e melhorias, "Fontes atualizad
 - Calculadoras e escores guardam os dados ao atualizar a página
 - Tipos de letra no próprio app, sem enviar dados ao Google
 - Fontes atualizadas: Duke-ISCVID e VIRSTA
-- Corrigido: estreptococos típicos no Duke-ISCVID
+- Corrigidos os estreptococos típicos no Duke-ISCVID
 
 ## 0.9.2 Beta (01/11/2026)
 - Tela Novidades com a lista completa de cada versão
@@ -98,7 +102,7 @@ Ordem: "Novas ferramentas: ...", outras novidades e melhorias, "Fontes atualizad
 ## 0.9.1 Beta (01/11/2026)
 - Regra dos 9 escolhe adulto ou criança pela idade
 - Lund-Browder com fator, diurese e manutenção para criança
-- Corrigido: seta de voltar repetia páginas no histórico
+- Corrigida a seta de voltar, que repetia páginas no histórico
 
 ## 0.9.0 Beta (31/10/2026)
 - Novas ferramentas: Dengue, Duke-ISCVID, VIRSTA, HANDOC, DENOVA, LRINEC, Pitt bacteremia score, PECARN do lactente febril, Critérios de Kocher, Bacterial Meningitis Score e CISNE
@@ -110,7 +114,7 @@ Ordem: "Novas ferramentas: ...", outras novidades e melhorias, "Fontes atualizad
 - Botão de tema só na tela inicial
 
 ## 0.7.1 Beta (29/10/2026)
-- Corrigido: RCP, cronômetro e busca perdiam o estado ao voltar ou atualizar a página
+- Corrigidos a RCP, o cronômetro e a busca, que perdiam o estado ao voltar ou atualizar a página
 
 ## 0.7.0 Beta (28/10/2026)
 - Novas ferramentas: Escala de Lawton e Brody, TUG, MAN completa, Controle da asma (GINA)
@@ -120,14 +124,14 @@ Ordem: "Novas ferramentas: ...", outras novidades e melhorias, "Fontes atualizad
 ## 0.6.1 Beta (27/10/2026)
 - Removido o bipe de ventilação do cronômetro de RCP
 - Textos revisados em QT corrigido, Icterícia neonatal, Fugulin e AUB-HAS2
-- Corrigido: nome repetido na classe Terapia coronariana
+- Corrigido o nome repetido na classe Terapia coronariana
 
 ## 0.6.0 Beta (26/10/2026)
 - Compartilhar o app por QR code e link
 - MELD com mortalidade em 3 meses
 - Dinâmica uterina com tela acesa e médias dos últimos 30 min
 - Cortes e interpretações revisados
-- Corrigido: metrônomo tocava vários bipes ao voltar ao app
+- Corrigido o metrônomo, que tocava vários bipes ao voltar ao app
 
 ## 0.5.0 Beta (25/10/2026)
 - Medicamentos com a lista CMED de outubro e classe farmacológica

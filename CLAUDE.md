@@ -129,10 +129,10 @@ Estrutura completa: "Referência técnica", seção R1.
 
 - Estilo patch notes (Keep a Changelog + SemVer): só o que muda para quem usa o app.
 - Título: "## X.Y.Z Beta (DD/MM/AAAA)". Lista única por versão, sem subtítulos "###".
-- Ordem: "Novas ferramentas: A, B, C" → outras novidades e melhorias → "Fontes atualizadas: A, B, C" → "Corrigido: ..." por último.
+- Ordem: "Novas ferramentas: A, B, C" → outras novidades e melhorias → "Fontes atualizadas: A, B, C" → correções ("Corrigido o ...", sem dois-pontos) por último.
 - Ferramentas novas: sempre com o nome, nunca só a contagem, todas numa linha, sem separar por especialidade.
 - Mudança de conduta, dose, corte ou fonte: só o nome da ferramenta, na linha "Fontes atualizadas".
-- Correções pequenas juntas: "Corrigido: A, B e C". Erro clínico relevante ganha linha própria dizendo o que estava errado.
+- Correções: frase sem dois-pontos ("Corrigido o X", "Corrigida a Y, que ..."); pequenas juntas numa linha. Erro clínico relevante ganha linha própria dizendo o que estava errado.
 - Itens de uma linha, sem ponto final, no máximo 8. Agrupar a mesma ideia.
 - Sem número de dose ou corte e sem ano ou edição de fonte; vale ano ou parêntese que faz parte do nome da ferramenta. Parêntese só para sigla, ex.: "(ASG)".
 - Proibido "etc.", "incluindo", "e outros" e travessão.
@@ -198,7 +198,7 @@ Trabalho local sem push some quando a conversa acaba. Ao terminar uma tarefa sem
 
 - Nunca inventar número, dose, ponto de corte, escore, incidência ou nome de estudo.
 - Conferir na fonte primária mais recente (artigo original, diretriz em vigor) antes de colocar. Preferir diretrizes brasileiras (Ministério da Saúde, SBC, SBPT, SBP, FEBRASGO, SBGG) e citar a internacional quando divergir, dizendo qual é qual.
-- Sociedade brasileira vence a internacional (SBN, AMIB, SBEM, SBQ e as acima), mesmo quando for só material de discussão clínica e não diretriz formal: usar, dizer na fonte e no "Como é calculado" que não é diretriz formal, e citar a internacional que diverge. Protocolo de hospital, apostila e site de cursinho não contam como sociedade.
+- Sociedade brasileira vence a internacional (SBN, AMIB, SBEM, SBQ e as acima), mesmo quando for só material de discussão clínica e não diretriz formal: usar, dizer na fonte e no "Como funciona" que não é diretriz formal, e citar a internacional que diverge. Protocolo de hospital, apostila e site de cursinho não contam como sociedade.
 - Itens e pontos de escore seguem o artigo original; conduta e limites seguem a diretriz mais recente, brasileira primeiro. Número sem fonte primária sai do app.
 - Escalas: preferir a versão brasileira validada (texto dos itens) e citar o original junto.
 - Se a fonte não define algo, não completar: dizer o que falta e perguntar.
@@ -216,7 +216,7 @@ Trabalho local sem push some quando a conversa acaba. Ao terminar uma tarefa sem
 - Rótulos começam com maiúscula. Etiqueta do resultado sem ponto final; notas do resultado terminam com ponto.
 - Rótulo opcional: "Nome (unidade) [opcional]". Medida em duas partes: grupo com título + "Anos"/"Meses" ou "Semanas"/"Dias", nunca "Nome: parte".
 - Descrição curta (sub) da ferramenta na barra do topo, sem ponto final.
-- "Como é calculado" / "Pontuação e interpretação": uma frase por linha; ordem cálculo → faixas → conduta → limites, notas de fonte por último.
+- "Como funciona" / "Pontuação e interpretação": uma frase por linha; ordem cálculo → faixas → conduta → limites, notas de fonte por último.
 - Instrução ao usuário no imperativo ("Informe", "Confira"); conduta clínica no infinitivo ("Iniciar", "Usar").
 - "Medicamentos", não "drogas" (exceto "drogas vasoativas"). Transaminases sempre "TGO/AST" e "TGP/ALT".
 - Aviso de itens faltando: `out('acc','','','Faltam itens','Preencha os itens que faltam.')`.
@@ -224,6 +224,7 @@ Trabalho local sem push some quando a conversa acaba. Ao terminar uma tarefa sem
 - Cores iguais nos dois temas, exceto as do tema; vermelho de ação perigosa #b3261e nos dois. Paleta e cores rejeitadas: CONTEXTO, seção "Cores". Não propor cores já rejeitadas.
 - Botão de tema só na tela inicial. Sem animações decorativas.
 - Layout: em pé, uma coluna; celular deitado e tela larga, duas colunas onde ajuda.
+- Escala de texto em Atkinson: só .8rem (rodapé, fonte), .9rem (secundário, notas do resultado) e 1rem (corpo); títulos e números grandes à parte. Não usar .85rem nem .95rem em Atkinson. Rótulos em maiúsculas usam Barlow (`var(--display)`); selos com fundo (`.pill`, `.tag`) ficam em Atkinson.
 
 ---
 

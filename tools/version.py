@@ -43,9 +43,9 @@ def checar_notas(v, itens):
             raise erro(f'parêntese só para sigla de ferramenta, ex.: (ASG): {x}')
         if re.search(r'\b(19|20)\d\d\b|\d+ª edição', y):
             raise erro(f'sem ano nem edição de fonte (fica no rodapé da ferramenta): {x}')
-        if re.match(r'Corrigid[oa]s?\b(?!: )', x):
-            raise erro(f'correção começa com "Corrigido: ": {x}')
-        ordem.append(0 if x.startswith('Novas ferramentas: ') else 3 if x.startswith('Corrigido: ')
+        if re.match(r'Corrigid[oa]s?:', x):
+            raise erro(f'correção sem dois-pontos ("Corrigido o X"): {x}')
+        ordem.append(0 if x.startswith('Novas ferramentas: ') else 3 if re.match(r'Corrigid[oa]s?\b', x)
                      else 2 if x.startswith('Fontes atualizadas: ') else 1)
     if sum(o == 0 for o in ordem) > 1 or sum(o == 2 for o in ordem) > 1:
         raise erro('uma linha só de "Novas ferramentas: " e de "Fontes atualizadas: "')
