@@ -5,8 +5,8 @@
 <h1 align="center">MedPrumo</h1>
 
 <p align="center">
-  Calculadoras, escores, medicamentos e CID-10 para consulta rápida no plantão.<br>
-  Grátis, sem anúncios e offline. Voltado para profissionais e estudantes da saúde. Funciona no celular e no computador.
+  Calculadoras, escores, dosagem, medicamentos, CID-10 e cronômetros para consulta rápida no plantão.<br>
+  Grátis, sem anúncios e offline. Para profissionais e estudantes da saúde, no celular e no computador.
 </p>
 
 <p align="center"><b>Em beta.</b> O app ainda está em teste e pode ter erros.</p>

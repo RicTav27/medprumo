@@ -155,7 +155,7 @@ const TOOLS=[
   const d=Math.max(g-100,0)/100;const h=na+2.4*d,k=na+1.6*d;
   out('acc',fmt(h,1),'mEq/L','Hillier (2,4)',`Glicemia ${fmt(g,0)} mg/dL`,[['Hillier (fator 2,4)',fmt(h,1)],['Katz (fator 1,6)',fmt(k,1)]]);
  },
- how:()=>`<p><code>Na corrigido = Na + fator × (glicemia − 100) ÷ 100</code></p><p>Fator 1,6 (Katz) ou 2,4 (Hillier). Ambos exibidos.</p><p>Hillier 1999: até 400 mg/dL o fator 1,6 funcionou bem. Acima de 400 mg/dL, o fator 4,0 foi melhor.</p>`},
+ how:()=>`<p><code>Na corrigido = Na + fator × (glicemia − 100) ÷ 100</code></p><p>Fator 1,6 (Katz) ou 2,4 (Hillier). Ambos exibidos.</p><p>Hillier 1999: até 400 mg/dL o fator 1,6 teve bom desempenho. Acima de 400 mg/dL, o fator 4,0 foi melhor.</p>`},
 
 {id:'ldl',cat:'Laboratório',name:'LDL-c estimado',sub:'LDL-c sem dosagem direta (SBC 2025)',
  src:'Diretriz Brasileira de Dislipidemias SBC 2025, Martin et al., JAMA 2013, Sampson et al., JAMA Cardiol 2020',
@@ -298,7 +298,7 @@ const TOOLS=[
   const mt=meld<=9?'1,9%':meld<=19?'6,0%':meld<=29?'19,6%':meld<=39?'52,6%':'71,3%';
   out(meld<=9?'ok':meld<=19?'warn':'bad',meld,'','MELD',(meld0>40?`Valor calculado ${meld0}: limitado a 40. `:'')+`Mortalidade em 3 meses na faixa: ${mt} (Wiesner 2003). Brasil: conferir na regra vigente do SNT qual versão do MELD a lista usa.`,rows);
  },
- how:()=>`<p><b>MELD:</b> <code>10 × (0,957 × ln Cr + 0,378 × ln Bil + 1,120 × ln INR + 0,643)</code>. Valores &lt; 1 viram 1. Cr máxima 4. Diálise ≥ 2×/semana: Cr 4. Faixa de 6 a 40.</p>
+ how:()=>`<p><b>MELD:</b> <code>10 × (0,957 × ln Cr + 0,378 × ln Bil + 1,120 × ln INR + 0,643)</code>. Valores &lt; 1 contam como 1. Cr máxima 4. Diálise ≥ 2×/semana: Cr 4. Faixa de 6 a 40.</p>
  <p><b>MELD-Na:</b> se MELD &gt; 11, <code>MELD + 1,32 × (137 − Na) − 0,033 × MELD × (137 − Na)</code>. Na 125 a 137. Máximo 40.</p><p><b>MELD 3.0:</b> <code>1,33×(mulher) + 4,56×ln Bil + 0,82×(137−Na) − 0,24×(137−Na)×ln Bil + 9,09×ln INR + 11,14×ln Cr + 1,85×(3,5−Alb) − 1,83×(3,5−Alb)×ln Cr + 6</code>. Cr máx. 3. Na 125 a 137. Alb 1,5 a 3,5.</p>
  ${table(['MELD','Mortalidade em 3 meses'],[['≤ 9','1,9%'],['10 a 19','6,0%'],['20 a 29','19,6%'],['30 a 39','52,6%'],['40','71,3%']])}<p>Candidatos em lista de transplante (Wiesner 2003). Vale para o MELD original.</p>
  <p><b>Benefício do transplante (Merion 2005):</b> menor mortalidade com transplante a partir de MELD 18 a 20. Em MELD 6 a 14, a mortalidade no 1º ano após o transplante foi maior que em lista.</p>
@@ -325,7 +325,7 @@ const TOOLS=[
   const g=t===0?['Sem déficit','ok']:t<=4?['AVC menor','ok']:t<=15?['Moderado','warn']:t<=20?['Moderado a grave','bad']:['Grave','bad'];
   out(g[1],t,'/ 42',g[0],un?un===1?'1 item UN não somado. Registrar como UN.':`${un} itens UN não somados. Registrar como UN.`:'');
  },
- how:()=>`<p>15 itens. Soma de 0 a 42.</p>${table(['NIHSS','Gravidade'],[['0','Sem sintomas'],['1 a 4','Menor'],['5 a 15','Moderado'],['16 a 20','Moderado a grave'],['21 a 42','Grave']])}<p>UN: não testável (amputação, anquilose, intubação). Não entra na soma.</p><p>Pontuar o que o paciente <b>faz</b>, não o que o examinador acha que ele consegue</p>`},
+ how:()=>`<p>15 itens. Soma de 0 a 42.</p>${table(['NIHSS','Gravidade'],[['0','Sem sintomas'],['1 a 4','Menor'],['5 a 15','Moderado'],['16 a 20','Moderado a grave'],['21 a 42','Grave']])}<p>UN: não testável (amputação, anquilose, intubação). Não entra na soma.</p><p>Pontuar o que o paciente <b>faz</b>, não o que o examinador julga que ele consegue</p>`},
 
 {id:'apgar',cat:'Neonatologia',name:'Apgar',sub:'Vitalidade do recém-nascido',
  src:'Apgar 1953, AAP/ACOG',
@@ -420,7 +420,7 @@ const TOOLS=[
  how:()=>`<p><b>Peso estimado (APLS):</b> &lt; 1 ano = 0,5 × meses + 4, 1 a 5 anos = 2 × idade + 8, 6 a 12 anos = 3 × idade + 7.</p>
  <p><b>TOT com cuff (ILCOR 2010):</b> 3,0 mm de 3,5 kg a menos de 1 ano, 3,5 mm de 1 a 2 anos, depois idade/4 + 3,5.</p>
  
- <p><b>TOT sem cuff (1 a 8 anos):</b> idade/4 + 4.</p><p><b>PALS 2025:</b> adrenalina 0,01 mg/kg IV/IO (máx. 1 mg) a cada 3 a 5 min. Amiodarona 5 mg/kg (máx. 300 mg), repetir até 3 doses. Lidocaína 1 mg/kg. Choque 2 J/kg, depois 4, depois ≥ 4 J/kg (máx. 10 J/kg ou adulto).</p><p>A fórmula dá um valor exato; os tubos vêm de 0,5 em 0,5 mm. Se o tubo encontrar resistência, usar um 0,5 mm menor (ILCOR 2010).</p><p>O ATLS 11ª ed. prefere tubo com cuff em todas as idades na intubação de emergência.</p>`},
+ <p><b>TOT sem cuff (1 a 8 anos):</b> idade/4 + 4.</p><p><b>PALS 2025:</b> adrenalina 0,01 mg/kg IV/IO (máx. 1 mg) a cada 3 a 5 min. Amiodarona 5 mg/kg (máx. 300 mg), repetir até 3 doses. Lidocaína 1 mg/kg. Choque 2 J/kg, depois 4, depois ≥ 4 J/kg (máx. 10 J/kg ou adulto).</p><p>A fórmula gera um valor exato; os tubos vêm de 0,5 em 0,5 mm. Se o tubo encontrar resistência, usar um 0,5 mm menor (ILCOR 2010).</p><p>O ATLS 11ª ed. prefere tubo com cuff em todas as idades na intubação de emergência.</p>`},
 
 {id:'oms',cat:'Pediatria',name:'Curvas OMS',sub:'Crescimento de 0 a 19 anos (escore-z)',
  src:'OMS 2006 (0 a 5 a) e 2007 (5 a 19 a), tabelas LMS oficiais (WHO anthro), Ministério da Saúde',
@@ -504,8 +504,8 @@ const TOOLS=[
   if(w>0){const tot=fat*w*tb;rows.push([`Fator (${type==='E'?'elétrica':age>=13?'≥ 13 anos':'< 13 anos'})`,fat+' mL/kg/%SCQ'],['Volume estimado em 24 h',fmt(tot,0)+' mL'],['Taxa inicial RL',fmt(tot/16,0)+' mL/h'],['Diurese alvo',type==='E'?fmt(w,0)+' a '+fmt(1.5*w,0)+' mL/h (1 a 1,5 mL/kg/h até a urina clarear)':age>=13?fmt(.5*w,0)+' mL/h (0,5 mL/kg/h)':fmt(w,0)+' mL/h (1 mL/kg/h)']);if(type==='E'?age<13:w<=30)rows.push([type==='E'?'Criança < 13 anos':'Criança ≤ 30 kg','+ manutenção com glicose'])}
   out(tb>=thr?'bad':'warn',fmt(tb,1),'% SCQ',tb>=thr?'Acima do limiar':'Abaixo do limiar',`Reposição formal pelo ATLS a partir de ${thr}% SCQ, em qualquer idade.${met==='r'&&age<9?' Em crianças, o Lund-Browder ajusta melhor pela idade.':''}`,rows);
  },
- how:()=>`<p>Somar só 2º e 3º grau. 1º grau não entra. Palma do paciente com dedos ≈ 1%.</p><p>O método muda sozinho pela idade: Lund-Browder abaixo de 9 anos e Regra dos 9 a partir de 9 anos. Dá para trocar à mão.</p><p><b>Regra dos 9:</b> a regra é escolhida pela idade: infantil abaixo de 9 anos, quando as proporções ainda diferem do adulto.</p><p><b>Criança (ANZBA):</b> a cada ano de idade, tirar 1% da cabeça e somar 0,5% a cada membro inferior.</p><p>Entre 9 e 12 anos, a área usa a regra do adulto, mas a reposição segue o ATLS para criança (3 mL/kg/%SCQ).</p><p>O ATLS mostra só a criança pequena (cabeça 18%, cada membro inferior 14%), igual à ANZBA abaixo de 1 ano; o ajuste ano a ano vem da ANZBA.</p>${table(['Segmento','Adulto','&lt; 1 ano','5 anos'],[['Cabeça/pescoço','9','18','13'],['Cada MS','9','9','9'],['Tronco anterior','18','18','18'],['Tronco posterior','18','18','18'],['Cada MI','18','14','16,5'],['Períneo','1','-','-']])}
- <p><b>Lund-Browder:</b> melhor em criança, porque cabeça, coxa e perna mudam com a idade.</p>${table(['Região variável','&lt; 1','1 a 4','5 a 9','10 a 14','15','Adulto'],[['Cabeça','19','17','13','11','9','7'],['Cada coxa','5,5','6,5','8','8,5','9','9,5'],['Cada perna','5','5','5,5','6','6,5','7']])}<p>Fixas: pescoço 2, tronco anterior 13, posterior 13, cada nádega 2,5, genitália 1, cada braço 4, antebraço 3, mão 2,5, pé 3,5.</p><p><b>ATLS 11ª ed.:</b> reposição formal com SCQ ≥ 20%. ≥ 13 anos 2 mL × kg × %SCQ, < 13 anos 3 mL, elétrica 4 mL, em 24 h.</p><p>Taxa inicial = volume ÷ 16 (mL/h). O ATLS usa a fórmula só para a taxa inicial e ajusta pela diurese, sem dar a metade do volume nas primeiras 8 h de forma rígida.</p><p>Antes de calcular a SCQ, se a queimadura parece ≥ 20%: iniciar RL a 125 mL/h até 5 anos, 250 mL/h de 6 a 12 anos e 500 mL/h a partir de 13 anos.</p><p>Diurese alvo: 0,5 mL/kg/h (30 a 50 mL/h) a partir de 13 anos, 1 mL/kg/h abaixo de 13 anos, 1 a 1,5 mL/kg/h na elétrica até a urina ficar sem pigmento.</p><p>Elétrica com urina de pigmento vermelho (texto do capítulo): meta de 100 mL/h no adulto e 2 mL/kg/h na criança.</p><p>Diurese abaixo do alvo → aumentar a taxa em 10% a 30%. Acima do alvo → reduzir 10% a 30%.</p><p><b>Brasil:</b> a Revista Brasileira de Queimaduras (2025) adota o ATLS 11: 2 mL × kg × %SCQ nas primeiras 16 h, reposição a partir de 20% SCQ e taxa inicial de 125 mL/h até 5 anos e 500 mL/h a partir de 13 anos. O Projeto Diretrizes AMB/CFM, anterior, ainda traz Parkland de 4 mL/kg/%SCQ. Não achei diretriz formal atual da Sociedade Brasileira de Queimaduras.</p><p><b>Ministério da Saúde (Cartilha 2012):</b> Parkland 2 a 4 mL/kg/%SCQ em crianças e adultos; idosos, renais crônicos e com ICC começam com 2 a 3 mL. 50% do volume nas primeiras 8 h, contadas da hora da queimadura, e 50% nas 16 h seguintes. Diurese de 0,5 a 1 mL/kg/h.</p><p><b>ABA 2023:</b> usa 2 mL/kg/%SCQ em adultos ≥ 20%.</p>`},
+ how:()=>`<p>Somar só 2º e 3º grau. 1º grau não entra. Palma do paciente com dedos ≈ 1%.</p><p>O método muda sozinho pela idade: Lund-Browder abaixo de 9 anos e Regra dos 9 a partir de 9 anos. A escolha pode ser trocada manualmente.</p><p><b>Regra dos 9:</b> a regra é escolhida pela idade: infantil abaixo de 9 anos, quando as proporções ainda diferem do adulto.</p><p><b>Criança (ANZBA):</b> a cada ano de idade, tirar 1% da cabeça e somar 0,5% a cada membro inferior.</p><p>Entre 9 e 12 anos, a área usa a regra do adulto, mas a reposição segue o ATLS para criança (3 mL/kg/%SCQ).</p><p>O ATLS mostra só a criança pequena (cabeça 18%, cada membro inferior 14%), igual à ANZBA abaixo de 1 ano; o ajuste ano a ano vem da ANZBA.</p>${table(['Segmento','Adulto','&lt; 1 ano','5 anos'],[['Cabeça/pescoço','9','18','13'],['Cada MS','9','9','9'],['Tronco anterior','18','18','18'],['Tronco posterior','18','18','18'],['Cada MI','18','14','16,5'],['Períneo','1','-','-']])}
+ <p><b>Lund-Browder:</b> melhor em criança, porque cabeça, coxa e perna mudam com a idade.</p>${table(['Região variável','&lt; 1','1 a 4','5 a 9','10 a 14','15','Adulto'],[['Cabeça','19','17','13','11','9','7'],['Cada coxa','5,5','6,5','8','8,5','9','9,5'],['Cada perna','5','5','5,5','6','6,5','7']])}<p>Fixas: pescoço 2, tronco anterior 13, posterior 13, cada nádega 2,5, genitália 1, cada braço 4, antebraço 3, mão 2,5, pé 3,5.</p><p><b>ATLS 11ª ed.:</b> reposição formal com SCQ ≥ 20%. ≥ 13 anos 2 mL × kg × %SCQ, < 13 anos 3 mL, elétrica 4 mL, em 24 h.</p><p>Taxa inicial = volume ÷ 16 (mL/h). O ATLS usa a fórmula só para a taxa inicial e ajusta pela diurese, sem dar a metade do volume nas primeiras 8 h de forma rígida.</p><p>Antes de calcular a SCQ, se a queimadura parece ≥ 20%: iniciar RL a 125 mL/h até 5 anos, 250 mL/h de 6 a 12 anos e 500 mL/h a partir de 13 anos.</p><p>Diurese alvo: 0,5 mL/kg/h (30 a 50 mL/h) a partir de 13 anos, 1 mL/kg/h abaixo de 13 anos, 1 a 1,5 mL/kg/h na elétrica até a urina ficar sem pigmento.</p><p>Elétrica com urina de pigmento vermelho (texto do capítulo): meta de 100 mL/h no adulto e 2 mL/kg/h na criança.</p><p>Diurese abaixo do alvo → aumentar a taxa em 10% a 30%. Acima do alvo → reduzir 10% a 30%.</p><p><b>Brasil:</b> a Revista Brasileira de Queimaduras (2025) adota o ATLS 11: 2 mL × kg × %SCQ nas primeiras 16 h, reposição a partir de 20% SCQ e taxa inicial de 125 mL/h até 5 anos e 500 mL/h a partir de 13 anos. O Projeto Diretrizes AMB/CFM, anterior, ainda traz Parkland de 4 mL/kg/%SCQ. Nenhuma diretriz formal atual da Sociedade Brasileira de Queimaduras foi localizada.</p><p><b>Ministério da Saúde (Cartilha 2012):</b> Parkland 2 a 4 mL/kg/%SCQ em crianças e adultos; idosos, renais crônicos e com ICC começam com 2 a 3 mL. 50% do volume nas primeiras 8 h, contadas da hora da queimadura, e 50% nas 16 h seguintes. Diurese de 0,5 a 1 mL/kg/h.</p><p><b>ABA 2023:</b> usa 2 mL/kg/%SCQ em adultos ≥ 20%.</p>`},
 
 {id:'snap',cat:'Psiquiatria',name:'SNAP-IV',sub:'Triagem de sintomas de TDAH',
  src:'MTA-SNAP-IV, versão brasileira (Mattos et al., 2006), ABDA',
@@ -619,7 +619,7 @@ const TOOLS=[
  form:()=>`<p class="note">Avaliar nas primeiras 48 h após o diagnóstico da bacteremia por <i>S. aureus</i>.</p><fieldset><legend>Critérios</legend>${chkw('vi1','Embolia cerebral ou periférica',5)}${chkw('vi2','Meningite',5)}${chkw('vi3','Dispositivo intracardíaco permanente (prótese valvar, marca-passo ou CDI) ou endocardite prévia',4)}${chkw('vi4','Uso de drogas injetáveis',4)}${chkw('vi5','Valvopatia nativa prévia',3)}${chkw('vi6','Bacteremia persistente (hemocultura positiva &gt; 48 h após a primeira positiva)',3)}${chkw('vi7','Osteomielite vertebral',2)}${chkw('vi8','Aquisição comunitária ou associada a cuidados de saúde não hospitalar',2)}${chkw('vi9','Sepse grave ou choque',1)}${chkw('vi10','PCR &gt; 190 mg/L',1)}</fieldset>`,
  calc(){const t=wsum(Array.from({length:10},(_,i)=>'vi'+(i+1)));
   t<=2?out('ok',t,'/ 30','Baixo risco','Endocardite em 1,1% no estudo original (VPN 98,8%). Recalcular se surgir complicação ou hemocultura positiva em 48 h. A indicação de ecocardiograma depende do contexto clínico.'):out('bad',t,'/ 30','Risco aumentado','Endocardite em 17,4% no estudo original. Ecocardiograma com urgência, de preferência transesofágico, e repetir se negativo.')},
- how:()=>`${table(['VIRSTA','Endocardite no estudo','Conduta proposta'],[['≤ 2','1,1% (VPN 98,8%)','Baixo risco. Recalcular se houver complicação ou hemocultura positiva em 48 h'],['≥ 3','17,4%','Ecocardiograma urgente, de preferência transesofágico. Repetir se negativo']])}<p>Bacteremia persistente: hemocultura positiva mais de 48 h após a primeira positiva. Dispositivo intracardíaco inclui prótese valvar, marca-passo e CDI. Sozinhos já dão escore ≥ 3: embolia, meningite, dispositivo, endocardite prévia, valvopatia nativa, drogas injetáveis e bacteremia persistente. Escore desenvolvido em 2.008 pacientes de 8 hospitais franceses.</p>`},
+ how:()=>`${table(['VIRSTA','Endocardite no estudo','Conduta proposta'],[['≤ 2','1,1% (VPN 98,8%)','Baixo risco. Recalcular se houver complicação ou hemocultura positiva em 48 h'],['≥ 3','17,4%','Ecocardiograma urgente, de preferência transesofágico. Repetir se negativo']])}<p>Bacteremia persistente: hemocultura positiva mais de 48 h após a primeira positiva. Dispositivo intracardíaco inclui prótese valvar, marca-passo e CDI. Cada um, isoladamente, já leva o escore a ≥ 3: embolia, meningite, dispositivo, endocardite prévia, valvopatia nativa, drogas injetáveis e bacteremia persistente. Escore desenvolvido em 2.008 pacientes de 8 hospitais franceses.</p>`},
 
 {id:'dengue',cat:'Infectologia',name:'Dengue: classificação de risco',sub:'Grupos A, B, C e D do Ministério da Saúde',
  src:'Ministério da Saúde, Dengue: diagnóstico e manejo clínico, adulto e criança, 6ª ed., 2024',
@@ -637,7 +637,7 @@ const TOOLS=[
 {id:'duke',cat:'Infectologia',name:'Critérios de Duke-ISCVID',sub:'Diagnóstico de endocardite infecciosa',
  src:'Fowler et al., Clin Infect Dis 2023 (Duke-ISCVID)',
  form:()=>`<fieldset><legend>Critério patológico</legend>${chk0('dk1','Histopatologia de endocardite ou microrganismo identificado com sinais de endocardite ativa')}</fieldset>
- <fieldset><legend>Critérios maiores</legend>${chk0('dk2',nt('Microbiológico','Hemoculturas positivas para microrganismo típico em ≥ 2 amostras ou não típico em ≥ 3, ou PCR/sorologia para Coxiella, Bartonella ou Tropheryma'))}${chk0('dk3',nt('Imagem','Eco ou TC cardíaca com vegetação, perfuração ou aneurisma valvar, abscesso, pseudoaneurisma ou fístula. Regurgitação nova significativa. Deiscência nova de prótese. PET-CT com atividade anormal em valva, prótese (≥ 3 meses do implante), enxerto aórtico ou cabos de dispositivo'))}${chk0('dk4',nt('Cirúrgico','Evidência de endocardite na inspeção durante a cirurgia cardíaca'))}</fieldset>
+ <fieldset><legend>Critérios maiores</legend>${chk0('dk2',nt('Microbiológico','Hemoculturas positivas para microrganismo típico em ≥ 2 amostras ou não típico em ≥ 3, ou PCR/sorologia para Coxiella, Bartonella ou Tropheryma'))}${chk0('dk3',nt('Imagem','Ecocardiograma ou TC cardíaca com vegetação, perfuração ou aneurisma valvar, abscesso, pseudoaneurisma ou fístula. Regurgitação nova significativa. Deiscência nova de prótese. PET-CT com atividade anormal em valva, prótese (≥ 3 meses do implante), enxerto aórtico ou cabos de dispositivo'))}${chk0('dk4',nt('Cirúrgico','Evidência de endocardite na inspeção durante a cirurgia cardíaca'))}</fieldset>
  <fieldset><legend>Critérios menores</legend>${chk0('dk5',nt('Predisposição','Endocardite prévia, prótese ou reparo valvar, cardiopatia congênita, regurgitação ou estenose mais que leve, dispositivo eletrônico intracardíaco, cardiomiopatia hipertrófica obstrutiva, uso de drogas injetáveis'))}${chk0('dk6','Febre ≥ 38,0 °C')}${chk0('dk7',nt('Fenômenos vasculares','Embolia arterial, infarto pulmonar séptico, abscesso cerebral ou esplênico, aneurisma micótico, hemorragia intracraniana, hemorragia conjuntival, lesões de Janeway, púrpura purulenta'))}${chk0('dk8',nt('Fenômenos imunológicos','Glomerulonefrite, nódulos de Osler, manchas de Roth, fator reumatoide'))}${chk0('dk9',nt('Microbiológico sem critério maior','Hemocultura ou PCR de sítio estéril com microrganismo compatível'))}${chk0('dk10',nt('Imagem','PET-CT com atividade anormal em prótese com &lt; 3 meses do implante'))}${chk0('dk11',nt('Exame físico','Sopro regurgitante novo, se não houver ecocardiograma'))}</fieldset>
  <fieldset><legend>Exclusão</legend>${chk0('dk12','Diagnóstico alternativo firme')}${chk0('dk13','Resolução com &lt; 4 dias de antibiótico')}${chk0('dk14','Sem evidência patológica em cirurgia ou necropsia após &lt; 4 dias de antibiótico')}</fieldset>`,
  calc(){const c=id=>$(id).checked,M=['dk2','dk3','dk4'].filter(c).length,m=['dk5','dk6','dk7','dk8','dk9','dk10','dk11'].filter(c).length,rows=[['Critérios maiores',M],['Critérios menores',m]];
@@ -652,7 +652,7 @@ const TOOLS=[
  form:()=>`<div class="stack">${sel('hd2','A. Grupo do estreptococo',[['1','S. mutans, S. bovis ou S. sanguinis'],['0','S. mitis, S. salivarius ou outro'],['-1','S. anginosus']])}</div><fieldset><legend>Critérios</legend>${chk('hd1','H: sopro cardíaco ou valvopatia (incluindo prótese)')}${chk('hd3','N: ≥ 2 hemoculturas positivas')}${chk('hd4','D: sintomas há ≥ 7 dias')}${chk('hd5','O: só uma espécie nas hemoculturas')}${chk('hd6','C: aquisição comunitária')}</fieldset>`,
  calc(){const t=pts(['hd1','hd3','hd4','hd5','hd6'])+(+$('hd2').value);
   t>=3?out('bad',fmt(t,0),'/ 6','Ecocardiograma indicado','≥ 3 pontos: risco de endocardite.'):out('ok',fmt(t,0),'/ 6','Baixo risco','≤ 2 pontos: ecocardiograma pode ser dispensado se não houver outra suspeita.')},
- how:()=>`<p>Total de −1 a 6. Corte ≥ 3: sensibilidade de 100% nas coortes de derivação e validação.</p><p>Êmbolos sépticos indicam eco independentemente do escore.</p>`},
+ how:()=>`<p>Total de −1 a 6. Corte ≥ 3: sensibilidade de 100% nas coortes de derivação e validação.</p><p>Êmbolos sépticos indicam ecocardiograma independentemente do escore.</p>`},
 
 {id:'denova',cat:'Infectologia',name:'DENOVA',sub:'Endocardite na bacteremia por E. faecalis',
  src:'Berge et al., Infection 2019',
@@ -743,10 +743,10 @@ const TOOLS=[
 {id:'infusao',cat:'Terapia intensiva',name:'Infusão contínua',sub:'Vazão ou dose de medicamentos em infusão',
  src:'Cálculo de concentração (sem diluições pré-definidas)',
  form:()=>{const b=(v,t)=>`<button type="button" data-v="${v}" aria-pressed="false">${t}</button>`;
-  return `<p class="sec">1. Solução</p><div class="form">${field('ifm','Quantidade da droga (mg)','')}${field('ifv','Volume total (mL)','')}</div>
+  return `<p class="sec">1. Solução</p><div class="form">${field('ifm','Quantidade do medicamento (mg)','')}${field('ifv','Volume total (mL)','')}</div>
   <p class="sec">2. Dose e vazão</p><div class="full"><label>Unidade da dose</label><div class="seg" id="ifu">${b('ugkgmin','µg/kg/min')}${b('ugmin','µg/min')}${b('mgkgh','mg/kg/h')}${b('mgh','mg/h')}</div></div>
   <div class="form"><label id="ifwl">${unitLab('Peso (kg)')}${numIn('ifw')}</label><label><span id="ifxl">Dose</span>${numIn('ifx')}</label>${field('ifr','Vazão (mL/h)','')}</div>
-  <p class="note">Preencha a dose para achar a vazão, ou a vazão para achar a dose. Ao digitar em um campo, o outro é apagado.</p>`},
+  <p class="note">Preencha a dose para calcular a vazão, ou a vazão para calcular a dose. Ao digitar em um campo, o outro é apagado.</p>`},
  calc(){
   const u=segVal('ifu'),kg=!!u&&u.includes('kg');
   const U={ugkgmin:'µg/kg/min',ugmin:'µg/min',mgkgh:'mg/kg/h',mgh:'mg/h'}[u]||'';
@@ -762,7 +762,7 @@ const TOOLS=[
   if(dose){const r=toMgH(x)/c;out('acc',fmt(r,1),'mL/h','Vazão',`Para ${x.toLocaleString('pt-BR',{maximumFractionDigits:3})} ${U}.`,rows)}
   else{const d=fromMgH(q*c);out('acc',fmt(d,d<1?3:2),U,'Dose',`Com ${q.toLocaleString('pt-BR',{maximumFractionDigits:2})} mL/h.`,rows)}
  },
- how:()=>`<p><code>Concentração = mg da droga ÷ volume total (mL)</code></p><p><code>mL/h = dose (em mg/h) ÷ concentração (mg/mL)</code></p><p>De µg/kg/min para mg/h: × peso × 60 ÷ 1000.</p><p>Noradrenalina: conferir se o rótulo expressa sal ou base.</p>`},
+ how:()=>`<p><code>Concentração = mg do medicamento ÷ volume total (mL)</code></p><p><code>mL/h = dose (em mg/h) ÷ concentração (mg/mL)</code></p><p>De µg/kg/min para mg/h: × peso × 60 ÷ 1000.</p><p>Noradrenalina: conferir se o rótulo expressa sal ou base.</p>`},
 
 {id:'vm',cat:'Terapia intensiva',name:'Ventilação mecânica',sub:'Volume corrente protetor pelo peso predito',
  src:'ARDS Network, NEJM 2000, protocolo de ventilação da ARDSNet',
@@ -1045,7 +1045,7 @@ const TOOLS=[
  calc(){const n=num('awn'),t=num('awt'),w=num('aww'),f=+$('awf').value.slice(1);if([n,t,w].some(isNaN))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
   if(t>=n)return out('neu','','','Alvo inválido','Na alvo deve ser menor que o atual.');
   const d=f*w*(n/t-1);out(n-t>10?'bad':'acc',fmt(d,1),'L','Déficit',n-t>10?'Queda &gt; 10 mEq/L em 24 h: risco de edema cerebral.':`≈ ${fmt(d*1000/24,0)} mL/h em 24 h, além das perdas.`)},
- how:()=>`<p><code>Déficit = água corporal × (Na atual ÷ Na alvo − 1)</code></p><p>Velocidade: até 10 mEq/L por dia. Hipernatremia de horas pode cair 1 mEq/L por hora. Em hipernatremia de duração longa ou desconhecida, no máximo 0,5 mEq/L por hora.</p><p>Esses limites vêm de consenso e de dados pediátricos. Estudos em adultos de 2025 não acharam mais mortalidade com correção mais rápida, e o AAFP (2023) aceita até 12 mEq/L em 24 h. O app mantém o limite conservador.</p><p>Fórmula não considera perdas em curso.</p><p>Adrogué e Madias (NEJM 2000) lembram que ela subestima o déficit na perda de líquido hipotônico e não serve quando se repõe Na⁺ e K⁺ junto. Nesses casos usar a ferramenta Correção do sódio.</p><p>Não achei recomendação de sociedade brasileira</p>`},
+ how:()=>`<p><code>Déficit = água corporal × (Na atual ÷ Na alvo − 1)</code></p><p>Velocidade: até 10 mEq/L por dia. Hipernatremia instalada em horas pode ser corrigida em até 1 mEq/L por hora. Em hipernatremia de duração longa ou desconhecida, no máximo 0,5 mEq/L por hora.</p><p>Esses limites vêm de consenso e de dados pediátricos. Estudos em adultos de 2025 não acharam mais mortalidade com correção mais rápida, e o AAFP (2023) aceita até 12 mEq/L em 24 h. O app mantém o limite conservador.</p><p>Fórmula não considera perdas em curso.</p><p>Adrogué e Madias (NEJM 2000) lembram que ela subestima o déficit na perda de líquido hipotônico e não serve quando se repõe Na⁺ e K⁺ junto. Nesses casos usar a ferramenta Correção do sódio.</p><p>Nenhuma recomendação de sociedade brasileira foi localizada</p>`},
 
 {id:'silverman',cat:'Neonatologia',name:'Silverman-Andersen',sub:'Desconforto respiratório do RN',
  src:'Silverman & Andersen, Pediatrics 1956, Ministério da Saúde (Atenção à Saúde do Recém-Nascido, 2014)',
@@ -1082,7 +1082,7 @@ const TOOLS=[
  form:()=>`<div class="stack">
   ${sel('s21',nt('Cérebro: Glasgow','Sedado: último Glasgow antes da sedação. Delirium tratado com medicação vale 1, mesmo com Glasgow 15'),[['0','15'],['1','13 a 14, ou delirium em tratamento'],['2','9 a 12'],['3','6 a 8'],['4','3 a 5']])}
   ${sel('s22',nt('Respiratório','3 e 4 exigem suporte avançado (CNAF, CPAP, BiPAP, VNI ou VM). S/F só sem gasometria e com SpO₂ &lt; 98%'),[['0','P/F &gt; 300'],['1','P/F ≤ 300 ou S/F ≤ 300'],['2','P/F ≤ 225 ou S/F ≤ 250'],['3','P/F ≤ 150 ou S/F ≤ 200 + suporte avançado'],['4','P/F ≤ 75 ou S/F ≤ 120 + suporte avançado, ou ECMO']])}
-  ${sel('s23',nt('Cardiovascular','Nora + adrenalina em µg/kg/min (base), infusão contínua por ≥ 1 h'),[['0','PAM ≥ 70 sem vasoativo'],['1','PAM &lt; 70 sem vasoativo'],['2','Nora + adrenalina ≤ 0,2, ou outro vasoativo'],['3','Nora + adrenalina &gt; 0,2 a 0,4, ou ≤ 0,2 + outro'],['4','Nora + adrenalina &gt; 0,4, ou &gt; 0,2 a 0,4 + outro, ou suporte mecânico']])}
+  ${sel('s23',nt('Cardiovascular','Noradrenalina + adrenalina em µg/kg/min (base), infusão contínua por ≥ 1 h'),[['0','PAM ≥ 70 sem vasoativo'],['1','PAM &lt; 70 sem vasoativo'],['2','Noradrenalina + adrenalina ≤ 0,2, ou outro vasoativo'],['3','Noradrenalina + adrenalina &gt; 0,2 a 0,4, ou ≤ 0,2 + outro'],['4','Noradrenalina + adrenalina &gt; 0,4, ou &gt; 0,2 a 0,4 + outro, ou suporte mecânico']])}
   ${sel('s24','Fígado: bilirrubina (mg/dL)',[['0','≤ 1,2'],['1','&gt; 1,2 a 3,0'],['2','&gt; 3,0 a 6,0'],['3','&gt; 6,0 a 12,0'],['4','&gt; 12,0']])}
   ${sel('s25',nt('Rim','TRS só por causa renal'),[['0','Cr ≤ 1,2'],['1','Cr &gt; 1,2 a 2,0, ou diurese &lt; 0,5 mL/kg/h por 6 a 12 h'],['2','Cr &gt; 2,0 a 3,5, ou &lt; 0,5 mL/kg/h por ≥ 12 h'],['3','Cr &gt; 3,5, ou &lt; 0,3 mL/kg/h por ≥ 24 h, ou anúria ≥ 12 h'],['4','Em TRS ou com critério para TRS']])}
   ${sel('s26','Hemostasia: plaquetas (×10³/µL)',[['0','&gt; 150'],['1','≤ 150'],['2','≤ 100'],['3','≤ 80'],['4','≤ 50']])}</div>`,
@@ -1237,7 +1237,7 @@ const TOOLS=[
   n.push('Só para manutenção isolada, sem déficit, perdas em curso nem redistribuição. Reavaliar a clínica, os exames e o balanço hídrico.');
   const Lt=v=>fmt(v/1000,Math.round(v/10)%10?2:Math.round(v/100)%10?1:0);
   out(b>2500?'warn':'acc',Lt(a)+' a '+Lt(b),'L/dia','Água de manutenção',n,[['Água',fmt(lo,0)+' a '+fmt(hi,0)+' mL/kg/dia'],['Em mL','<span class="nw">'+fmt(a,0)+' a '+fmt(b,0)+' mL/dia</span>'],['Por hora',fmt(a/24,0)+' a '+fmt(b/24,0)+' mL/h'],['Na⁺, K⁺ e Cl⁻ (cada)','<span class="nw">cerca de '+fmt(w,w%1?1:0)+' mmol/dia</span>'],['Glicose','50 a 100 g/dia']])},
- how:()=>`<p><code>Água = 25 a 30 mL/kg/dia</code></p><p>Reduzir para 20 a 25 mL/kg/dia em idoso ou frágil, insuficiência renal ou cardíaca, e desnutrido com risco de síndrome de realimentação.</p><p><code>Sódio, potássio e cloreto = cerca de 1 mmol/kg/dia, de cada</code></p><p><code>Glicose = 50 a 100 g/dia</code>, para limitar a cetose de jejum. Não cobre a necessidade nutricional.</p><p>Vale para internado com 16 anos ou mais, só para manutenção isolada. Ressuscitação, reposição e redistribuição seguem outros algoritmos da diretriz. Em criança, usar o Holliday-Segar.</p><p>A diretriz completa exclui gestante, doença hepática ou renal grave, diabetes, queimados, uso de inotrópicos e monitorização intensiva.</p><p>A atualização de dezembro de 2025 só retirou recomendações de ressuscitação, que passaram para as diretrizes de sepse. A manutenção não mudou.</p><p>Exemplo da diretriz para o 1º dia: cloreto de sódio 0,18% em glicose 4% com potássio 27 mmol/L. Mais de 2,5 L por dia aumenta o risco de hiponatremia.</p><p>Obesidade: ajustar ao peso ideal, com a faixa inferior por kg. IMC acima de 40 kg/m²: pedir ajuda especializada.</p><p>É prescrição inicial: as seguintes seguem o monitoramento.</p><p>Não achei recomendação de sociedade brasileira. A prática local pode diferir: seguir o protocolo do serviço.</p>`},
+ how:()=>`<p><code>Água = 25 a 30 mL/kg/dia</code></p><p>Reduzir para 20 a 25 mL/kg/dia em idoso ou frágil, insuficiência renal ou cardíaca, e desnutrido com risco de síndrome de realimentação.</p><p><code>Sódio, potássio e cloreto = cerca de 1 mmol/kg/dia, de cada</code></p><p><code>Glicose = 50 a 100 g/dia</code>, para limitar a cetose de jejum. Não cobre a necessidade nutricional.</p><p>Vale para internado com 16 anos ou mais, só para manutenção isolada. Ressuscitação, reposição e redistribuição seguem outros algoritmos da diretriz. Em criança, usar o Holliday-Segar.</p><p>A diretriz completa exclui gestante, doença hepática ou renal grave, diabetes, queimados, uso de inotrópicos e monitorização intensiva.</p><p>A atualização de dezembro de 2025 só retirou recomendações de ressuscitação, que passaram para as diretrizes de sepse. A manutenção não mudou.</p><p>Exemplo da diretriz para o 1º dia: cloreto de sódio 0,18% em glicose 4% com potássio 27 mmol/L. Mais de 2,5 L por dia aumenta o risco de hiponatremia.</p><p>Obesidade: ajustar ao peso ideal, com a faixa inferior por kg. IMC acima de 40 kg/m²: pedir ajuda especializada.</p><p>É a prescrição inicial: as seguintes se ajustam pela monitorização.</p><p>Nenhuma recomendação de sociedade brasileira foi localizada. A prática local pode diferir: seguir o protocolo do serviço.</p>`},
 
 {id:'ferroped',cat:'Pediatria',name:'Suplementação de ferro',sub:'Profilaxia e tratamento da deficiência de ferro no lactente',
  src:'SBP 2026 (Recomendações para o tratamento e prevenção da deficiência de ferro e anemia ferropriva em lactentes), Ministério da Saúde (PNSF)',
@@ -1251,7 +1251,7 @@ const TOOLS=[
    if(a<6)return out('acc','','','Ainda não indicado','Iniciar aos 6 meses. Se usa leite de vaca, a diretriz admite iniciar aos 4 meses.',[['Dose',DF+' mg/dia de ferro elementar, dose fixa']].concat(R));
    if(a>=24)return out('acc','','','Fora da faixa','A suplementação profilática vai dos 6 aos 24 meses.',R);
    if(a<9)return out('ok',DF,'mg/dia','1º ciclo (6 a 9 meses)',uso,R.slice(1));
-   if(a<12)return out('warn','','','Pausa (9 a 12 meses)','Sem suplementar por 3 meses. O 2º ciclo começa aos 12 meses.',[['Próximo ciclo','12 a 15 meses, '+DF+' mg/dia']]);
+   if(a<12)return out('warn','','','Pausa (9 a 12 meses)','Pausa de 3 meses na suplementação. O 2º ciclo começa aos 12 meses.',[['Próximo ciclo','12 a 15 meses, '+DF+' mg/dia']]);
    if(a<15)return out('ok',DF,'mg/dia','2º ciclo (12 a 15 meses)',uso);
    return out('acc','','','Dois ciclos previstos concluídos','Dois ciclos de 3 meses, iniciados aos 6 e aos 12 meses.')}
   if(m==='_P'){if(!(a>=0&&w>0&&n>0))return out('acc','','','Faltam itens','Preencha os itens que faltam.');
@@ -1378,7 +1378,7 @@ const TOOLS=[
   <fieldset><legend>Orientação temporal</legend><p class="note">Pergunte o dia da semana, o dia do mês, o mês, o ano e a hora. Hora: aceitar até 1 h de diferença.</p>${chk('mt1','Dia da semana')}${chk('mt2','Dia do mês')}${chk('mt3','Mês')}${chk('mt4','Ano')}${chk('mt5','Hora aproximada')}</fieldset>
   <fieldset><legend>Orientação espacial</legend><p class="note">Pergunte onde está: o local, a instituição, o bairro ou rua próxima, a cidade e o estado.</p>${chk('ms1','Local específico (sala, consultório)')}${chk('ms2','Instituição (hospital, clínica, casa)')}${chk('ms3','Bairro ou rua próxima')}${chk('ms4','Cidade')}${chk('ms5','Estado')}</fieldset>
   <fieldset><legend>Registro</legend><p class="note">Diga carro, vaso e tijolo, uma por segundo. Logo em seguida, peça para repetir. Avise que vai perguntar de novo mais tarde. Conta só a primeira tentativa. Pode repetir até 3 vezes para aprender, sem pontuar.</p>${chk('mr1','Carro')}${chk('mr2','Vaso')}${chk('mr3','Tijolo')}</fieldset>
-  <fieldset><legend>Cálculo: 100 − 7</legend><p class="note">Peça para tirar 7 de 100 e continuar tirando 7, cinco vezes. 1 ponto por resposta certa.</p>${chk('mc1','93')}${chk('mc2','86')}${chk('mc3','79')}${chk('mc4','72')}${chk('mc5','65')}</fieldset>
+  <fieldset><legend>Cálculo: 100 − 7</legend><p class="note">Peça para subtrair 7 de 100 e continuar subtraindo 7, cinco vezes. 1 ponto por resposta certa.</p>${chk('mc1','93')}${chk('mc2','86')}${chk('mc3','79')}${chk('mc4','72')}${chk('mc5','65')}</fieldset>
   <fieldset><legend>Evocação</legend><p class="note">Logo após o cálculo, peça as 3 palavras do registro, sem dar dicas.</p>${chk('mv1','Carro')}${chk('mv2','Vaso')}${chk('mv3','Tijolo')}</fieldset>
   <fieldset><legend>Linguagem</legend><p class="note">Mostre um relógio e uma caneta e peça o nome. Peça para repetir a frase. Dê o comando de uma vez: pegue o papel com a mão direita, dobre ao meio e coloque no chão. Mostre "FECHE OS OLHOS" para ler e fazer. Peça para escrever uma frase. Peça para copiar o desenho.</p>${chk('ml1','Nomeia relógio')}${chk('ml2','Nomeia caneta')}${chk('ml3','Repete "nem aqui, nem ali, nem lá"')}${chk('ml4','Pega o papel com a mão direita')}${chk('ml5','Dobra ao meio')}${chk('ml6','Coloca no chão')}${chk('ml7','Lê e obedece "feche os olhos"')}${chk('ml8','Escreve uma frase com sentido')}${chk('ml9','Copia o desenho')}<p class="note">Escrita: erros de grafia não contam. Desenho: 2 pentágonos com interseção de 4 lados.</p></fieldset>
   <div class="pac"><span class="note">Mostrar ao paciente</span><p class="pac1">FECHE OS OLHOS</p><svg viewBox="0 0 124 80" class="pent" role="img" aria-label="Dois pentágonos que se cruzam"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><polygon points="70,40 49.3,68.5 15.7,57.6 15.7,22.4 49.3,11.5"/><polygon points="54,40 74.7,11.5 108.3,22.4 108.3,57.6 74.7,68.5"/></g></svg></div>`,
@@ -1550,7 +1550,7 @@ const TOOLS=[
 
 {id:'brugada',cat:'Cardiologia',name:'Critérios de Brugada',sub:'TV ou TSV na taquicardia de QRS largo',
  src:'Brugada et al., Circulation 1991',
- form:()=>`<p class="note">Responda em ordem. Cada passo só libera depois do anterior. Basta 1 critério para TV.</p>${[['Nenhuma derivação precordial com complexo RS'],['Intervalo RS &gt; 100 ms em alguma precordial'],['Dissociação atrioventricular'],['Morfologia de TV em V1-V2 e V6']].map(([l],n)=>withNote(radios('bg'+(n+1),'Passo '+(n+1),[['s','Sim',''],['n','Não','']]).replace('<fieldset>',`<fieldset data-opt="1" id="bgf${n+1}">`),l)).join('')}`,
+ form:()=>`<p class="note">Responda em ordem. Cada passo é liberado após o anterior. Basta 1 critério para TV.</p>${[['Nenhuma derivação precordial com complexo RS'],['Intervalo RS &gt; 100 ms em alguma precordial'],['Dissociação atrioventricular'],['Morfologia de TV em V1-V2 e V6']].map(([l],n)=>withNote(radios('bg'+(n+1),'Passo '+(n+1),[['s','Sim',''],['n','Não','']]).replace('<fieldset>',`<fieldset data-opt="1" id="bgf${n+1}">`),l)).join('')}`,
  sync(){let ok=true;for(let n=1;n<=4;n++){const f=$('bgf'+n),v=document.querySelector(`input[name="bg${n}"]:checked`)?.value;f.disabled=!ok;if(!ok)f.querySelectorAll('input').forEach(r=>r.checked=false);ok=ok&&v==='n'}},
  calc(){const v=[1,2,3,4].map(n=>document.querySelector(`input[name="bg${n}"]:checked`)?.value),f=v.indexOf('s');
   if(f>=0)return out('bad','','','Taquicardia ventricular',`Critério ${f+1} positivo.`+(f<3?' Os passos seguintes não precisam ser avaliados.':''));
@@ -1560,7 +1560,7 @@ const TOOLS=[
 
 {id:'steurer',cat:'Cardiologia',name:'Critérios de Steurer',sub:'TV ou taquicardia pré-excitada no QRS largo',
  src:'Steurer et al., Clin Cardiol 1994',
- form:()=>`<p class="note">Para taquicardia regular com QRS ≥ 120 ms e suspeita de pré-excitação. Responda em ordem. Cada passo só libera depois do anterior. Basta 1 critério para TV.</p>${[['QRS predominantemente negativo em V4 a V6'],['Complexo QR em uma ou mais derivações de V2 a V6'],['Relação AV diferente de 1:1 (mais QRS que ondas P)']].map(([l],n)=>withNote(radios('st'+(n+1),'Passo '+(n+1),[['s','Sim',''],['n','Não','']]).replace('<fieldset>',`<fieldset data-opt="1" id="stf${n+1}">`),l)).join('')}`,
+ form:()=>`<p class="note">Para taquicardia regular com QRS ≥ 120 ms e suspeita de pré-excitação. Responda em ordem. Cada passo é liberado após o anterior. Basta 1 critério para TV.</p>${[['QRS predominantemente negativo em V4 a V6'],['Complexo QR em uma ou mais derivações de V2 a V6'],['Relação AV diferente de 1:1 (mais QRS que ondas P)']].map(([l],n)=>withNote(radios('st'+(n+1),'Passo '+(n+1),[['s','Sim',''],['n','Não','']]).replace('<fieldset>',`<fieldset data-opt="1" id="stf${n+1}">`),l)).join('')}`,
  sync(){let ok=true;for(let n=1;n<=3;n++){const f=$('stf'+n),v=document.querySelector(`input[name="st${n}"]:checked`)?.value;f.disabled=!ok;if(!ok)f.querySelectorAll('input').forEach(r=>r.checked=false);ok=ok&&v==='n'}},
  calc(){const v=[1,2,3].map(n=>document.querySelector(`input[name="st${n}"]:checked`)?.value),f=v.indexOf('s');
   if(f>=0)return out('bad','','','Taquicardia ventricular',`Critério ${f+1} positivo.`+(f<2?' Os passos seguintes não precisam ser avaliados.':''));
@@ -1940,7 +1940,7 @@ const TOOLS=[
   ${sel('nr2','Gravidade da doença',[['0','Ausente'],['1','Leve: fratura de quadril, doença crônica com complicação, hemodiálise, DM, câncer'],['2','Moderada: cirurgia abdominal de grande porte, AVC, pneumonia grave, neoplasia hematológica'],['3','Grave: TCE, transplante de medula, paciente de UTI (APACHE &gt; 10)']])}
   ${sel('nr3','Idade',[['0','&lt; 70 anos'],['1','≥ 70 anos']])}</div>`,
  calc(){const t=sumSel(['nr1','nr2','nr3']);out(t>=3?'bad':'ok',t,'/ 7',t>=3?'Risco nutricional':'Sem risco no momento',t>=3?'':'')},
- how:()=>`<p>Triagem inicial (se qualquer resposta for sim, faz a final): IMC &lt; 20,5; perda de peso em 3 meses; redução da ingestão na última semana; doença grave.</p><p><b>≥ 3:</b> risco nutricional.</p>`},
+ how:()=>`<p>Triagem inicial (se qualquer resposta for sim, aplicar a triagem final): IMC &lt; 20,5; perda de peso em 3 meses; redução da ingestão na última semana; doença grave.</p><p><b>≥ 3:</b> risco nutricional.</p>`},
 
 {id:'cirsg',cat:'Geriatria',name:'CIRS-G',sub:'Carga de comorbidades no idoso',
  src:'Miller et al., Psychiatry Res 1992 (Cumulative Illness Rating Scale for Geriatrics)',
@@ -2182,7 +2182,7 @@ const TOOLS=[
  form:()=>`<p class="note">Trauma agudo de tornozelo ou pé. Regra original em adultos.</p>
   <fieldset><legend>Tornozelo (dor maleolar)</legend>${chk0('ot1',nt('Dor à palpação do maléolo lateral','Borda posterior ou ponta, nos 6 cm distais'))}${chk0('ot2',nt('Dor à palpação do maléolo medial','Borda posterior ou ponta, nos 6 cm distais'))}</fieldset>
   <fieldset><legend>Pé (dor no mediopé)</legend>${chk0('ot3','Dor à palpação na base do 5º metatarso')}${chk0('ot4','Dor à palpação no navicular')}</fieldset>
-  <fieldset><legend>Para os dois</legend>${chk0('ot5',nt('Não consegue apoiar o peso','Logo após o trauma e na emergência: não dá 4 passos, mesmo mancando'))}</fieldset>`,
+  <fieldset><legend>Para os dois</legend>${chk0('ot5',nt('Não consegue apoiar o peso','Logo após o trauma e na emergência: não consegue dar 4 passos, mesmo mancando'))}</fieldset>`,
  calc(){const c=i=>$(i).checked,a=c('ot1')||c('ot2')||c('ot5'),p=c('ot3')||c('ot4')||c('ot5');
   const lab=a&&p?'Tornozelo e pé':a?'Tornozelo':'Pé';
   if(!a&&!p)return out('ok','','','Regra negativa','Nenhum critério: baixo risco de fratura pela regra.');
@@ -2192,7 +2192,7 @@ const TOOLS=[
 {id:'ottawaj',cat:'Trauma',name:'Ottawa joelho',sub:'Radiografia no trauma de joelho',
  src:'Stiell et al., Ann Emerg Med 1995, Stiell et al., JAMA 1996',
  form:()=>`<p class="note">Trauma agudo de joelho. Regra original em adultos.</p>
-  <fieldset><legend>Algum presente?</legend>${chk0('oj1','Idade ≥ 55 anos')}${chk0('oj2',nt('Dor à palpação isolada da patela','Sem outra dor óssea no joelho'))}${chk0('oj3','Dor à palpação da cabeça da fíbula')}${chk0('oj4','Não consegue fletir o joelho a 90°')}${chk0('oj5',nt('Não consegue apoiar o peso','Logo após o trauma e na emergência: não dá 4 passos, mesmo mancando'))}</fieldset>`,
+  <fieldset><legend>Algum presente?</legend>${chk0('oj1','Idade ≥ 55 anos')}${chk0('oj2',nt('Dor à palpação isolada da patela','Sem outra dor óssea no joelho'))}${chk0('oj3','Dor à palpação da cabeça da fíbula')}${chk0('oj4','Não consegue fletir o joelho a 90°')}${chk0('oj5',nt('Não consegue apoiar o peso','Logo após o trauma e na emergência: não consegue dar 4 passos, mesmo mancando'))}</fieldset>`,
  calc(){const t=pts(['oj1','oj2','oj3','oj4','oj5']);t?out('warn','','','Regra positiva','A regra não exclui fratura.'):out('ok','','','Regra negativa','Nenhum critério: baixo risco de fratura pela regra.')},
  how:()=>`<p>Qualquer critério torna a regra positiva.</p><p>Validação prospectiva: sensibilidade de 100% para fraturas clinicamente importantes do joelho.</p>`},
 
@@ -2275,11 +2275,11 @@ const TOOLS=[
 
 {id:'aspects',cat:'Neurologia',name:'ASPECTS',sub:'Extensão da isquemia precoce na TC do AVC',
  src:'Barber et al., Lancet 2000',
- form:()=>`<p class="note">Marque cada região com alteração isquêmica precoce. Cada uma tira 1 ponto de 10.</p>
+ form:()=>`<p class="note">Marque cada região com alteração isquêmica precoce. Cada uma subtrai 1 ponto dos 10.</p>
   <fieldset><legend>Nível dos núcleos da base</legend>${chkw('as1','C: núcleo caudado',-1)}${chkw('as2','L: núcleo lentiforme',-1)}${chkw('as3','IC: cápsula interna',-1)}${chkw('as4','I: córtex insular',-1)}${chkw('as5','M1: córtex anterior da ACM',-1)}${chkw('as6','M2: córtex da ACM lateral à ínsula',-1)}${chkw('as7','M3: córtex posterior da ACM',-1)}</fieldset>
   <fieldset><legend>Acima dos núcleos da base</legend>${chkw('as8','M4: anterior, acima de M1',-1)}${chkw('as9','M5: lateral, acima de M2',-1)}${chkw('as10','M6: posterior, acima de M3',-1)}</fieldset>`,
  calc(){const s=10+wsum(['as1','as2','as3','as4','as5','as6','as7','as8','as9','as10']);out(s>=8?'ok':'bad',s,'/ 10',s===10?'TC normal no território da ACM':s>=8?'ASPECTS '+s:'ASPECTS ≤ 7',s>=8?'':'No estudo original, ≤ 7 se associou a mais dependência ou morte em 3 meses.')},
- how:()=>`<p>10 regiões do território da artéria cerebral média. Começa em 10 e tira 1 por região alterada.</p><p>Avaliar em 2 cortes: núcleos da base e logo acima.</p><p><b>≤ 7:</b> pior desfecho funcional no estudo original.</p>`},
+ how:()=>`<p>10 regiões do território da artéria cerebral média. Parte de 10 e subtrai 1 por região alterada.</p><p>Avaliar em 2 cortes: núcleos da base e logo acima.</p><p><b>≤ 7:</b> pior desfecho funcional no estudo original.</p>`},
 
 {id:'cpis',cat:'Terapia intensiva',name:'CPIS',sub:'Probabilidade de pneumonia associada à ventilação',
  src:'Pugin et al., Am Rev Respir Dis 1991',
@@ -3029,7 +3029,7 @@ function cronSimples(){
   <div class="loghead" id="lh" hidden><b>Voltas</b></div>
   <div class="laps" id="laps"></div>`;
   $('b1').onclick=()=>{ac();startStop(s)};
-  $('b2').onclick=()=>{if(s.run)s.laps.push(elapsed(s));else if(elapsed(s)||s.laps.length)askConfirm('Tem certeza que quer zerar?','O tempo e as voltas serão apagados.','Zerar',()=>{s.acc=0;s.laps=[];s.lastMin=0;CRON_PAINT&&CRON_PAINT()})};
+  $('b2').onclick=()=>{if(s.run)s.laps.push(elapsed(s));else if(elapsed(s)||s.laps.length)askConfirm('Tem certeza de que deseja zerar?','O tempo e as voltas serão apagados.','Zerar',()=>{s.acc=0;s.laps=[];s.lastMin=0;CRON_PAINT&&CRON_PAINT()})};
   $('tb').onclick=()=>{ac();s.beep=!s.beep;s.lastMin=Math.floor(elapsed(s)/60000);$('tb').setAttribute('aria-pressed',s.beep)};
   CRON_PAINT=()=>{const e=elapsed(s);$('w').innerHTML=ms2(e);$('b1').textContent=s.run?'Pausar':(e?'Continuar':'Iniciar');$('b2').textContent=s.run?'Volta':'Zerar';$('b2').classList.toggle('rst',!s.run);
     const h=s.laps.map((l,i)=>`<div><span>Volta ${i+1}</span><span>${mmss(l)}<small>+${mmss(l-(s.laps[i-1]||0))}</small></span></div>`).reverse().join('');if($('laps').dataset.h!==h){$('laps').dataset.h=h;$('laps').innerHTML=h;$('lh').hidden=!h}};
@@ -3069,7 +3069,7 @@ function cronRCP(){
   $('cp2').onclick=()=>{const txt=r.log.map(l=>`${mmss(l.t)}  ${l.txt}`).join('\n')||'Sem registros';
     const b=$('cp2'),back=()=>setTimeout(()=>{if(b.isConnected)b.textContent='Copiar'},2000);
     copyText(txt,()=>{b.textContent='Copiado';back()},()=>{b.textContent='Não copiou';back()})};
-  $('rz').onclick=()=>askConfirm('Tem certeza que quer terminar?','O tempo, as drogas e o registro da RCP serão apagados.','Terminar e zerar',()=>{Object.assign(r,{t0:0,acc:0,run:false,cyc:0,alerted:false,alert10:false,adr:[],ami:[],shock:0,log:[],rit:'',lastRit:'',ritT:0,lastShock:0,amiS:0});MET.on=false;metSync();awake();cron()});
+  $('rz').onclick=()=>askConfirm('Tem certeza de que deseja terminar?','O tempo, os medicamentos e o registro da RCP serão apagados.','Terminar e zerar',()=>{Object.assign(r,{t0:0,acc:0,run:false,cyc:0,alerted:false,alert10:false,adr:[],ami:[],shock:0,log:[],rit:'',lastRit:'',ritT:0,lastShock:0,amiS:0});MET.on=false;metSync();awake();cron()});
   CRON_PAINT=()=>{
     const e=elapsed(r),left=120000-(e-r.cyc);
     $('w').innerHTML=mmss(e);
@@ -3106,9 +3106,9 @@ function cronDU(){
   <div class="result" aria-live="polite" id="du"></div>
   <div class="loghead"><b>Contrações</b><span><button type="button" id="rz" class="mini rst">Zerar</button></span></div>
   <div class="laps" id="log"></div>
-  <details><summary>Como interpretar</summary>${lines(`<p>Toque no início e no fim de cada contração. O app calcula a frequência em 10 min e as médias de duração e de intervalo (início a início) dos últimos 30 min.</p><p><b>Taquissistolia:</b> &gt; 5 contrações em 10 min, na média de 30 min (ACOG).</p><p>Ritmo de referência em trabalho de parto ativo varia. Correlacionar com cardiotocografia e protocolo do serviço.</p>`)}</details>`;
+  <details><summary>Como interpretar</summary>${lines(`<p>Toque no início e no fim de cada contração. O app calcula a frequência em 10 min e as médias de duração e de intervalo (início a início) dos últimos 30 min.</p><p><b>Taquissistolia:</b> &gt; 5 contrações em 10 min, na média de 30 min (ACOG).</p><p>O ritmo de referência no trabalho de parto ativo varia. Correlacionar com cardiotocografia e protocolo do serviço.</p>`)}</details>`;
   $('bc').onclick=()=>{if(u.cur){u.list.push({s:u.cur,e:now()});u.cur=null}else u.cur=now();awake()};
-  $('rz').onclick=()=>askConfirm('Tem certeza que quer zerar?','Todas as contrações registradas serão apagadas.','Zerar',()=>{u.list=[];u.cur=null;awake();cron()});
+  $('rz').onclick=()=>askConfirm('Tem certeza de que deseja zerar?','Todas as contrações registradas serão apagadas.','Zerar',()=>{u.list=[];u.cur=null;awake();cron()});
   CRON_PAINT=()=>{
     const t=now(),L=u.list;
     $('bc').textContent=u.cur?'Fim da contração':'Início da contração';$('bc').dataset.on=!!u.cur;
@@ -3360,18 +3360,18 @@ function instalar(){bar('Instalar o app','');
     ios:()=>{
       const chrome=br==='chrome',outro=br==='outro',web=!old&&!chrome&&!outro;
       const first=chrome?['Toque em <b>Compartilhar</b>, na barra de endereço',IGS.iosChrome]:outro?['Toque em <b>Compartilhar</b> ou em <b>•••</b>']:ipad&&mine?['Toque em <b>Compartilhar</b>, na barra de cima',IGS.iosChrome]:old?['Toque em <b>Compartilhar</b>, na barra de baixo',IGS.iosBar]:['Toque em <b>•••</b> e depois em <b>Compartilhar</b>',IGS.iosMore];
-      return steps([first,['Toque em <b>Adicionar à Tela de Início</b>',IGS.iosSheet,'Não aparece? Role a lista ou toque em Mais'],[web?'Deixe <b>Abrir como app web</b> ligado e toque em <b>Adicionar</b>':'Toque em <b>Adicionar</b>',IGS.iosAdd(web)]])+(outro?'<p class="inote">Não achou? Abra o link no Safari.</p>':'')},
+      return steps([first,['Toque em <b>Adicionar à Tela de Início</b>',IGS.iosSheet,'Não aparece? Role a lista ou toque em Mais'],[web?'Deixe <b>Abrir como app web</b> ligado e toque em <b>Adicionar</b>':'Toque em <b>Adicionar</b>',IGS.iosAdd(web)]])+(outro?'<p class="inote">Não encontrou a opção? Abra o link no Safari.</p>':'')},
     and:()=>{
       if(br==='samsung')return steps([['Toque no menu <b>≡</b>'],['Toque em <b>Adicionar página a</b> e depois em <b>Tela inicial</b>'],['Confirme em <b>Adicionar</b>']]);
       if(br==='firefox')return steps([['Toque no menu <b>⋮</b>'],['Toque em <b>Instalar</b> ou <b>Adicionar à tela inicial</b>'],['Confirme em <b>Adicionar</b>']]);
       if(br==='edge')return steps([['Toque no menu <b>⋯</b>'],['Toque em <b>Adicionar ao telefone</b>'],['Confirme em <b>Adicionar</b>']]);
-      if(br==='outro')return steps([['Abra o menu do navegador'],['Toque em <b>Adicionar à tela inicial</b> ou <b>Instalar</b>']])+'<p class="inote">Não achou? Abra o link no Chrome.</p>';
+      if(br==='outro')return steps([['Abra o menu do navegador'],['Toque em <b>Adicionar à tela inicial</b> ou <b>Instalar</b>']])+'<p class="inote">Não encontrou a opção? Abra o link no Chrome.</p>';
       return steps([['Toque no menu <b>⋮</b>, no canto de cima',IGS.andBar],['Toque em <b>Adicionar à tela inicial</b>',IGS.andMenu],['Toque em <b>Instalar app</b> e confirme em <b>Instalar</b>',IGS.andOpt,'Criar atalho não instala o app']])},
     pc:()=>`<div class="iqr">${QR_SVG}<p><b>Para usar no celular</b>Aponte a câmera para o código</p></div>`+(br==='firefox'?'<p class="inote">O Firefox no computador não instala apps. Use o Chrome ou o Edge.</p>':`<p class="sec">Neste computador</p>`+steps([['Clique no ícone de <b>instalar</b>, no fim da barra de endereço',IGS.pcBar,'Sem o ícone? Menu ⋮ → Instalar MedPrumo'],['Confirme em <b>Instalar</b>',IGS.dlg]]))};
   const tabs=[['ios','iPhone'],['and','Android'],['pc','Computador']];
   $('app').innerHTML=`${installed?'<div class="rx instok"><b>O app já está instalado neste aparelho.</b></div>':''}
   ${inapp&&!installed?`<div class="rx iwarn"><b>Abra primeiro no ${ios?'Safari':'Chrome'}</b><span>Este navegador não instala. Copie o link e abra no ${ios?'Safari':'Chrome'}.</span><button type="button" class="cpy" id="icpy">Copiar link</button></div>`:''}
-  ${INSTALL_EVT&&!installed?'<div class="inow"><button type="button" class="ibtn" id="ibtn">Instalar agora</button><p class="note">Um toque e o app vai para a tela inicial</p></div>':''}
+  ${INSTALL_EVT&&!installed?'<div class="inow"><button type="button" class="ibtn" id="ibtn">Instalar agora</button><p class="note">O app é adicionado à tela inicial com um toque</p></div>':''}
   ${installed?'':`<div class="itabs" role="group" aria-label="Aparelho">${tabs.map(t=>`<button type="button" data-t="${t[0]}" aria-pressed="${t[0]===tab}">${t[1]}</button>`).join('')}</div>
   ${T[tab]()}`}
   <details class="srcs safe"><summary>É seguro?</summary><ul>${SAFE}</ul></details>`;
@@ -3432,12 +3432,12 @@ const QR_SVG=`<svg viewBox="-3 -3 43 43" role="img" aria-label="QR code do ender
 const SAFE=`
    <li>O MedPrumo é um site que fica salvo na tela inicial, como um atalho, e quem instala é o próprio navegador</li>
    <li>O app não pede acesso a câmera, fotos, contatos, localização ou arquivos</li>
-   <li>Não tem cadastro. Ninguém vai pedir seu nome, e-mail ou senha</li>
-   <li>Não tem anúncios nem propaganda, e é gratuito</li>
+   <li>Sem cadastro: o app não pede nome, e-mail nem senha</li>
+   <li>Gratuito e sem anúncios</li>
    <li>Os cálculos são feitos no próprio celular. O que você digita não sai do aparelho, e os favoritos e o cronômetro ficam guardados só nele</li>
    <li>O app conta acessos de forma anônima, sem cookies e sem nada do que você digita</li>
    <li>O endereço tem o cadeado do navegador (HTTPS), e o código está aberto no GitHub para quem quiser conferir</li>
-   <li>Para apagar, é só segurar o ícone e remover, como qualquer app</li>
+   <li>Para remover, mantenha o ícone pressionado e escolha remover, como em qualquer app</li>
   `;
 function sobre(){
   bar('Sobre o app','');
@@ -3591,7 +3591,7 @@ function route(){document.querySelector('.dlg')?.remove();$('app').classList.rem
   const need=h.startsWith('med')||h==='sobre'?['med']:h.startsWith('cid10')?['cid']:h==='oms'?['gs']:[];
   if(need.some(k=>!hasData(k))){const gb=GOBACK,again=()=>{if(location.hash.slice(1)!==h)return;GOBACK=gb;route();GOBACK=false};
     bar('','');$('app').innerHTML='<p class="note" role="status">Carregando…</p>';
-    loadData(need).then(again,()=>{if(location.hash.slice(1)!==h)return;$('app').innerHTML='<p class="note" role="alert">Não foi possível carregar os dados. Confira a internet e tente de novo.</p><button type="button" class="ibtn" id="dretry">Tentar de novo</button>';$('dretry').onclick=again});return}
+    loadData(need).then(again,()=>{if(location.hash.slice(1)!==h)return;$('app').innerHTML='<p class="note" role="alert">Não foi possível carregar os dados. Verifique a conexão e tente novamente.</p><button type="button" class="ibtn" id="dretry">Tentar de novo</button>';$('dretry').onclick=again});return}
   hit(h);
   if(h==='esp'||h==='calc'||h==='esc'){lastList='esp';if(!GOBACK||h!=='esp'){setQ('ftipo',h==='calc'?'Calculadora':h==='esc'?'Escore':'');setQ('fcat','');setQ('ftxt','')}return toolsView()}
   if(h==='cron'){if(!CR.r.run&&!elapsed(CR.r))CR.r.rit='';return cron()}

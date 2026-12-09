@@ -1,7 +1,7 @@
 OK   Preencha os dados para calcular.
 OK   Ainda não indicadoIniciar aos 6 meses. Se usa leite de vaca, a diretriz admite iniciar aos 4 meses.Dose10 a 12,5 mg/dia de ferro elementar, dose fixa1º ciclo6 a 9 mesesPausa9 a 12 meses2º ciclo12 a 15 meses
 OK   10 a 12,5mg/dia1º ciclo (6 a 9 meses)Uso diário por 3 meses. Ferro elementar, dose fixa independente do peso.Pausa9 a 12 meses2º ciclo12 a 15 meses
-OK   Pausa (9 a 12 meses)Sem suplementar por 3 meses. O 2º ciclo começa aos 12 meses.Próximo ciclo12 a 15 meses, 10 a 12,5 mg/dia
+OK   Pausa (9 a 12 meses)Pausa de 3 meses na suplementação. O 2º ciclo começa aos 12 meses.Próximo ciclo12 a 15 meses, 10 a 12,5 mg/dia
 OK   10 a 12,5mg/dia2º ciclo (12 a 15 meses)Uso diário por 3 meses. Ferro elementar, dose fixa independente do peso.
 OK   Dois ciclos previstos concluídosDois ciclos de 3 meses, iniciados aos 6 e aos 12 meses.
 OK   Fora da faixaA suplementação profilática vai dos 6 aos 24 meses.1º ciclo6 a 9 mesesPausa9 a 12 meses2º ciclo12 a 15 meses
