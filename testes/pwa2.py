@@ -96,6 +96,7 @@ try:
         ok(pg.evaluate('window.__marca') is None, 'ao sair dos cronômetros o app atualiza sozinho')
         t = pg.inner_text('.upd')
         ok('App atualizado para a versão' in t and 'Novidades' in t, 'aviso de app atualizado com botão Novidades')
+        pg.wait_for_timeout(400)  # espera a subida do aviso terminar
         box = pg.eval_on_selector('.upd', 'e=>{const r=e.getBoundingClientRect();return [r.left,r.right,r.bottom,innerWidth,innerHeight]}')
         ok(box[0] >= 0 and box[1] <= box[3] and box[2] <= box[4], 'aviso dentro da tela')
         ok(all(x >= 44 for x in pg.eval_on_selector_all('.upd button', 'bs=>bs.flatMap(b=>{const r=b.getBoundingClientRect();return [r.width,r.height]})')), 'botões do aviso com 44 px ou mais')

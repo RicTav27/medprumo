@@ -17,12 +17,14 @@ if('serviceWorker' in navigator){
     if(!old||old===APP_VERSION||!/^\d+\.\d+\.\d+$/.test(old))return;
     const d=document.createElement('div');d.className='upd';d.setAttribute('role','status');
     d.innerHTML='<span>App atualizado para a versão '+APP_VERSION+'</span><button type="button" data-a="y">Novidades</button><button type="button" data-a="n" aria-label="Fechar aviso">×</button>';
-    d.onclick=e=>{const a=e.target.closest('button');if(!a)return;d.remove();if(a.dataset.a==='y')novidades(null,old)};
-    /* Some sozinho em 5 s; o tempo para enquanto o dedo, o mouse ou o foco estão no aviso */
-    let t;const fecha=()=>{clearTimeout(t);t=setTimeout(()=>d.remove(),5000)},para=()=>clearTimeout(t);
+    /* Sobe ao aparecer e desce ao sair (a classe .on liga a transição do CSS) */
+    const sai=()=>{d.classList.remove('on');setTimeout(()=>d.remove(),250)};
+    d.onclick=e=>{const a=e.target.closest('button');if(!a)return;if(a.dataset.a==='y'){d.remove();novidades(null,old)}else{clearTimeout(t);sai()}};
+    /* Desce sozinho em 5 s; o tempo para enquanto o dedo, o mouse ou o foco estão no aviso */
+    let t;const fecha=()=>{clearTimeout(t);t=setTimeout(sai,5000)},para=()=>clearTimeout(t);
     d.addEventListener('pointerenter',para);d.addEventListener('focusin',para);
     d.addEventListener('pointerleave',fecha);d.addEventListener('focusout',fecha);
-    document.body.appendChild(d);fecha()}catch(e){}});
+    document.body.appendChild(d);void d.offsetWidth;d.classList.add('on');fecha()}catch(e){}});
   /* App instalado: pede ao navegador para não apagar os dados offline quando faltar espaço */
   addEventListener('load',()=>{try{const inst=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
     if(inst&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}});
