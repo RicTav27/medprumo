@@ -527,11 +527,11 @@ body.nobar .hcard:not(.half) .hic svg{width:clamp(25px,calc(var(--h1,1vh)*4.35),
 .seg.g5 button{padding:10px 0}
 /* CAM-ICU: tocar em cada erro */
 .errs{display:flex;flex-wrap:wrap;gap:6px}
-.errs button{flex:1 1 auto;min-width:40px;font:700 1rem var(--body);padding:10px 12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:var(--r-sm);cursor:pointer;text-align:center}
+.errs button{flex:1 1 auto;min-width:40px;font:400 1rem var(--body);padding:10px 12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:var(--r-sm);cursor:pointer;text-align:center}
 .errs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
-.errs button[data-none]{flex-basis:100%;font-weight:700;color:var(--muted)}
+.errs button[data-none]{flex-basis:100%;color:var(--muted)}
 .errs button[data-none][aria-pressed="true"]{color:var(--surface)}
-#cm4 button:not([data-none]){flex-basis:100%;text-align:left;font-weight:700}
+#cm4 button:not([data-none]){flex-basis:100%;text-align:left}
 #cm2{display:grid;grid-template-columns:repeat(5,1fr)}
 #cm2 button[data-none]{grid-column:1/-1}
 /* Telas estreitas: títulos de grupo cabem em uma linha */
