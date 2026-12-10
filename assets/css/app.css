@@ -378,7 +378,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 a,button,label,input,select,summary{-webkit-tap-highlight-color:transparent}
 button,a.item,a.hcard,a.htile,a.slink,.po button,.seg button,.opt{touch-action:manipulation;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 a.item:active,a.hcard:active,a.htile:active,a.slink:active,button.item:active{background:var(--accent-soft)}
-.po button:active,.seg button:active,.btns button:active{opacity:.75}
+.btns button:active{opacity:.75}
 #bar{padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
 body.nobar #bar{padding-top:0}
 body.nobar .wrap{padding-top:calc(env(safe-area-inset-top,0px) + clamp(10px,calc(var(--h1,1vh)*2),20px));padding-bottom:calc(env(safe-area-inset-bottom,0px) + clamp(10px,calc(var(--h1,1vh)*2),20px))}
