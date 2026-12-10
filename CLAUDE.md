@@ -258,7 +258,7 @@ Trabalho local sem push some quando a conversa acaba. Ao terminar uma tarefa sem
 
 ```
 index.html               página única (PWA; <header id="bar"> + <main id="app">; sem os 3 scripts de dados, carregados por app.js)
-manifest.webmanifest     manifesto do app instalável (id "/medprumo/", orientation "any")
+manifest.webmanifest     manifesto do app instalável (id "/medprumo/", sem `orientation`: o app segue a rotação automática do aparelho)
 sw.js                    service worker (cache offline; hash atualizado por tools/version.py)
 assets/js/app.js         todo o app (ferramentas, rotas, cronômetro, medicamentos, CID-10, Instalar, Novidades)
 assets/js/viewport.js    tema inicial, cor da barra do sistema (themeMeta) e altura de tela
