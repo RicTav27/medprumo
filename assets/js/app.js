@@ -1774,8 +1774,7 @@ const TOOLS=[
 {id:'fgrbcn',cat:'Obstetrícia',name:'Critérios de Barcelona (RCF)',sub:'Estágio da restrição de crescimento fetal',
  src:'BCNatal (Hospital Clínic e Sant Joan de Déu), protocolo Fetal Growth Disorders (Martínez et al.), com base em Figueras e Gratacós, Fetal Diagn Ther 2014. Percentis: calculadora da Fetal Medicine Barcelona (peso fetal, com base em Figueras, Eur J Obstet Gynecol Reprod Biol 2008); Baschat e Gembruch, Ultrasound Obstet Gynecol 2003; Gómez, Ultrasound Obstet Gynecol 2008; Hecher, Ultrasound Obstet Gynecol 1994; Arduini e Rizzo, J Perinat Med 1990',
  form:()=>`<fieldset><legend>Dados fetais</legend><div class="form">${field('bcw','IG (semanas)','')}${field('bcd','IG (dias)','')}${field('bcp','Peso fetal estimado (g)','')}</div>
-  ${segd('bcs','Sexo fetal',[['m','Masculino'],['f','Feminino']])}
-  ${sel('bc0','Percentil já informado no laudo [opcional]',[['3','&lt; p3'],['10','Entre p3 e p10'],['99','≥ p10']],0,1).replace('<select ','<select data-opt="1" ')}</fieldset>
+  ${segd('bcs','Sexo fetal',[['m','Masculino'],['f','Feminino']])}</fieldset>
   <fieldset><legend>Doppler [opcional]</legend><div class="form">${field('bcu1','PI da uterina direita','')}${field('bcu2','PI da uterina esquerda','')}${field('bcua','PI da umbilical','')}${field('bcmc','PI da cerebral média','')}${field('bcdv','PI do ducto venoso','')}</div></fieldset>
   <div class="stack">
   ${sel('bc2','Artéria umbilical, fluxo diastólico',[['0','Presente'],['2','Ausente (em mais de 50% dos ciclos, nas duas artérias)'],['3','Reverso (em mais de 50% dos ciclos)']],0,1).replace('<select ','<select data-opt="1" ')}
@@ -1784,10 +1783,10 @@ const TOOLS=[
   ${sel('bc1','Gestação',[['u','Única'],['g','Gemelar dicoriônica']],0,1).replace('<select ','<select data-opt="1" ')}</div>
   
   <fieldset><legend>Sinais do estágio I</legend>${chk0('bc5','Relação cerebroplacentária &lt; p5 (2 vezes, com mais de 12 h)')}${chk0('bc6','PI da cerebral média &lt; p5 (2 vezes, com mais de 12 h)')}${chk0('bc7','PI médio das uterinas &gt; p95')}</fieldset>`,
- calc(){let e=+$('bc0').value,tw=$('bc1').value==='g',ua=+$('bc2').value,dv=+$('bc3').value,ct=+$('bc4').value,R=[],N=[];let m=pts(['bc5','bc6','bc7'])>0; let pp='';
+ calc(){let e=0,tw=$('bc1').value==='g',ua=+$('bc2').value,dv=+$('bc3').value,ct=+$('bc4').value,R=[],N=[];let m=pts(['bc5','bc6','bc7'])>0; let pp='';
   const gw=num('bcw'),gd=gw*7+(num('bcd')||0),pv=id=>{const v=num(id);return v>0?v:NaN},
    row=(l,r)=>{R.push([l,r.ok?(r.p<1?'< p1':r.p>99?'> p99':'p'+fmt(r.p,r.p<10?1:0))+' (z '+fmt(r.z,1)+')':'fora da faixa da referência']);return r.ok&&r},pw=pv('bcp');
-  if(pw>0){if(gd>=77){const sx=segVal('bcs');if(!sx)return out('acc','','','Faltam itens','Informe o sexo fetal para calcular o percentil do peso.');const r=BCN.pfe(pw,gd,sx==='f');if(r.ok){row('Peso fetal estimado '+fmt(pw,0)+' g',r);pp=r.p<1?'< p1':r.p>99?'> p99':'p'+fmt(r.p,r.p<10?1:0);e=r.p<3?3:r.p<10?10:99}else if(!e)return out('acc','','','Fora da faixa','O percentil do peso é calculado de 24 a 44 semanas e de 200 a 6.000 g. Informe o percentil que consta no laudo.')}}
+  if(pw>0){if(gd>=77){const sx=segVal('bcs');if(!sx)return out('acc','','','Faltam itens','Informe o sexo fetal para calcular o percentil do peso.');const r=BCN.pfe(pw,gd,sx==='f');if(r.ok){row('Peso fetal estimado '+fmt(pw,0)+' g',r);pp=r.p<1?'< p1':r.p>99?'> p99':'p'+fmt(r.p,r.p<10?1:0);e=r.p<3?3:r.p<10?10:99}else if(!e)return out('acc','','','Fora da faixa','O percentil do peso é calculado de 24 a 44 semanas e de 200 a 6.000 g.')}}
   if(!e)return out('acc','','','Faltam itens','Preencha os itens que faltam.');
   if(gd>=77){const
    u1=pv('bcu1'),u2=pv('bcu2'),um=u1>0&&u2>0?(u1+u2)/2:u1>0?u1:u2>0?u2:NaN,pu=pv('bcua'),pm=pv('bcmc');

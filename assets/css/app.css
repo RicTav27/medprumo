@@ -40,7 +40,7 @@ label{display:grid;gap:4px;font-family:var(--display);font-size:.95rem;font-weig
 input.bad{border-color:var(--r-bad);outline:2px solid var(--r-bad);outline-offset:0;background:var(--surface)}
 input,select{font:400 1.05rem var(--mono);color:var(--fg);background:var(--surface);border:1px solid var(--field);border-radius:8px;padding:10px;width:100%;box-sizing:border-box}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.seg button{font:700 1rem var(--body);padding:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;cursor:pointer}
+.seg button{font:400 1rem var(--body);padding:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;cursor:pointer}
 .seg button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
 .result{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--state,var(--accent));border-radius:12px;padding:16px 14px 16px 10px;display:grid;gap:6px}
 .big{font:700 2.6rem/1 var(--mono);font-variant-numeric:tabular-nums}
@@ -261,7 +261,7 @@ body.nobar .hfoot{margin-top:auto;padding-top:0;gap:4px}
 .rg{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding-block:6px;border-bottom:1px solid var(--line)}
 .rgl{font-weight:700;font-size:1rem}
 .seg4{display:grid;grid-template-columns:repeat(4,46px);gap:4px}
-.seg4 button{font:700 .9rem var(--body);padding:10px 0;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:var(--r-sm);cursor:pointer}
+.seg4 button{font:400 .9rem var(--body);padding:10px 0;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:var(--r-sm);cursor:pointer}
 .seg4 button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--surface)}
 /* Opções únicas (rádio) com o mesmo visual dos botões de escolha */
 fieldset:has(input[type=radio]) .opt{padding:11px 14px;border-top:1px solid var(--line);border-radius:0;gap:8px}
@@ -357,7 +357,7 @@ body.nobar .hhead{padding-block:0}
 .drug .dt{font:400 .9rem var(--body)}
 .drug[data-state="due"]{border-color:var(--warn)}.drug[data-state="late"]{border-color:var(--bad)}
 .contr{font:700 1.15rem var(--body);text-transform:none;letter-spacing:0;padding:24px 12px;border-width:1px}
-.seg3 button{font:700 1rem var(--body)}
+.seg3 button{font:400 1rem var(--body)}
 .seg3 button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
 .tgl{border-radius:var(--r-md)}
 @media (max-width:380px){.watch,.watch.big{font-size:3.6rem}}
