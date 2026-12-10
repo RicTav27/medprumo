@@ -692,6 +692,8 @@ body:not(.nobar) .wrap{padding-top:12px}
 @media (max-width:340px){th{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:9 4 4}}
 /* iPhone (app instalado ou Safari): o innerHeight gravado pode vir menor que a área visível; 100dvh acompanha a área real e o rodapé desce */
 @supports (height:100dvh){body.nobar .wrap{min-height:max(var(--hpx,0px),100dvh)}}
+/* iPhone com o app instalado: 100lvh é a tela inteira, mesmo se innerHeight e dvh vierem menores (iPhone 17 Pro Max deixava um vão embaixo) */
+@supports (height:100lvh){@media (display-mode:standalone){body.nobar .wrap{min-height:max(var(--hpx,0px),100dvh,100lvh)}}}
 /* Cronômetros: rótulo em maiúsculas na fonte dos rótulos; bpm da RCP com item marcado arredondado, como as abas */
 .wl{font:700 .95rem var(--display);letter-spacing:.1em}
 .ctl .seg3{padding:4px;gap:4px}

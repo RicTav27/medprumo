@@ -1,6 +1,6 @@
 /* Altura fixa da tela: o teclado não reajusta o layout. No computador (sem teclado na tela) acompanha a janela */
 (function(){let w=0;const desk=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;function set(f){const W=innerWidth,H=innerHeight;if(!f&&!desk&&W===w)return;w=W;const r=document.documentElement.style;r.setProperty('--hpx',H+'px');r.setProperty('--h1',(H/100)+'px');document.documentElement.classList.toggle('vshort',H<=600);document.documentElement.classList.toggle('vxshort',H<=500)}
-set(true);addEventListener('resize',()=>set(false));addEventListener('orientationchange',()=>setTimeout(()=>set(true),300))})();
+set(true);addEventListener('resize',()=>set(false));addEventListener('pageshow',()=>set(true));addEventListener('load',()=>setTimeout(()=>set(true),400));addEventListener('orientationchange',()=>setTimeout(()=>set(true),300))})();
 
 /* Tema: o salvo pelo usuário (só claro ou escuro). Sem escolha salva, computador abre no claro; celular segue o sistema */
 (function(){const d=document.documentElement;let t=null;try{t=localStorage.getItem('theme')}catch(e){}

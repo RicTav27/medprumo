@@ -3,6 +3,15 @@
 Notas de versão (Keep a Changelog + SemVer), em lista única por versão, no máximo 8 itens de uma linha, só o que muda para quem usa o app.
 Ordem: "Novas ferramentas: ...", outras novidades e melhorias, "Fontes atualizadas: ...", por fim as correções ("Corrigido o ...", sem dois-pontos).
 
+## 0.22.0 Beta (10/12/2026)
+- Novas ferramentas: Critérios de Barcelona (RCF)
+- Textos mais curtos e diretos em várias ferramentas
+- Peso fetal estimado passa a usar a fórmula de Hadlock com cabeça, abdome e fêmur
+- Fontes atualizadas: Índice de Bishop, Perfil biofísico fetal, Líquido amniótico (ILA), Ferriman-Gallwey, Escore de Nugent, Critérios de Amsel, T-ACE
+- Corrigido o T-ACE, que não pontuava a tolerância de até 2 doses
+- Corrigido o Perfil biofísico fetal, que mostrava 8/10 com oligoidrâmnio como normal
+- Corrigido o rótulo do EPDS quando o item 10 pontua com total abaixo do corte
+
 ## 0.21.0 Beta (08/12/2026)
 - Novas ferramentas: Manutenção venosa do adulto
 - Letra maior nas notas dos resultados e na descrição dos códigos da CID-10

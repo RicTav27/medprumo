@@ -9,6 +9,6 @@ setTimeout(()=>{const d=w.document;
  run('pbf',a=>pick(a,[0,0,1,0,0]));run('pbf',a=>pick(a,[0,0,0,0,2]));
  run('ila',a=>fl({il1:1,il2:1.5,il3:1,il4:1}));run('ila',a=>fl({il1:6,il2:7,il3:6,il4:6,ilb:9}));
  run('gpg',a=>fl({gwp:70,gwh:160,gwa:76}));
- run('hadlock',a=>fl({hdb:90,hdc:320,hda:330,hdf:70}));
+ run('hadlock',a=>fl({hdc:320,hda:330,hdf:70}));
  run('amsel',a=>ck(['am1','am2','am3']));run('rotterdam',a=>ck(['ro1','ro2','ro4']));run('ferriman',a=>pick(a,1));
  console.log('errors',errs);process.exit(0)},300);

@@ -197,7 +197,8 @@ Trabalho local sem push some quando a conversa acaba. Ao terminar uma tarefa sem
 ## Conteúdo médico
 
 - Nunca inventar número, dose, ponto de corte, escore, incidência ou nome de estudo.
-- Conferir na fonte primária mais recente (artigo original, diretriz em vigor) antes de colocar. Preferir diretrizes brasileiras (Ministério da Saúde, SBC, SBPT, SBP, FEBRASGO, SBGG) e citar a internacional quando divergir, dizendo qual é qual.
+- Conferir na fonte primária mais recente (artigo original, diretriz em vigor) antes de colocar.
+- Antes de usar qualquer fonte (inclusive numa revisão), confirmar que é a versão em vigor: procurar se foi substituída ("replaces", "replaced by"), reafirmada ou atualizada, e usar a edição final, nunca versão preliminar ou rascunho. Procurar também protocolo brasileiro mais novo sobre o mesmo tema. Dizer na resposta qual versão foi conferida. Preferir diretrizes brasileiras (Ministério da Saúde, SBC, SBPT, SBP, FEBRASGO, SBGG) e citar a internacional quando divergir, dizendo qual é qual.
 - Sociedade brasileira vence a internacional (SBN, AMIB, SBEM, SBQ e as acima), mesmo quando for só material de discussão clínica e não diretriz formal: usar, dizer na fonte e no "Como funciona" que não é diretriz formal, e citar a internacional que diverge. Protocolo de hospital, apostila e site de cursinho não contam como sociedade.
 - Itens e pontos de escore seguem o artigo original; conduta e limites seguem a diretriz mais recente, brasileira primeiro. Número sem fonte primária sai do app.
 - Escalas: preferir a versão brasileira validada (texto dos itens) e citar o original junto.
@@ -218,6 +219,7 @@ Trabalho local sem push some quando a conversa acaba. Ao terminar uma tarefa sem
 - Descrição curta (sub) da ferramenta na barra do topo, sem ponto final.
 - "Como funciona" / "Pontuação e interpretação": uma frase por linha; ordem cálculo → faixas → conduta → limites, notas de fonte por último.
 - Instrução ao usuário no imperativo ("Informe", "Confira"); conduta clínica no infinitivo ("Iniciar", "Usar").
+- Texto enxuto e profissional, só o que muda a conduta ou a leitura do resultado. Sem frases sobre o próprio app ("o app mostra", "o app usa", "ao digitar, o outro é apagado") nem sobre o processo de busca da fonte ("não foi localizada", "não foi conferida", "fonte conferida em"): isso vai no CONTEXTO. Divergência entre fontes que muda a conduta fica (ex.: SBN contra diretriz europeia, MS contra ACOG). Falta de diretriz brasileira só entra, em uma linha, quando o médico precisa saber que o protocolo local pode diferir. Sem repetir no "Como funciona" o que o formulário ou o resultado já dizem.
 - "Medicamentos", não "drogas" (exceto "drogas vasoativas"). Transaminases sempre "TGO/AST" e "TGP/ALT".
 - Aviso de itens faltando: `out('acc','','','Faltam itens','Preencha os itens que faltam.')`.
 - Aviso de rodapé: "Não substitui o julgamento clínico, confira antes de usar" (uma linha).
