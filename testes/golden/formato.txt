@@ -18,4 +18,4 @@
 {"id":"saps3","name":"SAPS 3","nums":["Glasgow (menor)","PAS (mmHg, menor)","FC (bpm, maior)","Temperatura (°C, maior)","Creatinina (mg/dL)","Bilirrubina total (mg/dL)","Leucócitos (×10³/µL)","Plaquetas (×10³/µL)","pH (menor)"],"pre":[],"prp":[],"selv":[]}
 {"id":"irrs","name":"IRRS (Tobin)","nums":["FR (irpm)","Volume corrente (mL)"],"pre":[],"prp":[],"selv":[]}
 {"id":"crusade","name":"CRUSADE","nums":["Hematócrito basal (%)","ClCr Cockcroft-Gault (mL/min)","FC na admissão (bpm)","PAS na admissão (mmHg)"],"pre":[],"prp":[],"selv":[]}
-total 157
+total 164
