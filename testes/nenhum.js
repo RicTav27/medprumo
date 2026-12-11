@@ -7,4 +7,4 @@ setTimeout(()=>{const d=w.document,T=w.eval('TOOLS').map(t=>t.id),txt=()=>d.getE
   const c=d.querySelector('#app input[type=checkbox]');c.checked=true;c.dispatchEvent(new w.Event('change'));if(b.getAttribute('aria-pressed')!=='false')bad.push(id+' botão não soltou');
   b.click();if(c.checked)bad.push(id+' não desmarcou');b.click();if(!/Preencha/.test(txt()))bad.push(id+' não voltou');
   if(id==='aspects'||id==='ottawat'||id==='qsofa'||id==='cspine'){b.click();console.log(id.padEnd(8),txt().slice(0,110))}}
- console.log('com botão',com.length,com.join(' '));console.log('problemas',bad,'erros',errs);process.exit(0)},300);
+ console.log('com botão',com.length,com.join(' '));console.log('problemas',bad,'erros',errs);process.exit(bad.length||errs.length?1:0)},300);

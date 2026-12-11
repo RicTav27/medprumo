@@ -9,4 +9,4 @@ setTimeout(()=>{const d=w.document,T=w.eval('TOOLS').map(t=>t.id),LIM=w.eval('LI
   if(mode===1)a.querySelectorAll('input[type=checkbox]').forEach(c=>{c.checked=true;c.dispatchEvent(new w.Event('change'))});
   a.querySelectorAll('fieldset').forEach(f=>{const r=f.querySelectorAll('input[type=radio]');if(r.length){const x=r[mode===1?r.length-1:0];x.checked=true;x.dispatchEvent(new w.Event('change'))}});
   const t=d.getElementById('out').textContent;if(/Não foi possível|NaN|undefined|Infinity/.test(t))bad.push(id+'#'+mode+': '+t.slice(0,90))}
- console.log('ferramentas',T.length,'problemas',bad.length);bad.forEach(x=>console.log(' ',x));console.log('erros',errs);process.exit(0)},300);
+ console.log('ferramentas',T.length,'problemas',bad.length);bad.forEach(x=>console.log(' ',x));console.log('erros',errs);process.exit(bad.length||errs.length?1:0)},300);

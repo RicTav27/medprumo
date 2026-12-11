@@ -1,4 +1,5 @@
-# Roda a checagem rápida do MedPrumo a cada envio (lógica, páginas, lint, código sem uso, hash do cache)
+# Checagem do MedPrumo a cada envio: rápida (lógica, páginas, lint, código sem uso, hash do cache)
+# e completa (+ telas, temas, cores, cronômetro, segurança, offline), que precisa do Playwright
 name: Checagem
 on:
   push:
@@ -11,11 +12,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
-      - uses: actions/setup-python@v5
+          node-version: 22
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Dependências
@@ -26,7 +27,33 @@ jobs:
         run: git diff --exit-code sw.js assets/js/app.js
       - name: Relatório
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: relatorio
+          path: testes/relatorio.html
+
+  completo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Dependências e Playwright
+        run: |
+          cd testes && npm i --silent && npm i --silent --no-save playwright
+          npx playwright install --with-deps chromium
+          pip install -q playwright
+          python3 -m playwright install chromium
+      - name: Checagem completa
+        run: python3 testes/checar.py --completo
+      - name: Relatório
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: relatorio-completo
           path: testes/relatorio.html

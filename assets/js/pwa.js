@@ -11,6 +11,11 @@ if('serviceWorker' in navigator){
   const go=()=>{if(going)return;if(location.hash==='#cron'){addEventListener('hashchange',go,{once:true});return}
     going=true;location.reload()};
   sw.addEventListener('controllerchange',()=>{if(had)go()});
+  /* Volta do segundo plano: o navegador só confere o sw.js ao abrir a página, então quem deixa o app aberto por dias ficaria
+     na versão velha. Confere ao voltar, no máximo 1 vez por hora */
+  let chk=Date.now();
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||Date.now()-chk<36e5)return;chk=Date.now();
+    sw.getRegistration().then(r=>r&&r.update()).catch(()=>{})});
   /* Depois de atualizar: aviso com botão para ver as novidades. Compara com a última versão aberta neste aparelho */
   addEventListener('load',()=>{try{
     const old=localStorage.getItem('mpv');localStorage.setItem('mpv',APP_VERSION);

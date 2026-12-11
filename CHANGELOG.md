@@ -3,6 +3,16 @@
 Notas de versão (Keep a Changelog + SemVer), em lista única por versão, no máximo 8 itens de uma linha, só o que muda para quem usa o app.
 Ordem: "Novas ferramentas: ...", outras novidades e melhorias, "Fontes atualizadas: ...", por fim as correções ("Corrigido o ...", sem dois-pontos).
 
+## 0.23.0 Beta (11/12/2026)
+- Novas ferramentas: GASA, Saturação de transferrina, Glicemia média estimada, Déficit de bicarbonato, Síndrome metabólica, Artrite reumatoide (ACR/EULAR 2010), Lúpus (EULAR/ACR 2019), Goldman, Detsky (ACP), Hestia, Khorana, IVCF-20
+- Nova especialidade: Reumatologia
+- CIWA-Ar classifica a gravidade pelas faixas da ASAM
+- MELD e MELD-Na calculam sem o sexo, que só é pedido para o MELD 3.0
+- Fontes atualizadas: Caprini, Apgar, Escala visual analógica (dor), PAINAD, CIWA-Ar, Eixo cardíaco, AUB-HAS2, Classificação da flebite, IMC, LRA (KDIGO), GRACE
+- Corrigidos o LRA (KDIGO), que dava estágio 3 sem critério de lesão renal aguda, e o PSI / PORT, que tirava da classe I quem mora em instituição de longa permanência
+- Corrigidos IMC, TFG, PAM, QTc e mais 17 ferramentas, que podiam mostrar o valor arredondado para o outro lado do corte
+- Corrigido o app, que podia abrir em branco em iPhone com iOS anterior a 16.4
+
 ## 0.22.0 Beta (10/12/2026)
 - Novas ferramentas: Critérios de Barcelona (RCF)
 - Textos mais curtos e diretos em várias ferramentas

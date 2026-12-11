@@ -19,4 +19,4 @@ setTimeout(async()=>{const d=w.document,L=w.eval('LIM'),D=w.eval('DISC');const b
   if(isTool&&/Faltam|Não foi possível/.test(d.getElementById('out').textContent))p.push('resultado: '+d.getElementById('out').textContent.slice(0,60));
   if(/—|–/.test(t))p.push('travessão');
   if(p.length)bad.push([h||'home',p]);}
- console.log('páginas',pages.length,'problemas',JSON.stringify(bad,null,0));console.log('erros',errs);process.exit(0)},300);
+ console.log('páginas',pages.length,'problemas',JSON.stringify(bad,null,0));console.log('erros',errs);process.exit(bad.length||errs.length?1:0)},300);

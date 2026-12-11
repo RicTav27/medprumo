@@ -24,7 +24,7 @@ Roda `tools/version.py` (versão e hash do cache em `sw.js`), gera o bundle, rod
 ## O que cada modo roda
 | Modo | Testes | Para quê |
 |---|---|---|
-| rápido | `audit`, `allpages`, `fuzz`, `numero`, `nenhum`, `dom19`, `dom20`, `ref`, lint, `limpeza` | lógica das ferramentas, páginas, código morto |
+| rápido | `audit`, `allpages`, `fuzz`, `numero`, `nenhum`, `dom19`, `dom20`, `ref`, lint, `limpeza` | lógica das ferramentas, valores esperados (`ref`), páginas, código morto |
 | `--completo` | + `telas`, `antigos`, `temas`, `cores`, `cron17`, `seguranca`, `pwatest`, `pwa2` | o que se exige antes de enviar |
 | `--tudo` | + `telas --todos` (45 aparelhos), `macaco` | antes de versão grande |
 
@@ -41,11 +41,18 @@ Roda `tools/version.py` (versão e hash do cache em `sw.js`), gera o bundle, rod
 ## Só à mão
 | Comando | Quando |
 |---|---|
-| `node cron.js "$PWD/medcalc.html"` (e `cron2` a `cron16`) | mexeu no cronômetro; a saída varia em 1 s, comparar a olho. O `cron17` é o que roda no `checar.py` |
+| `node cron_manual/cron.js "$PWD/medcalc.html"` (e os outros `cronN.js` da pasta `cron_manual/`) | mexeu no cronômetro; a saída varia em 1 s, comparar a olho. O `cron17` é o que roda no `checar.py` |
 | `python3 fmtaudit.py "$PWD/medcalc.html" shoot.py` | auditoria de formatação (saída longa) |
 | `node dump.js`, `node medchk.js [nomes]` | exportar textos para revisão; consultar a base de medicamentos |
 | `python3 anticon.py` | mexeu na Escolha da anticoncepção: confere cada categoria contra a tabela da OMS (MEC 6ª ed.) |
 | `python3 anticon_ordem.py [semente] [casos]` | mexeu na Escolha da anticoncepção: ordem aleatória e trocas no meio dão o mesmo resultado |
+
+## Valores esperados (`ref.js`)
+- Cada linha preenche uma ferramenta e exige trechos no resultado. Valor da fonte ou calculado à mão, nunca copiado do app.
+- Ferramenta nova ou com corte mudado: 2 a 3 casos, um de cada lado de cada corte.
+
+## GitHub Actions
+- A cada push no main: job `checar` (rápido) e job `completo` (instala o Playwright). Relatórios ficam nos artefatos do run.
 
 ## Cuidado
 - Não regravar `medcalc.html` enquanto o `checar.py` roda.

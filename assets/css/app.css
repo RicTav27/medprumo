@@ -102,16 +102,15 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:99px;font-weight:700;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .item.cid{width:100%;text-align:left;font:inherit;cursor:pointer}
-.pick{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:12px;align-items:start;padding-block:12px;border-bottom:1px solid var(--line)}
-.pick .pl{font-weight:700;font-size:1rem;line-height:1.3;padding-top:10px}
+.pick{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:start;padding-block:14px;border-bottom:1px solid var(--line)}
+.pick .pl{font-weight:700;font-size:1rem;line-height:1.3}
 .po{display:grid;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
-.po button{display:flex;justify-content:center;align-items:baseline;gap:8px;flex-wrap:wrap;text-align:center;font:inherit;font-size:1rem;color:var(--fg);background:transparent;border:0;border-top:1px solid var(--line);padding:12px 10px;cursor:pointer;line-height:1.3}
+.po button{display:flex;justify-content:space-between;align-items:baseline;gap:8px;text-align:left;font:inherit;font-size:1rem;color:var(--fg);background:transparent;border:0;border-top:1px solid var(--line);padding:12px 14px;cursor:pointer;line-height:1.3}
 .po button:first-child{border-top:0}
-.po button b{font-weight:700;white-space:nowrap}
+.po button b{flex:none;min-width:2em;text-align:right;font-weight:700;white-space:nowrap}
 .po button[aria-checked="true"]{background:var(--accent);color:var(--surface)}
 .po button[aria-checked="true"] b{color:var(--surface)}
 .po button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-@media (max-width:360px){.pick{grid-template-columns:1fr}.pick .pl{padding-top:0}}
 body.nobar::before{background:var(--bg)}
 .hhead{display:flex;align-items:center;justify-content:space-between;padding-block:6px 2px}
 .hhead b{font:700 2rem/1 var(--display);letter-spacing:.01em;color:var(--fg)}
@@ -267,9 +266,12 @@ body.nobar .hfoot{margin-top:auto;padding-top:0;gap:4px}
 fieldset:has(input[type=radio]) .opt{padding:11px 14px;border-top:1px solid var(--line);border-radius:0;gap:8px}
 fieldset:has(input[type=radio]) legend+.opt{border-top:0}
 fieldset .opt input[type=radio]{position:absolute;opacity:0;pointer-events:none}
-fieldset:has(input[type=radio]) .opt b{order:2;margin-left:auto;font:700 1rem var(--body);color:var(--muted);min-width:0}
+fieldset:has(input[type=radio]) .opt b{order:2;margin-left:auto;font:700 1rem var(--body);color:var(--accent);min-width:0}
 fieldset .opt:has(input[type=radio]:checked){background:var(--accent);color:var(--surface);border-radius:0}
 fieldset .opt:has(input[type=radio]:checked) b{color:var(--surface)}
+/* Mesma marca pela classe .on (app.js), para navegador sem :has() */
+fieldset label.opt.on{background:var(--accent);color:var(--surface);border-radius:0}
+fieldset label.opt.on b{color:var(--surface)}
 fieldset .opt:has(input[type=radio]:focus-visible){outline:2px solid var(--accent);outline-offset:-2px}
 fieldset:has(input[type=radio]){padding-inline:0;padding-bottom:0;overflow:hidden}
 fieldset:has(input[type=radio]) legend{margin-inline:14px}
@@ -326,7 +328,8 @@ fieldset:has(input[type=radio]) legend{margin-inline:14px}
 .safe ul{margin:0;padding-left:1.2em;display:grid;gap:8px}
 .safe li{font-size:1rem;line-height:1.4}
 footer .disc{display:block;margin-top:6px}
-.dl{white-space:nowrap;font-size:min(1em,3.5vw)}
+.dl{white-space:nowrap;font-size:max(.8rem,min(1em,3.5vw))}
+@media (max-width:366px){.dl{white-space:normal}}
 body.nobar .hfoot{font-size:clamp(.8rem,calc(var(--h1,1vh)*1.8),.86rem);line-height:1.3}
 .srcs .plist{border:0;background:none;border-radius:0}.srcs .plist div{padding:6px 0;font-size:.9rem;color:var(--muted)}.srcs .plist div:first-child{border-top:1px solid var(--line)}
 .slink small{display:block;font-weight:400;font-size:.8rem;color:var(--muted)}
@@ -347,6 +350,9 @@ body.nobar .hfoot{font-size:clamp(.8rem,calc(var(--h1,1vh)*1.8),.86rem);line-hei
 body.nobar .hhead{padding-block:0}
 #app.calcmode .opt b.pt{display:none}
 .opt b{min-width:2.6em;white-space:nowrap}
+/* Caixa de marcar: pontos numa coluna à direita, como nos botões de opção */
+.opt:has(>input[type=checkbox])>b{order:2;margin-left:auto;min-width:2em;text-align:right}
+.opt:has(>input[type=checkbox])>span{flex:1}
 #bar{position:sticky;top:0;z-index:9}#bar .bar{position:static}
 .thm2{display:grid;place-items:center;min-width:40px;min-height:40px;padding:0}.thm2 svg{display:block}
 /* Cronômetro no padrão visual do app */
@@ -414,7 +420,7 @@ details{min-width:0;max-width:100%}
 /* Selecionado: sempre preenchido com a cor do app */
 .seg button[aria-pressed="true"],.seg3 button[aria-pressed="true"],.seg4 button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
 /* Caixas de marcar e de opção no padrão do app */
-.opt input[type=checkbox],.opt input[type=radio]{-webkit-appearance:none;appearance:none;flex:none;width:22px;height:22px;margin:0;padding:0;border:2px solid var(--muted);border:2px solid color-mix(in srgb,var(--muted) 60%,transparent);border-radius:6px;background:var(--surface);display:grid;place-content:center;cursor:pointer}
+.opt input[type=checkbox],.opt input[type=radio]{-webkit-appearance:none;appearance:none;flex:none;width:22px;height:22px;margin:0;padding:0;border:2px solid var(--field);border-radius:6px;background:var(--surface);display:grid;place-content:center;cursor:pointer}
 .opt input[type=radio]{border-radius:50%}
 .opt input:checked{background:var(--accent);border-color:var(--accent)}
 .opt input[type=checkbox]:checked::after{content:"";width:6px;height:11px;border:solid var(--surface);border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}

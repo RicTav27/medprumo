@@ -94,10 +94,10 @@ def cache_ok():
 cache_ok()
 
 # ---------------------------------------------------------------- lógica
-LOGICA = ['audit', 'allpages', 'fuzz', 'numero', 'nenhum', 'dom19', 'dom20']
+LOGICA = ['audit', 'allpages', 'fuzz', 'numero', 'nenhum', 'dom19', 'dom20', 'ref']
 
 # ---------------------------------------------------------------- lint com linha no arquivo original
-FONTES = ['assets/data/growth.js', 'assets/data/cid10.js', 'assets/data/medicamentos.js', 'assets/js/viewport.js', 'assets/js/app.js']
+FONTES = ['assets/data/growth.js', 'assets/data/cid10.js', 'assets/data/medicamentos.js', 'assets/js/viewport.js', 'assets/js/app.js', 'assets/js/pwa.js']
 mapa, ini = [], 1
 partes = []
 for f in FONTES:
@@ -113,8 +113,7 @@ open(allp, 'w', encoding='utf-8').write(''.join(partes))
 
 # ---------------------------------------------------------------- roda tudo (em paralelo) e depois lê as saídas
 FILA = [(n, f'node {n}.js', 900) for n in LOGICA] + [
-    ('ref', 'node ref.js', 900),  # informativo: compara esperado x app
-    ('lint', 'npx eslint --no-eslintrc -c .eslintrc.json -f json all.js', 900),
+    ('lint', 'npx eslint -c eslint.config.js -f json all.js', 900),
     ('limpeza', 'node limpeza.js', 900)]
 if MODO in ('completo', 'tudo'):
     FILA += [('temas', f'node temas.js "{HTMLF}" shoot.py', 900), ('seguranca', 'python3 seguranca.py', 900),
@@ -133,7 +132,6 @@ logs.sort(key=lambda l: ordem.index(l['nome']) if l['nome'] in ordem else -1)
 os.remove(allp)
 for n in LOGICA:
     listas_cheias(n, OUT[n])
-next(l for l in logs if l['nome'] == 'ref')['nota'] = 'Informativo: conferir se o valor do app bate com o esperado.'
 out = OUT['lint']
 try:
     res = json.loads(out[out.index('['):])
