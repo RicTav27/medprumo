@@ -135,6 +135,7 @@ Estrutura completa: "Referência técnica", seção R1.
 - Ortografia pelo Acordo Ortográfico de 1990. Datas DD/MM/AAAA.
 - Decimal com vírgula; milhar com ponto (4.090/µL). Espaço entre número e unidade e depois de ≥, ≤, <, > (o app junta com espaço inquebrável).
 - Na digitação, ponto e vírgula são decimais, sem ponto de milhar ("1.500" = 1,5).
+- Sem travessão (—) no texto do app. Meia-risca (–) só em intervalo, sem espaço ("10–20 mg"); entre duas ideias, nenhum traço: vírgula, dois-pontos ou ponto. Hífen só em palavra composta. Sinal de menos (−) nos números. Texto oficial (CID-10, CMED) e questionário validado ficam como a fonte.
 - Rótulos começam com maiúscula. Etiqueta do resultado sem ponto final; notas do resultado terminam com ponto.
 - Rótulo opcional: "Nome (unidade) [opcional]". Medida em duas partes: grupo com título + "Anos"/"Meses" ou "Semanas"/"Dias", nunca "Nome: parte".
 - Descrição curta (sub) da ferramenta na barra do topo, sem ponto final.
@@ -147,6 +148,8 @@ Estrutura completa: "Referência técnica", seção R1.
 - Cores iguais nos dois temas, exceto as do tema; vermelho de ação perigosa #b3261e nos dois. Paleta e cores rejeitadas: CONTEXTO, seção "Cores". Não propor cores já rejeitadas.
 - Botão de tema só na tela inicial. Sem animações decorativas.
 - Layout: em pé, uma coluna; celular deitado e tela larga, duas colunas onde ajuda.
+- Instruções do formulário (`.note`, `.pln`) com 2 ou mais frases saem uma por linha (`noteLines`, como o "Como funciona"); passos "1. ... 2. ..." saem um passo por linha. Escrever a instrução em frases curtas, sem `<br>`.
+- Pontos das opções (`.po button b`, `.opt>b`): à esquerda, logo antes do texto, só o número (Atkinson 700 1rem, `--accent`, sem fundo), alinhado à direita numa coluna da largura do maior valor do grupo (`ptsW` põe `--pw` em ch). Não voltar à coluna da direita.
 - Escala de texto em Atkinson: só .8rem (rodapé, fonte), .9rem (secundário, notas do resultado) e 1rem (corpo); títulos e números grandes à parte. Não usar .85rem nem .95rem em Atkinson. Rótulos em maiúsculas usam Barlow (`var(--display)`); selos com fundo (`.pill`, `.tag`) ficam em Atkinson.
 
 ---
@@ -294,6 +297,7 @@ RCP (AHA 2025, SBC 2019):
 - **Auditorias à mão (scripts não guardados):** axe-core (npm, injetado com Playwright e `bypass_csp=True`) em todas as rotas nos dois temas; Lighthouse (`npx lighthouse` com `CHROME_PATH=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome` e `--chrome-flags="--headless=new --no-sandbox"`); downloads da primeira visita com servidor que registra 200/304 e perfil limpo (`launch_persistent_context`).
 - **Emulação de aparelho:** `p.devices['Pixel 7']`, `'Galaxy S9+'`, `'iPhone 13'`, `'iPad (gen 7)'` no Playwright (Chromium; não é Samsung Internet nem Safari). Toque com `page.tap`; rotação trocando o viewport. Área segura: trocar `env(safe-area-inset-*)` por valor fixo via `page.route` no CSS, com `service_workers='block'` e o handler criado por função que devolve o handler.
 - Outros: `seguranca.py` (CSP, dados salvos maliciosos ou corrompidos, service worker sem internet e instalação com `cache:'no-cache'`, nenhuma requisição externa além do contador, 3 fontes locais), `pwatest.py` (offline), `temas.js` (layout igual entre temas; `node temas.js <caminho absoluto do medcalc.html> shoot.py`, segundo argumento obrigatório), ESLint 10 (`testes/eslint.config.js`; lint inclui `pwa.js` e barra lookbehind).
+- **Safari do iPhone no Actions (workflow `safari.yml`, macOS, a cada push no main e à mão):** job `webkit` roda `testes/safari.py` (Playwright WebKit em iPhone pequeno e grande, todas as rotas nos dois temas: erro de JavaScript, vazamento lateral, campo com fonte < 16 px; fotos no artefato `safari-webkit`); job `simulador` abre o app no Safari do Simulador de iOS do Xcode (iPhone mais novo, claro e escuro) e guarda fotos no artefato `safari-simulador`. Conferir as fotos depois do push. Não testa chave de silêncio, tela bloqueada nem app instalado.
 - **Safari (WebKitGTK):** Playwright WebKit não baixa aqui (o proxy bloqueia). O que funcionou: `apt-get install -y webkit2gtk-driver xvfb` e `pip install --break-system-packages selenium`; script com `webdriver.WebKitGTK` (Options com `binary_location=/usr/lib/x86_64-linux-gnu/webkit2gtk-4.1/MiniBrowser` e argumento `--automation`), rodado com `xvfb-run -a`. Não é o Safari do iPhone. A janela do MiniBrowser tem largura mínima de 447 px: para simular iPhone, abrir a página num `<iframe>` do tamanho do aparelho, servido por `python3 -m http.server`. Não está no `checar.py`.
 - Limite: Safari do iPhone real e Samsung Internet não rodam no ambiente. Firefox também não baixa.
 - `set_offline` do Playwright não vale para o service worker: parar o servidor local.

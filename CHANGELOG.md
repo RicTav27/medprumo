@@ -3,6 +3,12 @@
 Notas de versão (Keep a Changelog + SemVer), em lista única por versão, no máximo 8 itens de uma linha, só o que muda para quem usa o app.
 Ordem: "Novas ferramentas: ...", outras novidades e melhorias, "Fontes atualizadas: ...", por fim as correções ("Corrigido o ...", sem dois-pontos).
 
+## 0.24.0 Beta (12/12/2026)
+- Pontos das opções ao lado do texto
+- Instruções dos formulários com uma frase por linha
+- Metrônomo da RCP toca com o iPhone no silencioso
+- Corrigido o som dos cronômetros no iPhone depois de bloquear a tela
+
 ## 0.23.0 Beta (11/12/2026)
 - Novas ferramentas: GASA, Saturação de transferrina, Glicemia média estimada, Déficit de bicarbonato, Síndrome metabólica, Artrite reumatoide (ACR/EULAR 2010), Lúpus (EULAR/ACR 2019), Goldman, Detsky (ACP), Hestia, Khorana, IVCF-20
 - Nova especialidade: Reumatologia

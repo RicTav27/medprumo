@@ -1,0 +1,72 @@
+# Safari do iPhone: motor WebKit em tamanho de iPhone (todas as rotas, dois temas) e fotos no Simulador de iOS do Xcode.
+# Roda em macOS (gratuito em repositório público). Não substitui o iPhone de verdade: o Simulador não tem chave de silêncio,
+# tela bloqueada nem app instalado na tela de início.
+name: Safari
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  webkit:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Playwright WebKit
+        run: |
+          pip install -q playwright
+          python3 -m playwright install webkit
+      - name: Todas as rotas em iPhone (WebKit)
+        run: python3 testes/safari.py testes/safari_shots
+      - name: Fotos
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: safari-webkit
+          path: testes/safari_shots
+
+  simulador:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: iPhone mais novo do Xcode
+        run: |
+          xcrun simctl list runtimes
+          UDID=$(xcrun simctl list devices available --json | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          c=[(k,x) for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')]
+          k=max(c,key=lambda t:[int(n) for n in t[0].rsplit('iOS-',1)[-1].split('-')])[0]
+          f=[x for kk,x in c if kk==k]
+          x=([x for x in f if 'Pro Max' in x['name']] or f)[-1]
+          print(x['udid']);print(k,x['name'],file=sys.stderr)")
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+      - name: Fotos no Safari do Simulador
+        run: |
+          mkdir -p shots
+          python3 -m http.server 8000 >/dev/null 2>&1 &
+          sleep 2
+          xcrun simctl status_bar "$UDID" override --time 9:41 || true
+          for t in light dark; do
+            xcrun simctl ui "$UDID" appearance "$t"
+            for r in home esp heart cron dosagem; do
+              h=""; [ "$r" != home ] && h="#$r"
+              xcrun simctl openurl "$UDID" "http://127.0.0.1:8000/index.html$h"
+              sleep 8
+              xcrun simctl io "$UDID" screenshot "shots/sim_${t}_${r}.png"
+            done
+          done
+      - name: Fotos
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: safari-simulador
+          path: shots

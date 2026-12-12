@@ -16,10 +16,10 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0e0f11; --surface:#17181b; --fg:#ececee; --muted:#a0a4ab; --lab:#c9ccd1; --line:#2a2c31;
-  --accent:#5d8eb6; --accent-soft:#1c2230; --ok:#6fcf8f; --warn:#e8b04a; --warn-t:#e8b04a; --bad:#ff8a80; --field:#666a72; color-scheme:dark}}
+  --accent:#5d8eb6; --pts:#729dc0; --accent-soft:#1c2230; --ok:#6fcf8f; --warn:#e8b04a; --warn-t:#e8b04a; --bad:#ff8a80; --field:#666a72; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0e0f11; --surface:#17181b; --fg:#ececee; --muted:#a0a4ab; --lab:#c9ccd1; --line:#2a2c31;
-  --accent:#5d8eb6; --accent-soft:#1c2230; --ok:#6fcf8f; --warn:#e8b04a; --warn-t:#e8b04a; --bad:#ff8a80; --field:#666a72; color-scheme:dark}
+  --accent:#5d8eb6; --pts:#729dc0; --accent-soft:#1c2230; --ok:#6fcf8f; --warn:#e8b04a; --warn-t:#e8b04a; --bad:#ff8a80; --field:#666a72; color-scheme:dark}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.45}
 .wrap{max-width:560px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:16px}
 h1{font-family:var(--display);font-size:2rem;letter-spacing:.02em;margin:0;text-transform:uppercase;text-wrap:balance}
@@ -39,6 +39,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 label{display:grid;gap:4px;font-family:var(--display);font-size:.95rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--lab,var(--muted));min-width:0}
 input.bad{border-color:var(--r-bad);outline:2px solid var(--r-bad);outline-offset:0;background:var(--surface)}
 input,select{font:400 1.05rem var(--mono);color:var(--fg);background:var(--surface);border:1px solid var(--field);border-radius:8px;padding:10px;width:100%;box-sizing:border-box}
+/* Data no iPhone: o Safari centraliza o valor; alinhado à esquerda como os outros campos (regra própria: outros navegadores ignoram) */
+input::-webkit-date-and-time-value{text-align:left}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .seg button{font:400 1rem var(--body);padding:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;cursor:pointer}
 .seg button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
@@ -105,9 +107,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .pick{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:start;padding-block:14px;border-bottom:1px solid var(--line)}
 .pick .pl{font-weight:700;font-size:1rem;line-height:1.3}
 .po{display:grid;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
-.po button{display:flex;justify-content:space-between;align-items:baseline;gap:8px;text-align:left;font:inherit;font-size:1rem;color:var(--fg);background:transparent;border:0;border-top:1px solid var(--line);padding:12px 14px;cursor:pointer;line-height:1.3}
+.po button{display:flex;justify-content:flex-start;align-items:baseline;gap:12px;text-align:left;font:inherit;font-size:1rem;color:var(--fg);background:transparent;border:0;border-top:1px solid var(--line);padding:12px 14px;cursor:pointer;line-height:1.3}
 .po button:first-child{border-top:0}
-.po button b{flex:none;min-width:2em;text-align:right;font-weight:700;white-space:nowrap}
+/* Pontos à esquerda (só o número, como na 0.23.0), numa coluna da largura do maior valor do grupo (--pw, posto por ptsW) */
+.po button b,.opt>b{flex:none;min-width:calc(var(--pw,2)*1ch);margin:0;color:var(--pts,var(--accent));font-family:var(--body);font-size:1rem;font-weight:700;text-align:right;white-space:nowrap}
+.po button b:empty,.opt>b:empty{display:none}
+.ptw>.opt>b:empty,.ptw.po button b:empty{display:block;visibility:hidden}
 .po button[aria-checked="true"]{background:var(--accent);color:var(--surface)}
 .po button[aria-checked="true"] b{color:var(--surface)}
 .po button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
@@ -263,10 +268,9 @@ body.nobar .hfoot{margin-top:auto;padding-top:0;gap:4px}
 .seg4 button{font:400 .9rem var(--body);padding:10px 0;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:var(--r-sm);cursor:pointer}
 .seg4 button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--surface)}
 /* Opções únicas (rádio) com o mesmo visual dos botões de escolha */
-fieldset:has(input[type=radio]) .opt{padding:11px 14px;border-top:1px solid var(--line);border-radius:0;gap:8px}
+fieldset:has(input[type=radio]) .opt{padding:11px 14px;border-top:1px solid var(--line);border-radius:0;gap:12px}
 fieldset:has(input[type=radio]) legend+.opt{border-top:0}
 fieldset .opt input[type=radio]{position:absolute;opacity:0;pointer-events:none}
-fieldset:has(input[type=radio]) .opt b{order:2;margin-left:auto;font:700 1rem var(--body);color:var(--accent);min-width:0}
 fieldset .opt:has(input[type=radio]:checked){background:var(--accent);color:var(--surface);border-radius:0}
 fieldset .opt:has(input[type=radio]:checked) b{color:var(--surface)}
 /* Mesma marca pela classe .on (app.js), para navegador sem :has() */
@@ -349,9 +353,7 @@ body.nobar .hfoot{font-size:clamp(.8rem,calc(var(--h1,1vh)*1.8),.86rem);line-hei
 .vshort body.nobar .hsearch input{padding-block:8px}
 body.nobar .hhead{padding-block:0}
 #app.calcmode .opt b.pt{display:none}
-.opt b{min-width:2.6em;white-space:nowrap}
-/* Caixa de marcar: pontos numa coluna à direita, como nos botões de opção */
-.opt:has(>input[type=checkbox])>b{order:2;margin-left:auto;min-width:2em;text-align:right}
+.opt b{white-space:nowrap}
 .opt:has(>input[type=checkbox])>span{flex:1}
 #bar{position:sticky;top:0;z-index:9}#bar .bar{position:static}
 .thm2{display:grid;place-items:center;min-width:40px;min-height:40px;padding:0}.thm2 svg{display:block}
@@ -493,7 +495,7 @@ body.nobar .brand:has(.inst) .hname b{font-size:clamp(1.45rem,calc(var(--h1,1vh)
 .vxshort body.nobar .htile{padding-block:5px}
 .vxshort body.nobar .hfoot{font-size:.75rem;line-height:1.25}
 /* Pontos nas listas de opção no mesmo estilo das caixas de marcar */
-.po button b{font-style:normal;font-family:var(--mono);color:var(--accent)}
+.po button b{font-style:normal;order:-1}
 /* Caixa de receita: cor da faixa e do ícone segue o tipo de receita */
 .rx.instok{background:var(--accent);color:var(--surface);border:0}
 .rx2{display:grid;gap:10px;margin-top:10px;padding:14px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line)}
@@ -611,6 +613,8 @@ button.slink:first-child{border-top:0}
 .lnk{flex:1;min-width:0;overflow-wrap:break-word;font:700 .8rem var(--mono);color:var(--fg)}
 .shnat{display:block;width:100%;margin-top:8px;padding:11px}
 .lines{list-style:none;margin:8px 0 0;padding:0}.lines li{padding:3px 0}.lines+.lines{margin-top:10px}
+/* Instruções do formulário em linhas (noteLines) */
+.nl{display:block}.nl+.nl{margin-top:6px}
 .rit{display:grid;gap:8px;margin-top:10px}
 #rit button{display:grid;gap:2px;line-height:1.2}#rit button small{font-weight:400;font-size:.75rem;opacity:.85}
 .drug[data-off="true"]{opacity:.45}

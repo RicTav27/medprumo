@@ -35,6 +35,7 @@ Roda `tools/version.py` (versão e hash do cache em `sw.js`), gera o bundle, rod
 | `python3 antigos.py` | roda `dom3` a `dom18`, `rev`, `fmt2`, `formato`, `meem` e `busca` e compara a saída com `golden/`. Só mostra o que mudou. `--aceitar` grava a nova referência |
 | `node temas.js "$PWD/medcalc.html" shoot.py` | layout igual entre tema claro e escuro |
 | `python3 colors.py` | cores fora dos tokens |
+| `python3 safari.py [pasta]` | Safari (WebKit) em iPhone: todas as rotas nos dois temas, erro de JavaScript, vazamento lateral, fonte < 16 px. Precisa do Playwright WebKit (roda no Actions, workflow `safari.yml`) |
 | `python3 pwa2.py`, `pwatest.py`, `seguranca.py` | PWA, offline e segurança |
 | `python3 macaco.py [ações] [semente]` | ações aleatórias em celular simulado |
 
