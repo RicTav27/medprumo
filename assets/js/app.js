@@ -3637,7 +3637,8 @@ document.addEventListener('pointerdown',e=>{
     const others=[...list.children].filter(c=>c!==row);
     const nxt=others.find(c=>{const r=c.getBoundingClientRect();return y<r.top+r.height/2});
     if(nxt){if(row.nextElementSibling!==nxt)list.insertBefore(row,nxt)}else if(list.lastElementChild!==row)list.appendChild(row);
-    row.style.transform='translateY('+Math.round(y-grab-row.getBoundingClientRect().top)+'px)'};
+    const L=list.getBoundingClientRect(),R=row.getBoundingClientRect(),top=Math.min(Math.max(y-grab,L.top),L.bottom-R.height);
+    row.style.transform='translateY('+Math.round(top-R.top)+'px)'};
   const tick=()=>{if(y<80)window.scrollBy(0,-12);else if(y>innerHeight-80)window.scrollBy(0,12);place();raf=requestAnimationFrame(tick)};
   const mv=ev=>{y=ev.clientY;place()};
   const end=()=>{cancelAnimationFrame(raf);g.removeEventListener('pointermove',mv);g.removeEventListener('pointerup',end);g.removeEventListener('pointercancel',end);

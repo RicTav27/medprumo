@@ -1,6 +1,6 @@
 lesão        Lesão por pressão | LRA (KDIGO) | Fração de excreção | Escala de Braden | Escala de Norton | A66.0
 lesao renal  LRA (KDIGO) | Fração de excreção
-IRA          LRA (KDIGO) | Dipirona | Ioversol | Aciclovir | N17 | N17.0
+IRA          LRA (KDIGO) | N17 | N17.0 | N17.1
 kdigo        LRA (KDIGO) | TFG (CKD-EPI 2021) | Albuminúria (RAC)
 infarto      HEART | TIMI (AI/IAMSSST) | GRACE | Killip | TIMI (IAMCSST) | Sgarbossa
 sepse        Sepse (ILAS) | qSOFA | SOFA | SOFA-2 | Phoenix | SIC

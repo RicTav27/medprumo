@@ -85,7 +85,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .bar .fav svg{width:26px;height:26px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
 .bar .fav[aria-pressed="true"] svg{fill:currentColor}
 .medh h2{font:700 1.5rem/1.15 var(--display);margin:0}
-.tag{display:inline-block;font:700 .75rem var(--body);text-transform:uppercase;letter-spacing:.04em;padding:3px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent)}
+.tag{display:inline-block;font:700 .8rem var(--body);text-transform:uppercase;letter-spacing:.04em;padding:3px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent)}
 .tag.red{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
 .tag.tGen{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
 .rx{display:grid;gap:3px;margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent)}.rx b{font-size:1rem}.rx span{font-size:.9rem}
@@ -158,7 +158,7 @@ body.nobar::before{background:var(--bg)}
 .row.big small{font-size:.9rem;color:var(--muted)}
 .row .ic{width:40px;display:grid;place-items:center;flex:none;color:var(--accent)}
 .row .ic svg{width:30px;height:30px}
-.row span.t{flex:1;font-size:1.15rem;min-width:0}
+.row span.t{flex:1;font-size:1.1rem;min-width:0}
 .row .chev{color:var(--accent);font-size:1.5rem;font-weight:700}
 .row.off{opacity:.55;pointer-events:none}
 .sec{font:700 .9rem var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:4px 0 -6px}
@@ -316,7 +316,7 @@ fieldset:has(input[type=radio]) legend{margin-inline:14px}
 .inow{display:grid;gap:8px}.inow .note{margin:0;text-align:center}
 .iqr{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:14px}
 .iqr>svg{flex:none;width:132px;height:auto;border-radius:8px;border:1px solid var(--line)}
-.iqr p{margin:0;font-size:1rem;line-height:1.4}.iqr b{display:block;font-size:1.05rem;margin-bottom:4px}
+.iqr p{margin:0;font-size:1rem;line-height:1.4}.iqr b{display:block;font-size:1.1rem;margin-bottom:4px}
 .rx.iwarn{border-left-color:var(--warn)}.rx.iwarn .cpy{justify-self:start;margin-top:6px}
 .ibtn{font:700 1rem var(--body);padding:14px;border:0;border-radius:var(--r-md);background:var(--accent);color:var(--surface);cursor:pointer}
 .rx a{color:var(--accent)}
@@ -337,7 +337,7 @@ fieldset:has(input[type=radio]) legend{margin-inline:14px}
 footer .disc{display:block;margin-top:6px}
 .dl{white-space:nowrap;font-size:max(.8rem,min(1em,3.5vw))}
 @media (max-width:366px){.dl{white-space:normal}}
-body.nobar .hfoot{font-size:clamp(.8rem,calc(var(--h1,1vh)*1.8),.86rem);line-height:1.3}
+body.nobar .hfoot{font-size:.8rem;line-height:1.3}
 .srcs .plist{border:0;background:none;border-radius:0}.srcs .plist div{padding:6px 0;font-size:.9rem;color:var(--muted)}.srcs .plist div:first-child{border-top:1px solid var(--line)}
 .slink small{display:block;font-weight:400;font-size:.8rem;color:var(--muted)}
 .ssub{font:700 .8rem var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
@@ -377,7 +377,7 @@ label .u{text-transform:none;letter-spacing:0}
 .chh{display:grid;gap:2px;padding:4px 2px 2px}
 .chh small{font:700 .8rem var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
 .chh b{font-size:1rem;line-height:1.3}
-.item .chn{display:block;font-size:.75rem;color:var(--muted);margin-top:2px;text-transform:uppercase}
+.item .chn{display:block;color:var(--muted);margin-top:2px;text-transform:uppercase}
 .item .cpi{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:0}
 /* Caixa de confirmação */
 .dlg{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:grid;place-items:center}
@@ -464,7 +464,6 @@ body.nobar .hcards{max-height:345px}
 body.nobar .htiles{max-height:330px}
 .vshort body.nobar .hcard.half{flex-direction:row;align-items:center}
 body.nobar .hcard:not(.half) .ht b{font-size:clamp(1.12rem,calc(var(--h1,1vh)*2.8),1.32rem)}
-body.nobar .hcard:not(.half) .ht small{font-size:clamp(.84rem,calc(var(--h1,1vh)*1.9),.95rem)}
 body.nobar .hcard:not(.half) .hic{width:clamp(40px,calc(var(--h1,1vh)*7),58px);height:clamp(40px,calc(var(--h1,1vh)*7),58px)}
 .hcard.half .ht{flex:none}
 /* Nome do app abre Sobre */
@@ -496,14 +495,14 @@ body.nobar .brand:has(.inst) .hname b{font-size:clamp(1.45rem,calc(var(--h1,1vh)
 .vxshort body.nobar .hcards,.vxshort body.nobar .htiles{gap:5px}
 .vxshort body.nobar .hcard{padding-block:4px}
 .vxshort body.nobar .htile{padding-block:5px}
-.vxshort body.nobar .hfoot{font-size:.75rem;line-height:1.25}
+.vxshort body.nobar .hfoot{font-size:.8rem;line-height:1.25}
 /* Pontos nas listas de opção no mesmo estilo das caixas de marcar */
 .po button b{font-style:normal;order:-1}
 /* Caixa de receita: cor da faixa e do ícone segue o tipo de receita */
 .rx.instok{background:var(--accent);color:var(--surface);border:0}
 .rx2{display:grid;gap:10px;margin-top:10px;padding:14px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line)}
 .rxh{display:flex;align-items:center;gap:12px}
-.rxh b{display:block;font-size:1.05rem;line-height:1.3}
+.rxh b{display:block;font-size:1.1rem;line-height:1.3}
 .rxc{display:flex;flex-wrap:wrap;gap:6px}
 .rxc span{font:700 .8rem var(--body);padding:4px 10px;border-radius:99px}
 .rxn{margin:0;font-size:.9rem;color:var(--muted)}
@@ -559,7 +558,7 @@ footer.sfoot{border-top:0;padding-top:0;font-size:.9rem;line-height:1.45}
 .nonebt{display:block;width:100%;margin:0;font:700 1rem var(--body);padding:11px 12px;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:var(--r-sm);cursor:pointer;text-align:center}
 .nonebt[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
 td{-webkit-hyphens:auto;hyphens:auto;-webkit-hyphenate-limit-before:4;-webkit-hyphenate-limit-after:4;hyphenate-limit-chars:9 4 4}th{-webkit-hyphens:manual;hyphens:manual}
-@media (max-width:400px){td,th{padding:6px 3px;font-size:.8rem}}
+@media (max-width:400px){td,th{padding:6px 3px;font-size:.9rem}}
 @media (max-width:400px){.w7 td,.w7 th{font-size:.8rem;padding:5px 3px}}
 /* Celular deitado: tela inicial em menos linhas para caber sem rolar */
 @media (orientation:landscape) and (max-height:500px) and (min-width:560px){body.nobar .wrap{max-width:820px}body.nobar .hcards{grid-template-columns:1.4fr 1fr 1fr}body.nobar .hcard:not(.half){grid-column:auto}body.nobar .hcards.one{grid-template-columns:1fr 1fr}body.nobar .htiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -582,7 +581,7 @@ button.ver{border:0;cursor:pointer;display:inline-flex;align-items:center;gap:4p
 .dlgb.box{border:1px solid var(--line)}
 .boxc b{font-size:inherit}
 .boxc .chv p{color:var(--fg)}
-.boxc .chv p b{font-size:1.05rem}
+.boxc .chv p b{font-size:1.1rem}
 /* Instrução dentro de grupo de opções: mesma margem lateral das opções */
 fieldset:has(input[type=radio])>.note{margin:0;padding:2px 14px 10px}
 fieldset:has(input[type=radio]) .opt b{flex:none}
@@ -619,7 +618,7 @@ button.slink:first-child{border-top:0}
 /* Instruções do formulário em linhas (noteLines) */
 .nl{display:block}.nl+.nl{margin-top:6px}
 .rit{display:grid;gap:8px;margin-top:10px}
-#rit button{display:grid;gap:2px;line-height:1.2}#rit button small{font-weight:400;font-size:.75rem;opacity:.85}
+#rit button{display:grid;gap:2px;line-height:1.2}#rit button small{font-weight:400;font-size:.8rem;opacity:.85}
 .drug[data-off="true"]{opacity:.45}
 .btns button.due{background:#b3261e;border-color:#b3261e;color:#fff}
 
@@ -663,7 +662,7 @@ body.nobar .hcards.one .hcard{padding-inline:clamp(14px,4.5vw,22px);gap:clamp(12
 body.nobar .hcards.one .hic{width:clamp(44px,calc(var(--h1,1vh)*7.7),65px);height:clamp(44px,calc(var(--h1,1vh)*7.7),65px)}
 body.nobar .hcards.one .hic svg{width:clamp(27px,calc(var(--h1,1vh)*4.7),40px);height:clamp(27px,calc(var(--h1,1vh)*4.7),40px)}
 body.nobar .hcards.one .ht b{font-size:clamp(1.2rem,calc(var(--h1,1vh)*3.1),1.55rem)}
-body.nobar .hcards.one .ht small{font-size:clamp(.85rem,calc(var(--h1,1vh)*2),1.02rem);text-wrap:balance}
+body.nobar .hcards.one .ht small{text-wrap:balance}
 body.nobar .hcards.one .chev{font-size:clamp(1.6rem,calc(var(--h1,1vh)*3.6),2.3rem)}
 /* Aviso de versão nova (pwa.js) */
 .upd{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;max-width:420px;margin-inline:auto;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;border-radius:var(--r-md);background:var(--surface);color:var(--fg);border:1px solid var(--line);box-shadow:0 6px 24px rgba(0,0,0,.25);font-weight:700}
