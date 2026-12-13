@@ -45,12 +45,16 @@ def checar_notas(v, itens):
             raise erro(f'sem ano nem edição de fonte (fica no rodapé da ferramenta): {x}')
         if re.match(r'Corrigid[oa]s?:', x):
             raise erro(f'correção sem dois-pontos ("Corrigido o X"): {x}')
-        ordem.append(0 if x.startswith('Novas ferramentas: ') else 3 if re.match(r'Corrigid[oa]s?\b', x)
+        # Correção que mudou um resultado clínico vem primeiro e diz o que estava errado
+        clin = re.match(r'Corrigidos? os? resultados? d', x)
+        if clin and ', que ' not in x:
+            raise erro(f'correção de resultado diz o que estava errado ("Corrigido o resultado do X, que ..."): {x}')
+        ordem.append(-1 if clin else 0 if x.startswith('Novas ferramentas: ') else 3 if re.match(r'Corrigid[oa]s?\b', x)
                      else 2 if x.startswith('Fontes atualizadas: ') else 1)
     if sum(o == 0 for o in ordem) > 1 or sum(o == 2 for o in ordem) > 1:
         raise erro('uma linha só de "Novas ferramentas: " e de "Fontes atualizadas: "')
     if ordem != sorted(ordem):
-        raise erro('ordem: Novas ferramentas, novidades e melhorias, Fontes atualizadas, Corrigido')
+        raise erro('ordem: Corrigido o resultado, Novas ferramentas, novidades e melhorias, Fontes atualizadas, Corrigido')
 for v, _, itens in log:
     checar_notas(v, itens)
 app = ROOT / 'assets/js/app.js'

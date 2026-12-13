@@ -114,7 +114,8 @@ open(allp, 'w', encoding='utf-8').write(''.join(partes))
 # ---------------------------------------------------------------- roda tudo (em paralelo) e depois lê as saídas
 FILA = [(n, f'node {n}.js', 900) for n in LOGICA] + [
     ('lint', 'npx eslint -c eslint.config.js -f json all.js', 900),
-    ('limpeza', 'node limpeza.js', 900)]
+    ('limpeza', 'node limpeza.js', 900),
+    ('fixas', 'python3 fixas.py', 120)]  # foco visível, contraste do tema, sw só apaga o próprio cache
 if MODO in ('completo', 'tudo'):
     FILA += [('temas', f'node temas.js "{HTMLF}" shoot.py', 900), ('seguranca', 'python3 seguranca.py', 900),
              ('telas', 'python3 telas.py', 900), ('antigos', 'python3 antigos.py', 900), ('cron17', f'node cron17.js "{HTMLF}"', 900),
@@ -130,7 +131,7 @@ print(f'  total        {time.time() - t_ini:5.0f} s ({N} por vez)', flush=True)
 ordem = ['version', 'bundle'] + [n for n, _, _ in FILA]
 logs.sort(key=lambda l: ordem.index(l['nome']) if l['nome'] in ordem else -1)
 os.remove(allp)
-for n in LOGICA:
+for n in LOGICA + ['fixas']:
     listas_cheias(n, OUT[n])
 out = OUT['lint']
 try:

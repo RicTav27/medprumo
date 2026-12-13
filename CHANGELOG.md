@@ -1,7 +1,16 @@
 # Changelog
 
 Notas de versão (Keep a Changelog + SemVer), em lista única por versão, no máximo 8 itens de uma linha, só o que muda para quem usa o app.
-Ordem: "Novas ferramentas: ...", outras novidades e melhorias, "Fontes atualizadas: ...", por fim as correções ("Corrigido o ...", sem dois-pontos).
+Ordem: correção que mudou um resultado clínico ("Corrigido o resultado do ..., que ..."), "Novas ferramentas: ...", outras novidades e melhorias, "Fontes atualizadas: ...", por fim as outras correções ("Corrigido o ...", sem dois-pontos).
+
+## 0.25.0 Beta (13/12/2026)
+- Busca mostra primeiro a ferramenta cujo nome começa com o termo digitado
+- Busca de ferramentas, medicamentos e CID-10 pelo começo das palavras
+- Listas de Ferramentas e Dosagem mais compactas
+- Com teclado, a opção marcada fica destacada e as setas trocam a opção
+- App instalado respeita a rotação automática do aparelho
+- Textos revisados em todo o app
+- Corrigido o app, que apagava a cópia offline dos outros apps do mesmo site
 
 ## 0.24.0 Beta (12/12/2026)
 - Pontos das opções ao lado do texto

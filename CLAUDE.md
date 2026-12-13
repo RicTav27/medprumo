@@ -112,6 +112,7 @@ Estrutura completa: "Referência técnica", seção R1.
 - Pesquisa na web só quando o fato pode ter mudado ou a conduta depende dele.
 - Ao mexer em layout da tela inicial ou área segura: repetir em todas as famílias de iPhone (lista no HISTORICO, "Depois da 0.19.0 (28af094)").
 - Detalhes de cada teste: seção R4.
+- **Antes de versão grande (0.X.0):** rodar de novo a auditoria de segurança da Cloudflare (a mesma de 12/12/2026) e comparar com `medprumo/seguranca/baseline.json` nos arquivos do projeto. Achado novo ou pior que a linha de base bloqueia o envio até o dono decidir; achado que sumiu sai da linha de base.
 
 ---
 
@@ -162,7 +163,7 @@ Estrutura completa: "Referência técnica", seção R1.
 - Número em texto sempre por `fmt()`; texto de fora no HTML sempre por `escH()`.
 - Ids de campo únicos no app inteiro (conferir com grep).
 - CSP: sem `style="..."`, `on...=`, `<script>` ou `<style>` embutidos no HTML gerado.
-- Service worker: instalação com `cache:'no-cache'`; nunca `'reload'`, `'force-cache'` nem `'default'`.
+- Service worker: instalação com `cache:'no-cache'`; nunca `'reload'`, `'force-cache'` nem `'default'`. Ao ativar, apagar só caches `medprumo-`.
 - Dados não vão para `JSON.parse('...')` (medido pior com o app guardado).
 - Fontes das letras: só arquivos 400 e 700; não declarar outros pesos nem acrescentar itálico.
 - Não deixar servidor local ligado nas portas dos testes (`pkill -f http.server` antes do `checar.py`).
@@ -277,8 +278,9 @@ RCP (AHA 2025, SBC 2019):
 
 ## R4. Testes (pasta testes/; instruções em testes/README.md)
 
-**Rotina padrão: `python3 testes/checar.py`** (~25 s: `tools/version.py` + hash do cache, bundle, audit, allpages, fuzz, numero, nenhum, dom19, dom20, ref, lint e `limpeza.js`); **`--completo`** (~3 min: + telas, antigos, temas, cores, cron17, seguranca, pwatest, pwa2); **`--tudo`** (+ `telas.py --todos` com 45 aparelhos e macaco, rodar em segundo plano); **`--seguido`** roda um teste por vez. Gera `testes/relatorio.html` e `.json` (Erro, Aviso, Limpeza; Erro bloqueia o envio; Aviso e Limpeza devem ser zero antes de enviar). Preparar com `./preparar.sh` (rodar de dentro de `testes/`).
+**Rotina padrão: `python3 testes/checar.py`** (~25 s: `tools/version.py` + hash do cache, bundle, audit, allpages, fuzz, numero, nenhum, dom19, dom20, ref, lint, `limpeza.js` e `fixas.py`); **`--completo`** (~3 min: + telas, antigos, temas, cores, cron17, seguranca, pwatest, pwa2); **`--tudo`** (+ `telas.py --todos` com 45 aparelhos e macaco, rodar em segundo plano); **`--seguido`** roda um teste por vez. Gera `testes/relatorio.html` e `.json` (Erro, Aviso, Limpeza; Erro bloqueia o envio; Aviso e Limpeza devem ser zero antes de enviar). Preparar com `./preparar.sh` (rodar de dentro de `testes/`).
 - O `checar.py` roda `tools/version.py` no início e acusa Erro se o hash do `sw.js` não bater com os arquivos ou se um arquivo faltar na lista offline.
+- **Checagens fixas (`testes/fixas.py`, Python puro, entra no rápido; FALHA vira Erro):** foco visível (regra global de `:focus-visible` com contorno; contorno desligado só com substituto, hoje `.search input` → `.search:focus-within`; anel claro na opção marcada), contraste das cores do tema nos dois temas (texto ≥ 4,5:1, borda de campo ≥ 3:1; par novo de cor entra na lista `PARES`) e service worker que só apaga caches com nome `medprumo-` (o site rictav27.github.io é de outros apps também e o Cache Storage é por origem).
 - **Não regravar `testes/medcalc.html` (bundle) enquanto o `checar.py` roda:** o lint lê o arquivo pela metade e acusa Erro falso.
 - **Não deixar servidor local ligado nas portas dos testes** (ex.: 8766 do `seguranca.py`): dá falha falsa em "sem internet abre o app". Encerrar com `pkill -f http.server` antes do `checar.py`.
 - `limpeza.js`: ícone sem uso, id inexistente em `TIPO_ESP`/`KW`, sinônimo da CID-10 que não acha código, alvo de `MED_SIN` inexistente, seletor CSS sem uso, declaração sobrescrita.
@@ -317,6 +319,6 @@ RCP (AHA 2025, SBC 2019):
 - Texto de fora entra no HTML só com `escH()`. O título da aba usa `textContent` (`setTitle`).
 - Dados salvos validados ao abrir: cron, fav, qs, ff, tema, mpv (`mpv` só vale no formato X.Y.Z). A origem rictav27.github.io é compartilhada com outros sites do dono no GitHub Pages (mesmo localStorage).
 - Contador (GoatCounter): só rotas conhecidas; endereço desconhecido conta como "/".
-- Service worker: instalação com `cache:'no-cache'` (confere cada arquivo com o servidor; 304 reaproveita a cópia do navegador; nunca usar `'force-cache'` nem `'default'`); na primeira visita o registro espera CID-10 e medicamentos; a página do app abre sempre da cópia guardada; outros endereços do site vão à rede e, sem internet, abrem o app guardado.
+- Service worker: ao ativar, apaga só caches que começam com `medprumo-` (nunca os dos outros apps do mesmo site); instalação com `cache:'no-cache'` (confere cada arquivo com o servidor; 304 reaproveita a cópia do navegador; nunca usar `'force-cache'` nem `'default'`); na primeira visita o registro espera CID-10 e medicamentos; a página do app abre sempre da cópia guardada; outros endereços do site vão à rede e, sem internet, abrem o app guardado.
 - O app não usa bibliotecas de terceiros.
 - Não dá para impedir o app de abrir dentro de outro site (frame-ancestors não funciona por meta no GitHub Pages); risco baixo.

@@ -116,6 +116,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .po button[aria-checked="true"]{background:var(--accent);color:var(--surface)}
 .po button[aria-checked="true"] b{color:var(--surface)}
 .po button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+/* Na opção marcada o fundo já é a cor de destaque: o foco vira um anel claro por dentro */
+.po button[aria-checked="true"]:focus-visible{outline-color:var(--surface);outline-offset:-5px}
 body.nobar::before{background:var(--bg)}
 .hhead{display:flex;align-items:center;justify-content:space-between;padding-block:6px 2px}
 .hhead b{font:700 2rem/1 var(--display);letter-spacing:.01em;color:var(--fg)}
@@ -189,7 +191,7 @@ body.nobar::before{background:var(--bg)}
 .cyc-top{display:flex;justify-content:space-between;font-size:.9rem;color:var(--muted)}
 .cyc-top b{font-family:var(--mono);color:var(--fg)}
 .track{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
-.track div{height:100%;width:0;background:var(--accent);transition:width .1s linear}
+.track div{height:100%;width:100%;transform:scaleX(0);transform-origin:left;background:var(--accent);transition:transform .1s linear}
 .cyc[data-state="due"] .track div{background:var(--bad)}
 .cyc[data-state="due"] .cyc-top b{color:var(--bad)}
 .drugs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -277,6 +279,7 @@ fieldset .opt:has(input[type=radio]:checked) b{color:var(--surface)}
 fieldset label.opt.on{background:var(--accent);color:var(--surface);border-radius:0}
 fieldset label.opt.on b{color:var(--surface)}
 fieldset .opt:has(input[type=radio]:focus-visible){outline:2px solid var(--accent);outline-offset:-2px}
+fieldset .opt.on:has(input[type=radio]:focus-visible){outline-color:var(--surface);outline-offset:-5px}
 fieldset:has(input[type=radio]){padding-inline:0;padding-bottom:0;overflow:hidden}
 fieldset:has(input[type=radio]) legend{margin-inline:14px}
 /* Título da barra: até 2 linhas em vez de cortar */
@@ -593,7 +596,7 @@ fieldset:has(input[type=radio]) .opt b{flex:none}
 div.pac{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px 4px;text-align:center}
 /* Passos ainda bloqueados (ex.: Brugada) */
 fieldset:disabled{opacity:.45}
-fieldset:disabled .opt{cursor:not-allowed}
+fieldset:disabled .opt,fieldset:disabled .po button{cursor:not-allowed}
 #icgrp{grid-template-columns:repeat(3,minmax(0,1fr))}
 /* Listas sem pontuação em caixa (pickToBox) */
 fieldset.pickfs{padding-inline:0;padding-bottom:0;overflow:hidden}
@@ -636,7 +639,7 @@ button.slink:first-child{border-top:0}
 .fchip small{font-weight:400;margin-left:6px;color:var(--muted)}
 .fchip[aria-pressed="true"] small{color:inherit;opacity:.9}
 .fchip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
-.fchip:disabled{opacity:.4;cursor:default}
+.fchip:disabled{opacity:.4;cursor:not-allowed}
 .dlg.fsheet{place-items:end center;padding:0}
 .fsb{background:var(--surface);color:var(--fg);width:100%;max-width:560px;max-height:min(88vh,var(--hpx,88vh));border-radius:var(--r-md) var(--r-md) 0 0;border:1px solid var(--line);display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;box-shadow:0 -10px 30px rgba(0,0,0,.25)}
 .fsb .boxh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px}
@@ -685,6 +688,12 @@ body.wide:not(.nobar) #bar .bar{padding-left:max(16px,env(safe-area-inset-left,0
 #app.split>#out{grid-column:2;grid-row:1;position:sticky;top:calc(var(--barh,64px) + 12px);max-height:calc(var(--hpx,100vh) - var(--barh,64px) - 24px);overflow:auto}
 body.wide:not(.nobar) #app>.stack:not(#cv),body.wide:not(.nobar) .group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
 body.wide:not(.nobar) #app>.stack:not(#cv)>:not(a.item),body.wide:not(.nobar) .group>:not(a.item){grid-column:1/-1}
+/* Lista agrupada (Ferramentas, Dosagem): um cartão por grupo com linhas finas; em tela larga, duas colunas dentro do cartão */
+.glist{display:grid;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+.glist>.item{border:0;border-top:1px solid var(--line);margin-top:-1px;border-radius:0;background:transparent}
+.glist>.item:focus-visible{outline-offset:-3px}
+body.wide:not(.nobar) .glist{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.wide:not(.nobar) .glist>.item:nth-child(even){border-left:1px solid var(--line)}
 #cv{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row dense;column-gap:20px;align-items:start}
 #cv>*{grid-column:2}
 #cv>.watch,#cv>.cyc,#cv>.btns,#cv>.tgl,#cv>.contr,#cv>.wl{grid-column:1}#cv>#du{grid-row:span 3}

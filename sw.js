@@ -1,5 +1,5 @@
 /* MedPrumo: cache offline. A lista e a versão são geradas por tools/version.py */
-const V='medprumo-948baba2';
+const V='medprumo-e4c76f2c';
 const CORE=[
   './',
   'index.html',
@@ -26,7 +26,7 @@ const CORE=[
 /* Instalação: cada arquivo é conferido com o servidor (cache:'no-cache'). Cópia do navegador só é usada se o servidor confirmar
    que não mudou (resposta 304, sem baixar de novo); arquivo mudado vem inteiro. Nunca usa cópia antiga sem conferir */
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'no-cache'})))).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('medprumo-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 /* Página do app (início ou index.html): abre na hora pela cópia guardada, com ou sem internet. A versão nova chega pelo próprio
    service worker (o navegador confere o sw.js a cada abertura), que baixa tudo de novo e o app avisa (pwa.js).
    Outro endereço do site: rede; sem internet, abre o app guardado */

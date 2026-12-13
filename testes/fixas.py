@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Checagens fixas, sem navegador e sem dependências (rodam no checar.py rápido e sozinhas: python3 testes/fixas.py).
+
+1. Foco visível: regra global de :focus-visible com contorno; nenhum :focus/:focus-visible com contorno desligado sem
+   substituto (contêiner com :focus-within); anel claro na opção marcada (fundo já é a cor de destaque).
+2. Contraste mínimo das cores do tema, nos dois temas: texto ≥ 4,5:1; borda de campo ≥ 3:1.
+3. Service worker: só apaga caches do próprio app (nome começa com 'medprumo-'); o GitHub Pages do dono serve os outros
+   apps na mesma origem (rictav27.github.io), e Cache Storage é por origem.
+
+Saída: 'OK ...' ou 'FALHA ...' (o checar.py transforma FALHA em Erro). Código de saída 1 se houver FALHA.
+"""
+import os, re, sys
+
+T = os.path.dirname(os.path.abspath(__file__))
+R = os.path.dirname(T)
+css = open(os.path.join(R, 'assets/css/app.css'), encoding='utf-8').read()
+css_nc = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+falhas = []
+
+
+def ok(msg):
+    print('OK ' + msg)
+
+
+def falha(msg):
+    falhas.append(msg)
+    print('FALHA ' + msg)
+
+
+def regras(txt):
+    """(seletor, corpo) de cada regra, inclusive dentro de @media."""
+    out, pilha, sel, i, ini = [], [], '', 0, 0
+    for m in re.finditer(r'[{}]', txt):
+        if m.group() == '{':
+            pilha.append(txt[ini:m.start()].strip())
+            ini = m.end()
+        else:
+            s = pilha.pop() if pilha else ''
+            if not s.startswith('@'):
+                out.append((s, txt[ini:m.start()]))
+            ini = m.end()
+    return out
+
+
+RG = regras(css_nc)
+
+# ---------------------------------------------------------------- 1. foco visível
+glob = [b for s, b in RG if all(x in s for x in ('button:focus-visible', 'input:focus-visible', 'select:focus-visible', 'a:focus-visible'))]
+if glob and any(re.search(r'outline:\s*[1-9]\d*px\s+solid', b) for b in glob):
+    ok('foco: regra global de :focus-visible com contorno')
+else:
+    falha('foco: falta a regra global button/input/select/a:focus-visible com contorno visível')
+SUBST = {'.search input:focus-visible': '.search:focus-within'}  # contorno desligado no campo, mostrado no contêiner
+for s, b in RG:
+    if ':focus' in s and re.search(r'outline:\s*(none|0)\b', b):
+        for sel in [x.strip() for x in s.split(',')]:
+            if ':focus' not in sel:
+                continue
+            sub = SUBST.get(sel)
+            if sub and any(sub in s2 and re.search(r'outline:\s*[1-9]\d*px', b2) for s2, b2 in RG):
+                continue
+            falha(f'foco: "{sel}" desliga o contorno sem substituto visível')
+for sel in ('.po button[aria-checked="true"]:focus-visible', 'fieldset .opt.on:has(input[type=radio]:focus-visible)'):
+    if any(sel in s and 'outline-color:var(--surface)' in b.replace(' ', '') for s, b in RG):
+        ok(f'foco: anel claro em {sel}')
+    else:
+        falha(f'foco: opção marcada sem anel de contraste ({sel}); o contorno some no fundo de destaque')
+
+# ---------------------------------------------------------------- 2. contraste do tema
+
+
+def toks(sel_re):
+    d = {}
+    for s, b in RG:
+        if re.fullmatch(sel_re, s):
+            for k, v in re.findall(r'(--[\w-]+)\s*:\s*(#[0-9a-fA-F]{6})\b', b):
+                d[k] = v.lower()
+    return d
+
+
+claro = toks(r':root')
+escuro = dict(claro)
+escuro.update(toks(r':root\[data-theme="dark"\]'))
+
+
+def lum(h):
+    c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    c = [x / 12.92 if x <= .03928 else ((x + .055) / 1.055) ** 2.4 for x in c]
+    return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]
+
+
+def cr(a, b):
+    x, y = sorted([lum(a), lum(b)])
+    return (y + .05) / (x + .05)
+
+
+# (frente, fundo, mínimo, onde aparece). '#fff' e '#b3261e' são cores fixas do CSS.
+PARES = [('--fg', '--bg', 4.5, 'texto'), ('--fg', '--surface', 4.5, 'texto nos cartões'), ('--muted', '--surface', 4.5, 'texto secundário'),
+         ('--muted', '--bg', 4.5, 'texto secundário no fundo'), ('--lab', '--surface', 4.5, 'rótulos'), ('--accent', '--surface', 4.5, 'links e setas'),
+         ('--accent', '--accent-soft', 4.5, 'destaque sobre fundo suave'), ('--surface', '--accent', 4.5, 'texto do botão principal e opção marcada'),
+         ('--pts', '--surface', 4.5, 'número de pontos'), ('--warn-t', '--surface', 4.5, 'texto de aviso'), ('--bar-fg', '--bar', 4.5, 'barra do topo'),
+         ('#ffffff', '--r-ok', 4.5, 'etiqueta de resultado'), ('#ffffff', '--r-warn', 4.5, 'etiqueta de resultado'), ('#ffffff', '--r-bad', 4.5, 'etiqueta de resultado'),
+         ('#ffffff', '#b3261e', 4.5, 'botão Zerar'), ('--field', '--surface', 3.0, 'borda dos campos')]
+for nome, tk in (('claro', claro), ('escuro', escuro)):
+    n = 0
+    for f, g, mn, onde in PARES:
+        if f == '--pts' and f not in tk:
+            f = '--accent'  # sem --pts, o número usa o --accent
+        a, b = (tk.get(x) if x.startswith('--') else x for x in (f, g))
+        if not a or not b:
+            falha(f'contraste ({nome}): token {f if not a else g} não achado no app.css')
+            continue
+        r = cr(a, b)
+        n += 1
+        if r < mn:
+            falha(f'contraste ({nome}): {f} {a} sobre {g} {b} = {r:.2f}:1, mínimo {mn}:1 ({onde})')
+    ok(f'contraste ({nome}): {n} pares conferidos')
+
+# ---------------------------------------------------------------- 3. service worker só apaga o próprio cache
+sw = open(os.path.join(R, 'sw.js'), encoding='utf-8').read()
+m = re.search(r"const V='([^']*)'", sw)
+if not m or not m.group(1).startswith('medprumo-'):
+    falha("sw: nome do cache (const V) não começa com 'medprumo-'")
+achou = 0
+for f in ['sw.js', 'assets/js/app.js', 'assets/js/pwa.js', 'assets/js/viewport.js', 'index.html']:
+    txt = open(os.path.join(R, f), encoding='utf-8').read()
+    for mm in re.finditer(r'caches\.delete\(', txt):
+        achou += 1
+        trecho = txt[max(0, mm.start() - 200):mm.start()]
+        if "startsWith('medprumo-')" not in trecho:
+            ln = txt.count('\n', 0, mm.start()) + 1
+            falha(f"sw: {f}:{ln} apaga cache sem filtrar por startsWith('medprumo-'); apagaria a cópia offline dos outros apps do mesmo site")
+ok(f'sw: {achou} chamada(s) de caches.delete conferida(s)')
+
+print(f'falhas: {len(falhas)}')
+sys.exit(1 if falhas else 0)
