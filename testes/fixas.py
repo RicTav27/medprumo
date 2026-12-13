@@ -6,6 +6,8 @@
 2. Contraste mínimo das cores do tema, nos dois temas: texto ≥ 4,5:1; borda de campo ≥ 3:1.
 3. Service worker: só apaga caches do próprio app (nome começa com 'medprumo-'); o GitHub Pages do dono serve os outros
    apps na mesma origem (rictav27.github.io), e Cache Storage é por origem.
+4. Estilo preso em @media: classe que só tem regra dentro de @media fica sem estilo nas outras telas (ex.: a lista
+   agrupada .glist, que na 0.25.0 só valia em tela larga). Exceções: classes que só existem naquela tela (MQ_SO).
 
 Saída: 'OK ...' ou 'FALHA ...' (o checar.py transforma FALHA em Erro). Código de saída 1 se houver FALHA.
 """
@@ -131,6 +133,42 @@ for f in ['sw.js', 'assets/js/app.js', 'assets/js/pwa.js', 'assets/js/viewport.j
             ln = txt.count('\n', 0, mm.start()) + 1
             falha(f"sw: {f}:{ln} apaga cache sem filtrar por startsWith('medprumo-'); apagaria a cópia offline dos outros apps do mesmo site")
 ok(f'sw: {achou} chamada(s) de caches.delete conferida(s)')
+
+# ---------------------------------------------------------------- 4. classe estilizada só dentro de @media
+# Classes que o JS só põe na tela em que a regra vale (tela larga, tabela de 7 colunas em tela estreita)
+MQ_SO = {'wide', 'split', 'w7'}
+
+
+def regras_ctx(txt, ctx=()):
+    """(seletor, @media/@supports em volta) de cada regra."""
+    out, j = [], 0
+    while True:
+        k = txt.find('{', j)
+        if k < 0:
+            return out
+        sel = txt[j:k].strip()
+        d, m = 1, k + 1
+        while d and m < len(txt):
+            d += {'{': 1, '}': -1}.get(txt[m], 0)
+            m += 1
+        if sel.startswith('@'):
+            out += regras_ctx(txt[k + 1:m - 1], ctx + (sel,))
+        else:
+            out.append((sel, ctx))
+        j = m
+
+
+cls = lambda s: set(re.findall(r'\.([A-Za-z][\w-]*)', s))
+RC = regras_ctx(css_nc)
+fora = set().union(*[cls(s) for s, c in RC if not c])
+presas = {}
+for s, c in RC:
+    for k in cls(s) - fora - MQ_SO:
+        presas.setdefault(k, c[-1][:60])
+for k, c in sorted(presas.items()):
+    falha(f'css: .{k} só tem estilo dentro de {c}; nas outras telas fica sem estilo')
+if not presas:
+    ok(f'css: {len(RC)} regras, nenhuma classe presa só em @media')
 
 print(f'falhas: {len(falhas)}')
 sys.exit(1 if falhas else 0)

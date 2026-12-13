@@ -652,8 +652,8 @@ body.nobar .hcards.one{max-height:280px}
 body.nobar .hcards.one~.htiles{max-height:300px}
 /* Reordenar favoritos */
 .favit{display:flex;align-items:stretch;position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);-webkit-user-select:none;user-select:none}
-.favit .item{flex:1;min-width:0;border:0;background:transparent;border-radius:0 var(--r-md) var(--r-md) 0}
-.grip{flex:none;width:44px;display:grid;place-items:center;border:0;border-right:1px solid var(--line);background:transparent;color:var(--muted);border-radius:var(--r-md) 0 0 var(--r-md);cursor:grab;touch-action:none;padding:0}
+.favit .item{flex:1;min-width:0;border:0;background:transparent;border-radius:0 var(--r-md) var(--r-md) 0;padding-left:4px}
+.grip{flex:none;width:40px;display:grid;place-items:center;border:0;background:transparent;color:var(--muted);border-radius:var(--r-md) 0 0 var(--r-md);cursor:grab;touch-action:none;padding:0}
 .grip svg{width:20px;height:20px}
 .grip:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .favit.drag{z-index:5;cursor:grabbing;background:var(--accent-soft);border-color:var(--accent);box-shadow:0 8px 20px rgba(0,0,0,.25)}
@@ -679,6 +679,10 @@ body.nobar .hcards.one .chev{font-size:clamp(1.6rem,calc(var(--h1,1vh)*3.6),2.3r
 .hfoot a::after,.inst::after,button.ver::after{content:"";position:absolute;inset:-4px 0}
 /* Formulário da ferramenta: um bloco só, para o resultado ficar ao lado em tela larga */
 .tf{display:grid;gap:16px;min-width:0}
+/* Lista agrupada (Ferramentas, Dosagem): um cartão por grupo com linhas finas */
+.glist{display:grid;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+.glist>.item{border:0;border-top:1px solid var(--line);margin-top:-1px;border-radius:0;background:transparent;padding-top:11px;padding-bottom:11px}
+.glist>.item:focus-visible{outline-offset:-3px}
 /* Celular deitado (altura baixa) e telas largas: duas colunas onde ajuda (ferramenta, listas, cronômetros) */
 @media (orientation:landscape) and (max-height:500px) and (min-width:600px),(min-width:900px){
 body.wide:not(.nobar) #app{max-width:1040px}
@@ -688,10 +692,7 @@ body.wide:not(.nobar) #bar .bar{padding-left:max(16px,env(safe-area-inset-left,0
 #app.split>#out{grid-column:2;grid-row:1;position:sticky;top:calc(var(--barh,64px) + 12px);max-height:calc(var(--hpx,100vh) - var(--barh,64px) - 24px);overflow:auto}
 body.wide:not(.nobar) #app>.stack:not(#cv),body.wide:not(.nobar) .group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
 body.wide:not(.nobar) #app>.stack:not(#cv)>:not(a.item),body.wide:not(.nobar) .group>:not(a.item){grid-column:1/-1}
-/* Lista agrupada (Ferramentas, Dosagem): um cartão por grupo com linhas finas; em tela larga, duas colunas dentro do cartão */
-.glist{display:grid;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
-.glist>.item{border:0;border-top:1px solid var(--line);margin-top:-1px;border-radius:0;background:transparent}
-.glist>.item:focus-visible{outline-offset:-3px}
+/* Lista agrupada em tela larga: duas colunas dentro do cartão */
 body.wide:not(.nobar) .glist{grid-template-columns:repeat(2,minmax(0,1fr))}
 body.wide:not(.nobar) .glist>.item:nth-child(even){border-left:1px solid var(--line)}
 #cv{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row dense;column-gap:20px;align-items:start}

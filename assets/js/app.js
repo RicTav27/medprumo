@@ -3623,7 +3623,7 @@ function mqPick(){const v=segVal('mqs'),g=v!=null?AMPG[+v]:null;if(!g)return nul
 const DOSES=['dosekg','gotas','dil','meq','got','infusao'];
 function dosesView(){bar('Dosagem','','Dose, gotas, diluição, eletrólitos e infusão');$('app').innerHTML=`<div class="stack"><div class="glist">${DOSES.map(id=>toolRow(TOOLS.find(t=>t.id===id))).join('')}</div></div>`}
 function favView(){bar('Favoritos','');const fv=getFav().map(id=>TOOLS.find(t=>t.id===id)).filter(Boolean);
-  $('app').innerHTML=fv.length?`${fv.length>1?'<p class="fcount">Arraste o ícone à esquerda para reordenar</p>':''}<div class="stack" id="favl">${fv.map(t=>`<div class="favit" data-id="${t.id}"><button type="button" class="grip" aria-label="Mover ${escH(t.name)}. Use as setas para cima e para baixo para reordenar">${GRIP}</button>${toolRow(t)}</div>`).join('')}</div>`:`<div class="fempty"><span class="hic">${ICON.star}</span><b>Nenhum favorito ainda</b><p>Toque na ★ de uma ferramenta para fixar aqui</p></div>`}
+  $('app').innerHTML=fv.length?`<div class="stack" id="favl">${fv.map(t=>`<div class="favit" data-id="${t.id}"><button type="button" class="grip" aria-label="Mover ${escH(t.name)}. Use as setas para cima e para baixo para reordenar">${GRIP}</button>${toolRow(t)}</div>`).join('')}</div>`:`<div class="fempty"><span class="hic">${ICON.star}</span><b>Nenhum favorito ainda</b><p>Toque na ★ de uma ferramenta para fixar aqui</p></div>`}
 /* Reordenar favoritos: arrastar pelo ícone (ponteiro) ou setas do teclado; a ordem é salva ao soltar */
 function favSave(){const ids=[...document.querySelectorAll('#favl .favit')].map(e=>e.dataset.id);setFav([...ids,...getFav().filter(x=>!ids.includes(x))])}
 document.addEventListener('pointerdown',e=>{
