@@ -3,6 +3,14 @@
 Notas de versão (Keep a Changelog + SemVer), em lista única por versão, no máximo 8 itens de uma linha, só o que muda para quem usa o app.
 Ordem: correção que mudou um resultado clínico ("Corrigido o resultado do ..., que ..."), "Novas ferramentas: ...", outras novidades e melhorias, "Fontes atualizadas: ...", por fim as outras correções ("Corrigido o ...", sem dois-pontos).
 
+## 0.26.0 Beta (14/12/2026)
+- Corrigido o resultado do Phoenix, que dava 1 ponto respiratório com P/F 200 ou S/F 220 em ventilação invasiva
+- Corrigido o resultado da Gasometria, que classificava o ânion gap sem a correção pela albumina e dava "sem distúrbio evidente" com pH normal e bicarbonato ou pCO₂ alterado
+- Medicamentos atualizados pela lista mais recente da CMED
+- Letra maior nas tabelas e nos menores textos
+- Fontes atualizadas: MELD, SOFA-2, Phoenix
+- Corrigido o arraste dos favoritos, que deixava o item fora da lista
+
 ## 0.25.0 Beta (13/12/2026)
 - Busca mostra primeiro a ferramenta cujo nome começa com o termo digitado
 - Busca de ferramentas, medicamentos e CID-10 pelo começo das palavras

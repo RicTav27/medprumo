@@ -75,9 +75,9 @@ legend{font:700 1rem var(--display);letter-spacing:.06em;text-transform:uppercas
 footer{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
 /* barra superior + menu inicial */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bar)}
-:root{--bar:#1f3158;--bar-fg:#eaf0f8;--tile:#1f3158;--tile-fg:#ffffff;--soft:#e8edf4}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bar:#1f2a42;--bar-fg:#ececee;--tile:#1f3158;--tile-fg:#ececee;--soft:#1c2230}}
-:root[data-theme="dark"]{--bar:#1f2a42;--bar-fg:#ececee;--tile:#1f3158;--tile-fg:#ececee;--soft:#1c2230}
+:root{--bar:#1f3158;--bar-fg:#eaf0f8;--tile:#1f3158;--tile-fg:#ffffff;--soft:#e8edf4;--hic:var(--accent-soft);--hic-fg:var(--accent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bar:#1f2a42;--bar-fg:#ececee;--tile:#1f3158;--tile-fg:#ececee;--soft:#1c2230;--hic:#26407a;--hic-fg:#9cc3e6}}
+:root[data-theme="dark"]{--bar:#1f2a42;--bar-fg:#ececee;--tile:#1f3158;--tile-fg:#ececee;--soft:#1c2230;--hic:#26407a;--hic-fg:#9cc3e6}
 .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;display:flex;align-items:center;gap:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .bar a{text-decoration:none;line-height:1}
 .bar h1{flex:1}.bar .bt h1{flex:none}
@@ -127,7 +127,7 @@ body.nobar::before{background:var(--bg)}
 .hsearch{border:1px solid var(--line);background:var(--surface);padding:4px 14px}
 .hcards{display:grid;gap:10px}
 .hcard{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
-.hic{width:46px;height:46px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.hic{width:46px;height:46px;border-radius:12px;background:var(--hic);color:var(--hic-fg);display:grid;place-items:center;flex:none}
 .hic svg{width:26px;height:26px}
 .ht{flex:1;display:grid;gap:2px;min-width:0}.ht b{font-size:1.1rem}.ht small{font-size:.9rem;color:var(--muted)}
 .hcard .chev{color:var(--accent);font-size:1.5rem;font-weight:700}

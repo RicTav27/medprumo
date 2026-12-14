@@ -126,6 +126,7 @@ Estrutura completa: "Referência técnica", seção R1.
 - Escalas: preferir a versão brasileira validada (texto dos itens) e citar o original junto.
 - Se a fonte não define algo, não completar: dizer o que falta e perguntar.
 - Cada ferramenta tem "Fonte: …" no rodapé.
+- Toda conferência de fonte ou de lógica de uma ferramenta vai para claude/AUDITORIA_FONTES.md (Project): data, versão da fonte conferida, se foi o original completo ou só parte, o que bateu, o que mudou e o que ficou em aberto. Antes de revisar uma ferramenta, ler a linha dela lá.
 - Sinônimos de busca (CID_SIN, MED_SIN): cada trecho tem que existir no texto da tabela do app.
 - Z-Library e pirataria: não. Caminho legal para texto pago: CAPES/CAFe, COMUT, biblioteca, ou pedir o PDF ao dono.
 
@@ -192,7 +193,7 @@ assets/js/pwa.js         service worker, atualização automática, aviso "App a
 assets/css/app.css       estilos (tokens de cor por tema em :root e [data-theme="dark"]); @font-face no topo
 assets/fonts/            3 fontes WOFF2 (latin) + licenças OFL em .txt
 assets/icons/            icon.svg e PNGs (192, 512, maskable, apple-touch, favicon)
-assets/data/medicamentos.js  base CMED
+assets/data/medicamentos.js  base CMED (atualizar com `python3 tools/cmed.py Lista_PMC_*.xlsx --relatorio rel.txt`; `--manter "nome;nome"` guarda substâncias ausentes da lista)
 assets/data/cid10.js     CID-10 (ortografia AO1990)
 assets/data/growth.js    curvas OMS (LMS) e INTERGROWTH
 docs/img/logo.svg        logo do README
