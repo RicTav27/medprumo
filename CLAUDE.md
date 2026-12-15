@@ -105,7 +105,11 @@ Estrutura completa: "Referência técnica", seção R1.
 
 - Não rodar a cada mudança. Rodar só antes de enviar ou quando o dono pedir ("bug testing", "checa", "testa").
 - Mudança pequena: só `node --check` e, se for visual, uma captura. Sem checar.py, sem teste extra e sem relatório não pedido.
-- Antes do envio: `checar.py --completo` com 0 Erro, 0 Aviso, 0 Limpeza. Erro bloqueia o envio. Sem Playwright no ambiente: o job "completo" do GitHub Actions roda a cada push no main; conferir depois do push.
+- **Antes do envio, escolher pelo que mudou desde o último envio testado:**
+  - **Só o rápido (`checar.py`, 0 Erro, 0 Aviso, 0 Limpeza):** texto, cor ou token de cor (o contraste já está no `fixas.py`), versão e CHANGELOG, dados de ferramenta com caso no `ref.js`, e volta a um estado já testado. Vale também para versão nova (0.X.0) sem mudança estrutural.
+  - **`--completo`:** CSS de layout (tamanho, grid, espaçamento, área segura), HTML gerado ou componente novo, muitas ferramentas novas de uma vez (telas e axe), CSP, service worker, `pwa.js`, cronômetro, busca ou Dosagem (mais os testes extras da seção R4), e mudança de texto que afete muitas ferramentas (golden do `antigos.py`).
+  - **Dúvida:** rodar o completo. Pedido do dono ("checa", "bug testing") também manda rodar o completo.
+  - Erro bloqueia o envio. O job "completo" do GitHub Actions roda a cada push no main e é a segunda rede: conferir depois do push. Sem Playwright no ambiente, vale só o rápido + Actions.
 - Ferramenta nova ou com corte mudado: 2 a 3 casos no `testes/ref.js`, um de cada lado de cada corte, com o valor da fonte (nunca copiado do app).
 - Mandar o relatório (testes/relatorio.html) quando o dono pedir checagem.
 - `./preparar.sh` (de dentro de testes/) só ao testar.
