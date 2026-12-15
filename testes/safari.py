@@ -1,5 +1,5 @@
 """Safari (motor WebKit) em tamanho de iPhone: todas as rotas nos dois temas.
-Roda no GitHub Actions em macOS (workflow safari.yml); aqui no ambiente o WebKit não baixa.
+Roda no GitHub Actions em Linux (workflow safari.yml, job webkit); aqui no ambiente o WebKit não baixa.
 Acusa: erro de JavaScript, vazamento lateral, campo com fonte < 16 px (zoom ao tocar no iPhone).
 Uso: python3 testes/safari.py [pasta_de_fotos]"""
 import functools, http.server, json, os, sys, threading

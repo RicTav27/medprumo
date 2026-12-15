@@ -1,17 +1,29 @@
 # Safari do iPhone: motor WebKit em tamanho de iPhone (todas as rotas, dois temas) e fotos no Simulador de iOS do Xcode.
-# Roda em macOS (gratuito em repositório público). Não substitui o iPhone de verdade: o Simulador não tem chave de silêncio,
-# tela bloqueada nem app instalado na tela de início.
+# O job webkit roda em Linux (Playwright WebKit, sempre há vaga); só o job simulador precisa de macOS, que tem fila e às vezes
+# o GitHub não acha runner ("job not acquired"). Por isso o workflow só roda quando o app muda (não em commit só de texto),
+# cancela execução antiga ainda na fila e pode ser rodado à mão. Não substitui o iPhone de verdade: o Simulador não tem
+# chave de silêncio, tela bloqueada nem app instalado na tela de início.
 name: Safari
 on:
   push:
     branches: [main]
+    paths:
+      - 'index.html'
+      - 'manifest.webmanifest'
+      - 'sw.js'
+      - 'assets/**'
+      - 'testes/safari.py'
+      - '.github/workflows/safari.yml'
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: safari-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   webkit:
-    runs-on: macos-latest
-    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -20,7 +32,7 @@ jobs:
       - name: Playwright WebKit
         run: |
           pip install -q playwright
-          python3 -m playwright install webkit
+          python3 -m playwright install --with-deps webkit
       - name: Todas as rotas em iPhone (WebKit)
         run: python3 testes/safari.py testes/safari_shots
       - name: Fotos
@@ -32,7 +44,7 @@ jobs:
 
   simulador:
     runs-on: macos-latest
-    timeout-minutes: 30
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
       - name: iPhone mais novo do Xcode
