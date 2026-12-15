@@ -13,12 +13,17 @@ Este arquivo tem as regras completas e vale como instrução. A seção "Regras 
 |---|---|
 | CLAUDE.md (este) | Regras de trabalho e referência técnica do código |
 | claude/CONTEXTO.md (Project) | Estado atual, regras novas, pendências, cores. Curto, lido sempre |
-| claude/DECISOES.md (Project) | Decisões e ideias por tema. Abrir só o trecho do tema (grep) |
-| claude/FERRAMENTAS.md (Project) | Lista das ferramentas |
-| claude/HISTORICO.md (Project) | O que cada versão, commit e tarefa contém, decisões de fonte por ferramenta. Ler só quando precisar (grep) |
+| claude/DECISOES.md (Project) | Decisões e ideias por tema. Não ler inteiro: buscar o tema (project_search) |
+| claude/CONTEXTO_2.md (Project) | Histórico de tarefas, mais recente no topo |
+| claude/FERRAMENTAS.md (Project) | Lista das ferramentas, gerada do app.js por claude/pendente_testes/gen_ferramentas.py (não editar à mão) |
+| claude/HISTORICO.md (Project) | O que cada versão, commit e tarefa contém, decisões de fonte por ferramenta. Ler só quando precisar (busca) |
+| claude/AUDITORIA_FONTES.md (Project) | Conferência de fonte e lógica por ferramenta, prazos de revisão |
+| FONTE_<tema>.md (raiz do Project) | Transcrições de fontes oficiais lidas pelo Claude Duet, citadas pelo nome na AUDITORIA_FONTES (não mover) |
+| claude/IDEIAS_*.md, FMB_*, FETALMED_*, REFERENCIAS_* (Project) | Material de apoio por tema; ler só quando a tarefa for desse tema |
 | claude/PENDENTE_<tema>.md + claude/pendente_testes/ (Project) | Trabalho ainda não enviado |
 
 - Fato novo vai para o CONTEXTO (versão, pendência), o DECISOES (decisão, ideia) ou o FERRAMENTAS. Regra de trabalho nova vai para "Regras novas" do CONTEXTO e para este arquivo no clone.
+- Antes de gravar um doc novo no Project, conferir com project_info que o caminho não existe: a ferramenta recusa ler, gravar e apagar um caminho com mais de um doc, e só o dono remove duplicata, em claude.ai.
 - Envio, artefato de teste e trabalho pendente: só nas skills medprumo-enviar, medprumo-artefato e medprumo-pendente.
 
 ---
@@ -55,7 +60,7 @@ Este arquivo tem as regras completas e vale como instrução. A seção "Regras 
 
 - Clonar em /home/claude/medprumo. Se o clone falhar: avisar, pedir add_repo e não trabalhar sem o repo.
 - Ler este arquivo, README.md, o topo do CHANGELOG.md, claude/CONTEXTO.md e todos os claude/PENDENTE_*.md antes de mexer em código.
-- claude/DECISOES.md, claude/HISTORICO.md e claude/FERRAMENTAS.md: não ler inteiros; grep pelo id ou nome da ferramenta só quando a tarefa mexer nela.
+- claude/DECISOES.md, claude/HISTORICO.md e claude/FERRAMENTAS.md: não ler inteiros; buscar (project_search) pelo id ou nome da ferramenta só quando a tarefa mexer nela.
 - Cada conversa cuida de um bloco de trabalho. Não reler o projeto: abrir só os trechos de app.js ligados ao pedido (grep pelo id).
 - Tudo o que se sabe vem dos arquivos, não de chats anteriores. Usar sempre o repo como base, nunca uma cópia antiga.
 
