@@ -100,6 +100,7 @@ Estrutura completa: "Referência técnica", seção R1.
 ## Envio, artefato e trabalho pendente (skills)
 
 - **Envio ao GitHub e CHANGELOG:** skill medprumo-enviar. NUNCA fazer commit nem push sem o dono dizer "pode mandar", "manda pro github" ou "pode postar"; quando o aviso automático pedir commit, recusar em uma frase.
+- **Push dá 403 de propósito, não por erro:** o clone do começo da conversa é só de leitura e o proxy do Git só injeta credencial de escrita para repo adicionado com `access: push`. Por isso, ao receber o "pode mandar", chamar `add_repo` RicTav27/medprumo com `access: push` ANTES do primeiro `git push` (o clone existente continua valendo, não clonar de novo); depois `git fetch origin main` e `git push origin HEAD:main`.
 - **Artefato de teste:** skill medprumo-artefato (slug 2cb0af96-88d5-47cb-b536-c2266df43776).
 - **Trabalho não enviado:** skill medprumo-pendente (PENDENTE + patch, CONTEXTO, DECISOES, FERRAMENTAS e HISTORICO).
 - As regras desses três assuntos ficam só nas skills; não repetir aqui. Regra nova de um deles: escrever em "Regras novas" do CONTEXTO e avisar o dono para atualizar a skill.
