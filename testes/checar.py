@@ -119,7 +119,7 @@ FILA = [(n, f'node {n}.js', 900) for n in LOGICA] + [
 if MODO in ('completo', 'tudo'):
     FILA += [('temas', f'node temas.js "{HTMLF}" shoot.py', 900), ('seguranca', 'python3 seguranca.py', 900),
              ('telas', 'python3 telas.py', 900), ('antigos', 'python3 antigos.py', 900), ('cron17', f'node cron17.js "{HTMLF}"', 900),
-             ('cores', 'python3 colors.py', 900), ('pwatest', 'python3 pwatest.py', 900), ('pwa2', 'python3 pwa2.py', 900)]
+             ('cores', 'python3 colors.py', 900), ('axe', 'python3 axe.py', 900), ('pwatest', 'python3 pwatest.py', 900), ('pwa2', 'python3 pwa2.py', 900)]
 if MODO == 'tudo':
     FILA += [('aparelhos', 'python3 telas.py --todos', 1800), ('macaco', 'python3 macaco.py', 1800)]
 N = 1 if '--seguido' in sys.argv else max(1, min(4, 2 * (os.cpu_count() or 1)))
@@ -133,6 +133,8 @@ logs.sort(key=lambda l: ordem.index(l['nome']) if l['nome'] in ordem else -1)
 os.remove(allp)
 for n in LOGICA + ['fixas']:
     listas_cheias(n, OUT[n])
+if 'axe' in OUT:
+    listas_cheias('axe', OUT['axe'])
 out = OUT['lint']
 try:
     res = json.loads(out[out.index('['):])

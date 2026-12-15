@@ -2080,6 +2080,60 @@ const TOOLS=[
  calc(){const v=document.querySelector('input[name="fo"]:checked').value;const g=['Ia','Ib','IIa'].includes(v)?['Alto risco de ressangramento','bad']:v==='IIb'?['Risco intermediário','warn']:['Baixo risco de ressangramento','ok'];out(g[1],v,'','Forrest '+v,g[0]+'.')},
  how:()=>`${table(['Classe','Achado','Risco'],[['Ia','Jato','Alto'],['Ib','Babação','Alto'],['IIa','Vaso visível','Alto'],['IIb','Coágulo aderido','Intermediário'],['IIc','Mancha pigmentada','Baixo'],['III','Base limpa','Baixo']])}`},
 
+{id:'ofidico',cat:'Toxicologia',name:'Acidente ofídico',sub:'Gravidade e número de frascos de soro antiveneno',
+ src:'PCDT dos Acidentes Ofídicos, Ministério da Saúde, 1ª edição 2026',
+ form:()=>`${sel('of0','Tipo de acidente',[['bot','Botrópico (jararaca, urutu)'],['laq','Laquético (surucucu)'],['cro','Crotálico (cascavel)'],['ela','Elapídico (coral verdadeira)']])}
+  <div id="ofb" hidden>${sel('ofb1','Gravidade',[['l','Leve: dor e edema em até 1 segmento do membro, sangramento discreto ou ausente'],['m','Moderado: dor e edema em 2 segmentos, sangramento discreto ou ausente'],['g','Grave: dor e edema em 3 segmentos, ou hemorragia grave, hipotensão, choque ou injúria renal aguda']])}</div>
+  <div id="ofl" hidden>${sel('ofl1','Gravidade',[['m','Moderado: quadro local, com ou sem sangramento, sem manifestação vagal'],['g','Grave: quadro local intenso, hemorragia intensa ou manifestação vagal']])}</div>
+  <div id="ofc" hidden>${sel('ofc1','Gravidade',[['l','Leve: alteração neuroparalítica discreta, sem mialgia, urina escura ou oligúria'],['m','Moderado: alteração neuroparalítica evidente, com mialgia e mioglobinúria discreta'],['g','Grave: alteração neuroparalítica evidente, com mialgia, mioglobinúria intensa e oligúria']])}</div>
+  <div id="ofe" hidden>${sel('ofe1','Gravidade',[['l','Leve: parestesia e dor, com ou sem irradiação'],['m','Moderado: ptose palpebral e redução objetiva da força, sem paralisia'],['g','Grave: fraqueza intensa, paralisia, disfagia, sialorreia ou respiração superficial']])}</div>`,
+ sync(){const t=$('of0').value;[['bot','ofb'],['laq','ofl'],['cro','ofc'],['ela','ofe']].forEach(x=>{$(x[1]).hidden=t!==x[0]})},
+ calc(){const t=$('of0').value,g=$({bot:'ofb1',laq:'ofl1',cro:'ofc1',ela:'ofe1'}[t]).value;
+  const N={bot:{l:3,m:6,g:12},laq:{m:10,g:20},cro:{l:5,m:10,g:20},ela:{m:5,g:10}}[t][g];
+  const soro={bot:'SABR, SABL ou SABC',laq:'SABL',cro:'SAC ou SABC',ela:'Saela'}[t],gl={l:'leve',m:'moderado',g:'grave'}[g];
+  if(N===undefined){out('warn','–','','Elapídico leve: sem dose de soro no PCDT','Observar por pelo menos 24 horas.');return}
+  out(g==='g'?'bad':g==='m'?'warn':'ok',N,'frascos','Acidente '+gl+', soro '+soro,'Via intravenosa, dose completa de uma vez. Mesma dose em adultos e crianças.')},
+ how:()=>`<p>Gravidade clínica define o número de frascos do soro específico.</p>${table(['Acidente (soro)','Leve','Moderado','Grave'],[['Botrópico (SABR, SABL ou SABC)','3','6','12'],['Laquético (SABL)','–','10','20'],['Crotálico (SAC ou SABC)','5','10','20'],['Elapídico (Saela)','Observar 24 h','5','10']])}<p>No acidente botrópico, a coagulopatia pode estar presente em qualquer gravidade.</p><p>Via intravenosa, dose total de uma vez, sem fracionar. A dose é a mesma em crianças.</p><p>Diluir em soro fisiológico ou glicosado a 5% (soro antielapídico, 1:2 a 1:5) e infundir de 8 a 12 mL/min.</p><p>Sem teste de sensibilidade e sem pré-medicação.</p>`},
+
+{id:'tetano',cat:'Infectologia',name:'Profilaxia do tétano pós-ferimento',sub:'Vacina e soro conforme ferimento e situação vacinal',
+ src:'Guia de Vigilância em Saúde, volume 1, 6ª edição revisada, Ministério da Saúde, 2024 (Tétano acidental, Quadros 2 e 4); Calendário Nacional de Vacinação 2026; Manual dos CRIE, 6ª edição, 2023',
+ form:()=>`${sel('tt0','Tipo de ferimento',[['m','Risco mínimo: superficial, limpo, sem corpo estranho nem tecido desvitalizado'],['a','Alto risco: profundo ou superficial sujo; corpo estranho ou tecido desvitalizado; queimadura; ferida puntiforme ou por arma branca ou de fogo; mordedura; politraumatismo; fratura exposta']])}${sel('tt1','Vacinação prévia contra tétano',[['i','Incerta ou menos de 3 doses'],['v','3 doses ou mais, última há menos de 5 anos'],['c','3 doses ou mais, última há 5 anos ou mais e menos de 10 anos'],['d','3 doses ou mais, última há 10 anos ou mais'],['e','3 doses ou mais, última há 10 anos ou mais, em situações especiais']])}`,
+ calc(){const r=$('tt0').value,h=$('tt1').value,alto=r==='a';
+  const loc=alto?'Desinfectar, lavar com soro fisiológico e substâncias oxidantes ou antissépticas, remover corpos estranhos e tecidos desvitalizados, e desbridar o ferimento.':'Limpar e desinfectar, lavar com soro fisiológico e substâncias oxidantes ou antissépticas e desbridar o foco de infecção.';
+  const dose='Soro: IGHAT 250 UI, ou SAT 5.000 UI, por via intramuscular, em local diferente do da vacina. Imunodeprimido recebe sempre IGHAT.';
+  const posv='Vacinar e aprazar as próximas doses para completar o esquema básico.';
+  const inadeq='Se os cuidados posteriores com o ferimento puderem ser inadequados, considerar IGHAT ou SAT.';
+  const imd='Em imunodeprimido, desnutrido grave ou idoso, indicar também IGHAT ou SAT.';
+  if(h==='i'){
+   if(alto)return out('bad','','','Vacina + soro',[loc,posv,dose]);
+   return out('warn','','','Vacina, sem soro',[loc,posv,inadeq])}
+  if(h==='v')return out('ok','','','Sem vacina nem soro',[loc]);
+  if(h==='c'){
+   if(alto)return out('warn','','','Reforço da vacina',[loc,'Dose de reforço da vacina, sem soro.',imd]);
+   return out('ok','','','Sem vacina nem soro',[loc])}
+  if(h==='d'){
+   if(alto)return out('warn','','','Reforço da vacina',[loc,'Dose de reforço da vacina, sem soro.',imd]);
+   return out('warn','','','Reforço da vacina, sem soro',[loc])}
+  if(alto)return out('warn','','','Reforço da vacina; soro se o seguimento for inadequado',[loc,'Dose de reforço da vacina.','Considerar IGHAT ou SAT se os cuidados posteriores com o ferimento puderem ser inadequados.',dose]);
+  out('warn','','','Reforço da vacina, sem soro',[loc])},
+ how:()=>`${table(['Vacinação prévia','Risco mínimo','Alto risco'],[['Incerta ou menos de 3 doses','Vacina','Vacina + soro'],['3 doses ou mais, última há menos de 5 anos','Nada','Nada'],['Última há 5 anos ou mais e menos de 10 anos','Nada','Reforço'],['Última há 10 anos ou mais','Reforço','Reforço'],['Última há 10 anos ou mais, situações especiais','Reforço','Reforço; considerar soro (nota)']])}<p>Esquema incompleto, a partir de 7 anos: completar 3 doses de dT, com intervalo de 60 dias e mínimo de 30. Reforço a cada 10 anos.</p><p>Soro: IGHAT 250 UI ou SAT 5.000 UI, intramuscular. Vacina e soro em locais diferentes.</p><p>Imunodeprimido: nas indicações de imunoprofilaxia, usar IGHAT em vez de SAT, mesmo que vacinado. Hipersensibilidade a soro heterólogo também indica IGHAT.</p><p>Situações especiais, alto risco: considerar IGHAT ou SAT quando houver suspeita de que os cuidados posteriores com o ferimento serão inadequados (nota do quadro). Última dose há exatamente 5 anos: o Calendário Nacional de Vacinação antecipa o reforço de 10 para 5 anos em exposição a risco de tétano, então entra na faixa de 5 a menos de 10 anos.</p>`},
+
+{id:'raiva',cat:'Infectologia',name:'Profilaxia antirrábica pós-exposição',sub:'Vacina e soro conforme animal e ferimento',
+ src:'Nota Técnica 8/2022 CGZV/DEIDT/SVS, Ministério da Saúde (Quadro 3)',
+ form:()=>`${sel('rv0','Exposição',[['i','Contato indireto: tocar ou alimentar o animal, lambedura de pele íntegra, secreção em pele íntegra'],['l','Leve: ferimento superficial no tronco ou nos membros, exceto mãos e pés; lambedura de lesão superficial'],['g','Grave: mucosa, segmento cefálico, mãos ou pés; ferimento múltiplo, extenso ou profundo, mesmo puntiforme; lambedura de lesão profunda ou de mucosa']])}${sel('rv1','Animal agressor',[['a','Cão ou gato observável por 10 dias e sem sinais de raiva'],['b','Cão ou gato não observável por 10 dias ou com sinais sugestivos de raiva'],['c','Mamífero doméstico de interesse econômico: bovídeo, equídeo, caprino, suíno, ovino'],['d','Morcego ou outro mamífero silvestre, inclusive domiciliado']])}${field('rv2','Peso (kg) [opcional]','')}`,
+ calc(){const e=$('rv0').value,an=$('rv1').value,pv=$('rv2').value.trim();
+  const V='Vacina antirrábica: 4 doses, nos dias 0, 3, 7 e 14. Via intradérmica (0,2 mL, em dois sítios de 0,1 mL) ou intramuscular (volume total do frasco, no deltoide ou vasto lateral, nunca no glúteo).';
+  const lav='Lavar o local com água e sabão, abundantemente.';
+  let soro=['Soro: antirrábico heterólogo (SAR) 40 UI/kg ou imunoglobulina humana (IGHAR) 20 UI/kg.','Aplicar no dia 0 ou, se faltar, até o 7º dia após a 1ª dose de vacina; depois disso é contraindicado.','Infiltrar o máximo possível dentro e ao redor da lesão; o restante por via intramuscular, em grupo muscular diferente do da vacina.'];
+  if(pv!==''){const w=num('rv2'),sar=40*w,ig=20*w;soro=soro.concat(['Para '+fmt(w)+' kg: SAR '+fmt(sar)+' UI ('+fmt(sar/200)+' mL a 200 UI/mL); IGHAR '+fmt(ig)+' UI ('+fmt(ig/150)+' mL a 150 UI/mL).'])}
+  if(e==='i')return out('ok','','','Sem profilaxia',lav);
+  const obs=['Não iniciar a profilaxia. Manter o animal em observação por 10 dias.','Se permanecer vivo e saudável, encerrar o caso no 10º dia. Se morrer, desaparecer ou apresentar sinais de raiva, iniciar a profilaxia.'];
+  const comSoro=e==='g'||an==='d';
+  if(an==='a')return out('ok','','','Observar o animal por 10 dias',[lav].concat(obs,['Se a profilaxia for indicada: '+(e==='g'?'vacina e soro.':'vacina.')]));
+  if(comSoro)return out('bad','','','Vacina + soro',[lav,V].concat(soro));
+  out('warn','','','Vacina',[lav,V])},
+ how:()=>`<p>Contato indireto: sem profilaxia, só lavar com água e sabão.</p><p>Cão ou gato observável por 10 dias e sem sinais de raiva: observar; se morrer, desaparecer ou adoecer, vacina (leve) ou vacina + soro (grave).</p><p>Cão ou gato não observável ou suspeito, ou mamífero doméstico de interesse econômico: leve, vacina; grave, vacina + soro.</p><p>Morcego e outros mamíferos silvestres: sempre vacina + soro.</p><p>Reexposição em quem fez a pré-exposição completa: vacina nos dias 0 e 3, sem soro. Com apenas 1 dose anterior, ela é desconsiderada e inicia-se o esquema do caso.</p><p>Reexposição em quem já fez a pós-exposição, sem soro: até 90 dias, esquema completo não indica profilaxia e incompleto completa as doses faltantes; após 90 dias, com pelo menos 2 doses anteriores, vacina nos dias 0 e 3.</p><p>Faltoso: não reiniciar; aplicar o que falta mantendo os intervalos originais.</p><p>Com falta de soro, infiltrar apenas o ferimento.</p>`},
+
 {id:'mfi5',cat:'Cirurgia',name:'mFI-5',sub:'Fragilidade e risco cirúrgico',
  src:'Subramaniam et al., J Am Coll Surg 2018',
  form:()=>`<fieldset><legend>Presente</legend>${chk('mf1','Diabetes')}${chk('mf2','Insuficiência cardíaca nos últimos 30 dias')}${chk('mf3','DPOC ou pneumonia')}${chk('mf4','Hipertensão em uso de medicação')}${chk('mf5','Estado funcional dependente (parcial ou total)')}</fieldset>`,
@@ -2774,7 +2828,7 @@ const TOOLS=[
   out('acc',fmt(Math.round(d),0),'mEq','Bicarbonato para a meta',['Espaço aparente calculado com o HCO₃ atual','O espaço diminui à medida que o HCO₃ sobe: em correções grandes, a conta superestima a quantidade'],[['Espaço aparente',fmt(v,1)+' L ('+fmt(f*100,0)+'% do peso)'],['Variação de HCO₃',fmt(a-h,Number.isInteger(a-h)?0:1)+' mEq/L']])},
  how:()=>`<p><code>Espaço aparente (L) = (0,4 + 2,6 ÷ HCO₃) × peso</code></p><p><code>Bicarbonato (mEq) = espaço aparente × (HCO₃ alvo − HCO₃ atual)</code></p><p>Espaço aparente: bicarbonato administrado dividido pela variação do HCO₃ plasmático.</p><p>Normal: 40% a 50% do peso. Chega a 100% do peso com HCO₃ de 5 mEq/L.</p><p>O HCO₃ plasmático, e não o pH, é o principal determinante do espaço.</p><p>Alterações muito grandes do volume extracelular mudam o espaço e precisam entrar na conta.</p><p>Modelo teórico baseado em dados humanos e experimentais, não em ensaio clínico de reposição.</p><p>A indicação e a meta de bicarbonato não vêm deste artigo: seguir o protocolo do contexto clínico.</p>`},
 ];
-const CATS=['Antropometria', 'Cardiologia', 'Cirurgia', 'Endocrinologia', 'Enfermagem', 'Farmacologia', 'Fisioterapia', 'Fonoaudiologia', 'Gastroenterologia', 'Geriatria', 'Ginecologia', 'Hepatologia', 'Infectologia', 'Laboratório', 'Nefrologia', 'Neonatologia', 'Neurologia', 'Nutrição', 'Obstetrícia', 'Odontologia', 'Oncologia', 'Pediatria', 'Pneumologia', 'Psiquiatria', 'Reumatologia', 'Terapia intensiva', 'Trauma', 'Vascular'];
+const CATS=['Antropometria', 'Cardiologia', 'Cirurgia', 'Endocrinologia', 'Enfermagem', 'Farmacologia', 'Fisioterapia', 'Fonoaudiologia', 'Gastroenterologia', 'Geriatria', 'Ginecologia', 'Hepatologia', 'Infectologia', 'Laboratório', 'Nefrologia', 'Neonatologia', 'Neurologia', 'Nutrição', 'Obstetrícia', 'Odontologia', 'Oncologia', 'Pediatria', 'Pneumologia', 'Psiquiatria', 'Reumatologia', 'Terapia intensiva', 'Toxicologia', 'Trauma', 'Vascular'];
 const FRAIL_D=['Hipertensão','Diabetes','Câncer (exceto de pele não melanoma)','Doença pulmonar crônica','Infarto','Insuficiência cardíaca','Angina','Asma','Artrite','AVC','Doença renal'];
 const SCORE_IDS=['goldman','detsky','aracr','lesacr','hestia','khorana','ivcf','painad','frail','nugent','marshall','fois','pas','eat10','berg','ohis','sgarbossa','quatrots','genebra','ecog','karnofsky','gds15','epds','gcsped','ottawat','ottawaj','cspine','rockall','aims65','four','aspects','cpis','sic','candida','rodwell','finnegan','aldrete','crusade','peps4','hama','hamd','ramsay','eva','borg','flebite','fugulin','charlson','mnasf','nrs','cirsg','carg','nyha','lpp','gold','tencs','mmrc','epworth','forrest','mfi5','timist','apache2','saps3','mottling','mrc','ims','irrs','flacc','nips','norton','humpty','audit','tace','hsi','pbf','amsel','rotterdam','ferriman','tkcole','tkcolang','bps','wfns','fisher','phoenix','spesi','westley','ich','hunt','rankin','killip','stopbang','cage','auditc','mascc','cfs','phq9','gad7','fager','findrisc','meem','grace','air','vsg','aub','ilas','news2','blatch','abcd2','cchr','nexus','pecarn','rass','camicu','sofa2','braden','morse','padua','caprini','ciwa','silverman','capurro','rcri','asa','apfel','gcs','qsofa','sofa','curb','psi','light','heart','timi','meld','child','fib4','ranson','bisap','nihss','apgar','bishop','snap','wellsp','perc','wellst','cha','hasbled','centor','alvarado','katz','barthel','lawton','tug','man','ginactl','virsta','dengue','duke','handoc','denova','lrinec','pitt','pecarnfi','kocher','bms','cisne'];
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/([a-z0-9])-(?=[a-z0-9])/g,'$1');
@@ -2975,6 +3029,9 @@ const KW={
 "ginactl":"asma controle gina sintomas broncoespasmo chiado saba alivio",
 "itb":"itb indice tornozelo braquial abi doenca arterial periferica dap claudicacao doppler pas tornozelo",
 "virsta":"virsta endocardite staphylococcus aureus bacteremia ecocardiograma eco transesofagico",
+"tetano":"tetano profilaxia ferimento vacina dt dtpa reforco soro antitetanico sat imunoglobulina ighat corte perfuracao prego mordedura queimadura fratura exposta antitetanica",
+"raiva":"raiva antirrabica antirrabico profilaxia pos exposicao mordedura mordida cachorro gato morcego animal agressor vacina soro sar ighar imunoglobulina",
+"ofidico":"acidente ofidico cobra serpente picada de cobra jararaca botropico laquetico surucucu crotalico cascavel elapidico coral soro antiveneno antibotropico anticrotalico antielapidico animais peconhentos ampolas frascos",
 "dengue":"dengue arbovirose grupo a b c d sinais de alarme hidratacao prova do laco",
 "duke":"duke iscvid endocardite infecciosa criterios diagnostico",
 "handoc":"handoc endocardite estreptococo viridans bacteremia ecocardiograma",
@@ -3017,7 +3074,7 @@ const KW={
 };
 const SCORES=SCORE_IDS;
 /* Tipo de cada ferramenta (filtro da lista). Padrão: Escore se está em SCORE_IDS, senão Calculadora. */
-const TIPO_ESP={smet:'Classificação',aracr:'Classificação',lesacr:'Classificação',hestia:'Regra de decisão',fgrbcn:'Classificação',anticon:'Conduta',asg:'Classificação',ferroped:'Conduta',ictaap:'Conduta',ictsbp:'Conduta',dengue:'Conduta',queim:'Conduta',holl:'Conduta',manutad:'Conduta',pedem:'Conduta',infusao:'Conduta',got:'Conduta',cort:'Conduta',ganz:'Conduta',gold:'Conduta',ilas:'Conduta',gpg:'Conduta',
+const TIPO_ESP={tetano:'Conduta',raiva:'Conduta',ofidico:'Conduta',smet:'Classificação',aracr:'Classificação',lesacr:'Classificação',hestia:'Regra de decisão',fgrbcn:'Classificação',anticon:'Conduta',asg:'Classificação',ferroped:'Conduta',ictaap:'Conduta',ictsbp:'Conduta',dengue:'Conduta',queim:'Conduta',holl:'Conduta',manutad:'Conduta',pedem:'Conduta',infusao:'Conduta',got:'Conduta',cort:'Conduta',ganz:'Conduta',gold:'Conduta',ilas:'Conduta',gpg:'Conduta',
  pecarn:'Regra de decisão',pecarnfi:'Regra de decisão',cspine:'Regra de decisão',cchr:'Regra de decisão',nexus:'Regra de decisão',ottawaj:'Regra de decisão',ottawat:'Regra de decisão',perc:'Regra de decisão',brugada:'Regra de decisão',steurer:'Regra de decisão',
  asa:'Classificação',nyha:'Classificação',killip:'Classificação',forrest:'Classificação',lpp:'Classificação',flebite:'Classificação',rnclass:'Classificação'};
 const tipoDe=t=>TIPO_ESP[t.id]||(SCORES.includes(t.id)?'Escore':'Calculadora');
@@ -3106,10 +3163,17 @@ const setFav=f=>{try{localStorage.setItem('fav',JSON.stringify(f))}catch(e){}};
    wre: teste do início da palavra, usado nas buscas de ferramentas e medicamentos. Ordem: nome, sinônimos, resto. */
 const wre=w=>new RegExp('(^|[^a-z0-9])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')),wsOf=k=>k.split(/\s+/).filter(w=>/[a-z0-9]/.test(w));
 function searchTools(k){const ws=wsOf(k).map(wre),all=txt=>ws.length&&ws.every(r=>r.test(txt));
-  return TOOLS.map(t=>{const n=norm(t.name),nw=normW(t.name),kw=normW(t.id+' '+t.sub+' '+t.cat+' '+(KW[t.id]||'')),hay=nw+' '+kw+' '+normW(t.src);
+  const R0=TOOLS.map(t=>{const n=norm(t.name),nw=normW(t.name),kw=normW(t.id+' '+t.sub+' '+t.cat+' '+(KW[t.id]||'')),hay=nw+' '+kw+' '+normW(t.src);
    if(!all(hay))return null;
    const r=n.startsWith(k)?0:all(nw)?1:all(nw+' '+kw)?2:3;
-   return [t,r]}).filter(Boolean).sort((a,b)=>a[1]-b[1]).map(x=>x[0])}
+   return [t,r]}).filter(Boolean).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
+  return R0.length||!ws.length?R0:searchAsk(k)}
+/* Reserva para pergunta em frase ("quanto de soro para queimado"): só roda quando a busca normal não achou nada, então não muda nenhum resultado que já existe.
+   Tira palavras de ligação, compara pelo começo da palavra (5 letras) e ordena por quantas palavras casaram (com 3 ou mais palavras, exige 2); no máximo 8. */
+const STOPW=new Set('a o as os um uma uns umas de do da dos das no na nos nas em e ou ao aos para pra por com sem que qual quais quanto quanta quantos quantas como quando onde devo deve preciso posso fazer usar calcular calculo calcular se ser'.split(' '));
+function searchAsk(k){const ws=wsOf(k).filter(w=>!STOPW.has(w));if(!ws.length)return[];
+  const rs=ws.map(w=>wre(w.length>5?w.slice(0,5):w));
+  return TOOLS.map(t=>{const hay=normW(t.name)+' '+normW(t.id+' '+t.sub+' '+t.cat+' '+(KW[t.id]||''));const n=rs.filter(r=>r.test(hay)).length;return n>=(ws.length>2?2:1)?[t,n]:null}).filter(Boolean).sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>x[0])}
 /* Dados grandes (CID-10, medicamentos, curvas OMS) carregam depois da primeira tela; no arquivo único já vêm embutidos */
 const DATA_SRC={cid:'assets/data/cid10.js',med:'assets/data/medicamentos.js',gs:'assets/data/growth.js'},DATA_P={};
 const hasData=k=>k==='cid'?typeof CID10!=='undefined':k==='med'?typeof MED!=='undefined':typeof GS!=='undefined';
@@ -3794,7 +3858,7 @@ function missing(){const m=[],lab=el=>((p=>{if(!p)return '';const c=p.cloneNode(
   return m}
 /* Limites de digitação (plausibilidade física, não são valores de referência clínica) */
 const LIM={bdw:[1,300],bdh:[1,40],bda:[2,45],gsa1:[.5,7],gsa2:[0,7],gsa3:[0,10],tsfe:[1,1000],tsct:[50,1000],eg1:[3,20],smw:[40,250],smt:[10,10000],smh:[5,250],smps:[50,300],smpd:[20,200],smg:[20,3000],bcw:[11,44],bcp:[100,6500],bcdv:[.1,6],bcd:[0,6],bcu1:[.1,6],bcu2:[.1,6],bcua:[.1,6],bcmc:[.1,6],acid:[10,60],acfi:[0,20],msp:[20,700],msf:[21,100],msc:[.1,30],icfc:[20,300],icps:[20,300],asgw0:[20,300],asgw1:[20,300],asgid:[0,52],asgfd:[0,52],tca:[18,100],tcw:[20,300],tch:[100,230],tcd:[1,1500],tcf1:[30,220],tcf2:[30,250],cpoc:[0,32],cpop:[0,32],cpoo:[0,32],ceoc:[0,20],ceoe:[0,20],ceoo:[0,20],goc:[.001,100000],gon:[1,100],gog:[.0001,100000],god:[.0001,100000],mqe:[.001,100000],mql:[.001,5000],mqg:[.001,1000000],mqc:[.001,20],dlq:[.001,100000],dlv:[.1,5000],dld:[.001,100000],dkw:[.3,400],dkd:[.001,10000],dkc:[.001,1000],fri:[0,60],frp:[.3,60],frn:[300,6000],lr1:[0,1000],lr2:[0,200000],lr3:[1,25],lr4:[90,200],lr5:[0.1,20],lr6:[10,2000],pf2:[0,100000],pf3:[0,500],itbbd:[30,300],itbbe:[30,300],itbtd:[0,350],itbpd:[0,350],itbte:[0,350],itbpe:[0,350],tugs:[1,300],tmw:[20,400],tmh:[100,250],tma:[18,120],iab:[0,40],iah:[0,400],icb:[0,40],ich:[0,336],icc:[22,40],rxs:[50,100],rxf:[21,100],rxr:[1,80],mdp:[8,200],mdc:[8,20],mdb:[.1,80],lia:[18,120],lial:[.5,7],lib0:[.1,80],lib7:[.1,80],lipt:[5,200],rcs:[22,45],rcd:[0,6],rcw:[200,7000],pva:[30,79],pvtc:[130,320],pvhd:[20,100],pvsb:[90,180],pvim:[18.5,39.9],pvtf:[15,140],crh:[10,70],crc:[1,250],crf:[20,300],crp:[40,300],ap1:[20,45],ap2:[10,250],ap3:[0,300],ap4:[0,80],ap5:[21,100],ap6:[20,700],ap7:[0,700],ap8:[6.5,8],ap9:[90,200],ap10:[1,10],ap11:[.1,20],ap12:[5,80],ap13:[0,200],ap14:[3,15],ap15:[14,120],s3g:[3,15],s3sb:[0,300],s3hr:[0,300],s3tp:[20,45],s3cr:[.1,30],s3b:[.1,80],s3w:[0,500],s3p:[0,2000],s3ph:[6.5,8],gdv:[5,150],ir1:[1,100],ir2:[10,3000],mv1:[10,3000],mv2:[0,40],mv3:[1,80],mv4:[1,100],mv5:[1,200],am1:[1,200],am2:[1,90],gdeo:[0,5000],il1:[0,30],il2:[0,30],il3:[0,30],il4:[0,30],ilb:[0,30],gwp:[25,250],gwh:[120,210],gwa:[25,250],hdc:[50,400],hda:[40,450],hdf:[5,90],pfp:[20,700],pff:[21,100],pfs:[50,100],pfe:[0,30],pxp:[20,700],pxs:[50,100],pxf:[21,100],pxl:[0,30],pxm:[5,200],icg:[22,42],icd:[0,6],icw:[0,260],gtv:[1,10000],gtt:[.1,72],hsw:[.5,200],hvw:[20,400],cdd:[.01,5000],pms:[40,300],pmd:[10,250],pih:[100,250],piw:[20,400],cuc:[1,1000],cuv:[50,10000],cpc:[.1,20],raa:[0,20000],rac2:[1,1000],hog:[20,1000],hoi:[.1,1000],gzw:[1,300],gza:[1,25],gzt:[5,20],fda:[18,120],fdw:[20,400],fdh:[100,250],fdc:[40,250],cr:[.1,20],age:[0,120],na:[100,200],cl:[50,160],hco3:[1,70],alb:[.5,7],cat:[3.5,20],alb2:[.5,7],na2:[100,200],gli:[20,3000],
- ct:[30,1500],hdl:[5,250],tg:[10,10000],qt:[150,800],fc:[20,300],d1:[-50,50],avf:[-50,50],wt:[.3,400],ht:[25,250],
+ rv2:[1,300],ct:[30,1500],hdl:[5,250],tg:[10,10000],qt:[150,800],fc:[20,300],d1:[-50,50],avf:[-50,50],wt:[.3,400],ht:[25,250],
  bil:[.1,80],crm:[.1,20],inr:[.5,20],nam:[100,200],albm:[.5,7],usw:[4,42],usd:[0,6],pa:[0,17],pm:[0,11],pw:[.3,200],
  owt:[.3,250],oht:[35,230],ohc:[20,70],scw:[.3,400],sch:[25,250],qw:[.3,400],qa:[0,120],cga:[18,120],cgw:[20,400],cgc:[.1,20],
  osn:[100,200],osg:[20,3000],osu:[1,700],osmm:[150,500],adn:[90,200],adw:[2,400],adk:[0,100],adt:[0,20],
@@ -3824,6 +3888,7 @@ function hit(h){try{
   const p='/'+(h.startsWith('med-')?'med':h.startsWith('cid10-')?'cid10':PAGES.includes(h)||TOOLS.some(t=>t.id===h)?h:'');
   new Image().src=`https://${GC_CODE}.goatcounter.com/count?p=${encodeURIComponent(p)}&rnd=${Math.random().toString(36).slice(2)}`;
 }catch(e){}}
+document.querySelector('.skip')?.addEventListener('click',e=>{e.preventDefault();$('app').focus()});
 function route(){document.querySelector('.dlg')?.remove();$('app').classList.remove('split');
   CRON_PAINT=null;clearTimeout(TYPED); // busca digitada pendente não redesenha a tela anterior por cima da nova
   const h=location.hash.slice(1);

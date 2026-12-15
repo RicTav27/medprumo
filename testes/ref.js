@@ -43,10 +43,20 @@ const C=[
 ['lra',{lrb:1,lra:1.9},{},['KDIGO 1']],                             // KDIGO: 1,5 a 1,9×
 ['lra',{lrb:1,lra:2},{},['KDIGO 2']],                               // 2,0 a 2,9×
 ['lra',{lrb:1,lra:3},{},['KDIGO 3']],                               // ≥ 3,0×
+['ofidico',{of0:'bot',ofb1:'m'},{},['6frascos','SABR, SABL ou SABC']],   // PCDT 2026, Quadro 6: botrópico moderado = 6
+['ofidico',{of0:'cro',ofc1:'g'},{},['20frascos','SAC ou SABC']],         // Quadro 8: crotálico grave = 20
+['ofidico',{of0:'ela',ofe1:'l'},{},['Elapídico leve','24 horas']],      // Quadro 9: elapídico leve, sem número de frascos,
+['raiva',{rv0:'l',rv1:'d'},{},['Vacina + soro']],                          // NT 8/2022, Quadro 3: leve + morcego/silvestre = vacina + soro
+['raiva',{rv0:'l',rv1:'a'},{},['Observar o animal por 10 dias']],            // leve + cão observável = só observar
+['raiva',{rv0:'g',rv1:'c',rv2:'50'},{},['Para 50','2.000','1.000']],   // Quadro 2: 50 kg = 2000 UI SAR e 1000 UI IGHAR,
+['tetano',{tt0:'a',tt1:'i'},{},['Vacina + soro','IGHAT 250 UI']],     // GVS 2024, Quadro 4: alto risco + incerta = vacina e soro
+['tetano',{tt0:'m',tt1:'c'},{},['Sem vacina nem soro']],               // risco mínimo, 5 a 10 anos = nada
+['tetano',{tt0:'a',tt1:'c'},{},['Reforço da vacina','sem soro']],      // alto risco, 5 a 10 anos = reforço (nota d)
+['tetano',{tt0:'a',tt1:'e'},{},['Reforço da vacina','Considerar IGHAT ou SAT']]  // situações especiais, alto risco: reforço, soro a considerar se cuidados posteriores inadequados (nota e)
 ];
 setTimeout(()=>{const d=w.document;let fail=0;
  for(const [id,f,sg,exp] of C){w.location.hash='#'+id;w.eval('route()');
-  try{for(const [k,v] of Object.entries(f)){const i=d.getElementById(k);i.value=String(v);i.dispatchEvent(new w.Event('input'))}
+  try{for(const [k,v] of Object.entries(f)){const i=d.getElementById(k);i.value=String(v);i.dispatchEvent(new w.Event(i.tagName==='SELECT'?'change':'input'))}
    for(const [k,v] of Object.entries(sg)){d.querySelector(`#${k} [data-v="${v}"]`).click()}}
   catch(e){fail++;console.log('FALHA',id,'campo ou opção não achado:',e.message);continue}
   const t=d.getElementById('out').textContent.replace(/\s+/g,' '),falta=exp.filter(x=>!t.includes(x));

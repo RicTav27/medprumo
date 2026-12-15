@@ -170,5 +170,18 @@ for k, c in sorted(presas.items()):
 if not presas:
     ok(f'css: {len(RC)} regras, nenhuma classe presa só em @media')
 
+# foco do teclado não pode ficar escondido atrás da barra fixa do topo (WCAG 2.4.11): html precisa de scroll-padding-top
+if re.search(r'(^|\n)html\{[^}]*scroll-padding-top:[^}]*--barh', css_nc):
+    ok('foco: html com scroll-padding-top da barra do topo')
+else:
+    falha('foco: faltou html{scroll-padding-top:calc(var(--barh,...)...)}; o foco do teclado fica atrás da barra fixa')
+
+# link "Pular para o conteúdo" (WCAG 2.4.1): primeiro elemento do body, aponta para #app, que recebe foco por tabindex
+html_idx = open(os.path.join(R, 'index.html'), encoding='utf-8').read()
+if re.search(r'<body>\s*<a class="skip" href="#app">', html_idx) and 'id="app" tabindex="-1"' in html_idx:
+    ok('foco: link Pular para o conteúdo presente')
+else:
+    falha('foco: faltou o link "Pular para o conteúdo" como primeiro item do body e #app com tabindex=-1')
+
 print(f'falhas: {len(falhas)}')
 sys.exit(1 if falhas else 0)

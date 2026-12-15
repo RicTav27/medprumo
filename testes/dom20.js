@@ -10,6 +10,11 @@ setTimeout(()=>{
  ok(w.eval('CIDX&&CIDX.length===CID10.length&&MEDX&&MEDX.length===MED.d.length'),'índices completos sozinhos depois da primeira tela');
  const cheio=busca();
  ok(JSON.parse(cheio)[0][0].length>0&&JSON.parse(cheio)[1][0].length>0,'busca acha pneumonia e dipirona');
+ // busca por pergunta: reserva só quando a busca normal não acha nada; resultado normal nunca muda
+ const ST=q=>JSON.parse(w.eval(`JSON.stringify(searchTools(norm(${JSON.stringify(q)})).map(t=>t.id))`));
+ ok(ST('quanto de soro para queimado').includes('queim'),'pergunta em frase acha Queimaduras');
+ ok(ST('risco de avc').length>0&&ST('curb')[0]==='curb'&&ST('zzzz').length===0,'busca normal igual e texto sem sentido continua vazio');
+ ok(ST('gravidade da pneumonia').includes('curb'),'pergunta "gravidade da pneumonia" acha CURB-65');
  // índice pela metade: a busca completa o resto na hora
  w.eval('CIDX=null;CIDP.length=0;MEDX=null;MEDP.length=0;for(let i=0;i<5000;i++)CIDP.push(cidIRow(CID10[i]));for(let i=0;i<700;i++)MEDP.push(medRow(MED.d[i]))');
  ok(busca()===cheio,'busca com índice pela metade igual à do índice completo');
