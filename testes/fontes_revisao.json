@@ -1,0 +1,147 @@
+[
+ {
+  "nome": "Medicamentos (lista CMED)",
+  "ids": [],
+  "fonte": "Lista PMC da Anvisa",
+  "conferida": "2026-12-14",
+  "revisar_ate": "2027-01-14",
+  "motivo": "Lista sai todo mês"
+ },
+ {
+  "nome": "Hanseníase",
+  "ids": [
+   "hansen"
+  ],
+  "fonte": "PCDT 2022 + Conitec 1.123/2026",
+  "conferida": "2026-12-15",
+  "revisar_ate": "2027-03-15",
+  "motivo": "Claritromicina aprovada pela Conitec, sem portaria"
+ },
+ {
+  "nome": "Profilaxia antirrábica",
+  "ids": [
+   "raiva"
+  ],
+  "fonte": "NT 8/2022",
+  "conferida": "2026-12-15",
+  "revisar_ate": "2027-03-15",
+  "motivo": "NT 35/2026, 134/2022 e 160/2024 não lidas"
+ },
+ {
+  "nome": "MELD",
+  "ids": [
+   "meld"
+  ],
+  "fonte": "Portaria GM/MS 8.041/2025",
+  "conferida": "2026-12-14",
+  "revisar_ate": "2027-03-14",
+  "motivo": "Fórmula oficial da CGSNT ainda não publicada"
+ },
+ {
+  "nome": "Profilaxia do tétano",
+  "ids": [
+   "tetano"
+  ],
+  "fonte": "GVS 2024, CRIE 2023, Calendário 2026",
+  "conferida": "2026-12-15",
+  "revisar_ate": "2027-12-15",
+  "motivo": "Padrão"
+ },
+ {
+  "nome": "Tuberculose adulto",
+  "ids": [
+   "tbrhze"
+  ],
+  "fonte": "Manual TB 2019",
+  "conferida": "2026-12-15",
+  "revisar_ate": "2027-12-15",
+  "motivo": "Padrão"
+ },
+ {
+  "nome": "Aranha e Lonomia",
+  "ids": [
+   "aranha",
+   "lonomia"
+  ],
+  "fonte": "GVS 2024",
+  "conferida": "2026-12-15",
+  "revisar_ate": "2027-12-15",
+  "motivo": "Padrão"
+ },
+ {
+  "nome": "Chagas",
+  "ids": [
+   "chagas"
+  ],
+  "fonte": "PCDT 2018",
+  "conferida": "2026-12-15",
+  "revisar_ate": "2027-12-15",
+  "motivo": "Padrão"
+ },
+ {
+  "nome": "Acidente ofídico",
+  "ids": [
+   "ofidico"
+  ],
+  "fonte": "PCDT 2026",
+  "conferida": "2026-12-15",
+  "revisar_ate": "2027-12-15",
+  "motivo": "Padrão"
+ },
+ {
+  "nome": "Acidente escorpiônico",
+  "ids": [
+   "escorpiao"
+  ],
+  "fonte": "PCDT 2026",
+  "conferida": "2026-12-15",
+  "revisar_ate": "2027-12-15",
+  "motivo": "Padrão"
+ },
+ {
+  "nome": "AIR",
+  "ids": [
+   "air"
+  ],
+  "fonte": "WSES 2025",
+  "conferida": "2026-12-14",
+  "revisar_ate": "2027-12-14",
+  "motivo": "Padrão"
+ },
+ {
+  "nome": "Gasometria",
+  "ids": [
+   "gaso"
+  ],
+  "fonte": "SBN 2021",
+  "conferida": "2026-12-02",
+  "revisar_ate": "2027-12-02",
+  "motivo": "Padrão"
+ },
+ {
+  "nome": "Gineco e Obstetrícia (12 ferramentas)",
+  "ids": [],
+  "fonte": "MS Alto Risco 2022, FEBRASGO 2025, ACOG, PCDT IST 2022",
+  "conferida": "2026-12-09",
+  "revisar_ate": "2027-12-09",
+  "motivo": "Padrão"
+ },
+ {
+  "nome": "Escolha da anticoncepção",
+  "ids": [
+   "anticon"
+  ],
+  "fonte": "MEC 6 OMS 2025",
+  "conferida": "2026-12-07",
+  "revisar_ate": "2027-12-07",
+  "motivo": "Padrão"
+ },
+ {
+  "nome": "Caprini a GRACE (versão 0.23.0)",
+  "ids": [],
+  "fonte": "Ver HISTORICO 0.23.0",
+  "conferida": "2026-12-11",
+  "revisar_ate": "2027-12-11",
+  "motivo": "Padrão"
+ }
+]

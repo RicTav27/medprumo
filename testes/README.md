@@ -24,7 +24,7 @@ Roda `tools/version.py` (versão e hash do cache em `sw.js`), gera o bundle, rod
 ## O que cada modo roda
 | Modo | Testes | Para quê |
 |---|---|---|
-| rápido | `audit`, `allpages`, `fuzz`, `numero`, `nenhum`, `dom19`, `dom20`, `ref`, lint, `limpeza` | lógica das ferramentas, valores esperados (`ref`), páginas, código morto |
+| rápido | `audit`, `allpages`, `fuzz`, `numero`, `nenhum`, `dom19`, `dom20`, `ref`, `branco`, `relogio`, `fontes`, lint, `limpeza` | lógica das ferramentas, valores esperados (`ref`), campo obrigatório vazio (`branco`), resultado que muda com a data de hoje (`relogio`), PMID das fontes e prazo de revisão (`fontes`), páginas, código morto |
 | `--completo` | + `telas`, `antigos`, `temas`, `cores`, `cron17`, `seguranca`, `pwatest`, `pwa2` | o que se exige antes de enviar |
 | `--tudo` | + `telas --todos` (45 aparelhos), `macaco` | antes de versão grande |
 

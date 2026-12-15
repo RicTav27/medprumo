@@ -1611,9 +1611,9 @@ const TOOLS=[
  form:()=>`<fieldset><legend>IG ao nascer</legend><div class="form">${field('icg','Semanas','')}${field('icd','Dias','')}</div></fieldset><div class="form"><div class="full">${field('icw','Idade cronológica (semanas)','')}</div></div>`,
  calc(){const g=num('icg'),d=num('icd')||0,c=num('icw');if(isNaN(g)||isNaN(c))return falta();
   const ig=g+d/7;if(ig>=37)return out('ok','','','A termo','Nasceu com ≥ 37 semanas. Não precisa corrigir.');
-  const falta=40-ig,cor=c-falta;
+  const desc=40-ig,cor=c-desc;
   if(cor<0)return out('acc',fmt(ig+c,1),'semanas','Idade pós-menstrual',`Ainda não chegou a 40 semanas. Faltam ${fmt(-cor,1)} semanas.`);
-  out('acc',fmt(cor,1),'semanas','Idade corrigida',`≈ ${fmt(cor/4.345,1)} meses`,[['Semanas descontadas',fmt(falta,1)]])},
+  out('acc',fmt(cor,1),'semanas','Idade corrigida',`≈ ${fmt(cor/4.345,1)} meses`,[['Semanas descontadas',fmt(desc,1)]])},
  how:()=>`<p><code>Idade corrigida = idade cronológica − (40 − IG ao nascer)</code></p><p>Usar para avaliar crescimento e desenvolvimento, em geral até 2 anos. Vacinas seguem a idade cronológica.</p>`},
 
 {id:'cfs',cat:'Geriatria',name:'Fragilidade clínica (CFS)',sub:'Grau de fragilidade do idoso',

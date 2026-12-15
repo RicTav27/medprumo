@@ -94,7 +94,7 @@ def cache_ok():
 cache_ok()
 
 # ---------------------------------------------------------------- lógica
-LOGICA = ['audit', 'allpages', 'fuzz', 'numero', 'nenhum', 'dom19', 'dom20', 'ref']
+LOGICA = ['audit', 'allpages', 'fuzz', 'numero', 'nenhum', 'dom19', 'dom20', 'ref', 'branco', 'relogio', 'fontes']
 
 # ---------------------------------------------------------------- lint com linha no arquivo original
 FONTES = ['assets/data/growth.js', 'assets/data/cid10.js', 'assets/data/medicamentos.js', 'assets/js/viewport.js', 'assets/js/app.js', 'assets/js/pwa.js']

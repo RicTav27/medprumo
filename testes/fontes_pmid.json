@@ -1,0 +1,609 @@
+{
+"ag": {
+"pmid": "9824071",
+"doi": "10.1097/00003246-199811000-00019",
+"autor": "Figge",
+"ano": 1998,
+"titulo": "Anion gap and hypoalbuminemia"
+},
+"air": {
+"pmid": "18553045",
+"doi": "10.1007/s00268-008-9649-y",
+"autor": "Andersson",
+"ano": 2008,
+"titulo": "The appendicitis inflammatory response score: a tool for the diagnosis of acute appendicitis th"
+},
+"aldrete": {
+"pmid": "7772368",
+"doi": "10.1016/0952-8180(94)00001-k",
+"autor": "Aldrete",
+"ano": 1995,
+"titulo": "The post-anesthesia recovery score revisited"
+},
+"alvarado": {
+"pmid": "3963537",
+"doi": "10.1016/s0196-0644(86)80993-3",
+"autor": "Alvarado",
+"ano": 1986,
+"titulo": "A practical score for the early diagnosis of acute appendicitis"
+},
+"amsel": {
+"pmid": "6600371",
+"doi": "10.1016/0002-9343(83)91112-9",
+"autor": "Amsel",
+"ano": 1983,
+"titulo": "Nonspecific vaginitis. Diagnostic criteria"
+},
+"apache2": {
+"pmid": "3928249",
+"autor": "Knaus",
+"ano": 1985,
+"titulo": "APACHE II: a severity of disease classification system"
+},
+"aspects": {
+"pmid": "10905241",
+"doi": "10.1016/s0140-6736(00)02237-6",
+"autor": "Barber",
+"ano": 2000,
+"titulo": "Validity and reliability of a quantitative computed tomography score in predicting outcome of h"
+},
+"bishop": {
+"pmid": "14199536",
+"autor": "Bishop",
+"ano": 1964,
+"titulo": "PELVIC SCORING FOR ELECTIVE INDUCTION"
+},
+"blatch": {
+"pmid": "11073021",
+"doi": "10.1016/S0140-6736(00)02816-6",
+"autor": "Blatchford",
+"ano": 2000,
+"titulo": "A risk score to predict need for treatment for upper-gastrointestinal haemorrhage"
+},
+"bms": {
+"pmid": "17200475",
+"doi": "10.1001/jama.297.1.52",
+"autor": "Nigrovic",
+"ano": 2007,
+"titulo": "Clinical prediction rule for identifying children with cerebrospinal fluid pleocytosis at very "
+},
+"borg": {
+"pmid": "7154893",
+"autor": "Borg",
+"ano": 1982,
+"titulo": "Psychophysical bases of perceived exertion"
+},
+"cage": {
+"pmid": "6471323",
+"doi": "10.1001/jama.252.14.1905",
+"autor": "Ewing",
+"ano": 1984,
+"titulo": "Detecting alcoholism. The CAGE questionnaire"
+},
+"camicu": {
+"pmid": "11730446",
+"doi": "10.1001/jama.286.21.2703",
+"autor": "Ely",
+"ano": 2001,
+"titulo": "Delirium in mechanically ventilated patients: validity and reliability of the confusion assessm"
+},
+"candida": {
+"pmid": "16505659",
+"doi": "10.1097/01.CCM.0000202208.37364.7D",
+"autor": "León",
+"ano": 2006,
+"titulo": "A bedside scoring system (\"Candida score\") for early antifungal treatment in nonneutropenic cri"
+},
+"capurro": {
+"pmid": "650322",
+"doi": "10.1016/s0022-3476(78)80621-0",
+"autor": "Capurro",
+"ano": 1978,
+"titulo": "A simplified method for diagnosis of gestational age in the newborn infant"
+},
+"centor": {
+"pmid": "9475915",
+"autor": "McIsaac",
+"ano": 1998,
+"titulo": "A clinical score to reduce unnecessary antibiotic use in patients with sore throat"
+},
+"cg": {
+"pmid": "1244564",
+"doi": "10.1159/000180580",
+"autor": "Cockcroft",
+"ano": 1976,
+"titulo": "Prediction of creatinine clearance from serum creatinine"
+},
+"ciwa": {
+"pmid": "2597811",
+"doi": "10.1111/j.1360-0443.1989.tb00737.x",
+"autor": "Sullivan",
+"ano": 1989,
+"titulo": "Assessment of alcohol withdrawal: the revised clinical institute withdrawal assessment for alco"
+},
+"cpis": {
+"pmid": "2024824",
+"doi": "10.1164/ajrccm/143.5_Pt_1.1121",
+"autor": "Pugin",
+"ano": 1991,
+"titulo": "Diagnosis of ventilator-associated pneumonia by bacteriologic analysis of bronchoscopic and non"
+},
+"crusade": {
+"pmid": "19332461",
+"doi": "10.1161/CIRCULATIONAHA.108.828541",
+"autor": "Subherwal",
+"ano": 2009,
+"titulo": "Baseline risk of major bleeding in non-ST-segment-elevation myocardial infarction: the CRUSADE "
+},
+"curb": {
+"pmid": "12728155",
+"doi": "10.1136/thorax.58.5.377",
+"autor": "Lim",
+"ano": 2003,
+"titulo": "Defining community acquired pneumonia severity on presentation to hospital: an international de"
+},
+"denova": {
+"pmid": "30178077",
+"doi": "10.1007/s15010-018-1208-3",
+"autor": "Berge",
+"ano": 2019,
+"titulo": "The DENOVA score efficiently identifies patients with monomicrobial Enterococcus faecalis bacte"
+},
+"ecog": {
+"pmid": "7165009",
+"autor": "Oken",
+"ano": 1982,
+"titulo": "Toxicity and response criteria of the Eastern Cooperative Oncology Group"
+},
+"epds": {
+"pmid": "3651732",
+"doi": "10.1192/bjp.150.6.782",
+"autor": "Cox",
+"ano": 1987,
+"titulo": "Development of the 10-item Edinburgh Postnatal Depression Scale"
+},
+"epworth": {
+"pmid": "1798888",
+"doi": "10.1093/sleep/14.6.540",
+"autor": "Johns",
+"ano": 1991,
+"titulo": "A new method for measuring daytime sleepiness: the Epworth sleepiness scale"
+},
+"fager": {
+"pmid": "1932883",
+"doi": "10.1111/j.1360-0443.1991.tb01879.x",
+"autor": "Heatherton",
+"ano": 1991,
+"titulo": "The Fagerström Test for Nicotine Dependence: a revision of the Fagerström Tolerance Questionnai"
+},
+"fe": {
+"pmid": "947239",
+"doi": "10.1001/jama.236.6.579",
+"autor": "Espinel",
+"ano": 1976,
+"titulo": "The FENa test. Use in the differential diagnosis of acute renal failure"
+},
+"fisher": {
+"pmid": "16823296",
+"doi": "10.1227/01.neu.0000243277.86222.6c",
+"autor": "Frontera",
+"ano": 2006,
+"titulo": "Prediction of symptomatic vasospasm after SAH: the modified Fisher scale"
+},
+"flacc": {
+"pmid": "9220806",
+"autor": "Merkel",
+"ano": 1997,
+"titulo": "The FLACC: a behavioral scale for scoring postoperative pain in young children"
+},
+"fois": {
+"pmid": "16084801",
+"doi": "10.1016/j.apmr.2004.11.049",
+"autor": "Crary",
+"ano": 2005,
+"titulo": "Initial psychometric assessment of a functional oral intake scale"
+},
+"gad7": {
+"pmid": "16717171",
+"doi": "10.1001/archinte.166.10.1092",
+"autor": "Spitzer",
+"ano": 2006,
+"titulo": "A brief measure for assessing generalized anxiety disorder: the GAD-7"
+},
+"gasa": {
+"pmid": "1616215",
+"doi": "10.7326/0003-4819-117-3-215",
+"autor": "Runyon",
+"ano": 1992,
+"titulo": "The serum-ascites albumin gradient"
+},
+"gaso": {
+"pmid": "6016545",
+"doi": "10.7326/0003-4819-66-2-312",
+"autor": "Albert",
+"ano": 1967,
+"titulo": "Quantitative displacement of acid-base equilibrium in metabolic acidosis"
+},
+"gcsped": {
+"pmid": "6509997",
+"doi": "10.1097/00003246-198412000-00002",
+"autor": "Morray",
+"ano": 1984,
+"titulo": "Coma scale for use in brain-injured children"
+},
+"grace": {
+"pmid": "14581255",
+"doi": "10.1001/archinte.163.19.2345",
+"autor": "Granger",
+"ano": 2003,
+"titulo": "Predictors of hospital mortality in the global registry of acute coronary events"
+},
+"hadlock": {
+"pmid": "3881966",
+"doi": "10.1016/0002-9378(85)90298-4",
+"autor": "Hadlock",
+"ano": 1985,
+"titulo": "Estimation of fetal weight with the use of head, body, and femur measurements"
+},
+"hama": {
+"pmid": "13638508",
+"doi": "10.1111/j.2044-8341.1959.tb00467.x",
+"autor": "Hamilton",
+"ano": 1959,
+"titulo": "The assessment of anxiety states by rating"
+},
+"heart": {
+"pmid": "18665203",
+"doi": "10.1007/BF03086144",
+"autor": "Six",
+"ano": 2008,
+"titulo": "Chest pain in the emergency room: value of the HEART score"
+},
+"hestia": {
+"pmid": "21645235",
+"doi": "10.1111/j.1538-7836.2011.04388.x",
+"autor": "Zondag",
+"ano": 2011,
+"titulo": "Outpatient treatment in acute pulmonary embolism: the Hestia Study"
+},
+"holl": {
+"pmid": "13431307",
+"autor": "Holliday",
+"ano": 1957,
+"titulo": "The maintenance need for water in parenteral fluid therapy"
+},
+"hsi": {
+"pmid": "2758152",
+"doi": "10.1111/j.1360-0443.1989.tb03059.x",
+"autor": "Heatherton",
+"ano": 1989,
+"titulo": "Measuring the heaviness of smoking"
+},
+"humpty": {
+"pmid": "19161572",
+"doi": "10.1111/j.1744-6155.2008.00166.x",
+"autor": "Hill-Rodriguez",
+"ano": 2009,
+"titulo": "The Humpty Dumpty Falls Scale: a case-control study"
+},
+"hunt": {
+"pmid": "5635959",
+"doi": "10.3171/jns.1968.28.1.0014",
+"autor": "Hunt",
+"ano": 1968,
+"titulo": "Surgical risk as related to time of intervention in the repair of intracranial aneurysms"
+},
+"ims": {
+"pmid": "24373338",
+"doi": "10.1016/j.hrtlng.2013.11.003",
+"autor": "Hodgson",
+"ano": 2014,
+"titulo": "Feasibility and inter-rater reliability of the ICU Mobility Scale"
+},
+"itb": {
+"pmid": "23159553",
+"doi": "10.1161/CIR.0b013e318276fbcb",
+"autor": "Aboyans",
+"ano": 2012,
+"titulo": "Measurement and interpretation of the ankle-brachial index: a scientific statement from the Ame"
+},
+"khorana": {
+"pmid": "18216292",
+"doi": "10.1182/blood-2007-10-116327",
+"autor": "Khorana",
+"ano": 2008,
+"titulo": "Development and validation of a predictive model for chemotherapy-associated thrombosis"
+},
+"kocher": {
+"pmid": "10608376",
+"doi": "10.2106/00004623-199912000-00002",
+"autor": "Kocher",
+"ano": 1999,
+"titulo": "Differentiating between septic arthritis and transient synovitis of the hip in children: an evi"
+},
+"lille": {
+"pmid": "17518367",
+"doi": "10.1002/hep.21607",
+"autor": "Louvet",
+"ano": 2007,
+"titulo": "The Lille model: a new tool for therapeutic strategy in patients with severe alcoholic hepatiti"
+},
+"mascc": {
+"pmid": "10944139",
+"doi": "10.1200/JCO.2000.18.16.3038",
+"autor": "Klastersky",
+"ano": 2000,
+"titulo": "The MASCC risk index"
+},
+"meem": {
+"pmid": "14595482",
+"doi": "10.1590/s0004-282x2003000500014",
+"autor": "Brucki",
+"ano": 2003,
+"titulo": "[Suggestions for utilization of the mini-mental state examination in Brazil]"
+},
+"mfi5": {
+"pmid": "29155268",
+"doi": "10.1016/j.jamcollsurg.2017.11.005",
+"autor": "Subramaniam",
+"ano": 2018,
+"titulo": "New 5-Factor Modified Frailty Index"
+},
+"mrc": {
+"pmid": "12472328",
+"doi": "10.1001/jama.288.22.2859",
+"autor": "De Jonghe",
+"ano": 2002,
+"titulo": "Paresis acquired in the intensive care unit: a prospective multicenter study"
+},
+"nips": {
+"pmid": "8413140",
+"autor": "Lawrence",
+"ano": 1993,
+"titulo": "The development of a tool to assess neonatal pain"
+},
+"nugent": {
+"pmid": "1706728",
+"doi": "10.1128/jcm.29.2.297-301.1991",
+"autor": "Nugent",
+"ano": 1991,
+"titulo": "Reliability of diagnosing bacterial vaginosis (Gram stain)"
+},
+"ohis": {
+"pmid": "14076341",
+"doi": "10.14219/jada.archive.1964.0034",
+"autor": "Greene",
+"ano": 1964,
+"titulo": "The simplified oral hygiene index"
+},
+"osm": {
+"pmid": "18045860",
+"doi": "10.2215/CJN.03220807",
+"autor": "Kraut",
+"ano": 2008,
+"titulo": "Toxic alcohol ingestions: clinical features, diagnosis, and management"
+},
+"ottawat": {
+"pmid": "1554175",
+"doi": "10.1016/s0196-0644(05)82656-3",
+"autor": "Stiell",
+"ano": 1992,
+"titulo": "A study to develop clinical decision rules for the use of radiography in acute ankle injuries"
+},
+"padua": {
+"pmid": "20738765",
+"doi": "10.1111/j.1538-7836.2010.04044.x",
+"autor": "Barbar",
+"ano": 2010,
+"titulo": "A risk assessment model for the identification of hospitalized medical patients at risk for ven"
+},
+"painad": {
+"pmid": "12807591",
+"doi": "10.1097/01.JAM.0000043422.31640.F7",
+"autor": "Warden",
+"ano": 2003,
+"titulo": "Development and psychometric evaluation of the PAINAD scale"
+},
+"pas": {
+"pmid": "8721066",
+"doi": "10.1007/BF00417897",
+"autor": "Rosenbek",
+"ano": 1996,
+"titulo": "A penetration-aspiration scale"
+},
+"pecarn": {
+"pmid": "19758692",
+"doi": "10.1016/S0140-6736(09)61558-0",
+"autor": "Kuppermann",
+"ano": 2009,
+"titulo": "Identification of children at very low risk of clinically-important brain injuries after head t"
+},
+"pedem": {
+"pmid": "18184241",
+"doi": "10.1111/j.1460-9592.2007.02382.x",
+"autor": "Duracher",
+"ano": 2008,
+"titulo": "Evaluation of cuffed tracheal tube size predicted using the Khine formula in children"
+},
+"perc": {
+"pmid": "15304025",
+"doi": "10.1111/j.1538-7836.2004.00790.x",
+"autor": "Kline",
+"ano": 2004,
+"titulo": "Clinical criteria to prevent unnecessary diagnostic testing in emergency department patients wi"
+},
+"pitt": {
+"pmid": "14706969",
+"doi": "10.7326/0003-4819-140-1-200401060-00008",
+"autor": "Paterson",
+"ano": 2004,
+"titulo": "International prospective study of Klebsiella pneumoniae bacteremia: implications of extended-s"
+},
+"psi": {
+"pmid": "8995086",
+"doi": "10.1056/NEJM199701233360402",
+"autor": "Fine",
+"ano": 1997,
+"titulo": "A prediction rule to identify low-risk patients with community-acquired pneumonia"
+},
+"quatrots": {
+"pmid": "16634744",
+"doi": "10.1111/j.1538-7836.2006.01787.x",
+"autor": "Lo",
+"ano": 2006,
+"titulo": "Evaluation of pretest clinical score (4 T's) for the diagnosis of heparin-induced thrombocytope"
+},
+"rankin": {
+"pmid": "3363593",
+"doi": "10.1161/01.str.19.5.604",
+"autor": "van Swieten",
+"ano": 1988,
+"titulo": "Interobserver agreement for the assessment of handicap in stroke patients"
+},
+"ranson": {
+"pmid": "4834279",
+"autor": "Ranson",
+"ano": 1974,
+"titulo": "Prognostic signs and the role of operative management in acute pancreatitis"
+},
+"rass": {
+"pmid": "12421743",
+"doi": "10.1164/rccm.2107138",
+"autor": "Sessler",
+"ano": 2002,
+"titulo": "The Richmond Agitation-Sedation Scale: validity and reliability in adult intensive care unit pa"
+},
+"rockall": {
+"pmid": "8675081",
+"doi": "10.1136/gut.38.3.316",
+"autor": "Rockall",
+"ano": 1996,
+"titulo": "Risk assessment after acute upper gastrointestinal haemorrhage"
+},
+"rodwell": {
+"pmid": "3361389",
+"doi": "10.1016/s0022-3476(88)80699-1",
+"autor": "Rodwell",
+"ano": 1988,
+"titulo": "Early diagnosis of neonatal sepsis using a hematologic scoring system"
+},
+"sc": {
+"pmid": "3657876",
+"doi": "10.1056/NEJM198710223171717",
+"autor": "Mosteller",
+"ano": 1987,
+"titulo": "Simplified calculation of body-surface area"
+},
+"sgarbossa": {
+"pmid": "8559200",
+"doi": "10.1056/NEJM199602223340801",
+"autor": "Sgarbossa",
+"ano": 1996,
+"titulo": "Electrocardiographic diagnosis of evolving acute myocardial infarction in the presence of left "
+},
+"sic": {
+"pmid": "28963294",
+"doi": "10.1136/bmjopen-2017-017046",
+"autor": "Iba",
+"ano": 2017,
+"titulo": "New criteria for sepsis-induced coagulopathy (SIC) following the revised sepsis definition: a r"
+},
+"smet": {
+"pmid": "19805654",
+"doi": "10.1161/CIRCULATIONAHA.109.192644",
+"autor": "Alberti",
+"ano": 2009,
+"titulo": "Harmonizing the metabolic syndrome"
+},
+"sofa2": {
+"pmid": "41159833",
+"doi": "10.1001/jama.2025.20516",
+"autor": "Ranzani",
+"ano": 2025,
+"titulo": "Development and Validation of the Sequential Organ Failure Assessment (SOFA)-2 Score"
+},
+"spesi": {
+"pmid": "20696966",
+"doi": "10.1001/archinternmed.2010.199",
+"autor": "Jiménez",
+"ano": 2010,
+"titulo": "Simplification of the pulmonary embolism severity index for prognostication in patients with ac"
+},
+"steurer": {
+"pmid": "8070148",
+"doi": "10.1002/clc.4960170606",
+"autor": "Steurer",
+"ano": 1994,
+"titulo": "The differential diagnosis on the electrocardiogram between VT and preexcited tachycardia"
+},
+"tc6m": {
+"pmid": "24271092",
+"doi": "10.1590/S1413-35552012005000122",
+"autor": "Britto",
+"ano": 2013,
+"titulo": "Reference equations for the six-minute walk distance based on a Brazilian multicenter study"
+},
+"tencs": {
+"pmid": "25779210",
+"doi": "10.1002/gps.4282",
+"autor": "Apolinario",
+"ano": 2016,
+"titulo": "The 10-point cognitive screener (10-CS)"
+},
+"timi": {
+"pmid": "10938172",
+"doi": "10.1001/jama.284.7.835",
+"autor": "Antman",
+"ano": 2000,
+"titulo": "The TIMI risk score for unstable angina/non-ST elevation MI: A method for prognostication and t"
+},
+"timist": {
+"pmid": "11044416",
+"doi": "10.1161/01.cir.102.17.2031",
+"autor": "Morrow",
+"ano": 2000,
+"titulo": "TIMI risk score for ST-elevation myocardial infarction"
+},
+"tmb": {
+"pmid": "2305711",
+"doi": "10.1093/ajcn/51.2.241",
+"autor": "Mifflin",
+"ano": 1990,
+"titulo": "A new predictive equation for resting energy expenditure"
+},
+"ttkg": {
+"pmid": "2321642",
+"doi": "10.1016/s0272-6386(12)80076-x",
+"autor": "Ethier",
+"ano": 1990,
+"titulo": "The transtubular potassium concentration in patients with hypokalemia and hyperkalemia"
+},
+"tug": {
+"pmid": "1991946",
+"doi": "10.1111/j.1532-5415.1991.tb01616.x",
+"autor": "Podsiadlo",
+"ano": 1991,
+"titulo": "The timed \"Up & Go\": a test of basic functional mobility for frail elderly persons"
+},
+"vanco": {
+"pmid": "24910345",
+"doi": "10.1016/j.addr.2014.05.016",
+"autor": "Pai",
+"ano": 2014,
+"titulo": "Innovative approaches to optimizing the delivery of vancomycin in individual patients"
+},
+"virsta": {
+"pmid": "26916042",
+"doi": "10.1016/j.jinf.2016.02.003",
+"autor": "Tubiana",
+"ano": 2016,
+"titulo": "The VIRSTA score, a prediction score to estimate risk of infective endocarditis and determine p"
+},
+"westley": {
+"pmid": "347921",
+"doi": "10.1001/archpedi.1978.02120300044008",
+"autor": "Westley",
+"ano": 1978,
+"titulo": "Nebulized racemic epinephrine by IPPB for the treatment of croup"
+}
+}
