@@ -8,6 +8,7 @@
    apps na mesma origem (rictav27.github.io), e Cache Storage é por origem.
 4. Estilo preso em @media: classe que só tem regra dentro de @media fica sem estilo nas outras telas (ex.: a lista
    agrupada .glist, que na 0.25.0 só valia em tela larga). Exceções: classes que só existem naquela tela (MQ_SO).
+5. Barra de rolagem escondida em todos os navegadores, inclusive a da janela no Samsung Internet.
 
 Saída: 'OK ...' ou 'FALHA ...' (o checar.py transforma FALHA em Erro). Código de saída 1 se houver FALHA.
 """
@@ -182,6 +183,20 @@ if re.search(r'<body>\s*<a class="skip" href="#app">', html_idx) and 'id="app" t
     ok('foco: link Pular para o conteúdo presente')
 else:
     falha('foco: faltou o link "Pular para o conteúdo" como primeiro item do body e #app com tabindex=-1')
+
+# barra de rolagem escondida em todos os navegadores (dono, 15/12/2026): largura zero, cor transparente (barra da janela
+# no Android, que ignora a troca de largura depois de criada) e ::-webkit-scrollbar (Safari e Chromium antigos)
+rol = [b for s, b in RG if re.search(r'(^|,)\s*html\s*(,|$)', s) and '*' in s]
+wk = [s for s, b in RG if '::-webkit-scrollbar' in s and re.search(r'display:\s*none', b)]
+if rol and any('scrollbar-width:none' in b and re.search(r'scrollbar-color:\s*transparent\s+transparent', b) for b in rol) \
+        and any('html::-webkit-scrollbar' in s and '*::-webkit-scrollbar' in s for s in wk):
+    ok('rolagem: barra escondida (scrollbar-width, scrollbar-color e ::-webkit-scrollbar em html e em todos)')
+else:
+    falha('rolagem: faltou html,body,*{scrollbar-width:none;scrollbar-color:transparent transparent} ou '
+          'html::-webkit-scrollbar,*::-webkit-scrollbar{display:none}; a barra volta no Samsung Internet')
+for s, b in RG:
+    if re.search(r'scrollbar-(width|color)', b) and not ('scrollbar-width:none' in b):
+        falha(f'rolagem: {s[:60]} muda a barra de rolagem e pode trazê-la de volta')
 
 print(f'falhas: {len(falhas)}')
 sys.exit(1 if falhas else 0)
