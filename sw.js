@@ -1,5 +1,5 @@
 /* MedPrumo: cache offline. A lista e a versão são geradas por tools/version.py */
-const V='medprumo-87c7aeb9';
+const V='medprumo-950837d7';
 const CORE=[
   './',
   'index.html',

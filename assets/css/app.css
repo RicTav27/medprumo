@@ -726,3 +726,6 @@ body:not(.nobar) .wrap{padding-top:12px}
 .item.cid span,a.item[href^="#cid10-"] span{font-size:1rem;color:var(--fg)}
 /* Escala de texto: corpo 16, secundário 14,4, rodapé 12,8 */
 button.ver{font-size:.8rem}
+/* Sem barra de rolagem visível; a rolagem continua funcionando */
+*{scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
