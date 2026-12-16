@@ -9,7 +9,7 @@ setTimeout(()=>{const d=w.document;
  const fl=(o)=>Object.entries(o).forEach(([k,v])=>{const i=d.getElementById(k);i.value=v;i.dispatchEvent(new w.Event('input'))});
  run('spesi',a=>ck(a,['sp1','sp4']));
  run('westley',a=>pick(a,[0,0,2,1,2]));
- run('ich',a=>pick(a,[1,0,0,1,0]));
+ run('ich',a=>{pick(a,[1,0,0]);ck(a,['ih3'])});
  run('hunt',a=>rd('hh','3'));
  run('rankin',a=>rd('rk','2'));
  run('killip',a=>rd('kl','3'));

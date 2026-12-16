@@ -107,7 +107,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:99px;font-weight:700;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .item.cid{width:100%;text-align:left;font:inherit;cursor:pointer}
-.pick{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:start;padding-block:14px;border-bottom:1px solid var(--line)}
+.pick{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:start;padding-block:10px}
 .pick .pl{font-weight:700;font-size:1rem;line-height:1.3}
 .po{display:grid;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
 .po button{display:flex;justify-content:flex-start;align-items:baseline;gap:12px;text-align:left;font:inherit;font-size:1rem;color:var(--fg);background:transparent;border:0;border-top:1px solid var(--line);padding:12px 14px;cursor:pointer;line-height:1.3}
@@ -734,3 +734,17 @@ button.ver{font-size:.8rem}
    ::-webkit-scrollbar: Safari e Chromium antigos, que não conhecem scrollbar-width. */
 html,body,*{scrollbar-width:none;scrollbar-color:transparent transparent;-ms-overflow-style:none}
 html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:none;width:0;height:0;background:transparent}
+
+/* Título de grupo sempre fora e acima da caixa, igual ao título das escolhas (.pick .pl): negrito, cor do texto, sem
+   maiúsculas. Antes a legend ficava sobre a borda, em Barlow cinza, e as duas formas conviviam (15/12/2026). */
+fieldset:has(>legend){position:relative;margin-top:34px}
+fieldset>legend{position:absolute;left:-1px;right:-1px;bottom:calc(100% + 9px);margin:0!important;padding:0;font:700 1rem/1.3 var(--body);letter-spacing:0;text-transform:none;color:var(--fg)}
+fieldset:has(input[type=radio]),fieldset.pickfs{overflow:visible}
+@media (max-width:360px){fieldset>legend{font-size:1rem;letter-spacing:0}}
+/* Sem overflow:hidden na caixa (o título fica fora dela): a linha marcada no começo e no fim da caixa leva o canto redondo */
+fieldset:has(input[type=radio]) .opt:last-child{border-radius:0 0 11px 11px}
+fieldset:has(input[type=radio])>legend+.opt{border-radius:11px 11px 0 0}
+fieldset.pickfs .po button:last-child{border-radius:0 0 11px 11px}
+fieldset.pickfs>legend+.po button:first-child{border-radius:11px 11px 0 0}
+/* Sem linha entre grupos (.pick sem border-bottom desde 15/12/2026): as caixas e os títulos já separam */
+fieldset+fieldset:has(>legend),fieldset+div>fieldset:first-child:has(>legend){margin-top:46px}

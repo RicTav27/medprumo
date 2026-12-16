@@ -3,6 +3,12 @@
 Notas de versão (Keep a Changelog + SemVer), em lista única por versão, no máximo 8 itens de uma linha, só o que muda para quem usa o app.
 Ordem: correção que mudou um resultado clínico ("Corrigido o resultado do ..., que ..."), "Novas ferramentas: ...", outras novidades e melhorias, "Fontes atualizadas: ...", por fim as outras correções ("Corrigido o ...", sem dois-pontos).
 
+## 0.27.1 Beta (16/12/2026)
+- Títulos dos grupos de opções padronizados em todas as ferramentas
+- ICH Score com caixas de marcar para inundação ventricular e origem infratentorial
+- Corrigida a Idade corrigida, que mostrava erro com Semanas ou Idade cronológica em branco
+- Corrigido o formulário de Acidente ofídico, Profilaxia antirrábica e Profilaxia do tétano, que mostrava letras no lugar dos pontos
+
 ## 0.27.0 Beta (15/12/2026)
 - Novas ferramentas: Acidente ofídico, Profilaxia antirrábica pós-exposição, Profilaxia do tétano pós-ferimento
 - Busca que entende perguntas em frase
