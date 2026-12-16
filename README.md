@@ -73,7 +73,7 @@ Os dados públicos (lista CMED/ANVISA, CID-10 do DATASUS, tabelas da OMS) seguem
 
 ## Autor
 
-Ricardo Jardim T. Privado, acadêmico de medicina.
+Ricardo Jardim T. Privado, médico, CRM-GO 42094.
 
 ## Agradecimentos
 

@@ -1,7 +1,7 @@
 # MedPrumo: instruções do projeto
 
 App web (PWA) gratuito, sem anúncios e offline, com calculadoras, escores, consulta de medicamentos (CMED/ANVISA), CID-10 e cronômetros clínicos.
-Público: estudantes e médicos no Brasil. Autor: Ricardo Jardim T. Privado, acadêmico de medicina. Site: https://rictav27.github.io/medprumo/
+Público: estudantes e médicos no Brasil. Autor: Ricardo Jardim T. Privado, médico, CRM-GO 42094. Site: https://rictav27.github.io/medprumo/
 
 Este arquivo tem as regras completas e vale como instrução. A seção "Regras novas" de claude/CONTEXTO.md (doc do Project) vale mais que este arquivo enquanto não houver push.
 

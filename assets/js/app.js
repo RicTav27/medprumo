@@ -3739,7 +3739,7 @@ function sobre(){
   const mail=`mailto:${CONTATO}?subject=${encodeURIComponent('MedPrumo: erro ou sugestões')}&body=${encodeURIComponent('O que aconteceu:\n\n\nEm qual tela ou ferramenta:\n\n\nVersão do app: '+APP_VERSION)}`;
   $('app').innerHTML=`<div class="stack"><header class="shero"><span class="slogo">${LOGO}</span><div><h2>Med<em>Prumo</em></h2><button type="button" class="ver" id="verbt" aria-haspopup="dialog">Versão ${APP_VERSION} Beta<span class="vchev" aria-hidden="true">›</span></button></div></header>
   <p class="lead">Calculadoras, escores, dosagem, medicamentos, <span class="nw">CID-10</span> e cronômetros. Grátis, sem anúncios e offline.</p>
-  <div class="dev2"><div><span class="note">Desenvolvido por</span><b>Ricardo Jardim T. Privado</b><span class="note">Acadêmico de medicina</span></div></div>
+  <div class="dev2"><div><span class="note">Desenvolvido por</span><b>Ricardo Jardim T. Privado</b><span class="note">Médico, CRM-GO 42094</span></div></div>
   <div class="slinks">${shareRow()}${row('#instalar','inst','Instalar o app')}</div>
   <div class="slinks">${row(mail,'mail','Erros ou sugestões',0,'Enviar por e-mail')}${row('https://github.com/RicTav27/medprumo','gh','Abrir no GitHub',1)}</div>
   <details class="srcs safe"><summary>É seguro?</summary><ul>${SAFE}</ul></details>
