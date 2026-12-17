@@ -34,7 +34,8 @@ function out(state,big,unit,pill,note,rows){
   const el=$('out');el.style.setProperty('--state',S[state]);el.dataset.state=state;
   el.innerHTML=`${big===''?'':`<div class="big">${big}<small>${unit||''}</small></div>`}${pill?`<span class="pill">${pill}</span>`:''}${note?`<p class="note">${note}</p>`:''}${rows?`<div class="rows">${rows.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>`:''}`;
 }
-const unitLab=l=>'<span>'+String(l).replace(/\(([^()]*)\)( \[opcional\])?$/,'<span class="u">($1)</span>$2')+'</span>';
+const OPC=' <span class="opc">[opcional]</span>';
+const unitLab=l=>'<span>'+String(l).replace(/\(([^()]*)\)( \[opcional\])?$/,'<span class="u">($1)</span>$2').replace(' [opcional]',OPC)+'</span>';
 /* Campos numéricos como texto: no iPhone o teclado decimal usa vírgula, e type=number do Safari rejeita vírgula */
 const numIn=id=>`<input id="${id}" class="num" type="text" inputmode="${(LIM[id]&&LIM[id][0]<0)?'text':'decimal'}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" value="">`;
 const field=(id,lab,val,extra='')=>`<label>${unitLab(lab)}${numIn(id)}</label>`;
@@ -49,7 +50,7 @@ const errVal=id=>{const g=$(id);if(!g.querySelector('[aria-pressed="true"]'))ret
 /* Primeira coluna em fonte de número só quando a coluna inteira é curta e numérica (pontos, faixas, classes) */
 const table=(head,rows)=>{const tx=c=>String(c).replace(/<[^>]+>/g,'').replace(/&[a-z]+;/g,'x'),f=rows.map(r=>tx(r[0])),k=f.every(c=>c.length<=12)&&f.filter(c=>/[\d≤≥<>]/.test(c)||c.length<=4).length>=f.length/2;
  return `<div class="tbl${head.length>=7?' w7':''}"><table><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map((c,i)=>`<td${i===0&&k?' class="k"':''}>${c}</td>`).join('')}</tr>`).join('')}</table></div>`};
-const radios=(name,legend,opts,checked,keep)=>`<fieldset><legend>${legend}</legend>${opts.map(o=>`<label class="opt"><input type="radio" name="${name}" id="${name}${o[0]}" value="${o[0]}" ${keep&&o[0]===checked?'checked':''}><b>${o[2]??ptsLab(o[0])}</b>${o[1]}</label>`).join('')}</fieldset>`;
+const radios=(name,legend,opts,checked,keep)=>`<fieldset><legend>${String(legend).replace(' [opcional]',OPC)}</legend>${opts.map(o=>`<label class="opt"><input type="radio" name="${name}" id="${name}${o[0]}" value="${o[0]}" ${keep&&o[0]===checked?'checked':''}><b>${o[2]??ptsLab(o[0])}</b>${o[1]}</label>`).join('')}</fieldset>`;
 const SEX=[['F','Feminino'],['M','Masculino']];
 const withNote=(html,note)=>html.replace('</legend>',`</legend><p class="note">${note}</p>`);
 const chk0=(id,label)=>`<label class="opt"><input type="checkbox" id="${id}"><span>${label}</span></label>`;
@@ -209,7 +210,7 @@ const TOOLS=[
   out(st[1],fmtCut(baz,[[390],lim,500],0,0),'ms (Bazett)',st[0],`RR ${fmt(rr,2)} s`+(fc>100||fc<60?', FC fora de 60 a 100: Bazett distorce, comparar com Fridericia':''),
    [['Bazett',fmtCut(baz,[[390],lim,500],0,0)],['Fridericia',fmt(fri,0)],['Framingham',fra>0?fmt(fra,0):'inválido (resultado ≤ 0)'],['Hodges',fmt(hod,0)]]);
  },
- how:()=>`<p>RR em segundos = 60 ÷ FC.</p><p><code>Bazett = QT ÷ √RR</code><br><code>Fridericia = QT ÷ ∛RR</code><br><code>Framingham = QT + 154 × (1 − RR)</code><br><code>Hodges = QT + 1,75 × (FC − 60)</code></p>
+ how:()=>`<p>RR em segundos = 60 ÷ FC.</p><p><code>Bazett = QT ÷ √RR</code><br><code>Fridericia = QT ÷ ³√RR</code><br><code>Framingham = QT + 154 × (1 − RR)</code><br><code>Hodges = QT + 1,75 × (FC − 60)</code></p>
  ${table(['QTc (ms)','Interpretação'],[['≥ 450 H / ≥ 460 M','Prolongado'],['≥ 500','Risco de torsades'],['≤ 390','Curto']])}
  <p>Classificação aplicada ao Bazett. Bazett corrige demais em FC alta e de menos em FC baixa.</p>`},
 
@@ -368,7 +369,7 @@ const TOOLS=[
 {id:'ig',cat:'Obstetrícia',name:'IG e DPP',sub:'Idade gestacional e data provável do parto',
  src:'ACOG Committee Opinion 700 (2017), Practice Bulletin 175',
  form:()=>{const t=new Date();return `<div class="form">${dateField('dum','DUM','')}${dateField('dref','Data de referência',isoDay(t))}</div>
-  <fieldset><legend>USG [opcional]</legend><div class="form">${dateField('dus','Data do USG','')}</div><fieldset><legend>IG no USG</legend><div class="form">${field('usw','Semanas','7','min="4" max="42"')}${field('usd','Dias','3','min="0" max="6"')}</div></fieldset></fieldset>`},
+  <fieldset><legend>USG${OPC}</legend><div class="form">${dateField('dus','Data do USG','')}</div><fieldset><legend>IG no USG</legend><div class="form">${field('usw','Semanas','7','min="4" max="42"')}${field('usd','Dias','3','min="0" max="6"')}</div></fieldset></fieldset>`},
  calc(){
   const dum=parseDay($('dum').value),ref=parseDay($('dref').value);
   if(!dum||!ref)return falta();
@@ -1785,7 +1786,7 @@ const TOOLS=[
  src:'BCNatal (Hospital Clínic e Sant Joan de Déu), protocolo Fetal Growth Disorders (Martínez et al.), com base em Figueras e Gratacós, Fetal Diagn Ther 2014. Percentis: calculadora da Fetal Medicine Barcelona (peso fetal, com base em Figueras, Eur J Obstet Gynecol Reprod Biol 2008); Baschat e Gembruch, Ultrasound Obstet Gynecol 2003; Gómez, Ultrasound Obstet Gynecol 2008; Hecher, Ultrasound Obstet Gynecol 1994; Arduini e Rizzo, J Perinat Med 1990',
  form:()=>`<fieldset><legend>Dados fetais</legend><div class="form">${field('bcw','IG (semanas)','')}${field('bcd','IG (dias)','')}${field('bcp','Peso fetal estimado (g)','')}</div>
   ${segd('bcs','Sexo fetal',[['m','Masculino'],['f','Feminino']])}</fieldset>
-  <fieldset><legend>Doppler [opcional]</legend><div class="form">${field('bcu1','PI da uterina direita','')}${field('bcu2','PI da uterina esquerda','')}${field('bcua','PI da umbilical','')}${field('bcmc','PI da cerebral média','')}${field('bcdv','PI do ducto venoso','')}</div></fieldset>
+  <fieldset><legend>Doppler${OPC}</legend><div class="form">${field('bcu1','PI da uterina direita','')}${field('bcu2','PI da uterina esquerda','')}${field('bcua','PI da umbilical','')}${field('bcmc','PI da cerebral média','')}${field('bcdv','PI do ducto venoso','')}</div></fieldset>
   <div class="stack">
   ${sel('bc2','Artéria umbilical, fluxo diastólico',[['0','Presente'],['2','Ausente (em mais de 50% dos ciclos, nas duas artérias)'],['3','Reverso (em mais de 50% dos ciclos)']],0,1).replace('<select ','<select data-opt="1" ')}
   ${sel('bc3','Ducto venoso, onda a',[['0','Presente'],['3','Ausente, ou PI &gt; p95'],['4','Reversa']],0,1).replace('<select ','<select data-opt="1" ')}
@@ -3592,8 +3593,8 @@ function medDetail(i){const m=MED.d[i];if(!m)return med();
   $('app').innerHTML=`<header class="medh"><h2>${sc(m[0])}</h2>${[].concat(m[1]).map(c=>`<p class="note">${clsTxt(c)}</p>`).join('')}</header>
   <div class="rx2"><div class="rxh"><div><b>${rx?rx[1]:'Sem informação de receita'}</b></div></div>
   ${chips.length?`<div class="rxc">${chips.map(c=>`<span>${c}</span>`).join('')}</div>`:''}${rx&&rx[2]?`<p class="rxn">${rx[2]}</p>`:''}</div>
-  <p class="sec">Apresentações</p><div class="plist">${pres.map(x=>`<div>${x}</div>`).join('')}</div>
-  <p class="sec">Marcas e fabricantes</p><div class="stack">${[...m[2]].sort((a,b)=>(ORD[a[1]]??5)-(ORD[b[1]]??5)||a[0].localeCompare(b[0])).map(prodRow).join('')}</div>
+  <p class="sec tit">Apresentações</p><div class="plist">${pres.map(x=>`<div>${x}</div>`).join('')}</div>
+  <p class="sec tit">Marcas e fabricantes</p><div class="stack">${[...m[2]].sort((a,b)=>(ORD[a[1]]??5)-(ORD[b[1]]??5)||a[0].localeCompare(b[0])).map(prodRow).join('')}</div>
   <footer>Fonte: lista CMED/ANVISA</footer>`;window.scrollTo(0,0)}
 
 /* Instalação no celular */
@@ -3654,12 +3655,12 @@ function instalar(){bar('Instalar o app','');
       const first=chrome?['Toque em <b>Compartilhar</b>, na barra de endereço',IGS.iosChrome]:outro?['Toque em <b>Compartilhar</b> ou em <b>•••</b>']:ipad&&mine?['Toque em <b>Compartilhar</b>, na barra de cima',IGS.iosChrome]:old?['Toque em <b>Compartilhar</b>, na barra de baixo',IGS.iosBar]:['Toque em <b>•••</b> e depois em <b>Compartilhar</b>',IGS.iosMore];
       return steps([first,['Toque em <b>Adicionar à Tela de Início</b>',IGS.iosSheet,'Não aparece? Role a lista ou toque em Mais'],[web?'Deixe <b>Abrir como app web</b> ligado e toque em <b>Adicionar</b>':'Toque em <b>Adicionar</b>',IGS.iosAdd(web)]])+(outro?'<p class="inote">Não encontrou a opção? Abra o link no Safari.</p>':'')},
     and:()=>{
-      if(br==='samsung')return steps([['Toque no menu <b>≡</b>'],['Toque em <b>Adicionar página a</b> e depois em <b>Tela inicial</b>'],['Confirme em <b>Adicionar</b>']]);
-      if(br==='firefox')return steps([['Toque no menu <b>⋮</b>'],['Toque em <b>Instalar</b> ou <b>Adicionar à tela inicial</b>'],['Confirme em <b>Adicionar</b>']]);
-      if(br==='edge')return steps([['Toque no menu <b>⋯</b>'],['Toque em <b>Adicionar ao telefone</b>'],['Confirme em <b>Adicionar</b>']]);
+      if(br==='samsung')return steps([['Toque no menu <b>(três linhas)</b>'],['Toque em <b>Adicionar página a</b> e depois em <b>Tela inicial</b>'],['Confirme em <b>Adicionar</b>']]);
+      if(br==='firefox')return steps([['Toque no menu <b>(três pontos na vertical)</b>'],['Toque em <b>Instalar</b> ou <b>Adicionar à tela inicial</b>'],['Confirme em <b>Adicionar</b>']]);
+      if(br==='edge')return steps([['Toque no menu <b>(três pontos)</b>'],['Toque em <b>Adicionar ao telefone</b>'],['Confirme em <b>Adicionar</b>']]);
       if(br==='outro')return steps([['Abra o menu do navegador'],['Toque em <b>Adicionar à tela inicial</b> ou <b>Instalar</b>']])+'<p class="inote">Não encontrou a opção? Abra o link no Chrome.</p>';
-      return steps([['Toque no menu <b>⋮</b>, no canto de cima',IGS.andBar],['Toque em <b>Adicionar à tela inicial</b>',IGS.andMenu],['Toque em <b>Instalar app</b> e confirme em <b>Instalar</b>',IGS.andOpt,'Criar atalho não instala o app']])},
-    pc:()=>`<div class="iqr">${QR_SVG}<p><b>Para usar no celular</b>Aponte a câmera para o código</p></div>`+(br==='firefox'?'<p class="inote">O Firefox no computador não instala apps. Use o Chrome ou o Edge.</p>':`<p class="sec">Neste computador</p>`+steps([['Clique no ícone de <b>instalar</b>, no fim da barra de endereço',IGS.pcBar,'Sem o ícone? Menu ⋮ → Instalar MedPrumo'],['Confirme em <b>Instalar</b>',IGS.dlg]]))};
+      return steps([['Toque no menu <b>(três pontos na vertical)</b>, no canto de cima',IGS.andBar],['Toque em <b>Adicionar à tela inicial</b>',IGS.andMenu],['Toque em <b>Instalar app</b> e confirme em <b>Instalar</b>',IGS.andOpt,'Criar atalho não instala o app']])},
+    pc:()=>`<div class="iqr">${QR_SVG}<p><b>Para usar no celular</b>Aponte a câmera para o código</p></div>`+(br==='firefox'?'<p class="inote">O Firefox no computador não instala apps. Use o Chrome ou o Edge.</p>':`<p class="sec tit">Neste computador</p>`+steps([['Clique no ícone de <b>instalar</b>, no fim da barra de endereço',IGS.pcBar,'Sem o ícone? Menu (três pontos) → Instalar MedPrumo'],['Confirme em <b>Instalar</b>',IGS.dlg]]))};
   const tabs=[['ios','iPhone'],['and','Android'],['pc','Computador']];
   $('app').innerHTML=`${installed?'<div class="rx instok"><b>O app já está instalado neste aparelho.</b></div>':''}
   ${inapp&&!installed?`<div class="rx iwarn"><b>Abra primeiro no ${ios?'Safari':'Chrome'}</b><span>Este navegador não instala. Copie o link e abra no ${ios?'Safari':'Chrome'}.</span><button type="button" class="cpy" id="icpy">Copiar link</button></div>`:''}
@@ -3691,7 +3692,7 @@ function mqPick(){const v=segVal('mqs'),g=v!=null?AMPG[+v]:null;if(!g)return nul
 const DOSES=['dosekg','gotas','dil','meq','got','infusao'];
 function dosesView(){bar('Dosagem','','Dose, gotas, diluição, eletrólitos e infusão');$('app').innerHTML=`<div class="stack"><div class="glist">${DOSES.map(id=>toolRow(TOOLS.find(t=>t.id===id))).join('')}</div></div>`}
 function favView(){bar('Favoritos','');const fv=getFav().map(id=>TOOLS.find(t=>t.id===id)).filter(Boolean);
-  $('app').innerHTML=fv.length?`<div class="stack" id="favl">${fv.map(t=>`<div class="favit" data-id="${t.id}"><button type="button" class="grip" aria-label="Mover ${escH(t.name)}. Use as setas para cima e para baixo para reordenar">${GRIP}</button>${toolRow(t)}</div>`).join('')}</div>`:`<div class="fempty"><span class="hic">${ICON.star}</span><b>Nenhum favorito ainda</b><p>Toque na ★ de uma ferramenta para fixar aqui</p></div>`}
+  $('app').innerHTML=fv.length?`<div class="stack" id="favl">${fv.map(t=>`<div class="favit" data-id="${t.id}"><button type="button" class="grip" aria-label="Mover ${escH(t.name)}. Use as setas para cima e para baixo para reordenar">${GRIP}</button>${toolRow(t)}</div>`).join('')}</div>`:`<div class="fempty"><span class="hic">${ICON.star}</span><b>Nenhum favorito ainda</b><p>Toque na estrela de uma ferramenta para fixar aqui</p></div>`}
 /* Reordenar favoritos: arrastar pelo ícone (ponteiro) ou setas do teclado; a ordem é salva ao soltar */
 function favSave(){const ids=[...document.querySelectorAll('#favl .favit')].map(e=>e.dataset.id);setFav([...ids,...getFav().filter(x=>!ids.includes(x))])}
 document.addEventListener('pointerdown',e=>{

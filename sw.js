@@ -1,5 +1,5 @@
 /* MedPrumo: cache offline. A lista e a versão são geradas por tools/version.py */
-const V='medprumo-4c77e7f0';
+const V='medprumo-c951fc4f';
 const CORE=[
   './',
   'index.html',
@@ -13,6 +13,9 @@ const CORE=[
   'assets/fonts/atkinson-hyperlegible-latin-700.woff2',
   'assets/fonts/barlow-condensed-OFL.txt',
   'assets/fonts/barlow-condensed-latin-700.woff2',
+  'assets/fonts/simbolos-400.woff2',
+  'assets/fonts/simbolos-700.woff2',
+  'assets/fonts/simbolos-inter-OFL.txt',
   'assets/icons/apple-touch-icon.png',
   'assets/icons/favicon-32.png',
   'assets/icons/icon-192.png',
