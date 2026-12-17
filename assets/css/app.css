@@ -39,13 +39,15 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .item i{font-style:normal}
 .back{justify-self:start;font:700 1rem var(--body);color:var(--accent);text-decoration:none}
 .src{font-size:.8rem;color:var(--muted);margin:0}
-.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .form .full{grid-column:1/-1}
 label{display:grid;gap:4px;font:700 1rem/1.3 var(--body);color:var(--fg);min-width:0}
 input.bad{border-color:var(--r-bad);outline:2px solid var(--r-bad);outline-offset:0;background:var(--surface)}
 input,select{font:400 1.05rem var(--mono);color:var(--fg);background:var(--surface);border:1px solid var(--field);border-radius:8px;padding:10px;width:100%;box-sizing:border-box}
 /* Data no iPhone: o Safari centraliza o valor; alinhado à esquerda como os outros campos (regra própria: outros navegadores ignoram) */
 input::-webkit-date-and-time-value{text-align:left}
+/* Data no iPhone: o Safari dá largura mínima própria ao campo e ele invade a coluna vizinha; min-width 0 e largura da coluna */
+input[type=date]{min-width:0;max-width:100%;display:block}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .seg button{font:400 1.05rem var(--body);padding:10px;border:1px solid var(--field);background:var(--surface);color:var(--fg);border-radius:8px;cursor:pointer}
 .seg button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
