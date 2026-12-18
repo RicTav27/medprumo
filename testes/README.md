@@ -37,6 +37,7 @@ Roda `tools/version.py` (versão e hash do cache em `sw.js`), gera o bundle, rod
 | `python3 colors.py` | cores fora dos tokens |
 | `python3 safari.py [pasta]` | Safari (WebKit) em iPhone: todas as rotas nos dois temas, erro de JavaScript, vazamento lateral, fonte < 16 px. Precisa do Playwright WebKit (roda no Actions, workflow `safari.yml`) |
 | `python3 pwa2.py`, `pwatest.py`, `seguranca.py` | PWA, offline e segurança |
+| `python3 velocidade.py` | celular com CPU 4x mais lenta em 4G lento e 3G: primeira pintura, tela inicial pronta e KB baixados, na primeira e na segunda visita. Só avisa; roda no Actions fora do `checar.py` |
 | `python3 macaco.py [ações] [semente]` | ações aleatórias em celular simulado |
 
 ## Só à mão

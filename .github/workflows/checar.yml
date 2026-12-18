@@ -58,6 +58,10 @@ jobs:
           python3 -m playwright install chromium
       - name: Checagem completa
         run: python3 testes/checar.py --completo
+      # Fora do checar.py para não dividir a CPU com outros testes; números no resumo da execução, só avisa
+      - name: Velocidade em celular com rede lenta (só avisa)
+        continue-on-error: true
+        run: python3 testes/velocidade.py
       - name: Relatório
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
