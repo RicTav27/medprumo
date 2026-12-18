@@ -1,7 +1,8 @@
 """Velocidade em celular com rede lenta: primeira visita (perfil limpo) e segunda visita (app guardado pelo service worker).
 Chromium em tamanho de celular, CPU 4x mais lenta e dois perfis de rede (4G lento e 3G). Servidor local com gzip e
 Cache-Control de 10 min, como o GitHub Pages.
-Mede: primeira pintura (FCP), tela inicial pronta (campo de busca na tela) e KB baixados até a tela inicial ficar pronta.
+Mede: primeira pintura (FCP), tela inicial pronta (campo de busca na tela) e KB que a página baixou até ficar pronta
+(Resource Timing da própria página; o service worker baixa o app de novo em paralelo e isso não entra).
 Só avisa: linhas 'AVISO ...' (e anotação no Actions); sai com código 1 só se a tela inicial não abrir ou houver erro de JavaScript.
 Uso: python3 velocidade.py
 Fora do checar.py de propósito: rodando junto com outros testes, a CPU dividida muda o tempo medido."""
@@ -21,8 +22,6 @@ LIMITE_KB = 340
 REDES = [('4G lento', 562.5, 1440, 675), ('3G', 2000, 400, 400)]
 CPU = 4
 TEXTO = ('.html', '.js', '.css', '.webmanifest', '.svg', '.txt', '.json')
-BAIXADO = {'b': 0}
-LOCK = threading.Lock()
 
 
 class H(http.server.SimpleHTTPRequestHandler):
@@ -44,18 +43,13 @@ class H(http.server.SimpleHTTPRequestHandler):
             self.send_header('Content-Encoding', 'gzip')
             self.send_header('Content-Length', str(len(corpo)))
             self.end_headers()
-            self._envia(corpo)
+            try:
+                self.wfile.write(corpo)
+            except (BrokenPipeError, ConnectionResetError):
+                pass
             return
-        f = self.send_head()
-        if f:
-            self._envia(f.read())
-            f.close()
-
-    def _envia(self, corpo):
-        with LOCK:
-            BAIXADO['b'] += len(corpo)
         try:
-            self.wfile.write(corpo)
+            super().do_GET()
         except (BrokenPipeError, ConnectionResetError):
             pass
 
@@ -68,13 +62,15 @@ threading.Thread(target=srv.serve_forever, daemon=True).start()
 U = f'http://127.0.0.1:{srv.server_address[1]}/'
 falhas, avisos, linhas = 0, [], []
 FCP = "(performance.getEntriesByName('first-contentful-paint')[0]||{}).startTime||0"
+# Bytes que a própria página recebeu (cabeçalho + corpo compactado); resposta do service worker ou do cache conta 0
+BYTES = "performance.getEntriesByType('navigation').concat(performance.getEntriesByType('resource')).reduce((s,e)=>s+(e.transferSize||0),0)"
 
 
 def mede(pg):
     """Espera a tela inicial (campo de busca) e devolve (FCP em ms, pronta em ms, KB baixados até ficar pronta)."""
     pg.wait_for_selector('#q', timeout=90000)
     pronta = pg.evaluate('performance.now()')
-    kb = BAIXADO['b'] / 1024
+    kb = pg.evaluate(BYTES) / 1024
     pg.wait_for_function(f'({FCP})>0', timeout=30000)
     return pg.evaluate(FCP), pronta, kb
 
@@ -92,13 +88,11 @@ try:
             cdp.send('Network.emulateNetworkConditions', {'offline': False, 'latency': rtt,
                      'downloadThroughput': down * 1000 / 8, 'uploadThroughput': up * 1000 / 8})
             cdp.send('Emulation.setCPUThrottlingRate', {'rate': CPU})
-            BAIXADO['b'] = 0
             pg.goto(U, wait_until='commit', timeout=90000)
             fcp, pronta, kb = mede(pg)
             linhas.append((nome, 'primeira visita', fcp, pronta, kb))
             # segunda visita: espera o service worker guardar o app e recarrega
             pg.wait_for_function('navigator.serviceWorker.controller', timeout=120000)
-            BAIXADO['b'] = 0
             pg.reload(wait_until='commit', timeout=90000)
             fcp2, pronta2, kb2 = mede(pg)
             linhas.append((nome, 'segunda visita', fcp2, pronta2, kb2))
