@@ -61,6 +61,7 @@ Este arquivo tem as regras completas e vale como instrução. A seção "Regras 
 - Clonar em /home/claude/medprumo. Se o clone falhar: avisar, pedir add_repo e não trabalhar sem o repo.
 - Ler este arquivo, README.md, o topo do CHANGELOG.md, claude/CONTEXTO.md e todos os claude/PENDENTE_*.md antes de mexer em código.
 - claude/DECISOES.md, claude/HISTORICO.md e claude/FERRAMENTAS.md: não ler inteiros; buscar (project_search) pelo id ou nome da ferramenta só quando a tarefa mexer nela.
+- docs/testes.md e docs/cronometros.md: ler só quando a tarefa rodar ou mudar teste, ou mexer no cronômetro.
 - Cada conversa cuida de um bloco de trabalho. Não reler o projeto: abrir só os trechos de app.js ligados ao pedido (grep pelo id).
 - Tudo o que se sabe vem dos arquivos, não de chats anteriores. Usar sempre o repo como base, nunca uma cópia antiga.
 
@@ -113,7 +114,7 @@ Estrutura completa: "Referência técnica", seção R1.
 - Mudança pequena: só `node --check` e, se for visual, uma captura. Sem checar.py, sem teste extra e sem relatório não pedido.
 - **Antes do envio, escolher pelo que mudou desde o último envio testado:**
   - **Só o rápido (`checar.py`, 0 Erro, 0 Aviso, 0 Limpeza):** texto, cor ou token de cor (o contraste já está no `fixas.py`), versão e CHANGELOG, dados de ferramenta com caso no `ref.js`, e volta a um estado já testado. Vale também para versão nova (0.X.0) sem mudança estrutural.
-  - **`--completo`:** CSS de layout (tamanho, grid, espaçamento, área segura), HTML gerado ou componente novo, muitas ferramentas novas de uma vez (telas e axe), CSP, service worker, `pwa.js`, cronômetro, busca ou Dosagem (mais os testes extras da seção R4), e mudança de texto que afete muitas ferramentas (golden do `antigos.py`).
+  - **`--completo`:** CSS de layout (tamanho, grid, espaçamento, área segura), HTML gerado ou componente novo, muitas ferramentas novas de uma vez (telas e axe), CSP, service worker, `pwa.js`, cronômetro, busca ou Dosagem (mais os testes extras de docs/testes.md), e mudança de texto que afete muitas ferramentas (golden do `antigos.py`).
   - **Dúvida:** rodar o completo. Pedido do dono ("checa", "bug testing") também manda rodar o completo.
   - Erro bloqueia o envio. O job "completo" do GitHub Actions roda a cada push no main e é a segunda rede: conferir depois do push. Sem Playwright no ambiente, vale só o rápido + Actions.
 - Ferramenta nova ou com corte mudado: 2 a 3 casos no `testes/ref.js`, um de cada lado de cada corte, com o valor da fonte (nunca copiado do app).
@@ -121,7 +122,7 @@ Estrutura completa: "Referência técnica", seção R1.
 - `./preparar.sh` (de dentro de testes/) só ao testar.
 - Pesquisa na web só quando o fato pode ter mudado ou a conduta depende dele.
 - Ao mexer em layout da tela inicial ou área segura: repetir em todas as famílias de iPhone (lista no HISTORICO, "Depois da 0.19.0 (28af094)").
-- Detalhes de cada teste: seção R4.
+- Detalhes de cada teste: docs/testes.md.
 - **Antes de versão grande (0.X.0):** rodar de novo a auditoria de segurança da Cloudflare (a mesma de 12/12/2026) e comparar com `medprumo/seguranca/baseline.json` nos arquivos do projeto. Achado novo ou pior que a linha de base bloqueia o envio até o dono decidir; achado que sumiu sai da linha de base.
 
 ---
@@ -214,6 +215,8 @@ assets/data/medicamentos.js  base CMED (atualizar com `python3 tools/cmed.py Lis
 assets/data/cid10.js     CID-10 (ortografia AO1990)
 assets/data/growth.js    curvas OMS (LMS) e INTERGROWTH
 docs/img/logo.svg        logo do README
+docs/testes.md           detalhe dos testes (antiga seção R4); ler só ao rodar ou mudar teste
+docs/cronometros.md      cronômetros e RCP (antiga seção R3); ler só ao mexer no cronômetro
 tools/version.py         lê o CHANGELOG ("## X.Y.Z Beta (DD/MM/AAAA)", lista única), grava CHANGES no app e atualiza o cache do sw.js
 tools/bundle.py          gera um HTML único (artefato de teste; embute fontes em base64 e os 3 dados)
 testes/                  scripts de teste (fora do app e do cache); testes/golden/ = referência do antigos.py
@@ -278,56 +281,12 @@ Comportamentos globais:
 
 ## R3. Cronômetros
 
-Modos: Simples, RCP e Dinâmica uterina (título "Cronômetros"). Estado `CR` {s, r, u} em localStorage 'cron', gravado a cada 1 s **só com cronômetro rodando** (`crOn()`), em cliques e ao ocultar a página; ao abrir, cada campo é saneado (`crFix`, `isT`, `crLoad`); `crTick` (setTimeout encadeado) comanda alertas e `CRON_PAINT`; tempo por `Date.now()`; Wake Lock enquanto roda. Em paisagem e tela larga, `#cv` vira duas colunas (relógio, ciclo e botões à esquerda; ritmo, drogas, metrônomo e registro à direita; DU com o resultado ao lado); o Simples sem ritmo nem resultado fica em uma coluna de 520 px.
+Modos, estado salvo, RCP (AHA 2025, SBC 2019) e decisões do dono: docs/cronometros.md. Ler antes de mexer no cronômetro.
 
-RCP (AHA 2025, SBC 2019):
-- Metrônomo 100, 110, 120/min na mesma caixa.
-- Ciclo de 2 min; alerta aos 2 min "checar ritmo / trocar compressor"; "Checar ritmo: máximo de 10 s"; após 10 s, "Novo ciclo" fica vermelho. "Novo ciclo" antes de iniciar não faz nada.
-- Ritmo: Chocável (FV / TV sem pulso) e Não chocável (AESP / assistolia); começa desmarcado em RCP nova.
-- Cards "fazer agora":
-  - Choque: a cada ritmo chocável marcado sem choque depois.
-  - Adrenalina: imediata no não chocável; após o 2º choque no chocável; depois "próx. mm:ss" 3 min da última dose, amarelo de 3 a 5 min, "atrasada" após 5 min.
-  - Amiodarona: 300 mg após o 3º choque; 150 mg após o 5º choque e ao menos 2 choques após a 1ª dose (SBC 2019, Resuscitation Council UK 2021; a AHA não define o momento da 2ª dose).
-  - Em não chocável, choque e amiodarona ficam apagados.
-- Trava de 1 s por botão de adrenalina (`dA`), amiodarona (`dM`) e choque (`dS`), sem indicação visual.
-- Registro em linha do tempo (choque #e53935, droga #1a8f9b, ritmo #b87400, outros #7d8f98); botão Copiar usa `copyText`.
-- Zerar RCP em vermelho #b3261e nos dois temas.
-- Não corrigir (decisão do dono): relógio do aparelho que volta 1 h com a RCP rodando congela a contagem por 1 h.
+## R4. Testes
 
-## R4. Testes (pasta testes/; instruções em testes/README.md)
+Detalhe de cada teste, testes extras do envio, Safari, Playwright e limites do ambiente: docs/testes.md. Ler antes de rodar, criar ou mudar um teste.
 
-**Rotina padrão: `python3 testes/checar.py`** (~25 s: `tools/version.py` + hash do cache, bundle, audit, allpages, fuzz, numero, nenhum, dom19, dom20, ref, branco, relogio, fontes, lint, `limpeza.js` e `fixas.py`); **`--completo`** (~3 min: + telas, antigos, temas, cores, cron17, seguranca, pwatest, pwa2); **`--tudo`** (+ `telas.py --todos` com 45 aparelhos e macaco, rodar em segundo plano); **`--seguido`** roda um teste por vez. Gera `testes/relatorio.html` e `.json` (Erro, Aviso, Limpeza; Erro bloqueia o envio; Aviso e Limpeza devem ser zero antes de enviar). Preparar com `./preparar.sh` (rodar de dentro de `testes/`).
-- O `checar.py` roda `tools/version.py` no início e acusa Erro se o hash do `sw.js` não bater com os arquivos ou se um arquivo faltar na lista offline.
-- **Checagens fixas (`testes/fixas.py`, Python puro, entra no rápido; FALHA vira Erro):** foco visível (regra global de `:focus-visible` com contorno; contorno desligado só com substituto, hoje `.search input` → `.search:focus-within`; anel claro na opção marcada), contraste das cores do tema nos dois temas (texto ≥ 4,5:1, borda de campo ≥ 3:1; par novo de cor entra na lista `PARES`) e service worker que só apaga caches com nome `medprumo-` (o site rictav27.github.io é de outros apps também e o Cache Storage é por origem).
-- **`testes/axe.py` (no `--completo`):** axe-core (WCAG 2.0 a 2.2 A e AA + boas práticas) em todas as telas e nos dois temas, 390 px; violação vira Erro. Precisa de `testes/node_modules/axe-core` (`./preparar.sh`). Não substitui leitor de tela nem zoom 200%. Em 14/12/2026: 0 violações nas 241 telas. A checagem fixa também exige `html{scroll-padding-top}` (foco do teclado não fica atrás da barra do topo).
-- **Não regravar `testes/medcalc.html` (bundle) enquanto o `checar.py` roda:** o lint lê o arquivo pela metade e acusa Erro falso.
-- **Não deixar servidor local ligado nas portas dos testes** (ex.: 8766 do `seguranca.py`): dá falha falsa em "sem internet abre o app". Encerrar com `pkill -f http.server` antes do `checar.py`.
-- `allpages.js`: abre todas as páginas e acusa texto inválido, falta de aviso e título, travessão e selo de pontos com letra (valor interno de `sel` aparecendo; ferramenta sem pontos usa `np`, sexto parâmetro de `sel`).
-- `limpeza.js`: ícone sem uso, id inexistente em `TIPO_ESP`/`KW`, sinônimo da CID-10 que não acha código, alvo de `MED_SIN` inexistente, seletor CSS sem uso, declaração sobrescrita.
-- **`telas.py`:** telas de base (celular, deitado, tablet, computador): tela inicial cabe e não vaza; todas as páginas em 11 larguras: estouro lateral, texto cortado, campo com fonte < 16 px, alvo de toque < 32 px; contraste WCAG nos dois temas. `--todos`: 45 aparelhos. `--fotos`: capturas em `telas_shots/` (ignorada pelo Git).
-- **`antigos.py`:** roda `dom3` a `dom18`, `rev`, `fmt2`, `formato`, `meem` e `busca` e compara a saída com `testes/golden/`. Só mostra o que mudou. `--aceitar` regrava a referência, só depois de conferir a mudança.
-- `colors.py` (no `--completo` como `cores`): cores fora dos tokens; ignora mistura com transparência e desenhos SVG.
-- `cron17.js` (no `--completo`): relógio que pula, dados corrompidos, DU, layout 320/360/390, trava de 1 s, metrônomo ao pausar, relógio -1 h, salvar ao ocultar.
-- `ref.js`: valores esperados por ferramenta (cálculo à mão ou fonte); falha vira Erro. Todos os testes de lógica saem com código 1 quando acham problema.
-- `dom19.js`: Dosagem contra valores calculados à mão. `dom20.js`: busca com índice pela metade ou vazio dá o mesmo resultado que o índice completo.
-- `numero.js`: tabela de 43 formas de digitar (ponto e vírgula decimais, sem milhar, texto inválido) e, em todas as ferramentas, "x.y" igual a "x,y" em todo campo não inteiro; preenche com inteiro os campos de `isInt`.
-- `pwa2.py` (no `--completo`): título da aba, cor da barra do sistema por tema, atualização automática, abertura com rede lenta pela cópia guardada, servidor fora do ar, relógio dos cronômetros parado fora de uso.
-- `branco.js`: abre cada ferramenta vazia (não pode mostrar número), preenche tudo pelo meio do LIM e apaga um campo numérico obrigatório de cada vez; erro se aparecer NaN, "Não foi possível" ou outro número. Campo que pode ficar vazio de propósito vai na lista `PODE` com o motivo; `--avisos` lista campos que não mudaram o resultado. `relogio.js`: roda o app com o relógio de hoje e um ano à frente e compara a saída; só as ferramentas da lista `DATA` podem mudar. `fontes.js`: confere `testes/fontes_pmid.json` (PMID, DOI, autor e ano do artigo principal de 88 ferramentas) contra o `src` de cada uma e lista as fontes de `testes/fontes_revisao.json` com "revisar até" vencido (só avisa). `node fontes.js --rede` (à mão, precisa de internet) busca cada PMID no PubMed e cada DOI no Crossref; autor e ano diferentes = link para outro artigo. Ao trocar a fonte de uma ferramenta, atualizar a linha dela nos dois arquivos. Ideias do sophiewell.com (MIT).
-- **Testes extras do envio (mexeu em Dosagem, busca, service worker, atualização automática ou cronômetro):** Dosagem → `dom19.js`; busca → `dom20.js` e `macaco.py` com sementes novas; service worker e atualização → `seguranca.py`, `pwatest.py`, `pwa2.py`; cronômetro → `cron17.js` e o `cron_manual/cronN.js` do trecho mexido.
-- **Só à mão (fora do `checar.py`):** `testes/cron_manual/` (`cron.js` e `cron2` a `cron16`, alguns números faltam; `node testes/cron_manual/cronN.js "$PWD/testes/medcalc.html"`; o `cron.js` leva ~8 min), `fmtaudit.py`, `dump.js` (exporta o texto de todas as ferramentas em `testes/rev/`), `medchk.js`, `macaco.py [ações] [semente]` (vale rodar com sementes novas antes de versão grande), **`anticon.py`** (Escolha da anticoncepção contra a tabela da MEC 6; rodar ao mexer na ferramenta) e **`anticon_ordem.py [semente]`** (ordem aleatória e troca de idade no meio contra preenchimento limpo).
-- **Revisão geral de resultados (scripts não guardados):** jsdom ou Playwright abre cada ferramenta, preenche (2 cenários; 40 preenchimentos aleatórios; ou mínimo, meio e máximo do LIM com a primeira, a do meio e a última opção), lê `#out` e procura NaN, ponto decimal, "1 pontos", nota sem ponto, hífen no lugar do sinal de menos, etiqueta repetida e valor do LIM recusado. Teclado: digitar "a1b 2,5c%e", "-3", "1.200" e colar "70kg" em todos os campos visíveis. Vale repetir ao criar muitas ferramentas. Demora ~4 min por semente, rodar em segundo plano.
-- **Teste de uma ferramenta no navegador:** carregar `testes/medcalc.html#id` no Playwright, preencher por `evaluate` (valor com vírgula + evento `input`) e ler `#res` ou `.result`.
-- **Auditorias à mão (scripts não guardados):** axe-core (npm, injetado com Playwright e `bypass_csp=True`) em todas as rotas nos dois temas; Lighthouse (`npx lighthouse` com `CHROME_PATH=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome` e `--chrome-flags="--headless=new --no-sandbox"`); downloads da primeira visita com servidor que registra 200/304 e perfil limpo (`launch_persistent_context`).
-- **Emulação de aparelho:** `p.devices['Pixel 7']`, `'Galaxy S9+'`, `'iPhone 13'`, `'iPad (gen 7)'` no Playwright (Chromium; não é Samsung Internet nem Safari). Toque com `page.tap`; rotação trocando o viewport. Área segura: trocar `env(safe-area-inset-*)` por valor fixo via `page.route` no CSS, com `service_workers='block'` e o handler criado por função que devolve o handler.
-- Outros: `seguranca.py` (CSP, dados salvos maliciosos ou corrompidos, service worker sem internet e instalação com `cache:'no-cache'`, nenhuma requisição externa além do contador, 3 fontes locais), `pwatest.py` (offline), `temas.js` (layout igual entre temas; `node temas.js <caminho absoluto do medcalc.html> shoot.py`, segundo argumento obrigatório), ESLint 10 (`testes/eslint.config.js`; lint inclui `pwa.js` e barra lookbehind).
-- **Safari do iPhone no Actions (workflow `safari.yml`; só roda quando mudam index.html, manifest, sw.js, assets/ ou o próprio teste, mais à mão; execução antiga na fila é cancelada; o macOS tem fila e às vezes o GitHub não acha runner, falha de infraestrutura e não do código; reexecutar):** job `webkit` (Linux) roda `testes/safari.py` (Playwright WebKit em iPhone pequeno e grande, todas as rotas nos dois temas: erro de JavaScript, vazamento lateral, campo com fonte < 16 px; fotos no artefato `safari-webkit`); job `simulador` (macOS) abre o app no Safari do Simulador de iOS do Xcode (iPhone mais novo, claro e escuro) e guarda fotos no artefato `safari-simulador`. Conferir as fotos depois do push. Não testa chave de silêncio, tela bloqueada nem app instalado.
-- **Safari (WebKitGTK):** Playwright WebKit não baixa aqui (o proxy bloqueia). O que funcionou: `apt-get install -y webkit2gtk-driver xvfb` e `pip install --break-system-packages selenium`; script com `webdriver.WebKitGTK` (Options com `binary_location=/usr/lib/x86_64-linux-gnu/webkit2gtk-4.1/MiniBrowser` e argumento `--automation`), rodado com `xvfb-run -a`. Não é o Safari do iPhone. A janela do MiniBrowser tem largura mínima de 447 px: para simular iPhone, abrir a página num `<iframe>` do tamanho do aparelho, servido por `python3 -m http.server`. Não está no `checar.py`.
-- Limite: Safari do iPhone real e Samsung Internet não rodam no ambiente. Firefox também não baixa. O PC do dono (Windows) não muda isso: só a pasta Downloads fica ligada, sem teste em navegador de lá.
-- `set_offline` do Playwright não vale para o service worker: parar o servidor local.
-- Rota de ferramenta é `index.html#id`. O ambiente não alcança fonts.googleapis.com nem o site publicado (proxy 403). `gh api` para repos/…/pages também dá 403; usar `gh api repos/RicTav27/medprumo`. `gh run list` funciona para Actions e Pages.
-- Playwright: clicar em caixa de marcar e opções de `sel` pelo texto (ou `[data-for=ID][data-v=_x]`); botões `segd` por `#ID [data-v=x]`; relógio falso: `runFor` antes de ler contadores. Texto dentro de `details` fechado: abrir (`d.open=true`) antes de ler. `page.evaluate`/`wait_for_function` com string falham pela CSP (sem `unsafe-eval`): usar `bypass_csp=True` ou função.
-- Revisão ortográfica: pyspellchecker (pt) + varredura de grafias pré-AO em app.js, cid10.js e medicamentos.js.
-- Pasta testes/ não entra no cache do app.
 - **Fontes em PDF:** WebFetch não abre PMC com reCAPTCHA; usar o PubMed MCP (`convert_article_ids` mostra se há PMC; `get_full_text_article`; `lookup_article_by_citation` + `get_article_metadata` dão PMID e DOI; alguns textos completos o PMC não entrega). Downloads por curl são bloqueados pelo proxy; WebFetch com `offset` lê PDFs grandes por partes. PDFs mandados pelo dono: `pdftotext -layout` (escaneados: `pdftoppm -r 200 -png` + `tesseract`; imagem da página com o Read); iris.who.int, NCBI, ResearchGate e rbqueimaduras.com.br não abrem no ambiente: pedir o PDF ao dono, que salva em `C:\Users\Ricar\Downloads` (a única pasta do PC que o chat usa, e só quando precisa de arquivo); `device_stage_files` traz o arquivo. Chat sem o PC ligado: pedir o anexo.
 - Fontes das letras: geradas com `pyftsubset` (fontTools, `pip install fonttools brotli`); faixa e comando no HISTORICO, "Depois da 0.17.0 (2b95017)".
 

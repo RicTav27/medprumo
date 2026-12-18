@@ -1,5 +1,6 @@
 # Checagem do MedPrumo a cada envio: rápida (lógica, páginas, lint, código sem uso, hash do cache)
 # e completa (+ telas, temas, cores, cronômetro, segurança, offline), que precisa do Playwright
+# Actions fixadas pelo commit da versão (o tag @v7 pode ser trocado por terceiros); ao atualizar, trocar o código e o comentário juntos
 name: Checagem
 on:
   push:
@@ -12,22 +13,26 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
       - name: Dependências
         run: cd testes && npm i --silent
+      - name: Falhas conhecidas nas dependências de teste (só avisa)
+        run: cd testes && npm audit --audit-level=moderate || echo "::warning title=npm audit::falha conhecida numa dependência de teste (ou audit sem resposta); ver o log deste passo"
       - name: Checagem
         run: python3 testes/checar.py
       - name: Cache do app em dia
         run: git diff --exit-code sw.js assets/js/app.js
       - name: Relatório
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: relatorio
           path: testes/relatorio.html
@@ -36,11 +41,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
       - name: Dependências e Playwright
@@ -53,7 +60,7 @@ jobs:
         run: python3 testes/checar.py --completo
       - name: Relatório
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: relatorio-completo
           path: testes/relatorio.html
