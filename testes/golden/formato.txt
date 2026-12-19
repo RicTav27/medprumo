@@ -1,6 +1,7 @@
 {"id":"meld","name":"MELD","nums":["Bilirrubina (mg/dL)","Creatinina (mg/dL)","INR","Na⁺ para MELD-Na e 3.0 (mEq/L)","Albumina para MELD 3.0 (g/dL)"],"pre":[],"prp":[],"selv":[]}
 {"id":"pecarnfi","name":"PECARN: lactente febril","nums":["Neutrófilos (/µL)","Procalcitonina (ng/mL)"],"pre":[],"prp":[],"selv":[]}
 {"id":"lrinec","name":"LRINEC","nums":["PCR (mg/L)","Leucócitos (/µL)","Hemoglobina (g/dL)","Sódio (mEq/L)","Creatinina (mg/dL)","Glicose (mg/dL)"],"pre":[],"prp":[],"selv":[]}
+{"id":"lus","name":"LUS (escore de ultrassom pulmonar)","nums":[],"pre":[],"prp":["Outro"],"selv":[]}
 {"id":"light","name":"Critérios de Light","nums":["Proteína pleural (g/dL)","Proteína sérica (g/dL)","LDH pleural (U/L)","LDH sérica (U/L)","LSN da LDH sérica (U/L)"],"pre":[],"prp":[],"selv":[]}
 {"id":"psi","name":"PSI / PORT","nums":["Idade (anos)"],"pre":[],"prp":[],"selv":[]}
 {"id":"fib4","name":"FIB-4","nums":["Idade (anos)","TGO/AST (U/L)","TGP/ALT (U/L)","Plaquetas (×10³/µL)"],"pre":[],"prp":[],"selv":[]}
@@ -18,4 +19,4 @@
 {"id":"saps3","name":"SAPS 3","nums":["Glasgow (menor)","PAS (mmHg, menor)","FC (bpm, maior)","Temperatura (°C, maior)","Creatinina (mg/dL)","Bilirrubina total (mg/dL)","Leucócitos (×10³/µL)","Plaquetas (×10³/µL)","pH (menor)"],"pre":[],"prp":[],"selv":[]}
 {"id":"irrs","name":"IRRS (Tobin)","nums":["FR (irpm)","Volume corrente (mL)"],"pre":[],"prp":[],"selv":[]}
 {"id":"crusade","name":"CRUSADE","nums":["Hematócrito basal (%)","ClCr Cockcroft-Gault (mL/min)","FC na admissão (bpm)","PAS na admissão (mmHg)"],"pre":[],"prp":[],"selv":[]}
-total 164
+total 165
