@@ -169,6 +169,13 @@
 "ano": 1991,
 "titulo": "A new method for measuring daytime sleepiness: the Epworth sleepiness scale"
 },
+"espiro": {
+"pmid": "17982531",
+"doi": "10.1590/s1806-37132007000400008",
+"autor": "Pereira",
+"ano": 2007,
+"titulo": "New reference values for forced spirometry in white adults in Brazil"
+},
 "fager": {
 "pmid": "1932883",
 "doi": "10.1111/j.1360-0443.1991.tb01879.x",
@@ -328,6 +335,13 @@
 "ano": 2007,
 "titulo": "The Lille model: a new tool for therapeutic strategy in patients with severe alcoholic hepatiti"
 },
+"lus": {
+"pmid": "20851923",
+"doi": "10.1164/rccm.201003-0369OC",
+"autor": "Bouhemad",
+"ano": 2011,
+"titulo": "Bedside ultrasound assessment of positive end-expiratory pressure-induced lung recruitment"
+},
 "mascc": {
 "pmid": "10944139",
 "doi": "10.1200/JCO.2000.18.16.3038",
@@ -431,6 +445,13 @@
 "autor": "Kline",
 "ano": 2004,
 "titulo": "Clinical criteria to prevent unnecessary diagnostic testing in emergency department patients wi"
+},
+"pimax": {
+"pmid": "10412550",
+"doi": "10.1590/s0100-879x1999000600007",
+"autor": "Neder",
+"ano": 1999,
+"titulo": "Reference values for lung function tests. II. Maximal respiratory pressures and voluntary ventilation"
 },
 "pitt": {
 "pmid": "14706969",

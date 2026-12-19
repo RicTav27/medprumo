@@ -3,6 +3,9 @@
 Notas de versão (Keep a Changelog + SemVer), em lista única por versão, no máximo 8 itens de uma linha, só o que muda para quem usa o app.
 Ordem: correção que mudou um resultado clínico ("Corrigido o resultado do ..., que ..."), "Novas ferramentas: ...", outras novidades e melhorias, "Fontes atualizadas: ...", por fim as outras correções ("Corrigido o ...", sem dois-pontos).
 
+## 0.29.0 Beta (19/12/2026)
+- Novas ferramentas: Espirometria, PImáx e PEmáx (manovacuometria), LUS (escore de ultrassom pulmonar)
+
 ## 0.28.0 Beta (18/12/2026)
 - A busca avisa quando não encontra nada, na tela inicial, em Medicamentos e no CID-10
 - Tela Sobre explica o que o contador de acessos recebe

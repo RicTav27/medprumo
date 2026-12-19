@@ -52,7 +52,23 @@ const C=[
 ['tetano',{tt0:'a',tt1:'i'},{},['Vacina + soro','IGHAT 250 UI']],     // GVS 2024, Quadro 4: alto risco + incerta = vacina e soro
 ['tetano',{tt0:'m',tt1:'c'},{},['Sem vacina nem soro']],               // risco mínimo, 5 a 10 anos = nada
 ['tetano',{tt0:'a',tt1:'c'},{},['Reforço da vacina','sem soro']],      // alto risco, 5 a 10 anos = reforço (nota d)
-['tetano',{tt0:'a',tt1:'e'},{},['Reforço da vacina','Considerar IGHAT ou SAT']]  // situações especiais, alto risco: reforço, soro a considerar se cuidados posteriores inadequados (nota e)
+['tetano',{tt0:'a',tt1:'e'},{},['Reforço da vacina','Considerar IGHAT ou SAT']],  // situações especiais, alto risco: reforço, soro a considerar se cuidados posteriores inadequados (nota e)
+['espiro',{spa:50,sph:175,spf:4.5,spv:3.6},{spsx:'M'},['VEF₁/CVF e CVF acima do LIN','LIN 72,2%','LIN 3,93 L']], // Pereira 2007 homem: VEF₁/CVF 120,3 − 0,175×175 − 0,197×50 = 79,8, LIN − 7,6; CVF 4,83, LIN − 0,90
+['espiro',{spa:50,sph:175,spf:4,spv:2.4},{spsx:'M'},['Distúrbio ventilatório obstrutivo leve','62% do previsto']], // 60% < LIN 72,2; VEF₁ 2,4/3,866 = 62% (SBPT 2024: leve ≥ 60)
+['espiro',{spa:50,sph:175,spf:3.95,spv:1.55},{spsx:'M'},['obstrutivo moderado','40,1% do previsto']], // 1,55/3,866 = 40,09%: moderado (grave ≤ 40), não mostrar 40
+['espiro',{spa:50,sph:175,spf:3.95,spv:1.5},{spsx:'M'},['obstrutivo grave','39% do previsto']], // 38,8% ≤ 40
+['espiro',{spa:50,sph:175,spf:3.95,spv:2,spv2:2.3},{spsx:'M'},['Resposta significativa','7,8% do previsto']], // (2,3 − 2,0)/3,866 = 7,8% ≥ 7 com exame alterado
+['espiro',{spa:50,sph:175,spf:3.95,spv:2,spv2:2.2},{spsx:'M'},['Sem resposta significativa','5,2% do previsto']], // 5,2% < 7
+['espiro',{spa:40,sph:160,spf:2,spv:1.7},{spsx:'F'},['CVF reduzida com VEF₁/CVF normal','grau moderado','58% do previsto']], // mulher: CVF 3,452, LIN 2,812; 57,9% (moderado 51–65)
+['espiro',{spa:9,sph:130,spf:1.6,spv:1.2},{spsx:'F',spc:'0'},['Distúrbio ventilatório obstrutivo','previsto 92,1%','LIN 82,2%']], // Jones 2020 menina branca: 1,437685 − 0,106215×ln 130; LIN 1,313149 − 0,100805×ln 130
+['espiro',{spa:15,sph:170,spf:4,spv:3.4},{spsx:'M'},['Sem equação brasileira para a idade']], // 13 a 24 anos (homens): Mallozi 1995, sem equação
+['pimax',{rma:40,rmi:60},{rmsx:'M'},['49% do previsto','123 cmH₂O','133 cmH₂O']], // Neder 1999: 155,3 − 0,80×40 = 123,3; 165,3 − 0,81×40 = 132,9; 60/123,3 = 49%
+['pimax',{rma:60},{rmsx:'F'},['81cmH₂O','79 cmH₂O']], // 110,4 − 0,49×60 = 81,0; 115,6 − 0,61×60 = 79,0
+['lus',{},{ls1d:'1',ls1e:'1',ls2d:'1',ls2e:'1',ls3d:'1',ls3e:'1',ls4d:'1',ls4e:'1',ls5d:'1',ls5e:'1',ls6d:'1',ls6e:'1'},['12/ 36','6 / 18']], // 12 regiões × 1
+['lus',{},{ls1d:'0',ls1e:'3',ls2d:'1',ls2e:'3',ls3d:'2',ls3e:'3',ls4d:'3',ls4e:'3',ls5d:'0',ls5e:'3',ls6d:'0',ls6e:'3'},['24/ 36','18 / 18']], // direito 6 + esquerdo 18
+['lus',{},{lsm:'t',ls1d:'1',ls1e:'1',ls2d:'1',ls2e:'1',ls3d:'1',ls3e:'1',ls4d:'1',ls4e:'1',ls5d:'1',ls5e:'1',ls6d:'1',ls6e:'1'},['Baixo risco de desconforto pós-extubação','9%']], // Soummer 2012, Tabela 3: fim do TRE < 13 = 9%, RV 0,20
+['lus',{},{lsm:'t',ls1d:'2',ls1e:'1',ls2d:'1',ls2e:'1',ls3d:'1',ls3e:'1',ls4d:'1',ls4e:'1',ls5d:'1',ls5e:'1',ls6d:'1',ls6e:'1'},['Faixa inconclusiva','32%']], // 13: faixa 13 a 17 = 32%, RV 0,91
+['lus',{},{lsm:'t',ls1d:'0',ls1e:'3',ls2d:'1',ls2e:'3',ls3d:'2',ls3e:'3',ls4d:'3',ls4e:'3',ls5d:'0',ls5e:'3',ls6d:'0',ls6e:'3'},['Alto risco de desconforto pós-extubação','85%']] // 24 > 17 = 85%, RV 11,8
 ];
 setTimeout(()=>{const d=w.document;let fail=0;
  for(const [id,f,sg,exp] of C){w.location.hash='#'+id;w.eval('route()');
