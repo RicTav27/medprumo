@@ -6,6 +6,8 @@ const {JSDOM}=require('jsdom');const fs=require('fs');
 const dom=new JSDOM('<!doctype html><body>'+fs.readFileSync(__dirname+'/medcalc.html','utf8')+'</body>',{runScripts:'dangerously',url:'https://x.test/'});
 const w=dom.window;w.scrollTo=()=>{};w.matchMedia=()=>({matches:false});const errs=[];w.addEventListener('error',e=>errs.push(e.message));
 const C=[
+['gold',{gdv:85,gdr:1,gde:'_0',gds:'_0'},{},['GOLD 1','Grupo A','um LAMA']],            // GOLD 2027: grupo A começa com LAMA
+['gold',{gdv:45,gdr:1,gde:'_0',gds:'_1'},{},['GOLD 3','Grupo B','LABA + LAMA']],
 ['tfg',{cr:1,age:50},{sex:'M'},['92mL/min','KDIGO G1']],            // CKD-EPI 2021
 ['tfg',{cr:1,age:50},{sex:'F'},['69mL/min','KDIGO G2']],            // κ 0,7, α −0,241, ×1,012
 ['tfg',{cr:1.33,age:64},{sex:'M'},['59,6mL/min','KDIGO G3a']],   // 59,69: não mostrar 60 com G3a
@@ -72,7 +74,7 @@ const C=[
 ];
 setTimeout(()=>{const d=w.document;let fail=0;
  for(const [id,f,sg,exp] of C){w.location.hash='#'+id;w.eval('route()');
-  try{for(const [k,v] of Object.entries(f)){const i=d.getElementById(k);i.value=String(v);i.dispatchEvent(new w.Event(i.tagName==='SELECT'?'change':'input'))}
+  try{for(const [k,v] of Object.entries(f)){const i=d.getElementById(k);if(i.type==='checkbox'){i.checked=!!v;i.dispatchEvent(new w.Event('change'))}else{i.value=String(v);i.dispatchEvent(new w.Event(i.tagName==='SELECT'?'change':'input'))}}
    for(const [k,v] of Object.entries(sg)){d.querySelector(`#${k} [data-v="${v}"]`).click()}}
   catch(e){fail++;console.log('FALHA',id,'campo ou opção não achado:',e.message);continue}
   const t=d.getElementById('out').textContent.replace(/\s+/g,' '),falta=exp.filter(x=>!t.includes(x));

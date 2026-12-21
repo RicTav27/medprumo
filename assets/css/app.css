@@ -48,7 +48,7 @@ input,select{font:400 1.05rem var(--mono);color:var(--fg);background:var(--surfa
 input::-webkit-date-and-time-value{text-align:left}
 /* Data no iPhone: o Safari dá largura mínima própria ao campo e ele invade a coluna vizinha; min-width 0 e largura da coluna */
 input[type=date]{min-width:0;max-width:100%;display:block}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
 .seg button{font:400 1.05rem var(--body);padding:10px;border:1px solid var(--field);background:var(--surface);color:var(--fg);border-radius:8px;cursor:pointer}
 .seg button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
 .result{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--state,var(--accent));border-radius:12px;padding:16px 14px 16px 10px;display:grid;gap:6px}
@@ -71,7 +71,7 @@ code{font-family:var(--mono);font-size:.9rem;color:var(--fg);overflow-wrap:anywh
 table{border-collapse:collapse;width:100%;font-size:.9rem}
 td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
 td.k{font-family:var(--mono);white-space:nowrap}
-fieldset{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0;background:var(--surface)}
+fieldset{min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0;background:var(--surface)}
 fieldset fieldset,fieldset>.form+div{margin-top:12px}
 fieldset>.note+.full,fieldset>.full+.full{margin-top:10px}
 .opt{display:flex;gap:10px;align-items:center;padding:7px 2px;font-family:var(--body);font-size:1rem;text-transform:none;letter-spacing:0;color:var(--fg);font-weight:400;cursor:pointer}
@@ -211,7 +211,7 @@ body.nobar::before{background:var(--bg)}
 @media (max-width:380px){.drugs{grid-template-columns:1fr 1fr}.watch.big{font-size:3.8rem}}
 @media (prefers-reduced-motion:reduce){.track div,.tgl .sw,.tgl .sw::after{transition:none}}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btns.one{grid-template-columns:1fr}
-.btns button{font:700 1.05rem var(--body);padding:14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.btns button{font:700 1.05rem var(--body);padding:14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;transition:transform .15s ease-out}
 .btns button.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
 .laps{border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);padding:0 14px;font-size:1rem}
 .laps:empty{display:none}
@@ -234,7 +234,7 @@ body.nobar::before{background:var(--bg)}
 .rlog [data-k="r"] i::after{background:#b87400;border-color:#b87400}
 .rlog [data-k="s"] span:last-child,.rlog [data-k="d"] span:last-child{font-weight:700}
 .rlog .note{margin:8px 0}
-@media (max-width:380px){.form{grid-template-columns:1fr}}
+@media (max-width:380px){.form{grid-template-columns:minmax(0,1fr)}}
 
 /* Identidade visual unificada: mesmo cabeçalho, mesmos cantos, mesmos cartões em todas as telas */
 :root{--r-sm:8px;--r-md:12px}
@@ -394,7 +394,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 a,button,label,input,select,summary{-webkit-tap-highlight-color:transparent}
 button,a.item,a.hcard,a.htile,a.slink,.po button,.seg button,.opt{touch-action:manipulation;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 a.item:active,a.hcard:active,a.htile:active,a.slink:active,button.item:active{background:var(--accent-soft)}
-.btns button:active{opacity:.75}
+.btns button:active{opacity:.75;transform:scale(.97)}
 #bar{padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
 body.nobar #bar{padding-top:0}
 body.nobar .wrap{padding-top:calc(env(safe-area-inset-top,0px) + clamp(10px,calc(var(--h1,1vh)*2),20px));padding-bottom:calc(env(safe-area-inset-bottom,0px) + clamp(10px,calc(var(--h1,1vh)*2),20px))}
@@ -683,7 +683,7 @@ body.nobar .hcards.one .chev{font-size:clamp(1.6rem,calc(var(--h1,1vh)*3.6),2.3r
 .hfoot a,.inst,button.ver{position:relative}
 .hfoot a::after,.inst::after,button.ver::after{content:"";position:absolute;inset:-4px 0}
 /* Formulário da ferramenta: um bloco só, para o resultado ficar ao lado em tela larga */
-.tf{display:grid;gap:16px;min-width:0}
+.tf{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
 /* Lista agrupada (Ferramentas, Dosagem): um cartão por grupo com linhas finas */
 .glist{display:grid;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
 .glist>.item{border:0;border-top:1px solid var(--line);margin-top:-1px;border-radius:0;background:transparent;padding-top:11px;padding-bottom:11px}
@@ -765,3 +765,10 @@ label .u{text-transform:none;letter-spacing:0}
 .tf>.sec:not(:first-child){margin-top:20px}
 /* Rótulo de botões de escolha (Sexo etc.) com os mesmos 4px de respiro dos campos de texto */
 label+.seg{margin-top:4px}
+/* "Como funciona" e outros details abrem e fecham em 150 ms (só onde o navegador suporta ::details-content; nos outros abre direto) */
+@supports selector(::details-content){
+:root{interpolate-size:allow-keywords}
+details::details-content{block-size:0;overflow:hidden;transition:block-size .15s ease-out,content-visibility .15s allow-discrete}
+details[open]::details-content{block-size:auto}
+}
+@media (prefers-reduced-motion:reduce){details::details-content{transition:none!important}}

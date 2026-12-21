@@ -7,7 +7,7 @@ const SNAP=`()=>{const out=[];const els=[...document.querySelectorAll('#bar *, #
  return out}`;
 (async()=>{const b=await chromium.launch();const res=[];let pages=0;
 for(const w of [320,390,768,1280]){
- const p=await b.newPage({viewport:{width:w,height:800}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+ const p=await b.newPage({viewport:{width:w,height:800},reducedMotion:'reduce'});const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.goto('file://'+process.argv[2]);await p.addStyleTag({content:'*,*::before,*::after{transition:none!important;animation:none!important;caret-color:transparent!important}'});await p.waitForTimeout(300);
  const ids=await p.evaluate(()=>TOOLS.map(t=>t.id));
  const views=['','esp','calc','esc','med','med-0','med-973','cid10','cid10-c0','cid10-A00','fav','sobre','instalar','cron',...ids];
