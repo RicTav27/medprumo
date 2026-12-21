@@ -143,5 +143,26 @@
   "conferida": "2026-12-11",
   "revisar_ate": "2027-12-11",
   "motivo": "Padrão"
+ },
+ {
+  "nome": "GOLD (DPOC) e mMRC",
+  "ids": [
+   "gold",
+   "mmrc"
+  ],
+  "fonte": "GOLD Report 2027",
+  "conferida": "2026-12-21",
+  "revisar_ate": "2027-11-21",
+  "motivo": "Relatório sai todo mês de novembro"
+ },
+ {
+  "nome": "Classificação da flebite",
+  "ids": [
+   "flebite"
+  ],
+  "fonte": "INS 9ª ed. 2024",
+  "conferida": "2026-12-21",
+  "revisar_ate": "2027-12-21",
+  "motivo": "Padrão"
  }
 ]

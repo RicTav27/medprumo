@@ -2055,9 +2055,9 @@ const TOOLS=[
   <div class="stack">${sel('gde','Exacerbações no último ano',[['_0','Nenhuma moderada ou grave'],['_1','≥ 1 moderada ou grave']])}${sel('gds','Sintomas',[['_0','mMRC 0 a 1 ou CAT &lt; 10'],['_1','mMRC ≥ 2 ou CAT ≥ 10']])}</div>`,
  calc(){const v=num('gdv');if(!$('gdr').checked)return out('acc','','','Sem obstrução confirmada','O diagnóstico exige VEF₁/CVF pós-broncodilatador &lt; 0,70.');if(isNaN(v))return falta();
   const g=v>=80?1:v>=50?2:v>=30?3:4,e=+$('gde').value.slice(1),s=+$('gds').value.slice(1),grp=e?'E':s?'B':'A';
-  const eo=num('gdeo'),tx=grp==='A'?'um LAMA':grp==='B'?'LABA + LAMA':isNaN(eo)?'LABA + LAMA. Considerar LABA + LAMA + CI se eosinófilos ≥ 300/µL':eo>=300?'LABA + LAMA + CI (eosinófilos ≥ 300/µL)':'LABA + LAMA (eosinófilos &lt; 300/µL)';
+  const eo=num('gdeo'),tx=grp==='A'?'um LAMA (broncodilatador de curta ação, se o LAMA não estiver disponível ou for inacessível)':grp==='B'?'LABA + LAMA':isNaN(eo)?'LABA + LAMA. Considerar LABA + LAMA + CI se eosinófilos ≥ 300/µL':eo>=300?'LABA + LAMA + CI (eosinófilos ≥ 300/µL)':'LABA + LAMA (eosinófilos &lt; 300/µL)';
   out(g<=2?'warn':'bad','GOLD '+g,'','Grupo '+grp,['','Leve','Moderada','Grave','Muito grave'][g]+' (VEF₁ '+fmt(v,0)+'%).<br><b>Tratamento inicial pelo GOLD 2027:</b> '+tx+'.')},
- how:()=>`${table(['GOLD','VEF₁ (% previsto)'],[['1 (leve)','≥ 80'],['2 (moderada)','50 a 79'],['3 (grave)','30 a 49'],['4 (muito grave)','&lt; 30']])}${table(['Grupo','Critério','Tratamento inicial'],[['A','0 exacerbação, mMRC 0 a 1 ou CAT &lt; 10','Um LAMA'],['B','0 exacerbação, mMRC ≥ 2 ou CAT ≥ 10','LABA + LAMA'],['E','≥ 1 exacerbação moderada ou grave','LABA + LAMA, + CI se eosinófilos ≥ 300/µL']])}<p>LABA: β2-agonista de longa ação. LAMA: antimuscarínico de longa ação. CI: corticoide inalatório.</p>`},
+ how:()=>`${table(['GOLD','VEF₁ (% previsto)'],[['1 (leve)','≥ 80'],['2 (moderada)','50 a 79'],['3 (grave)','30 a 49'],['4 (muito grave)','&lt; 30']])}${table(['Grupo','Critério','Tratamento inicial'],[['A','0 exacerbação, mMRC 0 a 1 ou CAT &lt; 10','Um LAMA'],['B','0 exacerbação, mMRC ≥ 2 ou CAT ≥ 10','LABA + LAMA'],['E','≥ 1 exacerbação moderada ou grave','LABA + LAMA, + CI se eosinófilos ≥ 300/µL']])}<p>LABA: β2-agonista de longa ação. LAMA: antimuscarínico de longa ação. CI: corticoide inalatório. CAAT é o novo nome do CAT, com a mesma pontuação.</p>`},
 
 {id:'espiro',cat:'Pneumologia',name:'Espirometria',sub:'Previsto, LIN e padrão pelas equações brasileiras',
  src:'SBPT, Novas recomendações de espirometria (atualização 2024), J Bras Pneumol 2024;50(6):e20240169; Pereira et al., J Bras Pneumol 2007;33(4):397-406; Jones et al., J Bras Pneumol 2020;46(3):e20190138',
@@ -2121,7 +2121,7 @@ const TOOLS=[
  how:()=>`${table(['Respostas sim','Controle'],[['0','Bem controlada'],['1 a 2','Parcialmente controlada'],['3 a 4','Não controlada']])}<p>Para adultos, adolescentes e crianças de 6 a 11 anos. Crianças de até 5 anos usam critérios próprios.</p>`},
 
 {id:'mmrc',cat:'Pneumologia',name:'mMRC',sub:'Grau de dispneia nas atividades',
- src:'Medical Research Council modificada, GOLD 2026',
+ src:'Medical Research Council modificada, GOLD 2027',
  form:()=>radios('mr','Falta de ar',[['0','Só com exercício intenso','0'],['1','Ao andar rápido no plano ou subir ladeira leve','1'],['2','Anda mais devagar que pessoas da mesma idade ou precisa parar para respirar no próprio ritmo','2'],['3','Precisa parar para respirar após cerca de 100 m ou poucos minutos no plano','3'],['4','Não sai de casa ou tem falta de ar para se vestir','4']]),
  calc(){const v=+document.querySelector('input[name="mr"]:checked').value;out(v<=1?'ok':'warn',v,'/ 4','mMRC '+v,v>=2?'mMRC ≥ 2: mais sintomático pelo GOLD.':'')},
  how:()=>`<p>0 a 4. GOLD usa mMRC ≥ 2 para separar os grupos A e B.</p>`},
