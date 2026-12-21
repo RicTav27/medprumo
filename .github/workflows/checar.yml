@@ -23,7 +23,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Dependências
-        run: cd testes && npm i --silent
+        run: cd testes && npm ci --silent
       - name: Falhas conhecidas nas dependências de teste (só avisa)
         run: cd testes && npm audit --audit-level=moderate || echo "::warning title=npm audit::falha conhecida numa dependência de teste (ou audit sem resposta); ver o log deste passo"
       - name: Checagem
@@ -52,9 +52,9 @@ jobs:
           python-version: '3.12'
       - name: Dependências e Playwright
         run: |
-          cd testes && npm i --silent && npm i --silent --no-save playwright
+          cd testes && npm ci --silent
           npx playwright install --with-deps chromium
-          pip install -q playwright
+          pip install -q playwright==1.66.1
           python3 -m playwright install chromium
       - name: Checagem completa
         run: python3 testes/checar.py --completo

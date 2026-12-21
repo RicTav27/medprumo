@@ -29,7 +29,7 @@ AO = [(r'óide', 'oide'), (r'óico', 'oico'), (r'éia', 'eia'), (r'óia', 'oia')
 
 
 def sp(s):
-    return re.sub(r'\s+', ' ', str(s or '').replace('\xa0', ' ')).strip()
+    return re.sub(r'\s+', ' ', re.sub(r'&#\d+;', ' ', str(s or '').replace('\xa0', ' '))).strip()
 
 
 def nome(s):
@@ -168,7 +168,7 @@ def main():
     saiu = sorted({e[0] for e in old} - set(out))
     d = [out[k] for k in sorted(out)]
     with open(DST, 'w', encoding='utf8') as f:
-        f.write(HEAD + 'const MED=' + json.dumps({'pub': pub, 'd': d}, ensure_ascii=False, separators=(',', ':')) + ';\n')
+        f.write(HEAD + 'const MED=' + json.dumps({'pub': pub, 'd': d}, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c') + ';\n')
     txt = [pub, f'substâncias: {len(old)} → {len(d)}', f'novas ({len(novas)}): ' + '; '.join(sorted(novas)),
            f'saíram ({len(saiu)}): ' + '; '.join(saiu),
            f'mantidas fora da CMED ({len(mantidas)}): ' + '; '.join(mantidas),

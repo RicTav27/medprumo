@@ -67,7 +67,7 @@ def listas_cheias(nome, out):
 # ---------------------------------------------------------------- preparar
 print(f'MedPrumo, checagem {MODO}')
 if not os.path.isdir(os.path.join(T, 'node_modules')):
-    run('npm', 'npm i --silent', 600)
+    run('npm', 'npm ci --silent', 600)
 # Versão, tela Novidades e hash do cache (sw.js): gerados antes do bundle para o commit nunca sair com cache antigo
 run('version', f'python3 {R}/tools/version.py')
 run('bundle', f'python3 {R}/tools/bundle.py {HTMLF}')

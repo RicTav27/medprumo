@@ -23,7 +23,10 @@ def css(m):
 def js(m):
     if m.group(1).endswith('pwa.js'):
         return ''  # service worker não funciona fora do site
-    return '<script>\n' + (ROOT / m.group(1)).read_text(encoding='utf-8') + '</script>'
+    txt = (ROOT / m.group(1)).read_text(encoding='utf-8')
+    # "</script" dentro de um texto dos dados fecharia a tag e viraria código no arquivo único
+    txt = re.sub(r'</(script)', r'<\\/\1', txt, flags=re.I)
+    return '<script>\n' + txt + '</script>'
 
 # A CSP do site bloqueia script e estilo embutidos: o arquivo único (artefato de teste) fica sem ela
 html = re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>\n?', '', html)

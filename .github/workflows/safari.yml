@@ -34,7 +34,7 @@ jobs:
           python-version: '3.12'
       - name: Playwright WebKit
         run: |
-          pip install -q playwright
+          pip install -q playwright==1.66.1
           python3 -m playwright install --with-deps webkit
       - name: Todas as rotas em iPhone (WebKit)
         run: python3 testes/safari.py testes/safari_shots
@@ -76,7 +76,7 @@ jobs:
           xcrun simctl status_bar "$UDID" override --time 9:41 || true
           for t in light dark; do
             xcrun simctl ui "$UDID" appearance "$t"
-            for r in home esp heart cron dosagem; do
+            for r in home esp heart cron dosagem ig; do
               h=""; [ "$r" != home ] && h="#$r"
               for n in 1 2 3 4; do
                 xcrun simctl openurl "$UDID" "http://127.0.0.1:8000/index.html$h" && break

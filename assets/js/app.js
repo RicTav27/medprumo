@@ -462,7 +462,7 @@ const TOOLS=[
   const rows=[],pc=z=>z==null?'sem dados':`z ${fmt(z,2)}, P${fmt(ncdf(z)*100,z>2.5||z<-2.5?1:0)}`;
   let main=null;
   if(days>6940)return out('warn','','','Fora da faixa','Curvas OMS até 19 anos.');
-  if(days<=1856){
+  if(days<=1826){
    let ht=ht0;if(ht>0){if(days<731&&pos==='H')ht+=.7;else if(days>=731&&pos==='L')ht-=.7}
    const zw=wt>0?zLMS(wt,lmsAt('wfa',sx,days),1):null;
    const zh=ht>0?zLMS(ht,lmsAt('lfa',sx,days),0):null;
@@ -474,13 +474,13 @@ const TOOLS=[
    const mo=days/30.4375;
    const zh=ht0>0?zLMS(ht0,lmsAt('hfa7',sx,mo,1),0):null;
    const zb=wt>0&&ht0>0?zLMS(wt/((ht0/100)**2),lmsAt('bfa7',sx,mo,1),1):null;
-   const p=mo<=120&&wt>0?lmsAt('wfa7',sx,mo,1):null,zw=p?zLMS(wt,p,1):null;
+   const p=mo<121&&wt>0?lmsAt('wfa7',sx,mo,1):null,zw=p?zLMS(wt,p,1):null;
    const cb=zb==null?'':zb<-2?', magreza':zb>2?', obesidade':zb>1?', sobrepeso':'';
-   rows.push(['IMC/idade',pc(zb)+cb],['Estatura/idade',pc(zh)+(zh!=null&&zh<-2?', baixa':'')],['Peso/idade',mo<=120?pc(zw):'só até 10 anos'],['PC/idade','só até 5 anos']);
+   rows.push(['IMC/idade',pc(zb)+cb],['Estatura/idade',pc(zh)+(zh!=null&&zh<-2?', baixa':'')],['Peso/idade',mo<121?pc(zw):'só até 10 anos'],['PC/idade','só até 5 anos']);
    main=zb??zh;
   }
   const st=main==null?'acc':Math.abs(main)>2?'warn':'ok';
-  out(st,main==null?'':fmt(main,2),'escore-z',days<=1856?'OMS 2006':'OMS 2007',`Idade: ${ageTxt} (${fmt(days,0)} ${days===1?'dia':'dias'})`,rows);
+  out(st,main==null?'':fmt(main,2),'escore-z',days<=1826?'OMS 2006':'OMS 2007',`Idade: ${ageTxt} (${fmt(days,0)} ${days===1?'dia':'dias'})`,rows);
  },
  how:()=>`<p><code>z = ((medida ÷ M)^L − 1) ÷ (L × S)</code>. Peso e IMC além de ±3: correção oficial da OMS.</p>
  <p>0 a 5 anos: tabelas diárias OMS 2006. Menor de 2 anos medido em pé: +0,7 cm. 2 anos ou mais medido deitado: −0,7 cm.</p>
@@ -3261,7 +3261,7 @@ function homeBody(q){
   const results=k?searchTools(k):null,mres=k.length>=2&&hasData('med')?medSearch(k):[],cres=k.length>=2&&hasData('cid')?cidSearch(q,k,HOME_N):[];
   const card=(href,ic,label,sub,half)=>`<a class="hcard${half?' half':''}" href="#${href}"><span class="hic">${ICON[ic]}</span><span class="ht"><b>${label}</b>${sub?`<small>${sub}</small>`:''}</span><span class="chev">›</span></a>`;
   const tile=(href,ic,label)=>`<a class="htile" href="#${href}"><span class="hti">${ICON[ic]}</span><span>${label}</span></a>`;
-  return results?`<div class="stack">${(mres.length||cres.length)&&results.length?'<p class="sec">Ferramentas</p>':''}${results.map(toolRow).join('')}${mres.length?`<p class="sec">Medicamentos</p>${mres.slice(0,HOME_N).map(i=>{const m=MED.d[i],b=[...new Set(m[2].filter(p=>p[1]!=='Genérico').map(p=>tc(p[0])))];return `<a class="item" href="#med-${i}"><div><b>${sc(m[0])}</b><span>${b.join(', ')||'Genéricos'}</span></div><i>›</i></a>`}).join('')}<div class="slinks"><a class="slink vall" href="#med" data-k="med"><span class="slt">Ver todos em Medicamentos</span><i aria-hidden="true">›</i></a></div>`:''}${cres.length?`<p class="sec">CID-10</p>${cres.map(cidRow).join('')}<div class="slinks"><a class="slink vall" href="#cid10" data-k="cid10"><span class="slt">Ver todos em CID-10</span><i aria-hidden="true">›</i></a></div>`:''}${!results.length&&!mres.length&&!cres.length&&(k.length<2||hasData('med')&&hasData('cid'))?'<p class="note">Nada encontrado. Confira a grafia.</p>':''}</div>`:
+  return results?`<div class="stack">${(mres.length||cres.length)&&results.length?'<p class="sec">Ferramentas</p>':''}${results.map(toolRow).join('')}${mres.length?`<p class="sec">Medicamentos</p>${mres.slice(0,HOME_N).map(i=>{const m=MED.d[i],b=[...new Set(m[2].filter(p=>p[1]!=='Genérico').map(p=>tc(p[0])))];return `<a class="item" href="#med-${i}"><div><b>${escH(sc(m[0]))}</b><span>${escH(b.join(', ')||'Genéricos')}</span></div><i>›</i></a>`}).join('')}<div class="slinks"><a class="slink vall" href="#med" data-k="med"><span class="slt">Ver todos em Medicamentos</span><i aria-hidden="true">›</i></a></div>`:''}${cres.length?`<p class="sec">CID-10</p>${cres.map(cidRow).join('')}<div class="slinks"><a class="slink vall" href="#cid10" data-k="cid10"><span class="slt">Ver todos em CID-10</span><i aria-hidden="true">›</i></a></div>`:''}${!results.length&&!mres.length&&!cres.length&&(k.length<2||hasData('med')&&hasData('cid'))?'<p class="note">Nada encontrado. Confira a grafia.</p>':''}</div>`:
   `<nav class="hcards one" aria-label="Seções principais">${card('esp','bag','Ferramentas','Todas, por especialidade')}${card('dosagem','syr','Dosagem','Gotas, diluição e infusão')}</nav>
   <nav class="htiles" aria-label="Atalhos">${tile('med','pill','Medicamentos')}${tile('cid10','book','CID-10')}${tile('cron','watch','Cronômetros')}${tile('fav','star','Favoritos')}</nav>
   <footer class="hfoot"><a href="#sobre">${ICON.info.replace('<svg ','<svg width="16" height="16" ')}Sobre o app <span aria-hidden="true">›</span></a>${DISCH}</footer>`;
@@ -3503,7 +3503,7 @@ function copyText(t,ok,no=()=>toast('Não foi possível copiar')){
   try{navigator.clipboard.writeText(t).then(ok,old)}catch(e){old()}}
 function cidCopy(t){copyText(t,()=>toast('Copiado: '+t.split(' - ')[0]))}
 function toast(m){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1600)}
-const CID_SIN={
+const CID_SIN={__proto__:null,
 'avc':['acidente vascular cerebral','infarto cerebral','hemorragia intracerebral'],'derrame cerebral':['acidente vascular cerebral','infarto cerebral','hemorragia intracerebral'],'ave':['acidente vascular cerebral'],
 'iam':['infarto agudo do miocardio'],'infarto do coracao':['infarto agudo do miocardio'],'ataque cardiaco':['infarto agudo do miocardio'],
 'icc':['insuficiencia cardiaca'],'falencia cardiaca':['insuficiencia cardiaca'],'dpoc':['doenca pulmonar obstrutiva cronica'],
@@ -3537,22 +3537,22 @@ function cidMatch(k,ws){const S=CID_SIN[k];if(S){const ps=S.map(p=>' '+cidW(norm
 function cidSearch(q,k,max){const code=q.trim().toUpperCase().replace(/[^A-Z0-9]/g,''),isc=/^[A-Z]\d/.test(code),sy=!!CID_SIN[k],m=cidMatch(k,k.split(/\s+/)),X=cidIdx(),tmp=[];
   for(let i=0;i<X.length;i++){const x=X[i],rk=isc&&x.c.startsWith(code)?0:m(x);if(rk>=0){tmp.push([rk,i]);if(!sy&&tmp.length>=max)break}}
   if(sy)tmp.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);return tmp.slice(0,max).map(x=>CID10[x[1]])}
-const cidRow=r=>`<button type="button" class="item cid${r[0].length===3?' cat':''}" data-c="${r[0]} - ${r[1].replace(/"/g,'&quot;')}"><div><b>${r[0]}</b><span>${r[1]}</span></div><i class="cpi" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="3"/><path d="M15.5 8.5V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v5.5a3 3 0 0 0 3 3h1.5"/></svg></i></button>`;
+const cidRow=r=>`<button type="button" class="item cid${r[0].length===3?' cat':''}" data-c="${escH(r[0]+' - '+r[1])}"><div><b>${escH(r[0])}</b><span>${escH(r[1])}</span></div><i class="cpi" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="3"/><path d="M15.5 8.5V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v5.5a3 3 0 0 0 3 3h1.5"/></svg></i></button>`;
 let CAPOK=false;function cidCapFix(){if(CAPOK||typeof CID10_CAP==='undefined')return;CAPOK=true;CID10_CAP.forEach(c=>{c[2]=c[2].replace(/\s+-\s+/,': ')})}
 cidCapFix();
 function cid10(view=''){
   const sv=view.startsWith('q:')?view.slice(2):'';
-  const chH=t=>{const[c,n]=String(t).split(': ');return `<div class="chh"><small>${c}</small><b>${n||c}</b></div>`};
+  const chH=t=>{const[c,n]=String(t).split(': ');return `<div class="chh"><small>${escH(c)}</small><b>${escH(n||c)}</b></div>`};
   let body='',back='';
   if(sv){const k=norm(sv.trim());let res=[];
     if(k.length>=2)res=cidSearch(sv,k,100);
     if(k.length<2)body='';
     else{let last=-1;body=res.map(r=>{const ch=cidChap(r[0]);const hd=ch!==last?chH(CID10_CAP[ch]?.[2]||''):'';last=ch;return hd+cidRow(r)}).join('')+(res.length>=100?'<p class="note">Mostrando 100. Refine a busca.</p>':res.length?'':'<p class="note">Nada encontrado. Confira a grafia.</p>')}
   }else if(/^c\d+$/.test(view)&&CID10_CAP[+view.slice(1)]){back='cid10';const n=+view.slice(1),[a,b,t]=CID10_CAP[n];
-    body=chH(t)+CID10.filter(r=>r[0].length===3&&r[0]>=a&&r[0]<=b).map(r=>`<a class="item" href="#cid10-${r[0]}"><div><b>${r[0]}</b><span>${r[1]}</span></div><i>›</i></a>`).join('');
+    body=chH(t)+CID10.filter(r=>r[0].length===3&&r[0]>=a&&r[0]<=b).map(r=>`<a class="item" href="#cid10-${escH(r[0])}"><div><b>${escH(r[0])}</b><span>${escH(r[1])}</span></div><i>›</i></a>`).join('');
   }else if(/^[A-Z]\d\d$/.test(view)&&CID10.some(r=>r[0]===view)){const ch=cidChap(view),rows=CID10.filter(r=>cidCat(r[0])===view);back='cid10-c'+ch;
     body=chH(CID10_CAP[ch]?.[2]||'')+rows.map(cidRow).join('');
-  }else{body=CID10_CAP.map(([a,b,t],n)=>{const[c,nm]=t.split(': ');return `<a class="item" href="#cid10-c${n}"><div><b>${a} a ${b}</b><span>${nm||t}</span><small class="chn">${c}</small></div><i>›</i></a>`}).join('')}
+  }else{body=CID10_CAP.map(([a,b,t],n)=>{const[c,nm]=t.split(': ');return `<a class="item" href="#cid10-c${n}"><div><b>${escH(a)} a ${escH(b)}</b><span>${escH(nm||t)}</span><small class="chn">${escH(c)}</small></div><i>›</i></a>`}).join('')}
   bar('CID-10',back);
   $('app').innerHTML=`<label class="search" aria-label="Buscar na CID-10">${ICON.search}<input id="cq" type="search" placeholder="Código ou termo" value="${escH(sv)}" autocomplete="off">${SCLR}</label>
   <div class="stack">${body}</div>
@@ -3592,7 +3592,7 @@ function medForm(s){let t=s.replace(/(\d)(MG|MCG|ML|G|UI|MEQ)\b/g,'$1 $2').repla
   return t.replace(/\bIV\/IM\b|\bIM\/IV\b/,'IV ou IM').replace(/\s+/g,' ').replace(/\s+,/g,',').trim()}
 /* Sinônimos de Medicamentos: texto digitado (sem acento) → trechos do nome do princípio ativo na CMED (começo de palavra).
    Só vale para a consulta inteira; cada trecho tem que existir na base (o checar.py acusa os que não existem) */
-const MED_SIN={
+const MED_SIN={__proto__:null,
 'aas':['acido acetilsalicilico'],'aspirina':['acido acetilsalicilico'],'hctz':['hidroclorotiazida'],'sf':['cloreto de sodio'],'soro fisiologico':['cloreto de sodio'],
 'nacl':['cloreto de sodio'],'sg':['glicose'],'soro glicosado':['glicose'],'ringer lactato':['lactato de sodio'],'ringer':['lactato de sodio'],'rl':['lactato de sodio'],
 'kcl':['cloreto de potassio'],'mgso4':['sulfato de magnesio'],'ntg':['nitroglicerina'],'gluconato de calcio':['gliconato de calcio'],'gluconato':['gliconato de calcio'],
@@ -3640,13 +3640,13 @@ function med(view=''){
   let res=[];
   if(k.length>=2)res=medSearch(k);
   $('app').innerHTML=`<label class="search" aria-label="Buscar medicamento">${ICON.search}<input id="mq" type="search" placeholder="Princípio ativo ou marca" value="${escH(q)}" autocomplete="off">${SCLR}</label>
-  <div class="stack">${k.length<2?'':res.length?res.slice(0,60).map(i=>{const m=MED.d[i];const b=[...new Set(m[2].filter(p=>p[1]!=='Genérico').map(p=>tc(p[0])))];return `<a class="item" href="#med-${i}"><div><b>${sc(m[0])}</b><span>${b.join(', ')||'Genéricos'}</span></div><i>›</i></a>`}).join('')+(res.length>60?`<p class="note">Mostrando 60 de ${res.length}. Refine a busca.</p>`:''):'<p class="note">Nada encontrado. Confira a grafia.</p>'}</div>
+  <div class="stack">${k.length<2?'':res.length?res.slice(0,60).map(i=>{const m=MED.d[i];const b=[...new Set(m[2].filter(p=>p[1]!=='Genérico').map(p=>tc(p[0])))];return `<a class="item" href="#med-${i}"><div><b>${escH(sc(m[0]))}</b><span>${escH(b.join(', ')||'Genéricos')}</span></div><i>›</i></a>`}).join('')+(res.length>60?`<p class="note">Mostrando 60 de ${res.length}. Refine a busca.</p>`:''):'<p class="note">Nada encontrado. Confira a grafia.</p>'}</div>
   <div class="legend">
   <div><span class="tag tRef">Referência</span><span>Medicamento inovador registrado na ANVISA. Serve de base para genéricos e similares.</span></div>
   <div><span class="tag tGen">Genérico</span><span>Mesmo princípio ativo, dose e forma do referência, com bioequivalência comprovada. Leva o nome do princípio ativo.</span></div>
   <div><span class="tag tSim">Similar</span><span>Mesmo princípio ativo, dose e forma do referência, mas com nome comercial próprio.</span></div>
   <div><span class="tag">Hospitalar</span><span>Apresentação de uso restrito a hospitais e clínicas.</span></div></div>
-  <footer>Lista CMED/ANVISA (${MED.pub.replace('Publicada em ','publicada em ').replace(/\s\d+h\d+min\.?/,'')})</footer>`;
+  <footer>Lista CMED/ANVISA (${escH(MED.pub.replace('Publicada em ','publicada em ').replace(/\s\d+h\d+min\.?/,''))})</footer>`;
   const qi=$('mq');qi.addEventListener('input',()=>{setQ('med',qi.value);typed(()=>{const p=qi.selectionStart,v=qi.value;med(v.trim()?'q:'+v:'');const n=$('mq');n.focus();n.setSelectionRange(p,p)})});
 }
 const sc=s=>{s=String(s).toLowerCase();return s.replace(/[a-zà-ú]/,c=>c.toUpperCase())};
@@ -3661,13 +3661,13 @@ function medDetail(i){const m=MED.d[i];if(!m)return med();
   const pres=[...new Set(m[2].flatMap(p=>p[4].map(medForm)))].sort((a,b)=>a.localeCompare(b,'pt',{numeric:true}));
   const tagOf=p=>(p[1]==='Novo'?'<span class="tag tRef">Referência</span>':p[1]==='Genérico'?'<span class="tag tGen">Genérico</span>':p[1]==='Similar'?'<span class="tag tSim">Similar</span>':'')+(p[3]?'<span class="tag">Hospitalar</span>':'');
   const ORD={Novo:0,'Biológico':1,'Específico':2,Similar:3,'Genérico':4};
-  const prodRow=p=>`<details class="prod"><summary><span class="pn">${p[1]==='Genérico'?sc(p[0]):tc(p[0])}</span><span class="ptags">${tagOf(p)}</span><span class="chev" aria-hidden="true">›</span></summary><p class="note">${tc(p[2])}</p>${p[4].map(a=>`<div class="pa">${medForm(a)}</div>`).join('')}</details>`;
+  const prodRow=p=>`<details class="prod"><summary><span class="pn">${escH(p[1]==='Genérico'?sc(p[0]):tc(p[0]))}</span><span class="ptags">${tagOf(p)}</span><span class="chev" aria-hidden="true">›</span></summary><p class="note">${escH(tc(p[2]))}</p>${p[4].map(a=>`<div class="pa">${escH(medForm(a))}</div>`).join('')}</details>`;
   const rx=m[3];
   const chips=[];if(rx&&rx[3])chips.push(/^[ABC]/.test(rx[3])?'Lista '+rx[3]+' (Portaria 344)':rx[3]);if(rx&&/com retenção|^Receita com retenção/.test(rx[1]))chips.push('Retém receita');
-  $('app').innerHTML=`<header class="medh"><h2>${sc(m[0])}</h2>${[].concat(m[1]).map(c=>`<p class="note">${clsTxt(c)}</p>`).join('')}</header>
-  <div class="rx2"><div class="rxh"><div><b>${rx?rx[1]:'Sem informação de receita'}</b></div></div>
-  ${chips.length?`<div class="rxc">${chips.map(c=>`<span>${c}</span>`).join('')}</div>`:''}${rx&&rx[2]?`<p class="rxn">${rx[2]}</p>`:''}</div>
-  <p class="sec tit">Apresentações</p><div class="plist">${pres.map(x=>`<div>${x}</div>`).join('')}</div>
+  $('app').innerHTML=`<header class="medh"><h2>${escH(sc(m[0]))}</h2>${[].concat(m[1]).map(c=>`<p class="note">${escH(clsTxt(c))}</p>`).join('')}</header>
+  <div class="rx2"><div class="rxh"><div><b>${escH(rx?rx[1]:'Sem informação de receita')}</b></div></div>
+  ${chips.length?`<div class="rxc">${chips.map(c=>`<span>${escH(c)}</span>`).join('')}</div>`:''}${rx&&rx[2]?`<p class="rxn">${escH(rx[2])}</p>`:''}</div>
+  <p class="sec tit">Apresentações</p><div class="plist">${pres.map(x=>`<div>${escH(x)}</div>`).join('')}</div>
   <p class="sec tit">Marcas e fabricantes</p><div class="stack">${[...m[2]].sort((a,b)=>(ORD[a[1]]??5)-(ORD[b[1]]??5)||a[0].localeCompare(b[0])).map(prodRow).join('')}</div>
   <footer>Fonte: lista CMED/ANVISA</footer>`;window.scrollTo(0,0)}
 

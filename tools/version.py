@@ -61,12 +61,12 @@ app = ROOT / 'assets/js/app.js'
 js = app.read_text(encoding='utf-8')
 js = re.sub(r"^const APP_VERSION='[^']*';$", f"const APP_VERSION='{log[0][0]}';", js, count=1, flags=re.M)
 js = re.sub(r"^const CHANGES=.*;$", 'const CHANGES=' + json.dumps(log, ensure_ascii=False, separators=(',', ':')) + ';', js, count=1, flags=re.M)
-files = ['index.html', 'manifest.webmanifest'] + sorted(str(p.relative_to(ROOT)) for p in (ROOT / 'assets').rglob('*') if p.is_file())
+files = ['index.html', 'manifest.webmanifest'] + sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / 'assets').rglob('*') if p.is_file())
 # Tamanho do app instalado (página Instalar), em MB decimais como mostram os celulares
 for _ in range(2):
     mb = sum((ROOT / f).stat().st_size for f in files) / 1e6
     js = re.sub(r'ocupa cerca de [\d,]+ MB', 'ocupa cerca de ' + f'{mb:.1f}'.replace('.', ',') + ' MB', js)
-    app.write_text(js, encoding='utf-8')
+    app.write_text(js, encoding='utf-8', newline='\n')
 h = hashlib.sha1()
 for f in files:
     h.update((ROOT / f).read_bytes())
@@ -76,5 +76,5 @@ txt = sw.read_text(encoding='utf-8')
 txt = re.sub(r"const V='medprumo-[^']*';", f"const V='medprumo-{ver}';", txt)
 core = ',\n  '.join(["'./'"] + [f"'{f}'" for f in files])
 txt = re.sub(r"const CORE=\[.*?\];", f"const CORE=[\n  {core}\n];", txt, flags=re.S)
-sw.write_text(txt, encoding='utf-8')
+sw.write_text(txt, encoding='utf-8', newline='\n')
 print('cache', ver, '|', len(files), 'arquivos')

@@ -6,6 +6,12 @@ const {JSDOM}=require('jsdom');const fs=require('fs');
 const dom=new JSDOM('<!doctype html><body>'+fs.readFileSync(__dirname+'/medcalc.html','utf8')+'</body>',{runScripts:'dangerously',url:'https://x.test/'});
 const w=dom.window;w.scrollTo=()=>{};w.matchMedia=()=>({matches:false});const errs=[];w.addEventListener('error',e=>errs.push(e.message));
 const C=[
+ // Curvas OMS: valores das tabelas oficiais (anthro e anthroplus 1.1.0). 0 a 5 anos até 1826 dias; peso/idade até antes de 121 meses
+ ['oms',{odm:'2026-12-21',obd:'2021-12-21',owt:'16',oht:'107'},{osx:'1',opos:'H'},['OMS 2006','z −1,02','z −0,64','z −0,99']],
+ ['oms',{odm:'2026-12-21',obd:'2021-12-20',owt:'16',oht:'107'},{osx:'1',opos:'H'},['OMS 2007','z −1,07','z −0,60','z −1,09']],
+ ['oms',{odm:'2026-12-21',obd:'2021-11-21',owt:'16',oht:'107'},{osx:'2',opos:'H'},['OMS 2007','z −0,95','z −0,54','z −0,93']],
+ ['oms',{odm:'2026-12-21',obd:'2016-11-21',owt:'27',oht:'135'},{osx:'1',opos:'H'},['z −0,92','z −0,50','z −1,10']],
+ ['oms',{odm:'2026-12-21',obd:'2016-11-20',owt:'27',oht:'135'},{osx:'1',opos:'H'},['só até 10 anos','z −0,50','z −1,10']],
 ['gold',{gdv:85,gdr:1,gde:'_0',gds:'_0'},{},['GOLD 1','Grupo A','um LAMA']],            // GOLD 2027: grupo A começa com LAMA
 ['gold',{gdv:45,gdr:1,gde:'_0',gds:'_1'},{},['GOLD 3','Grupo B','LABA + LAMA']],
 ['tfg',{cr:1,age:50},{sex:'M'},['92mL/min','KDIGO G1']],            // CKD-EPI 2021
