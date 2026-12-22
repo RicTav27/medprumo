@@ -25,7 +25,8 @@ Roda `tools/version.py` (versão e hash do cache em `sw.js`), gera o bundle, rod
 | Modo | Testes | Para quê |
 |---|---|---|
 | rápido | `audit`, `allpages`, `fuzz`, `numero`, `nenhum`, `dom19`, `dom20`, `ref`, `branco`, `relogio`, `fontes`, lint, `limpeza` | lógica das ferramentas, valores esperados (`ref`), campo obrigatório vazio (`branco`), resultado que muda com a data de hoje (`relogio`), PMID das fontes e prazo de revisão (`fontes`), páginas, código morto |
-| `--completo` | + `telas`, `antigos`, `temas`, `cores`, `cron17`, `seguranca`, `pwatest`, `pwa2` | o que se exige antes de enviar |
+| rápido + `antigos.py` | + `antigos` (20 s) | conta, conduta ou texto de ferramenta que já existe |
+| `--completo` | + `telas`, `antigos`, `temas`, `cores`, `axe`, `cron17`, `seguranca`, `pwatest`, `pwa2` | visual, campo novo, cronômetro, offline, segurança |
 | `--tudo` | + `telas --todos` (45 aparelhos), `macaco` | antes de versão grande |
 
 ## Testes de interface
@@ -54,7 +55,8 @@ Roda `tools/version.py` (versão e hash do cache em `sw.js`), gera o bundle, rod
 - Ferramenta nova ou com corte mudado: 2 a 3 casos, um de cada lado de cada corte.
 
 ## GitHub Actions
-- A cada push no main: job `checar` (rápido) e job `completo` (instala o Playwright). Relatórios ficam nos artefatos do run.
+- `checar.yml`: a cada push no main, menos quando só muda documentação. Job `checar` (rápido) e job `completo` (instala o Playwright). Relatórios ficam nos artefatos do run.
+- `safari.yml`: quando o app muda (WebKit em Linux). `simulador.yml`: só mudança visual, ou à mão (macOS, tem fila).
 
 ## Cuidado
 - Não regravar `medcalc.html` enquanto o `checar.py` roda.

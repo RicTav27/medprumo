@@ -1,5 +1,5 @@
 // persistência: recarregar a página e conferir que tudo continua
-const {chromium}=require('playwright');
+const {chromium}=require('../navegador');
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844}});
 await ctx.addInitScript(()=>{window.__wl=0;if(navigator.wakeLock){const o=navigator.wakeLock.request.bind(navigator.wakeLock);navigator.wakeLock.request=t=>{window.__wl++;return o(t)}}});
 const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));

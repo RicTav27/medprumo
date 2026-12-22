@@ -17,3 +17,4 @@ RCP (AHA 2025, SBC 2019):
 - Registro em linha do tempo (choque #e53935, droga #1a8f9b, ritmo #b87400, outros #7d8f98); botão Copiar usa `copyText`.
 - Zerar RCP em vermelho #b3261e nos dois temas.
 - Não corrigir (decisão do dono): relógio do aparelho que volta 1 h com a RCP rodando congela a contagem por 1 h.
+- **Pintura e série da Dinâmica uterina (22/12/2026):** em `CRON_PAINT`, escrever texto só por `put(id, html)`, que ignora valor repetido (20 pinturas por segundo). Contagem, médias e intervalo usam só a série atual (`duIni`): mais de 30 min sem contração começa série nova; a lista mostra todas até Zerar. A tela só fica acesa com cronômetro rodando ou série atual (`wakeOn`).

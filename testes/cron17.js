@@ -1,5 +1,5 @@
 // cronômetros: casos fora dos testes antigos (dados salvos corrompidos, relógio que pula, DU contra cálculo independente, layout, toques seguidos)
-const {chromium}=require('playwright');
+const {chromium}=require('./navegador');
 const F='file://'+process.argv[2];
 const T0=new Date('2026-10-25T10:00:00').getTime();
 const out=(ok,msg)=>console.log((ok?'OK   ':'ERRO ')+msg);
@@ -53,6 +53,13 @@ for(const [k,v] of Object.entries(lixo)){const p=await nova(v);const txt=await p
   n++;if(gotIn10!==in10||gotDur!==dur||gotInt!==expInt){bad++;console.log('   difere k='+k,{in10,gotIn10,dur,gotDur,expInt,gotInt,txt:txt.slice(0,150)})}
   await p.context().close()}
  out(!bad,`C) DU: ${n-bad}/${n} listas aleatórias batem com o cálculo independente`)}
+// C3) contração esquecida de ontem: não entra na média, não apaga o aviso de > 5 em 10 min e não prende a tela acesa
+ {const c=await b.newContext({viewport:{width:390,height:844}}),p=await c.newPage();
+  await p.addInitScript(()=>{window.__wl=0;Object.defineProperty(navigator,'wakeLock',{configurable:true,value:{request:async()=>{window.__wl++;const l=new EventTarget();l.release=async()=>{window.__wl--};return l}}});
+   if(!sessionStorage.x){sessionStorage.x=1;const t=Date.now(),v={s:t-864e5,e:t-864e5+4e4};localStorage.setItem('cron',JSON.stringify({v:1,mode:'du',s:{},r:{},u:{list:[v],cur:null}}))}});
+  await p.goto(F+'#cron');await p.waitForTimeout(400);out(await p.evaluate(()=>window.__wl)===0,'C3) contração de ontem não prende a tela acesa');
+  await p.evaluate(()=>{const t=Date.now();for(let i=0;i<6;i++)CR.u.list.push({s:t-(9-i*1.5)*6e4,e:t-(9-i*1.5)*6e4+4e4})});await p.waitForTimeout(300);
+  const x=(await p.innerText('#du')).replace(/\s+/g,' ');out(/confirmar na média/i.test(x)&&/01:30/.test(x)&&/aguardando 30 min/.test(x),'C3) 6 em 10 min com contração de ontem: '+x);await c.close()}
 // C2) média de 30 min e taquissistolia: limiar 5 por 10 min = 15 contrações em 30 min não é taqui, 16 é
 for(const [n,exp] of [[15,false],[16,true]]){const nn=n+1;const now=T0,list=[];for(let i=0;i<nn;i++){const s=now-1790000+i*Math.floor(1700000/nn);list.push({s,e:s+45000})}
  // primeira contração precisa ter 30 min de histórico: coloca a 1ª a 30 min

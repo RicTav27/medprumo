@@ -5,6 +5,12 @@ name: Checagem
 on:
   push:
     branches: [main]
+    # Só documentação não muda o app nem os testes
+    paths-ignore:
+      - 'README.md'
+      - 'CLAUDE.md'
+      - 'LICENSE.md'
+      - 'docs/**'
   workflow_dispatch:
 permissions:
   contents: read

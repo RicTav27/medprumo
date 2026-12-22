@@ -1,5 +1,5 @@
 // ritmo começa desmarcado ao abrir o cronômetro; trocar de aba não desmarca
-const {chromium}=require('playwright');
+const {chromium}=require('../navegador');
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844}});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.goto('file://'+process.argv[2]+'#cron');await p.waitForTimeout(300);await p.click('.modes [data-m="rcp"]');
 const sel=async()=>p.$$eval('#rit button[aria-pressed="true"]',x=>x.map(y=>y.dataset.k).join()||'nenhum');

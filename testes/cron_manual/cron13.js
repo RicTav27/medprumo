@@ -1,5 +1,5 @@
 // checagem de ritmo: 10 s após os 2 min, depois aviso para Novo ciclo
-const {chromium}=require('playwright');
+const {chromium}=require('../navegador');
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:2});const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.addInitScript(()=>{window.__vib=0;navigator.vibrate=()=>{window.__vib++;return true}});
 await p.clock.install();await p.goto('file://'+process.argv[2]+'#cron');await p.clock.runFor(300);await p.click('.modes [data-m="rcp"]');const go=ms=>p.clock.runFor(ms);

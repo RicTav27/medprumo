@@ -83,7 +83,29 @@ const C=[
 ['pedem',{pw:40},{},['200 mg; seguintes: 150 mg']],                    // PALS 2025: seguintes máx. 150 mg
 ['pedem',{pw:70},{},['300 mg; seguintes: 150 mg']],                    // 350 → máx. 300 mg na primeira
 ['infusao',{ifm:16,ifv:250,ifr:10},{ifu:'mgh'},['0,640mg/h','Duração da solução25 h']], // 250/10 = 25 h
-['infusao',{ifm:16,ifv:250,ifx:1.5},{ifu:'mgh'},['23,4mL/h','Duração da solução10 h 40 min']] // 1,5/0,064 = 23,44 mL/h; 250/23,44 = 10,67 h
+['infusao',{ifm:16,ifv:250,ifx:1.5},{ifu:'mgh'},['23,4mL/h','Duração da solução10 h 40 min']], // 1,5/0,064 = 23,44 mL/h; 250/23,44 = 10,67 h
+// Razão exata no corte: a conta decimal dá 1,4999999999999998 ou 200,00000000000003 (22/12/2026)
+['lra',{lrb:0.8,lra:1.2},{},['Estágio 1','1,50×']],                    // KDIGO: ≥ 1,5× basal
+['lra',{lrb:0.8,lra:1.19},{},['Sem LRA','1,49×']],
+['lra',{lrb:0.8,lra:2.4},{},['Estágio 3','3,00×']],                    // ≥ 3×
+['lra',{lrb:1,lra:1.499},{},['Sem LRA','1,499×']],                      // não mostrar 1,50 com Sem LRA
+['pf',{pfp:114,pff:57},{},['SDRA moderada (Berlim)','200']],           // 200 < leve; moderada até 200
+['phoenix',{px0:'_3',px1:'_2',px2:'0',px3:'0',pxp:55,pxf:55},{},['Respiratório2']], // P/F 100 com VMI = 2
+['imc',{wt:44.44625,ht:155},{},['18,5kg/m²','Eutrofia']],              // OMS: baixo peso < 18,5
+['mecvent',{mv1:400,mv2:5.1,mv3:20.1},{},['15cmH₂O']],                 // 15 não passa do limite (≤ 15)
+['mecvent',{mv1:400,mv2:5,mv3:20.4},{},['15,4cmH₂O','Acima de 15']],
+['light',{lpp:3.52,lps:7,llp:100,lls:200},{},['Exsudato','0,503 > 0,5']], // 0,503 > 0,5
+['light',{lpp:3.5,lps:7,llp:120,lls:200},{},['Transudato','0,50','0,60']],
+['itb',{itbbd:135,itbtd:122},{},['0,90','Doença arterial periférica']], // 0,904 com 2 casas = 0,90 (≤ 0,90)
+['itb',{itbbd:135,itbtd:123},{},['0,91','Limítrofe']],
+['ila',{il1:0.1,il2:0.7,il3:2.1,il4:2.1},{},['5,0cm','ILA: Normal']],  // FEBRASGO 2025: oligo < 5 cm
+['ila',{ilb:1.96},{},['1,96cm','Oligoidrâmnio']],
+['pedem',{pw:30},{},['TOT (mm)Informe a idade']],                      // só o peso: sem tubo de menor de 1 ano
+['pedem',{pa:0,pm:6},{},['3,0 com cuff']],                             // ILCOR 2010: 3,0 mm em < 1 ano
+['pedem',{pa:4,pw:18},{},['5,00 sem cuff, 4,50 com cuff']],            // idade/4 + 4 e + 3,5
+['tug',{tugs:11.96},{},['11,96s','Abaixo do corte de quedas']],        // CDC: ≥ 12 s
+['gold',{gdv:49.6,gdr:1,gde:'_0',gds:'_0'},{},['GOLD 3','49,6%']],
+['dosekg',{dkw:0.85,dkd:0.015},{dkb:'d'},['0,0128mg','0,015 mg/kg × 0,85 kg']] // 0,01275
 ];
 setTimeout(()=>{const d=w.document;let fail=0;
  for(const [id,f,sg,exp] of C){w.location.hash='#'+id;w.eval('route()');

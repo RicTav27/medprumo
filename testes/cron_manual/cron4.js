@@ -1,4 +1,4 @@
-const {chromium}=require('playwright');
+const {chromium}=require('../navegador');
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,permissions:['clipboard-read','clipboard-write']});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.clock.install();await p.goto('file://'+process.argv[2]+'#cron');await p.clock.runFor(300);
 const T=async s=>(await p.innerText(s)).replace(/\s+/g,' ');const go=ms=>p.clock.runFor(ms);

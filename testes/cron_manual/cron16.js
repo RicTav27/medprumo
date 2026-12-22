@@ -1,5 +1,5 @@
 // amiodarona: 300 mg após o 3º choque, 150 mg após o 5º (2 choques depois da 1ª dose)
-const {chromium}=require('playwright');
+const {chromium}=require('../navegador');
 (async()=>{const b=await chromium.launch();const errs=[];
 const st=async p=>p.evaluate(()=>['dA','dM','dS'].map(id=>{const d=document.getElementById(id);return d.querySelector('.dn').textContent.slice(0,5)+':'+d.querySelector('.dc').textContent+' '+d.querySelector('.dt').textContent+(d.dataset.state?'['+d.dataset.state+']':'')+(d.dataset.off==='true'?'(off)':'')}).join('  '));
 const F=['c','S','c','S','A','c','S','M'];

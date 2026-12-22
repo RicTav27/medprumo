@@ -1,5 +1,5 @@
 // compara layout entre tema claro e escuro: posição, tamanho, fonte, bordas e texto de cada elemento
-const {chromium}=require('playwright');const fs=require('fs');
+const {chromium}=require('./navegador');const fs=require('fs');
 const FILL=fs.readFileSync(process.argv[3],'utf8').split('FILL="""')[1].split('"""')[0];
 const SNAP=`()=>{const out=[];const els=[...document.querySelectorAll('#bar *, #app *, .dlg *')];
  for(const e of els){if(e.closest('.thm,.thm2'))continue;const r=e.getBoundingClientRect();if(!r.width&&!r.height)continue;const s=getComputedStyle(e);

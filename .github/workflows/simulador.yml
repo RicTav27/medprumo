@@ -1,0 +1,73 @@
+# Fotos do app no Safari do Simulador de iOS (Xcode). Precisa de macOS, que tem fila: às vezes o GitHub não acha máquina em 15 min e
+# cancela ("job was not acquired"). É falta de vaga, não erro do app: rodar de novo à mão. Por isso só roda quando muda o visual
+# (CSS, index.html, ícones, fontes, viewport, pwa) ou à mão; mudança de conta ou texto no app.js não roda. HTML novo no app.js: rodar à mão.
+# O Simulador não tem chave de silêncio, tela bloqueada nem app instalado na tela de início.
+# Actions fixadas pelo commit da versão, como no checar.yml
+name: Simulador
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'manifest.webmanifest'
+      - 'assets/css/**'
+      - 'assets/fonts/**'
+      - 'assets/icons/**'
+      - 'assets/js/viewport.js'
+      - 'assets/js/pwa.js'
+      - '.github/workflows/simulador.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: simulador-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  simulador:
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: iPhone mais novo do Xcode
+        run: |
+          xcrun simctl list runtimes
+          UDID=$(xcrun simctl list devices available --json | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          c=[(k,x) for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')]
+          k=max(c,key=lambda t:[int(n) for n in t[0].rsplit('iOS-',1)[-1].split('-')])[0]
+          f=[x for kk,x in c if kk==k]
+          x=([x for x in f if 'Pro Max' in x['name']] or f)[-1]
+          print(x['udid']);print(k,x['name'],file=sys.stderr)")
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+      - name: Fotos no Safari do Simulador
+        run: |
+          mkdir -p shots
+          python3 -m http.server 8000 >/dev/null 2>&1 &
+          sleep 2
+          xcrun simctl launch "$UDID" com.apple.mobilesafari || true
+          sleep 20
+          xcrun simctl status_bar "$UDID" override --time 9:41 || true
+          for t in light dark; do
+            xcrun simctl ui "$UDID" appearance "$t"
+            for r in home esp heart cron dosagem ig; do
+              h=""; [ "$r" != home ] && h="#$r"
+              for n in 1 2 3 4; do
+                xcrun simctl openurl "$UDID" "http://127.0.0.1:8000/index.html$h" && break
+                [ "$n" = 4 ] && exit 1
+                sleep 20
+              done
+              sleep 8
+              xcrun simctl io "$UDID" screenshot "shots/sim_${t}_${r}.png"
+            done
+          done
+      - name: Fotos
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: safari-simulador
+          path: shots

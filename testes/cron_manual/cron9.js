@@ -1,5 +1,5 @@
 // pré-hospitalar: inicia sem ritmo, DEA dá choque
-const {chromium}=require('playwright');
+const {chromium}=require('../navegador');
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:900},deviceScaleFactor:2});const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.clock.install();await p.goto('file://'+process.argv[2]+'#cron');await p.clock.runFor(300);await p.click('.modes [data-m="rcp"]');
 const T=async s=>(await p.innerText(s)).replace(/\n+/g,' | ');const go=ms=>p.clock.runFor(ms);

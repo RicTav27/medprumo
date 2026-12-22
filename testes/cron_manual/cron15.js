@@ -1,5 +1,5 @@
 // adrenalina: próxima dose guiada pela última, com trocas de ritmo (W = esperar ms)
-const {chromium}=require('playwright');
+const {chromium}=require('../navegador');
 (async()=>{const b=await chromium.launch();const errs=[];
 const st=async p=>p.evaluate(()=>['dA','dM','dS'].map(id=>{const d=document.getElementById(id);return d.querySelector('.dn').textContent.slice(0,5)+':'+d.querySelector('.dt').textContent+(d.dataset.state?'['+d.dataset.state+']':'')+(d.dataset.off==='true'?'(off)':'')}).join('  '));
 const S=[

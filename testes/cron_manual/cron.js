@@ -1,4 +1,4 @@
-const {chromium}=require('playwright');
+const {chromium}=require('../navegador');
 (async()=>{const b=await chromium.launch();const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
 await p.clock.install({time:new Date('2026-10-25T10:00:00')});
 await p.addInitScript(()=>{window.__beeps=0;const O=window.AudioContext;window.AudioContext=class extends O{createOscillator(){window.__beeps++;return super.createOscillator()}}});

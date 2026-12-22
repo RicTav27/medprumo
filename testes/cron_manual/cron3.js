@@ -1,4 +1,4 @@
-const {chromium}=require('playwright');
+const {chromium}=require('../navegador');
 (async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});const p=await b.newPage();
 await p.addInitScript(()=>{window.__f=[];const O=window.AudioContext;window.AudioContext=class extends O{createOscillator(){const o=super.createOscillator();const self=this;const st=o.start.bind(o);o.start=t=>{window.__f.push(+(t-self.currentTime).toFixed(2));st(t)};return o}}});
 await p.goto('file://'+process.argv[2]+'#cron');await p.waitForTimeout(300);
