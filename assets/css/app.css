@@ -47,7 +47,7 @@ input,select{font:400 1.05rem var(--mono);color:var(--fg);background:var(--surfa
 /* Data no iPhone: o Safari centraliza o valor; alinhado à esquerda como os outros campos (regra própria: outros navegadores ignoram) */
 input::-webkit-date-and-time-value{text-align:left}
 /* Data no iPhone: o Safari dá largura mínima própria ao campo e ele invade a coluna vizinha; min-width 0 e largura da coluna */
-input[type=date]{min-width:0;max-width:100%;display:block}
+input[type=date]{min-width:0;max-width:100%;display:block;-webkit-appearance:none;appearance:none;min-height:calc(1.05rem*1.5 + 22px)}
 .seg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
 .seg button{font:400 1.05rem var(--body);padding:10px;border:1px solid var(--field);background:var(--surface);color:var(--fg);border-radius:8px;cursor:pointer}
 .seg button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
