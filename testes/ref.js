@@ -76,7 +76,14 @@ const C=[
 ['lus',{},{ls1d:'0',ls1e:'3',ls2d:'1',ls2e:'3',ls3d:'2',ls3e:'3',ls4d:'3',ls4e:'3',ls5d:'0',ls5e:'3',ls6d:'0',ls6e:'3'},['24/ 36','18 / 18']], // direito 6 + esquerdo 18
 ['lus',{},{lsm:'t',ls1d:'1',ls1e:'1',ls2d:'1',ls2e:'1',ls3d:'1',ls3e:'1',ls4d:'1',ls4e:'1',ls5d:'1',ls5e:'1',ls6d:'1',ls6e:'1'},['Baixo risco de desconforto pós-extubação','9%']], // Soummer 2012, Tabela 3: fim do TRE < 13 = 9%, RV 0,20
 ['lus',{},{lsm:'t',ls1d:'2',ls1e:'1',ls2d:'1',ls2e:'1',ls3d:'1',ls3e:'1',ls4d:'1',ls4e:'1',ls5d:'1',ls5e:'1',ls6d:'1',ls6e:'1'},['Faixa inconclusiva','32%']], // 13: faixa 13 a 17 = 32%, RV 0,91
-['lus',{},{lsm:'t',ls1d:'0',ls1e:'3',ls2d:'1',ls2e:'3',ls3d:'2',ls3e:'3',ls4d:'3',ls4e:'3',ls5d:'0',ls5e:'3',ls6d:'0',ls6e:'3'},['Alto risco de desconforto pós-extubação','85%']] // 24 > 17 = 85%, RV 11,8
+['lus',{},{lsm:'t',ls1d:'0',ls1e:'3',ls2d:'1',ls2e:'3',ls3d:'2',ls3e:'3',ls4d:'3',ls4e:'3',ls5d:'0',ls5e:'3',ls6d:'0',ls6e:'3'},['Alto risco de desconforto pós-extubação','85%']], // 24 > 17 = 85%, RV 11,8
+['holl',{hsw:45},{},['2.000mL/dia','Volume de manutenção em 24 h']],   // 1.500 + 20×25 = 2.000: sem aviso
+['holl',{hsw:46},{},['2.020mL/dia','raramente é necessária (SBP)']],   // 2.020 > 2.000 (SBP, PRONAP 2025)
+['pedem',{pw:28},{},['140 mg; seguintes: 140 mg']],                    // 5 mg/kg = 140, abaixo dos dois tetos
+['pedem',{pw:40},{},['200 mg; seguintes: 150 mg']],                    // PALS 2025: seguintes máx. 150 mg
+['pedem',{pw:70},{},['300 mg; seguintes: 150 mg']],                    // 350 → máx. 300 mg na primeira
+['infusao',{ifm:16,ifv:250,ifr:10},{ifu:'mgh'},['0,640mg/h','Duração da solução25 h']], // 250/10 = 25 h
+['infusao',{ifm:16,ifv:250,ifx:1.5},{ifu:'mgh'},['23,4mL/h','Duração da solução10 h 40 min']] // 1,5/0,064 = 23,44 mL/h; 250/23,44 = 10,67 h
 ];
 setTimeout(()=>{const d=w.document;let fail=0;
  for(const [id,f,sg,exp] of C){w.location.hash='#'+id;w.eval('route()');

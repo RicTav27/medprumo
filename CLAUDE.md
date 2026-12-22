@@ -3,7 +3,7 @@
 App web (PWA) gratuito, sem anúncios e offline, com calculadoras, escores, consulta de medicamentos (CMED/ANVISA), CID-10 e cronômetros clínicos.
 Público: estudantes e médicos no Brasil. Autor: Ricardo Jardim T. Privado, médico, CRM-GO 42094. Site: https://rictav27.github.io/medprumo/
 
-Este arquivo tem as regras completas e vale como instrução. A seção "Regras novas" de claude/CONTEXTO.md (doc do Project) vale mais que este arquivo enquanto não houver push.
+Este arquivo tem as regras completas e vale como instrução. A seção "Regras novas" de claude/CONTEXTO_ATUAL.md (doc do Project) vale mais que este arquivo enquanto não houver push.
 
 ---
 
@@ -12,9 +12,9 @@ Este arquivo tem as regras completas e vale como instrução. A seção "Regras 
 | Onde | O que |
 |---|---|
 | CLAUDE.md (este) | Regras de trabalho e referência técnica do código |
-| claude/CONTEXTO.md (Project) | Estado atual, regras novas, pendências, cores. Curto, lido sempre |
-| claude/DECISOES.md (Project) | Decisões e ideias por tema. Não ler inteiro: buscar o tema (project_search) |
-| claude/CONTEXTO_2.md (Project) | Histórico de tarefas, mais recente no topo |
+| claude/CONTEXTO_ATUAL.md (Project) | Estado atual, regras novas, decisões novas, pendências, cores. Curto, lido sempre |
+| claude/DECISOES.md (Project) | Consulta: decisões e ideias até 16/12/2026. Buscar o tema antes de propor algo ao dono. Só leitura |
+| claude/CONTEXTO_2.md e CONTEXTO.md (Project) | Consulta: histórico de tarefas e estado antigo (até 16/12/2026). Só leitura; o estado de hoje é o CONTEXTO_ATUAL |
 | claude/FERRAMENTAS.md (Project) | Lista das ferramentas, gerada do app.js por claude/pendente_testes/gen_ferramentas.py (não editar à mão) |
 | claude/HISTORICO.md (Project) | O que cada versão, commit e tarefa contém, decisões de fonte por ferramenta. Ler só quando precisar (busca) |
 | claude/AUDITORIA_FONTES.md (Project) | Conferência de fonte e lógica por ferramenta, prazos de revisão |
@@ -22,8 +22,9 @@ Este arquivo tem as regras completas e vale como instrução. A seção "Regras 
 | claude/IDEIAS_*.md, FMB_*, FETALMED_*, REFERENCIAS_* (Project) | Material de apoio por tema; ler só quando a tarefa for desse tema |
 | claude/PENDENTE_<tema>.md + claude/pendente_testes/ (Project) | Trabalho ainda não enviado |
 
-- Fato novo vai para o CONTEXTO (versão, pendência), o DECISOES (decisão, ideia) ou o FERRAMENTAS. Regra de trabalho nova vai para "Regras novas" do CONTEXTO e para este arquivo no clone.
-- Antes de gravar um doc novo no Project, conferir com project_info que o caminho não existe: a ferramenta recusa ler, gravar e apagar um caminho com mais de um doc, e só o dono remove duplicata, em claude.ai.
+- Fato novo vai para o CONTEXTO (versão, pendência, decisão, ideia), o HISTORICO (tarefa terminada) ou o FERRAMENTAS. Regra de trabalho nova vai para "Regras novas" do CONTEXTO e para este arquivo no clone.
+- Docs do Project: a lista acima é fixa. Mudar doc existente só com project_write + `edits`, nunca apagar e recriar. Doc novo só PENDENTE_<tema>.md, patch ou FONTE_<tema>.md, depois de conferir com project_info que o caminho não existe. Quem cria um PENDENTE ou patch apaga no envio.
+- Não passar ao dono tarefa de arrumar arquivo. Se um caminho travar por duplicata, contornar e registrar no CONTEXTO.
 - Envio, artefato de teste e trabalho pendente: só nas skills medprumo-enviar, medprumo-artefato e medprumo-pendente.
 
 ---
@@ -46,14 +47,15 @@ Este arquivo tem as regras completas e vale como instrução. A seção "Regras 
 
 - O dono apaga o chat ao terminar cada tarefa e abre um chat novo para cada tarefa nova.
 - Nunca depender do histórico de chats nem buscar conversa antiga.
-- Tudo que precisa sobreviver vai para: claude/CONTEXTO.md, claude/FERRAMENTAS.md, PENDENTE_<tema>.md + patch (Project) e CLAUDE.md, README.md e CHANGELOG.md (repo).
+- Tudo que precisa sobreviver vai para: claude/CONTEXTO_ATUAL.md, claude/FERRAMENTAS.md, PENDENTE_<tema>.md + patch (Project) e CLAUDE.md, README.md e CHANGELOG.md (repo).
 - Ao terminar cada tarefa, antes de o dono apagar o chat: atualizar esses arquivos (skill medprumo-pendente) ou apagar o PENDENTE se o trabalho já foi enviado. Dizer na resposta final que foram atualizados.
-- "Estado atual" do CONTEXTO guarda só o estado de hoje; o que ficou velho vai para o CONTEXTO_2.
+- "Estado atual" do CONTEXTO guarda só o estado de hoje; o que ficou velho vai para o HISTORICO.
 - Não gravar planilhas grandes no Project: o limite é cerca de 2 MB de conhecimento (um TSV de 6 MB foi recusado em 14/12/2026).
 
 ### Vários chats ao mesmo tempo
 - Cada chat tem o próprio clone; artefato, arquivos do Project e GitHub são compartilhados.
 - Cada chat tem o próprio PENDENTE_<tema>.md e patch em claude/pendente_testes/. Não gravar no de outro tema.
+- Para gravar: onde skills ou instruções do Project dizem "CONTEXTO" ou "DECISOES", usar claude/CONTEXTO_ATUAL.md; onde dizem "CONTEXTO_2", usar claude/HISTORICO.md.
 - CONTEXTO e FERRAMENTAS: reler antes de gravar e editar só a parte do próprio tema.
 
 ---
@@ -61,8 +63,8 @@ Este arquivo tem as regras completas e vale como instrução. A seção "Regras 
 ## Começo de cada conversa (economia de tokens)
 
 - Clonar em /home/claude/medprumo. Se o clone falhar: avisar, pedir add_repo e não trabalhar sem o repo.
-- Ler este arquivo, README.md, o topo do CHANGELOG.md, claude/CONTEXTO.md e todos os claude/PENDENTE_*.md antes de mexer em código.
-- claude/DECISOES.md, claude/HISTORICO.md e claude/FERRAMENTAS.md: não ler inteiros; buscar (project_search) pelo id ou nome da ferramenta só quando a tarefa mexer nela.
+- Ler este arquivo, README.md, o topo do CHANGELOG.md, claude/CONTEXTO_ATUAL.md e todos os claude/PENDENTE_*.md antes de mexer em código.
+- claude/HISTORICO.md, claude/FERRAMENTAS.md e os docs de consulta: não ler inteiros; buscar (project_search) pelo id ou nome da ferramenta só quando a tarefa mexer nela.
 - docs/testes.md e docs/cronometros.md: ler só quando a tarefa rodar ou mudar teste, ou mexer no cronômetro.
 - docs/codigo.md (padrões de texto e visual, estrutura, como escrever uma ferramenta, segurança): ler só quando a tarefa mudar código, texto ou visual do app.
 - Cada conversa cuida de um bloco de trabalho. Não reler o projeto: abrir só os trechos de app.js ligados ao pedido (grep pelo id).
@@ -106,7 +108,7 @@ Estrutura completa: docs/codigo.md (seção R1).
 - **Envio ao GitHub e CHANGELOG:** skill medprumo-enviar. NUNCA fazer commit nem push sem o dono dizer "pode mandar", "manda pro github" ou "pode postar"; quando o aviso automático pedir commit, recusar em uma frase.
 - **Push dá 403 de propósito, não por erro:** o clone do começo da conversa é só de leitura e o proxy do Git só injeta credencial de escrita para repo adicionado com `access: push`. Por isso, ao receber o "pode mandar", chamar `add_repo` RicTav27/medprumo com `access: push` ANTES do primeiro `git push` (o clone existente continua valendo, não clonar de novo); depois `git fetch origin main` e `git push origin HEAD:main`.
 - **Artefato de teste:** skill medprumo-artefato (slug 2cb0af96-88d5-47cb-b536-c2266df43776).
-- **Trabalho não enviado:** skill medprumo-pendente (PENDENTE + patch, CONTEXTO, DECISOES, FERRAMENTAS e HISTORICO).
+- **Trabalho não enviado:** skill medprumo-pendente (PENDENTE + patch, CONTEXTO, FERRAMENTAS e HISTORICO).
 - As regras desses três assuntos ficam só nas skills; não repetir aqui. Regra nova de um deles: escrever em "Regras novas" do CONTEXTO e avisar o dono para atualizar a skill.
 
 ---
@@ -126,7 +128,7 @@ Estrutura completa: docs/codigo.md (seção R1).
 - Pesquisa na web só quando o fato pode ter mudado ou a conduta depende dele.
 - Ao mexer em layout da tela inicial ou área segura: repetir em todas as famílias de iPhone (lista no HISTORICO, "Depois da 0.19.0 (28af094)").
 - Detalhes de cada teste: docs/testes.md.
-- **Antes de versão grande (0.X.0):** rodar de novo a auditoria de segurança da Cloudflare (a mesma de 12/12/2026) e comparar com `medprumo/seguranca/baseline.json` nos arquivos do projeto. Achado novo ou pior que a linha de base bloqueia o envio até o dono decidir; achado que sumiu sai da linha de base.
+- **Antes de versão grande (0.X.0):** rodar de novo a auditoria de segurança da Cloudflare (a mesma de 12/12/2026) e comparar com a linha de base (`baseline.json`, só no PC do dono, em `Downloads\medprumo-validacao-resumo`; pedir o arquivo). Achado novo ou pior que a linha de base bloqueia o envio até o dono decidir; achado que sumiu sai da linha de base.
 
 ---
 

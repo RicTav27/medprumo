@@ -436,16 +436,17 @@ const TOOLS=[
   let tot;if(tm<12)tot='3,5 sem cuff, 3,0 com cuff (≥ 3,5 kg)';else if(a<2)tot=`${f(a/4+4,2)} sem cuff, 3,5 com cuff`;else if(a<=8)tot=`${f(a/4+4,2)} sem cuff, ${f(a/4+3.5,2)} com cuff`;else tot='Fórmula vale até 8 anos';
   out('acc',f(w,1),'kg',pw>0?'Peso medido':'Peso estimado (APLS)',pw>0?'':'Estimativa imprecisa. Preferir peso real ou fita por estatura.',[
    ['Adrenalina IV/IO (0,01 mg/kg)',`${f(adr,2)} mg = ${f(adr*10,1)} mL (0,1 mg/mL)`],
-   ['Amiodarona (5 mg/kg)',`${f(ami,0)} mg`],
+   ['Amiodarona (5 mg/kg)',`${f(ami,0)} mg; seguintes: ${f(Math.min(ami,150),0)} mg`],
    ['Lidocaína (1 mg/kg)',`${f(w,0)} mg`],
    ['Choque 1º (2 J/kg)',`${f(2*w,0)} J`],['Choque 2º (4 J/kg)',`${f(4*w,0)} J`],
    ['Choques seguintes',`≥ ${f(4*w,0)} J, máx. ${f(10*w,0)} J ou dose adulto`],
+    ['Teto de qualquer choque','Dose adulta'],
    ['TOT (mm)',tot]]);
  },
  how:()=>`<p><b>Peso estimado (APLS):</b> &lt; 1 ano = 0,5 × meses + 4, 1 a 5 anos = 2 × idade + 8, 6 a 12 anos = 3 × idade + 7.</p>
  <p><b>TOT com cuff (ILCOR 2010):</b> 3,0 mm de 3,5 kg a menos de 1 ano, 3,5 mm de 1 a 2 anos, depois idade/4 + 3,5.</p>
  
- <p><b>TOT sem cuff (1 a 8 anos):</b> idade/4 + 4.</p><p><b>PALS 2025:</b> adrenalina 0,01 mg/kg IV/IO (máx. 1 mg) a cada 3 a 5 min. Amiodarona 5 mg/kg (máx. 300 mg), repetir até 3 doses. Lidocaína 1 mg/kg. Choque 2 J/kg, depois 4, depois ≥ 4 J/kg (máx. 10 J/kg ou adulto).</p><p>A fórmula gera um valor exato; os tubos vêm de 0,5 em 0,5 mm. Se o tubo encontrar resistência, usar um 0,5 mm menor (ILCOR 2010).</p><p>O ATLS 11ª ed. prefere tubo com cuff em todas as idades na intubação de emergência.</p>`},
+ <p><b>TOT sem cuff (1 a 8 anos):</b> idade/4 + 4.</p><p><b>PALS 2025:</b> adrenalina 0,01 mg/kg IV/IO (máx. 1 mg) a cada 3 a 5 min. Amiodarona 5 mg/kg (máx. 300 mg), repetir até 3 doses (máx. 150 mg nas seguintes). Lidocaína 1 mg/kg. Choque 2 J/kg, depois 4, depois ≥ 4 J/kg (máx. 10 J/kg ou adulto).</p><p>Usar a dose adulta como teto também no 1º e no 2º choque (o PALS só cita esse teto nos seguintes).</p><p>A fórmula gera um valor exato; os tubos vêm de 0,5 em 0,5 mm. Se o tubo encontrar resistência, usar um 0,5 mm menor (ILCOR 2010).</p><p>O ATLS 11ª ed. prefere tubo com cuff em todas as idades na intubação de emergência.</p>`},
 
 {id:'oms',cat:'Pediatria',name:'Curvas OMS',sub:'Crescimento de 0 a 19 anos (escore-z)',
  src:'OMS 2006 (0 a 5 a) e 2007 (5 a 19 a), tabelas LMS oficiais (WHO anthro), Ministério da Saúde',
@@ -785,10 +786,11 @@ const TOOLS=[
   if(dose&&!(x>0))return out('acc','','','','Informe a dose ou a vazão.',rows);
   const toMgH={ugkgmin:d=>d*w*60/1000,ugmin:d=>d*60/1000,mgkgh:d=>d*w,mgh:d=>d}[u];
   const fromMgH={ugkgmin:m=>m*1000/(60*w),ugmin:m=>m*1000/60,mgkgh:m=>m/w,mgh:m=>m}[u];
-  if(dose){const r=toMgH(x)/c;out('acc',fmt(r,1),'mL/h','Vazão',`Para ${x.toLocaleString('pt-BR',{maximumFractionDigits:3})} ${U}.`,rows)}
-  else{const d=fromMgH(q*c);out('acc',fmt(d,d<1?3:2),U,'Dose',`Com ${q.toLocaleString('pt-BR',{maximumFractionDigits:2})} mL/h.`,rows)}
+  const dur=r=>{const m=Math.round(ml/r*60),h=Math.floor(m/60);rows.push(['Duração da solução',m<1?'menos de 1 min':(h?`${fmt(h,0)} h`:'')+(h&&m%60?' ':'')+(m%60?`${m%60} min`:'')])};
+  if(dose){const r=toMgH(x)/c;dur(r);out('acc',fmt(r,1),'mL/h','Vazão',`Para ${x.toLocaleString('pt-BR',{maximumFractionDigits:3})} ${U}.`,rows)}
+  else{const d=fromMgH(q*c);dur(q);out('acc',fmt(d,d<1?3:2),U,'Dose',`Com ${q.toLocaleString('pt-BR',{maximumFractionDigits:2})} mL/h.`,rows)}
  },
- how:()=>`<p><code>Concentração = mg do medicamento ÷ volume total (mL)</code></p><p><code>mL/h = dose (em mg/h) ÷ concentração (mg/mL)</code></p><p>De µg/kg/min para mg/h: × peso × 60 ÷ 1000.</p><p>Noradrenalina: conferir se o rótulo expressa sal ou base.</p>`},
+ how:()=>`<p><code>Concentração = mg do medicamento ÷ volume total (mL)</code></p><p><code>mL/h = dose (em mg/h) ÷ concentração (mg/mL)</code></p><p><code>Duração da solução = volume total (mL) ÷ vazão (mL/h)</code></p><p>De µg/kg/min para mg/h: × peso × 60 ÷ 1000.</p><p>Noradrenalina: conferir se o rótulo expressa sal ou base.</p>`},
 
 {id:'vm',cat:'Terapia intensiva',name:'Ventilação mecânica',sub:'Volume corrente protetor pelo peso predito',
  src:'ARDS Network, NEJM 2000, protocolo de ventilação da ARDSNet',
@@ -1251,13 +1253,13 @@ const TOOLS=[
  how:()=>`<p><code>Volume (mL) = dose (mEq) ÷ concentração (mEq/mL)</code><br><code>mEq/mL = mg/mL × valência ÷ massa molar</code><br><code>Solução a X% = X × 10 mg/mL</code></p>${table(['Apresentação','mEq/mL','Origem'],AMP.slice(0,-1).map(a=>[a[0],fmt(a[1],a[1]<1?3:2)+' de '+a[3],a[6]])).replace('class="tbl"','class="tbl nohy"')}<p>Conferir o rótulo do produto em uso.</p><p>Não sugere dose, diluição nem velocidade de infusão.</p>`},
 
 {id:'holl',cat:'Pediatria',name:'Holliday-Segar',sub:'Hidratação venosa de manutenção',
- src:'Holliday & Segar, Pediatrics 1957, AAP (Feld et al., Pediatrics 2018)',
+ src:'Holliday & Segar, Pediatrics 1957, AAP (Feld et al., Pediatrics 2018), SBP (PRONAP XXVII nº 1, 2025; não é diretriz formal)',
  form:()=>`<div class="form">${field('hsw','Peso (kg)','')}</div>`,
  calc(){const w=num('hsw');if(!(w>0))return falta();
   const d=w<=10?100*w:w<=20?1000+50*(w-10):1500+20*(w-20);
   const h=w<=10?4*w:w<=20?40+2*(w-10):60+(w-20);
-  out('acc',fmt(d,0),'mL/dia','Manutenção','Volume de manutenção em 24 h.',[['Por hora (4-2-1)',fmt(h,0)+' mL/h'],['Por dia ÷ 24',fmt(d/24,1)+' mL/h']])},
- how:()=>`${table(['Peso','mL/dia','mL/h'],[['Até 10 kg','100 por kg','4 por kg'],['10 a 20 kg','1.000 + 50 por kg acima de 10','40 + 2 por kg acima de 10'],['Acima de 20 kg','1.500 + 20 por kg acima de 20','60 + 1 por kg acima de 20']])}<p>Não inclui déficit nem perdas em curso.</p><p><b>Tipo de solução (AAP 2018):</b> de 28 dias a 18 anos, usar solução isotônica com KCl e glicose adequados, porque reduz o risco de hiponatremia.</p><p>A recomendação exclui: neonatos &lt; 28 dias ou em UTI neonatal, doença neurocirúrgica, cardiopatia, hepatopatia, câncer, disfunção renal, diabetes insípido, diarreia aquosa volumosa e grandes queimados.</p>`},
+  out(d>2000?'warn':'acc',fmt(d,0),'mL/dia','Manutenção',d>2000?'Manutenção acima de 100 mL/h, ou de 2.500 mL/dia (masculino) e 2.000 mL/dia (feminino), raramente é necessária (SBP).':'Volume de manutenção em 24 h.',[['Por hora (4-2-1)',fmt(h,0)+' mL/h'],['Por dia ÷ 24',fmt(d/24,1)+' mL/h']])},
+ how:()=>`${table(['Peso','mL/dia','mL/h'],[['Até 10 kg','100 por kg','4 por kg'],['10 a 20 kg','1.000 + 50 por kg acima de 10','40 + 2 por kg acima de 10'],['Acima de 20 kg','1.500 + 20 por kg acima de 20','60 + 1 por kg acima de 20']])}<p>Não inclui déficit nem perdas em curso.</p><p><b>Teto (SBP, PRONAP 2025, não é diretriz formal):</b> raramente se precisa de mais de 100 mL/h, ou de 2.500 mL/dia no masculino e 2.000 mL/dia no feminino.</p><p><b>Tipo de solução (AAP 2018):</b> de 28 dias a 18 anos, usar solução isotônica com KCl e glicose adequados, porque reduz o risco de hiponatremia.</p><p>A recomendação exclui: neonatos &lt; 28 dias ou em UTI neonatal, doença neurocirúrgica, cardiopatia, hepatopatia, câncer, disfunção renal, diabetes insípido, diarreia aquosa volumosa e grandes queimados.</p>`},
 
 {id:'manutad',cat:'Nefrologia',name:'Manutenção venosa do adulto',sub:'Água, eletrólitos e glicose no internado',
  src:'NICE CG174 (Intravenous fluid therapy in adults in hospital, 2013, atualizada em 2017)',
@@ -1349,12 +1351,12 @@ const TOOLS=[
  how:()=>`<p><code>HOMA-IR = glicemia (mg/dL) × insulina ÷ 405</code><br><code>HOMA-β = 360 × insulina ÷ (glicemia − 63)</code></p><p>Não usar em quem usa insulina. Não há corte universal.</p>`},
 
 {id:'ganz',cat:'Farmacologia',name:'Ferro (Ganzoni)',sub:'Dose total de ferro EV',
- src:'Ganzoni, Schweiz Med Wochenschr 1970',
+ src:'Ganzoni, Schweiz Med Wochenschr 1970, PCDT Anemia por Deficiência de Ferro (MS, Portaria SAS/MS 1.247/2014)',
  form:()=>`<div class="form">${field('gzw','Peso (kg)','')}${field('gza','Hb atual (g/dL)','')}${field('gzt','Hb alvo (g/dL)','')}</div>`,
  calc(){const w=num('gzw'),a=num('gza'),t=num('gzt');if(!(w>0&&a>0&&t>0))return falta();if(t<=a)return out('neu','','','Alvo inválido','Hb alvo deve ser maior que a atual.');
   const st=w>=35?500:15*w;const d=w*(t-a)*2.4+st;
   out('acc',fmt(d,0),'mg','Ferro elementar total','Dividir conforme dose máxima do produto.',[['Hemoglobina',fmt(w*(t-a)*2.4,0)+' mg'],['Estoque',fmt(st,0)+' mg']])},
- how:()=>`<p><code>Déficit = peso × (Hb alvo − Hb atual) × 2,4 + estoque</code></p><p>Estoque: 500 mg se ≥ 35 kg. 15 mg/kg se &lt; 35 kg. Alvo usual: 15 g/dL (≥ 35 kg) e 13 g/dL (&lt; 35 kg).</p>`},
+ how:()=>`<p><code>Déficit = peso × (Hb alvo − Hb atual) × 2,4 + estoque</code></p><p>Estoque: 500 mg se ≥ 35 kg. 15 mg/kg se &lt; 35 kg. Alvo usual: 15 g/dL (≥ 35 kg) e 13 g/dL (&lt; 35 kg).</p><p><b>PCDT (MS):</b> mesma fórmula, com 500 mg de estoque. Sacarato de hidróxido férrico: máx. 300 mg por aplicação, 1 a 3 vezes por semana, intervalo mínimo de 48 h.</p>`},
 
 {id:'phq9',cat:'Psiquiatria',name:'PHQ-9',sub:'Rastreio e gravidade de depressão',
  src:'Kroenke et al., J Gen Intern Med 2001, validação brasileira Santos et al., Cad Saúde Pública 2013',
