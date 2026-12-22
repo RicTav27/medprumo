@@ -3,6 +3,11 @@
 Notas de versão (Keep a Changelog + SemVer), em lista única por versão, no máximo 8 itens de uma linha, só o que muda para quem usa o app.
 Ordem: correção que mudou um resultado clínico ("Corrigido o resultado do ..., que ..."), "Novas ferramentas: ...", outras novidades e melhorias, "Fontes atualizadas: ...", por fim as outras correções ("Corrigido o ...", sem dois-pontos).
 
+## 0.29.2 Beta (22/12/2026)
+- Corrigido o resultado das Curvas OMS, que usava a tabela errada na virada entre faixas de idade e omitia o peso/idade no fim da faixa
+- Fontes atualizadas: GOLD (DPOC), mMRC
+- Corrigidos o campo de data no iPhone, o botão Instalar e a nota de erro em tela estreita com fonte grande, e a busca com texto especial
+
 ## 0.29.1 Beta (21/12/2026)
 - "Como funciona" abre e fecha com uma animação curta
 - Botões de ação afundam um pouco ao toque
