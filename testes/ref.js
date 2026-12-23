@@ -100,6 +100,82 @@ const C=[
 ['gaso',{gph:7.25,gpc:30,ghc:14,gna:140,gcl:115,gal:2},{},['AG corrigido','16,0 (elevado)','0,60']], // AG 11; +2,5×(4−2) = 16; (16−10)/(24−14)
 ['gaso',{gph:7.25,gpc:30,ghc:14,gna:140,gcl:115},{},['11,0 (normal)','AG urinário']], // sem albumina: AG 11 normal
 ['gaso',{gph:7.25,gpc:30,ghc:13},{},['Acidose metabólica','25,5 a 29,5']], // Winter 1,5×13 + 8 ± 2
+['gaso',{gph:7.36,gpc:60,ghc:33.3},{},['Acidose respiratória (pH ainda normal) crônica','31,0 a 36,0']], // González 2018, Tabela 2: pCO₂ 60 → 33,3; faixa de 24 + 0,35×20 = 31 a 24 + 0,5×20 + 2 = 36
+['gaso',{gph:7.34,gpc:60,ghc:33.3},{},['Acidose respiratória crônica']], // mesma linha, pH no limite inferior da Tabela 2 (7,33 a 7,39)
+['gaso',{gph:7.32,gpc:60,ghc:31},{},['Acidose respiratória crônica']], // Palmer & Clegg, AJKD 2025, caso 5 (admissão): crônica compensada
+['gaso',{gph:7.37,gpc:60,ghc:31},{},['Acidose respiratória (pH ainda normal) crônica']], // idem, caso 4 (basal)
+['gaso',{gph:7.30,gpc:60,ghc:30},{},['entre aguda e crônica']], // abaixo de 31 e longe do agudo (26)
+['gaso',{gph:7.39,gpc:60,ghc:36},{},['Acidose respiratória (pH ainda normal) crônica']], // limite superior: 34 + 2 = 36
+['gaso',{gph:7.40,gpc:60,ghc:36.5},{},['possível alcalose metabólica']], // acima de 36
+['gaso',{gph:7.16,gpc:31,ghc:8,gna:136,gcl:118},{},['Acidose metabólica + acidose respiratória','10,0 (normal)']], // Palmer & Clegg, AJKD 2025, caso 1
+['gaso',{gph:7.46,gpc:18,ghc:15,gna:138,gcl:102},{},['Alcalose respiratória + AG elevado','possível acidose metabólica de AG elevado']], // Palmer & Clegg, AJKD 2025, caso 2 (salicilato)
+['gaso',{gph:7.61,gpc:34,ghc:34,gna:141,gcl:94},{},['Alcalose mista (metabólica + respiratória)','13,0 (elevado)']], // Palmer & Clegg, AJKD 2025, caso 3
+['gaso',{gph:7.53,gpc:60,ghc:40,gna:138,gcl:88},{},['Alcalose metabólica + acidose respiratória']], // Palmer & Clegg, AJKD 2025, caso 4 (3 dias)
+['gaso',{gph:7.18,gpc:80,ghc:33,gna:135,gcl:88},{},['crônica agudizada','14,0 (elevado)']], // Palmer & Clegg, AJKD 2025, caso 5 (12 h)
+['gaso',{gph:7.2,gpc:25,ghc:10,gna:140,gcl:110},{},['Acidose metabólica compensada','acidose de AG elevado + acidose de AG normal']], // Palmer & Clegg, AJKD 2025, caso 6
+['gaso',{gph:7.38,gpc:34,ghc:20,gna:136,gcl:84},{},['32,0 (elevado)','acidose de AG elevado + alcalose metabólica']], // Palmer & Clegg, AJKD 2025, caso 7
+['gaso',{gph:7.48,gpc:30,ghc:22,gna:138,gcl:102},{},['Alcalose respiratória aguda']], // Palmer & Clegg, AJKD 2025, caso 8; AG 14 no limite, sem alerta
+['gaso',{gph:7.4,gpc:40,ghc:24,gna:140,gcl:101},{},['AG elevado com pH']], // AG 15, acima de 14
+['gaso',{gph:7.4,gpc:40,ghc:24,gna:140,gcl:102},{},['Sem distúrbio evidente']], // AG 14, no limite
+['gaso',{gph:7.44,gpc:47,ghc:32},{},['Alcalose metabólica (pH ainda normal) compensada ou','37,4 a 47,4']], // 0,7×32 + 20 ± 5 (Javaheri 1982)
+['gaso',{gph:7.32,gpc:55,ghc:27.1},{},['Acidose respiratória aguda']], // Brackett 1965, Tabela 1: voluntário em hipercapnia aguda
+['gaso',{gph:7.31,gpc:53,ghc:26},{},['Acidose respiratória aguda']], // Brackett 1965, Tabela 1: voluntário em hipercapnia aguda
+['gaso',{gph:7.32,gpc:52,ghc:25.9},{},['Acidose respiratória aguda']], // Brackett 1965, Tabela 1: voluntário em hipercapnia aguda
+['gaso',{gph:7.26,gpc:61,ghc:26.8},{},['Acidose respiratória aguda']], // Brackett 1965, Tabela 1: voluntário em hipercapnia aguda
+['gaso',{gph:7.32,gpc:51,ghc:25.4},{},['Acidose respiratória aguda']], // Brackett 1965, Tabela 1: voluntário em hipercapnia aguda
+['gaso',{gph:7.33,gpc:49,ghc:25},{},['Acidose respiratória aguda']], // Brackett 1965, Tabela 1: voluntário em hipercapnia aguda
+['gaso',{gph:7.33,gpc:50,ghc:25.1},{},['Acidose respiratória aguda']], // Brackett 1965, Tabela 1: voluntário em hipercapnia aguda
+['gaso',{gph:7.19,gpc:75,ghc:27.7},{},['Acidose respiratória aguda']], // Brackett 1965, Tabela 1: voluntário em hipercapnia aguda
+['gaso',{gph:7.17,gpc:76,ghc:27.2},{},['Acidose respiratória aguda']], // Brackett 1965, Tabela 1: voluntário em hipercapnia aguda
+['gaso',{gph:7.17,gpc:76,ghc:26.9},{},['Acidose respiratória aguda']], // Brackett 1965, Tabela 1: voluntário em hipercapnia aguda
+['gaso',{gph:7.12,gpc:90,ghc:28.7},{},['Acidose respiratória aguda']], // Brackett 1965, Tabela 1: voluntário em hipercapnia aguda
+['gaso',{gph:7.19,gpc:72,ghc:27},{},['Acidose respiratória aguda']], // Brackett 1965, Tabela 1: voluntário em hipercapnia aguda
+['gaso',{gph:7.16,gpc:79,ghc:27.2},{},['Acidose respiratória aguda']], // Brackett 1965, Tabela 1: voluntário em hipercapnia aguda
+['gaso',{gph:7.16,gpc:77,ghc:26.6},{},['Acidose respiratória aguda']], // Brackett 1965, Tabela 1: voluntário em hipercapnia aguda
+['gaso',{gph:7.51,gpc:27,ghc:21.9},{},['Alcalose respiratória aguda']], // Arbus 1969, Tabela 2: hipocapnia aguda, 10 min
+['gaso',{gph:7.54,gpc:27,ghc:23.7},{},['Alcalose respiratória aguda']], // Arbus 1969, Tabela 2: hipocapnia aguda, 10 min
+['gaso',{gph:7.59,gpc:23,ghc:22.4},{},['Alcalose respiratória aguda']], // Arbus 1969, Tabela 2: hipocapnia aguda, 10 min
+['gaso',{gph:7.62,gpc:18,ghc:19.3},{},['Alcalose respiratória aguda']], // Arbus 1969, Tabela 2: hipocapnia aguda, 10 min
+['gaso',{gph:7.59,gpc:22,ghc:21.2},{},['Alcalose respiratória aguda']], // Arbus 1969, Tabela 2: hipocapnia aguda, 10 min
+['gaso',{gph:7.6,gpc:21,ghc:21.2},{},['Alcalose respiratória aguda']], // Arbus 1969, Tabela 2: hipocapnia aguda, 10 min
+['gaso',{gph:7.64,gpc:18,ghc:20.4},{},['Alcalose respiratória aguda']], // Arbus 1969, Tabela 2: hipocapnia aguda, 10 min
+['gaso',{gph:7.62,gpc:19,ghc:20.4},{},['Alcalose respiratória aguda']], // Arbus 1969, Tabela 2: hipocapnia aguda, 10 min
+['gaso',{gph:7.46,gpc:32,ghc:23},{},['Alcalose respiratória aguda']], // Arbus 1969, Tabela 2: hipocapnia aguda, 10 min
+['gaso',{gph:7.46,gpc:33,ghc:23.8},{},['Alcalose respiratória aguda']], // Arbus 1969, Tabela 2: hipocapnia aguda, 10 min
+['gaso',{gph:7.52,gpc:30,ghc:24.8},{},['Alcalose respiratória aguda']], // Arbus 1969, Tabela 2: hipocapnia aguda, 10 min
+['gaso',{gph:7.55,gpc:22,ghc:20.3},{},['Alcalose respiratória aguda']], // Arbus 1969, Tabela 2: hipocapnia aguda, 10 min
+['gaso',{gph:7.24,gpc:60,ghc:25.0},{},['Acidose respiratória + acidose metabólica','25,1 a 27,9']], // Brackett 1965, Tabela 3: abaixo de 25,1
+['gaso',{gph:7.55,gpc:30,ghc:25.7},{},['Alcalose respiratória + alcalose metabólica','21,0 a 25,6']], // Arbus 1969, Tabela 1: acima de 25,6
+['gaso',{gph:7.38,gpc:34,ghc:20,gna:136,gcl:84},{},['possível alcalose metabólica']], // Palmer & Clegg, AJKD 2025, caso 7
+['gaso',{gph:7.20,gpc:40,ghc:24},{},['Conferir os valores','15,2']], // 24×40÷63,1 = 15,2
+['gaso',{gph:7.33,gpc:47,ghc:24},{gam:'v'},['Triagem sem alteração evidente','não exclui distúrbio','40 (±6)']], // Batlle 2026, Tabela 1, medianas: arterial 7,37, 39 e 23 (0,9224×47 − 3,642 = 39,7)
+['gaso',{gph:7.34,gpc:45,ghc:24},{gam:'v'},['7,39 (±0,05)','38 (±6)','hipercapnia arterial improvável']], // idem, mulheres: arterial 7,39 e 37; pCO₂ venosa 45 no limite
+['gaso',{gph:7.32,gpc:47,ghc:25},{gam:'v'},['7,37 (±0,05)','40 (±6)','não confirma nem afasta']], // idem, homens: arterial 7,37 e 40
+['gaso',{gph:7.27,gpc:43,ghc:20},{gam:'v'},['18,3 (±2,3)','HCO₃⁻ arterial estimado']], // Batlle 2026, Figura 4C: estimado 18,3, medido 17
+['gaso',{gph:7.32,gpc:59,ghc:30},{gam:'v'},['29,1 (±2,3)']], // idem: 29,09, medido 29
+['gaso',{gph:7.37,gpc:69,ghc:40},{gam:'v'},['38,7 (±2,3)']], // idem: 38,67, medido 39
+['gaso',{gph:7.07,gpc:28,ghc:8},{gam:'v'},['7,11 (±0,05)','22 (±6)']], // Figuras 1D e 2D: pH 7,11 e pCO₂ 22,19
+['gaso',{gph:7.53,gpc:67,ghc:55},{gam:'v'},['7,58 (±0,05)','58 (±6)']], // Figuras 1D e 2D: pH 7,58 e pCO₂ 58,16
+['gaso',{gph:7.20,gpc:40,ghc:15,gna:138,gcl:98},{gam:'v'},['Sugere acidose metabólica','25,0 (elevado)','Colher gasometria arterial']],
+['gaso',{gph:7.20,gpc:55,ghc:20},{gam:'v'},['Sugere acidose metabólica + possível acidose respiratória']],
+['gaso',{gph:7.52,gpc:52.5,ghc:41.5},{},['Alcalose metabólica compensada']], // PMC5377013, internação: 7,0 kPa
+['gaso',{gph:7.48,gpc:50.3,ghc:36.2},{},['Alcalose metabólica compensada']], // idem, reinternação: 6,7 kPa
+['gaso',{gph:7.48,gpc:42,ghc:30.5},{},['Alcalose metabólica compensada']], // idem, após potássio: 5,6 kPa
+['gaso',{gph:7.46,gpc:55,ghc:40},{},['Alcalose metabólica compensada','43,0 a 55,0']], // Berend 2014: 40 + 15 = 55
+['gaso',{gph:7.45,gpc:56,ghc:40},{},['acidose respiratória']], // acima de 55
+['gaso',{gph:7.47,gpc:30.7,ghc:21.7},{},['Alcalose respiratória crônica']], // Krapf 1991, Tabela 1, média dos 4 voluntários sem acidose em hipocapnia crônica
+['gaso',{gph:7.47,gpc:29.9,ghc:21},{},['Alcalose respiratória crônica']], // Krapf 1991, Figura 3, voluntário
+['gaso',{gph:7.46,gpc:30.5,ghc:21.2},{},['Alcalose respiratória crônica']], // Krapf 1991, Figura 3, voluntário
+['gaso',{gph:7.47,gpc:30.8,ghc:21.7},{},['Alcalose respiratória crônica']], // Krapf 1991, Figura 3, voluntário
+['gaso',{gph:7.48,gpc:31.7,ghc:22.8},{},['as faixas se sobrepõem: definir pela história']], // Krapf 1991, Figura 3, voluntário: valor também cabe na faixa aguda
+['gaso',{gph:7.55,gpc:20,ghc:17.3},{},['Alcalose respiratória crônica','14,0 a 18,4']], // Krapf 1991, 0,41 × 20 + 9,1 = 17,3
+['gaso',{gph:7.16,gpc:31,ghc:8},{},['Diferença de até 4 mEq/L']], // Palmer 2025, caso 1: calculado 10,8
+['gaso',{gph:7.53,gpc:60,ghc:40},{},['Conferir os valores','erro de digitação']], // Palmer 2025, caso 4: calculado 48,8
+['gaso',{gph:7.20,gpc:25,ghc:9.5},{},['Avaliar com urgência: acidemia grave']], // SRLF/SFMU 2019: pH ≤ 7,20
+['gaso',{gph:7.55,gpc:47,ghc:40},{},['Avaliar com urgência: alcalemia grave (pH de 7,55 ou mais)']], // Do, AJKD 2022: ≥ 7,55 na alcalose metabólica
+['gaso',{gph:7.60,gpc:20,ghc:19},{},['Avaliar com urgência: alcalemia grave (pH de 7,60 ou mais)','respiratório: menor mortalidade']], // Anderson 1987: mortalidade 48,5% acima de 7,60; mecanismo por Gur 2024
+['gaso',{gph:7.56,gpc:48,ghc:42},{},['metabólico: maior mortalidade']], // Gur 2024: alcalemia metabólica tem pior desfecho
+['gaso',{gph:7.15,gpc:40,ghc:13.5},{gam:'v'},['acidemia grave (pH até 7,20), pelo pH arterial estimado']], // 1,023×7,15 − 0,1224 = 7,192
 ['lra',{lrb:1,lra:1.9},{},['KDIGO 1']],                             // KDIGO: 1,5 a 1,9×
 ['lra',{lrb:1,lra:2},{},['KDIGO 2']],                               // 2,0 a 2,9×
 ['lra',{lrb:1,lra:3},{},['KDIGO 3']],                               // ≥ 3,0×

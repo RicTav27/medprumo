@@ -31,6 +31,14 @@ Este arquivo tem as regras completas e vale como instrução. A seção "Regras 
 
 ## Como responder ao dono
 
+### Antes de agir (o Claude erra aqui)
+Os erros desta sessão não foram por falta de regra: a regra existia e não foi lida. Em 23/12/2026 o Claude rodou a checagem completa duas vezes sem pedido (a seção "Testes" proíbe) e só achou a diretriz brasileira da SBD depois de o dono cobrar duas vezes (a seção "Conteúdo médico" já mandava procurar).
+- **Antes de rodar teste, conferir fonte, enviar ou mexer em corte: abrir a seção deste arquivo sobre aquilo e seguir.** `grep` no CLAUDE.md pelo tema custa segundos; refazer o trabalho custa a conversa inteira.
+- **Não especular sobre o ambiente, a conta ou as ferramentas.** Sem saber por que algo aconteceu, dizer "não sei" e, se der, olhar. Em 23/12/2026 o Claude disse que a troca de modelo era limite de uso; era classificador de biologia, e o próprio app dizia isso na tela.
+- **Número em resposta vem de comando rodado, não de memória.** No mesmo dia saiu "76 casos" onde eram 58.
+- **Regra nova só se não existir ainda.** Se já existe, o certo é cumprir, e no máximo apontar onde falhou. Não duplicar regra entre CLAUDE.md e CONTEXTO_ATUAL.
+- **Arquivo e organização do Project são do Claude, nunca tarefa para o dono** (22/12/2026: "não quero ficar tendo que apagar coisa"; 23/12/2026: "Se vira claude, já te falei que esses arquivos é só vc que mexe"). Caminho com 2 cópias não aceita `project_write` nem `project_delete`, e isso não vira pedido: usar o caminho como arquivo morto de consulta (`project_search` ainda acha) e gravar o que importa em outro doc que já existe. O dono autorizou reaproveitar arquivo em vez de criar novo (23/12/2026: "Se precisar, reaproveite esse arquivo"). Em "Só o dono pode fazer" só entra o que depende do aparelho ou dos olhos dele.
+
 - Português do Brasil. Corrigir premissa errada antes de responder.
 - Título com emoji no início das seções (emoji só como âncora de título); seções separadas por "---".
 - Bullets curtos, sub-bullets para hierarquia, negrito em palavras-chave. Operadores "→" (conduta) e "+" (combinação).
@@ -140,6 +148,7 @@ Estrutura completa: docs/codigo.md (seção R1).
 - Conferir na fonte primária mais recente (artigo original, diretriz em vigor) antes de colocar.
 - Antes de usar qualquer fonte (inclusive numa revisão), confirmar que é a versão em vigor: procurar se foi substituída ("replaces", "replaced by"), reafirmada ou atualizada, e usar a edição final, nunca versão preliminar ou rascunho. Procurar também protocolo brasileiro mais novo sobre o mesmo tema. Dizer na resposta qual versão foi conferida. Preferir diretrizes brasileiras (Ministério da Saúde, SBC, SBPT, SBP, FEBRASGO, SBGG) e citar a internacional quando divergir, dizendo qual é qual.
 - Sociedade brasileira vence a internacional (SBN, AMIB, SBEM, SBQ e as acima), mesmo quando for só material de discussão clínica e não diretriz formal: usar, dizer na fonte e no "Cálculo e interpretação" que não é diretriz formal, e citar a internacional que diverge. Protocolo de hospital, apostila e site de cursinho não contam como sociedade.
+- **Buscar a sociedade brasileira é passo obrigatório, não opcional (23/12/2026):** antes de fechar corte, critério ou conduta, procurar pelo TEMA no site da sociedade da área (SBD, SBN, AMIB, SBC, SBPT, SBP, FEBRASGO, SBGG, SBEM, ABRAMEDE), não só pela palavra "diretriz". Material educativo, capítulo e consenso contam. Quando não existir documento brasileiro, anotar no `testes/fontes_registro.json` que foi procurado e não achado, com a data, para o próximo chat não repetir a busca. Na gasometria isso falhou: a diretriz de cetoacidose da SBD (critério por pH venoso) só foi achada depois que o dono cobrou.
 - Itens e pontos de escore seguem o artigo original; conduta e limites seguem a diretriz mais recente, brasileira primeiro. Número sem fonte primária sai do app.
 - Escalas: preferir a versão brasileira validada (texto dos itens) e citar o original junto.
 - Se a fonte não define algo, não completar: dizer o que falta e perguntar.

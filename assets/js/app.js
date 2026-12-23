@@ -25,7 +25,7 @@ const falta=()=>out('acc','','','Faltam itens','Preencha os itens que faltam.'),
 const S={ok:'var(--r-ok)',warn:'var(--r-warn)',bad:'var(--r-bad)',acc:'var(--accent)',neu:'var(--muted)'};
 /* Conduta dentro da nota do resultado (o que fazer): sai na cor do texto e em tamanho normal (.cdt); o resto da nota fica cinza.
    Frase nova que não casar aqui só fica cinza, como antes: conferir na tela ao criar conduta. */
-const CDT_V='Acionar|Aplicar|Avaliar(?! a pele| como estava)|Manter o animal|Considerar|Desinfectar|Dosar|Encaminhar|Fazer|Infiltrar|Iniciar|Internar|Lavar|Limpar|Medir|Monitorizar|Não iniciar|Não limitar|Observar|Pedir|Preparar|Reavaliar|Recalcular|Repetir|Seguir com|Suspender|Tratar|Vacinar';
+const CDT_V='Acionar|Aplicar|Colher gasometria|Conferir os valores|Avaliar(?! a pele| como estava)|Manter o animal|Considerar|Desinfectar|Dosar|Encaminhar|Fazer|Infiltrar|Iniciar|Internar|Lavar|Limpar|Medir|Monitorizar|Não iniciar|Não limitar|Observar|Pedir|Preparar|Reavaliar|Recalcular|Repetir|Seguir com|Suspender|Tratar|Vacinar';
 const CDT=new RegExp('^(?:'+CDT_V+')(?![a-zà-ÿ])|: (?:iniciar|repetir|reavaliar|pedir|preparo do colo|na dúvida clínica|avaliação médica urgente|exame de imagem|considerar|exsanguineotransfusão imediata|AAS \\+|D-dímero|ecocardiograma)|^(?:D-dímero|Exame de imagem|Ultrassom venoso|Ecocardiograma com|Elastografia|Angiografia|Estratégia invasiva|Tratamento ambulatorial|Candidato a|Sem limitação prévia|Dose terapêutica|Dose de reforço|Avaliação (?:de|urgente|pela)|Leito|Preferencialmente UTI|Ambulatorial, em|Domicílio|Grupo [IV]+\\.|Soro:|Se (?:algum critério|a probabilidade|negativo|positivo|permanecer|morrer|os cuidados)|Em imunodeprimido|Parto a partir|Seguimento a cada|Corticoide (?:nos|a partir)|Sulfato|Vacina antirrábica|Via intra(?:venosa|dérmica)|No idoso internado|Imunodeprimido recebe)|, usar o índice hálux|sugere não usar o CPIS|SBC 2025: (?:anticoag|sem indicação)|pode (?:ter alta|ser dispensado)|suspender o corticoide|não precisa de exame|indicado tratamento|Não dispensa|Não limitar|não indica antifúngico');
 /* Nota longa, ou que mistura dado e conduta: uma frase por parágrafo */
 function noteParts(n){const f=n.replace(/([a-zà-ÿ0-9)%°₂;])\.\s+(?=[A-ZÀ-Ý])/g,'$1\u0001').split('\u0001'),c=f.filter(x=>CDT.test(x)).length;return n.length>110||(c&&c<f.length)?f:[n]}
@@ -728,17 +728,34 @@ const TOOLS=[
  how:()=>`${table(['Alvarado','Interpretação'],[['≤ 4','Improvável'],['5 a 6','Compatível'],['7 a 8','Provável'],['9 a 10','Muito provável']])}<p>Pior desempenho em mulheres em idade fértil.</p><p><b>WSES 2020:</b> útil para excluir, não para confirmar. Preferir <b>AIR</b> ou AAS.</p><p><b>Diretriz sueca 2025:</b> o AIR teve desempenho melhor que o Alvarado em 9 estudos.</p>`},
 
 {id:'gaso',cat:'Laboratório',name:'Gasometria',sub:'Interpretação do distúrbio ácido-base',
- src:'Albert, Dell & Winters, Ann Intern Med 1967 (fórmula de Winter), Narins & Emmett, Medicine 1980 (compensações e AG), Kraut & Madias, Clin J Am Soc Nephrol 2007 (AG e delta-delta), Palmer & Clegg, Nephrol Dial Transplant 2024 (compensações), Yee et al., Kidney360 2022 (equações de compensação), Rastegar, J Am Soc Nephrol 2007 (razão ΔAG/ΔHCO₃⁻), SBN, Acidose metabólica, 2021 (AG, delta-delta e AG urinário), MSD Manual 2025 (corte de HCO₃⁻ com pH normal), Emmett, Clin J Am Soc Nephrol 2020 (corte de HCO₃⁻ com pH alcalino), Wrenn, Ann Emerg Med 1990 (delta gap), Carmody & Norwood, Postgrad Med J 2012, Garrubba & Truscott, JAAPA 2016, regras de Boston, Figge et al., Crit Care Med 1998 (AG corrigido), Deranged Physiology, LITFL',
- form:()=>`<div class="form">${field('gph','pH','7.28')}${field('gpc','pCO₂ (mmHg)','30')}${field('ghc','HCO₃⁻ (mEq/L)','14')}${field('gna','Na⁺ (mEq/L) [opcional]','138')}${field('gcl','Cl⁻ (mEq/L) [opcional]','104')}${field('gal','Albumina (g/dL) [opcional]','4')}</div>`,
+ src:'Acidose, ânion gap e delta-delta: SBN, Acidose metabólica, 2021; Kraut & Madias, Clin J Am Soc Nephrol 2007; Figge et al., Crit Care Med 1998; Wrenn, Ann Emerg Med 1990; Rastegar, J Am Soc Nephrol 2007; Batlle et al., Am J Kidney Dis 2017. Compensação metabólica: Albert, Dell & Winters, Ann Intern Med 1967; Javaheri et al., Chest 1982; Yee et al., Kidney360 2022; Feldman et al., Clin Nephrol 2012; Marano et al., Int Urol Nephrol 2015 (hemodiálise). Compensação respiratória: Brackett et al., N Engl J Med 1965; Arbus et al., N Engl J Med 1969; González et al., Kidney Int Rep 2018; Krapf et al., N Engl J Med 1991; Forster et al., J Appl Physiol 1975. Revisões: Berend et al., N Engl J Med 2014; Palmer & Clegg, Am J Kidney Dis 2025 e Nephrol Dial Transplant 2024; Emmett, Clin J Am Soc Nephrol 2020; Narins & Emmett, Medicine 1980; Manual MSD 2025. Gravidade: SRLF/SFMU, Ann Intensive Care 2019; Do et al., Am J Kidney Dis 2022; BICARICU-2, JAMA 2025; Anderson & Henrich, South Med J 1987; Gur et al., J Clin Med 2024. Conferência dos valores: Yee et al., Kidney360 2022; Andrade et al., J Bras Nefrol 2020. Amostra venosa: Batlle et al., Kidney360 2026; Cochrane 2025; Kelly, Emerg Med Australas 2010 e Emerg Med J 2016; Schütz et al., Open Access Emerg Med 2019; Sociedade Brasileira de Diabetes, Cetoacidose diabética; ADA/EASD 2024; AGREE, Eur J Trauma Emerg Surg 2021',
+ form:()=>`<div class="form">${segd('gam','Amostra',[['a','Arterial'],['v','Venosa']],0)}${field('gph','pH','7.28')}${field('gpc','pCO₂ (mmHg)','30')}${field('ghc','HCO₃⁻ (mEq/L)','14')}${field('gna','Na⁺ (mEq/L) [opcional]','138')}${field('gcl','Cl⁻ (mEq/L) [opcional]','104')}${field('gal','Albumina (g/dL) [opcional]','4')}</div>`,
  calc(){
   const ph=num('gph'),pc=num('gpc'),hc=num('ghc'),na=num('gna'),cl=num('gcl'),al=num('gal');
   if(!(ph>6.5&&pc>0&&hc>0))return falta();
-  const rows=[];let dx,st='warn';
+  const rows=[];let dx,st='warn',agx=0;
   const met=()=>{const e=r9(1.5*hc+8);rows.push(['pCO₂ esperada (Winter)',`${fmt(e-2,1)} a ${fmt(e+2,1)}`]);return pc>e+2?' + acidose respiratória':pc<e-2?' + alcalose respiratória':' compensada'};
-  const alk=()=>{const e=r9(.7*hc+20);rows.push(['pCO₂ esperada',`${fmt(e-5,1)} a ${fmt(e+5,1)}`]);return pc>e+5?' + acidose respiratória':pc<e-5?' + alcalose respiratória':' compensada'};
-  const resp=(acid)=>{const d=Math.abs(pc-40)/10,a=r9(acid?24+d:24-2*d),c=r9(acid?24+3.5*d:24-5*d);rows.push(['HCO₃⁻ esperado agudo',fmt(a,1)],['HCO₃⁻ esperado crônico',fmt(c,1)]);
-    const lo=Math.min(a,c),hi=Math.max(a,c);if(hc<lo)return ' + acidose metabólica';if(hc>hi)return ' + alcalose metabólica';const da=Math.abs(hc-a),dc=Math.abs(hc-c);return da<=2&&da<=dc?' aguda':dc<=2?' crônica':' (entre aguda e crônica: crônica agudizada ou em compensação)'};
-  if(ph<7.35){
+  /* Teto: o maior entre 0,7 × HCO₃⁻ + 25 (Yee 2022) e HCO₃⁻ + 15 (Berend 2014); acima de 55, MSD 2025 */
+  const alk=()=>{const lo=r9(.7*hc+15),hi=r9(Math.max(.7*hc+25,hc+15));rows.push(['pCO₂ esperada',`${fmt(lo,1)} a ${fmt(hi,1)}`]);if(pc>55&&pc<=hi)rows.push(['pCO₂ acima de 55','compensação isolada é incomum: avaliar causa respiratória']);return pc>hi?' + acidose respiratória':pc<lo?' + alcalose respiratória':pc>55?' + possível acidose respiratória':' compensada'};
+  /* Faixas de 95% do HCO₃⁻ na resposta aguda: Arbus 1969, Tabela 1 (pCO₂ 15 a 35) e Brackett 1965, Tabela 3 (40 a 90) */
+  const AG95=[[15,15.3,20.5],[20,17.7,22.8],[25,19.6,24.4],[30,21,25.6],[35,22.2,26.5],[40,22.8,26.8],[50,24.1,27.5],[60,25.1,27.9],[70,25.7,28.5],[80,26.2,28.9],[90,26.5,29.2]];
+  const agudo=()=>{const x=Math.min(90,Math.max(15,pc)),i=Math.max(1,AG95.findIndex(k=>k[0]>=x)),A=AG95[i-1],B=AG95[i],f=(x-A[0])/(B[0]-A[0]);return[1,2].map(k=>r9(Math.round((A[k]+f*(B[k]-A[k]))*10)/10))};
+  /* Alcalose respiratória crônica: 24 − 5 por 10 mmHg (revisões) até 0,41 × pCO₂ + 9,1, com limite de 95% de cerca de 1,1 (Krapf 1991, Figura 3) */
+  const resp=(acid)=>{const d=Math.abs(pc-40)/10,a=r9(acid?24+d:24-2*d),[a0,a1]=agudo(),c=r9(acid?24+5*d:24-5*d),c0=acid?r9(Math.min(24+3.5*d,c-2)):c,k=r9(.41*pc+9.1),c1=r9(acid?c+2:k+1.1);rows.push(['HCO₃⁻ esperado agudo',`${fmt(a0,1)} a ${fmt(a1,1)}`],['HCO₃⁻ esperado crônico',`${fmt(c0,1)} a ${fmt(c1,1)}`]);
+    if(acid&&pc>70)rows.push(['pCO₂ acima de 70','estimativa crônica não validada nessa faixa']);
+    const lo=acid?a0:c,hi=acid?Math.max(a1,c1):a1;if(hc<lo)return ' + acidose metabólica';if(hc>hi)return ' + alcalose metabólica';const da=Math.abs(hc-a),dc=acid?(hc<c0?9:Math.max(0,24+3.5*d-hc,hc-c)):Math.max(0,r9(hc-k)),ac=hc>=a0&&hc<=a1;if(!acid&&ac&&hc<=c1)rows.push(['Aguda ou crônica','as faixas se sobrepõem: definir pela história']);return ac&&(da<=dc||!acid&&dc>1.1)?' aguda':dc<=(acid?2:1.1)?' crônica':' (entre aguda e crônica: crônica agudizada ou em compensação)'};
+  const ven=segVal('gam')==='v',av=[];
+  if(ven){
+    /* Conversão para arterial: Batlle 2026, Fórmulas 1, 2 e 4 */
+    const p=r9(1.023*ph-.1224),pa=r9(.9224*pc-3.642),h=r9(.0307*pa*10**(p-6.095)),hi=pc>45;
+    rows.push(['pH arterial estimado',fmt(p,2)+' (±0,05)'],['HCO₃⁻ arterial estimado',fmt(h,1)+' (±2,3)'],['pCO₂ arterial estimada',fmt(pa,0)+' (±6)'],['pCO₂ venosa',hi?'acima de 45: não confirma nem afasta hipercapnia':'até 45: hipercapnia arterial improvável']);
+    if(p<7.35)dx=h<22?'Sugere acidose metabólica'+(hi?' + possível acidose respiratória':''):hi?'Sugere acidose respiratória':'Acidemia sem padrão claro';
+    else if(p>7.45)dx=h>26?'Sugere alcalose metabólica'+(pc<35?' + possível alcalose respiratória':''):'Sugere alcalose respiratória';
+    else if(h<22)dx='HCO₃⁻ baixo com pH normal';
+    else if(h>28)dx='HCO₃⁻ alto com pH normal';
+    else{dx='Triagem sem alteração evidente';st='acc'}
+    av.push(dx.startsWith('Triagem')?'Colher gasometria arterial se a suspeita continuar: a amostra venosa não exclui distúrbio.':'Colher gasometria arterial para confirmar o distúrbio e avaliar a compensação.','Em choque ou trauma, preferir a amostra arterial.');
+  }else if(ph<7.35){
     if(hc<22&&pc>45){dx='Acidose mista (metabólica + respiratória)';st='bad'}
     else if(hc<22)dx='Acidose metabólica'+met();
     else if(pc>45)dx='Acidose respiratória'+resp(true);
@@ -750,7 +767,7 @@ const TOOLS=[
     else dx='Alcalemia sem padrão claro';
   }else{
     if(hc<22&&pc<35)dx='pH normal: acidose metabólica + alcalose respiratória';
-    else if(hc>28&&pc>45)dx='pH normal: possível alcalose metabólica + acidose respiratória';
+    else if(hc>28&&pc>45){const m=resp(true);dx=m!==' + alcalose metabólica'?'Acidose respiratória (pH ainda normal)'+m:alk()===' compensada'?'Alcalose metabólica (pH ainda normal) compensada ou com acidose respiratória associada':'pH normal: possível alcalose metabólica + acidose respiratória'}
     else if(hc<22)dx='Acidose metabólica (pH ainda normal)'+met();
     else if(hc>28)dx='Alcalose metabólica (pH ainda normal)'+alk();
     else if(pc<35)dx='Alcalose respiratória (pH ainda normal)'+resp(false);
@@ -758,22 +775,70 @@ const TOOLS=[
     else{dx='Sem distúrbio evidente';st='ok'}
   }
   if(na>0&&cl>0){const ag0=r9(na-(cl+hc)),ag=al>0?r9(ag0+2.5*(4-al)):ag0,cls=v=>v>12?' (elevado)':v<3?' (baixo)':' (normal)';rows.push(['Ânion gap',fmt(ag0,1)+(al>0?'':cls(ag0))]);if(al>0)rows.push(['AG corrigido (albumina)',fmt(ag,1)+cls(ag)]);
-   if(ag<=12&&dx.startsWith('Acidose metabólica'))rows.push(['AG normal','acidose hiperclorêmica: o AG urinário separa perda digestiva (negativo) de ATR (positivo)']);
-   if(ag>12&&hc>=24&&r9(ag+hc-40)>6){rows.push(['Delta gap (ΔAG − ΔHCO₃⁻)',fmt(ag+hc-40,1)],['Delta gap indica','HCO₃⁻ não caiu: acidose de AG elevado + alcalose metabólica']);if(dx==='Sem distúrbio evidente'){dx='pH normal: acidose de AG elevado + alcalose metabólica';st='warn'}}
-   if(ag>12&&hc<24){const r=(ag-10)/(24-hc);rows.push(['Delta-delta (ΔAG ÷ ΔHCO₃⁻)',fmt(r,2)],['Delta-delta indica',r<1?'acidose de AG elevado + acidose de AG normal':r<=1.6?'acidose de AG elevado isolada':r<=2?'faixa de 1,6 a 2, sem classificação definida':'acidose de AG elevado + alcalose metabólica'])}}
-  const lb=dx.startsWith('pH normal:')?'Distúrbio misto':dx.split(' + ')[0].split(' (')[0].split(' compensada')[0].split(' aguda')[0].split(' crônica')[0];
-  out(st,fmt(ph,2),'pH',lb,dx===lb?'':dx,rows);
+   if(ag<=12&&/^(Sugere a|A)cidose metabólica/.test(dx))rows.push(['AG normal','acidose hiperclorêmica: o AG urinário separa perda digestiva (negativo) de ATR (positivo)']);
+   if(ag>15&&hc>=24&&r9(ag+hc-40)>6&&!/^(Sugere a|A)cidose respiratória/.test(dx)){rows.push(['Delta gap (ΔAG − ΔHCO₃⁻)',fmt(ag+hc-40,1)],['Delta gap indica','HCO₃⁻ não caiu: acidose de AG elevado + alcalose metabólica']);if(dx==='Sem distúrbio evidente'){dx='pH normal: acidose de AG elevado + alcalose metabólica';st='warn'}}
+   if(ag>12&&hc<24){const r=(ag-10)/(24-hc);rows.push(['Delta-delta (ΔAG ÷ ΔHCO₃⁻)',fmt(r,2)],['Delta-delta indica',r<1?'acidose de AG elevado + acidose de AG normal':r<=1.6?'acidose de AG elevado como único distúrbio metabólico':r<=2?'faixa de 1,6 a 2, sem classificação definida':'acidose de AG elevado + alcalose metabólica'])}
+   if(ag>14&&!/^Acidose (metabólica|mista)|acidose (metabólica|de AG)/.test(dx)){agx=1;st='warn';
+    if(/^(Sem distúrbio|Triagem)/.test(dx))dx='AG elevado com pH'+(ven?'':', pCO₂')+' e HCO₃⁻ na faixa: possível acidose metabólica';
+    else{if(dx.startsWith('Alcalose respiratória')){dx=dx.replace(/ (aguda|crônica|\(entre aguda.*)$/,'');if(!rows.some(x=>x[0]==='Aguda ou crônica'))rows.push(['Aguda ou crônica','definir pela história: a acidose também reduz o HCO₃⁻'])}
+     dx+=' + possível acidose metabólica de AG elevado'}}
+   if(ag>14&&r9(ag+hc-40)>6&&(hc>=24||(ag-10)/(24-hc)>2)&&!/alcalose (metabólica|mista)/i.test(dx)&&!/^(Sugere a|A)cidose respiratória/.test(dx))dx+=' + possível alcalose metabólica'}
+  let lb=dx.startsWith('pH normal:')?'Distúrbio misto':dx.split(' + ')[0].split(' (')[0].split(' compensada')[0].split(' aguda')[0].split(' crônica')[0];
+  if(agx)lb=dx.startsWith('AG elevado')?'AG elevado':lb+' + AG elevado';
+  /* Gravidade: ≤ 7,20 (Jung 2019); ≥ 7,55 com alcalose metabólica (Do 2022); ≥ 7,60 na respiratória (Anderson 1987). Venosa: pelo pH arterial estimado */
+  const pg=ven?r9(1.023*ph-.1224):ph,ga=/alcalose (metabólica|mista)/i.test(dx)?7.55:7.6,gr=pg<=7.2?'acidemia grave (pH até 7,20)':pg>=ga?`alcalemia grave (pH de ${fmt(ga,2)} ou mais)`:'';
+  if(gr){st='bad';av.unshift(`Avaliar com urgência: ${gr}${ven?', pelo pH arterial estimado':''}.`);
+   if(pg>=ga)rows.push(['Mecanismo da alcalemia',/alcalose (metabólica|mista)/i.test(dx)?'metabólico: maior mortalidade que o respiratório':'respiratório: menor mortalidade que o metabólico, sem afastar gravidade'])}
+  const hk=24*pc/10**(9-ph);
+  if(Math.abs(r9(hc/hk-1))>.1){if(st==='ok')st='warn';av.unshift(`Conferir os valores: com esse pH e essa pCO₂, o HCO₃⁻ calculado é ${fmt(hk,1)}. ${Math.abs(r9(hc-hk))>4?'Pode ser erro de digitação ou HCO₃⁻ de outra amostra.':'Diferença de até 4 mEq/L pode ocorrer com o HCO₃⁻ da bioquímica.'}`)}
+  out(st,fmt(ph,2),ven?'pH venoso':'pH',lb,[...av.filter(x=>/^(Conferir|Avaliar)/.test(x)),dx===lb?'':dx,...av.filter(x=>!/^(Conferir|Avaliar)/.test(x))],rows);
  },
- how:()=>`<p>Referência: pH 7,35 a 7,45, pCO₂ 35 a 45, HCO₃⁻ 22 a 26.</p>
- <p><b>Acidose metabólica (Winter):</b> pCO₂ = 1,5 × HCO₃⁻ + 8 (±2).</p><p><b>Alcalose metabólica:</b> pCO₂ = 0,7 × HCO₃⁻ + 20 (±5), inclinação de 0,7 mm Hg por mEq/L (Palmer & Clegg, Nephrol Dial Transplant 2024; Yee et al., Kidney360 2022). Narins e Emmett (1980): 0,6 por mEq/L. A NDT 2024 considera distúrbio misto com diferença maior que 2 a 3 mm Hg.</p>
- ${table(['Distúrbio respiratório','HCO₃⁻ a cada 10 mmHg de pCO₂'],[['Acidose aguda','+1'],['Acidose crônica','+3,5'],['Alcalose aguda','−2'],['Alcalose crônica','−5']])}
- <p>HCO₃⁻ fora da faixa esperada: distúrbio metabólico associado.</p>
- <p>Alcalose respiratória crônica: −5 por 10 mm Hg (Narins e Emmett 1980); Yee 2022: −4,1.</p>
- <p>Com pH acima de 7,45, HCO₃⁻ acima de 26 já define componente metabólico. Para o distúrbio isolado, Emmett 2020 usa mais de 30 e o MSD Manual 2025, mais de 28.</p>
- <p><b>pH normal com um só valor fora da faixa:</b> distúrbio leve ou compensado desse valor, com a mesma conta de compensação. HCO₃⁻ conta como alterado abaixo de 22 ou acima de 28.</p>
- <p>Com pH normal e pCO₂ acima de 45, HCO₃⁻ arterial maior que 28 pode indicar alcalose metabólica associada ou só compensação de acidose respiratória crônica (MSD Manual 2025, sem diretriz formal). No sangue venoso, o CO₂ total passa de 30.</p>
- <p><b>Ânion gap:</b> normal de 3 a 12 (SBN 2021); varia com o laboratório. Com HCO₃⁻ de 24 ou mais, delta gap (ΔAG − ΔHCO₃⁻) maior que 6 indica acidose de AG elevado + alcalose metabólica. Valores de Wrenn 1990: AG normal 15, HCO₃⁻ normal 25, limite ± 6. Com AG normal e HCO₃⁻ baixo, o AG urinário (Na⁺ + K⁺ − Cl⁻ na urina) separa perda digestiva, negativo, de acidose tubular renal, positivo (SBN 2021).</p>
- <p><b>Delta-delta (SBN 2021):</b> (AG − 10) ÷ (24 − HCO₃⁻), calculado com AG maior que 12 e HCO₃⁻ menor que 24. De 1,0 a 1,6: acidose de AG elevado isolada. Menor que 1,0: associada a acidose de AG normal. Maior que 2: associada a alcalose metabólica. Acima de 2 também pode ser HCO₃⁻ basal alto, como na hipercapnia crônica. Usar como pista, não como diagnóstico isolado, de preferência com o AG corrigido pela albumina (Rastegar 2007).</p><p><b>Com albumina informada,</b> a classificação do AG, o delta gap e o delta-delta usam o AG corrigido: AG + 2,5 × (4 − albumina).</p>`},
+ how:()=>`<p class="sec">Referência arterial</p>
+ <p>pH 7,35 a 7,45, pCO₂ 35 a 45 mmHg, HCO₃⁻ 22 a 26 mEq/L, ânion gap 3 a 12 mEq/L (SBN 2021). O ânion gap varia com o laboratório.</p>
+ <p class="sec">Compensação esperada</p>
+ ${table(['Distúrbio','Esperado'],[['Acidose metabólica','pCO₂ = 1,5 × HCO₃⁻ + 8 (±2)'],['Alcalose metabólica','pCO₂ = 0,7 × HCO₃⁻ + 15 a + 25'],['Acidose respiratória aguda','HCO₃⁻ +1 a cada 10 mmHg'],['Acidose respiratória crônica','HCO₃⁻ +3,5 a +5 a cada 10 mmHg'],['Alcalose respiratória aguda','HCO₃⁻ −2 a cada 10 mmHg'],['Alcalose respiratória crônica','HCO₃⁻ −4 a −5 a cada 10 mmHg']])}
+ <p>Fora da faixa: segundo distúrbio associado. Dentro da faixa: distúrbio misto não está excluído.</p>
+ <p><b>Fase aguda:</b> o resultado usa faixas de 95% medidas com pCO₂ de 40 a 90 (Brackett 1965) e de 15 a 45 (Arbus 1969). Fora desses limites, vale a faixa do extremo.</p>
+ <p><b>Acidose respiratória crônica:</b> de +3,5 (Palmer e Clegg 2025) a +5, mais 2 mEq/L (González 2018, pCO₂ de até 70). Só com +3,5, o retentor crônico compensado pode parecer ter alcalose metabólica.</p>
+ <p><b>Alcalose respiratória crônica:</b> de −5 (Palmer e Clegg 2025; o Manual MSD 2025 e Berend 2014 usam −4 a −5) até 0,41 × pCO₂ + 9,1, mais 1,1 mEq/L (Krapf 1991). A equação vem de 4 voluntários com pCO₂ de 30 a 41 (Krapf 1991). Em 7 homens a 4.300 m, a pCO₂ caiu 14 mmHg e o HCO₃⁻ caiu de 5 a 7 mEq/L, o que equivale a 0,36 a 0,50 por mmHg (Forster 1975), perto de 0,41 e com pCO₂ de cerca de 26. Com pCO₂ perto de 30, as faixas aguda e crônica se sobrepõem: definir pela história.</p>
+ <p><b>Alcalose metabólica:</b> a resposta varia muito. A fórmula clássica é 0,7 × HCO₃⁻ + 20 (Javaheri 1982), aqui com margem de 5. Com HCO₃⁻ acima de 33, o limite superior passa a ser HCO₃⁻ + 15 (Berend 2014), que é maior. Em 52 pacientes, a pCO₂ subiu 1,2 mmHg por mEq/L, mais que o 0,7 clássico (Feldman 2012). Palmer e Clegg 2024 aceitam só 2 a 3 mmHg de diferença.</p>
+ <p><b>Alcalose metabólica com pCO₂ acima de 55:</b> possível acidose respiratória associada (Manual MSD 2025).</p>
+ <p><b>Hemodiálise com HCO₃⁻ de 12 ou mais:</b> pCO₂ = HCO₃⁻ + 15 erra menos que a fórmula de Winter (Marano 2015).</p>
+ <p class="sec">pH normal</p>
+ <p>HCO₃⁻ abaixo de 22 ou acima de 28, ou pCO₂ fora de 35 a 45: distúrbio leve, compensado ou misto. O corte de 28 é do Manual MSD 2025; Emmett 2020 usa 30. Com pH acima de 7,45, HCO₃⁻ acima de 26 já define componente metabólico.</p>
+ <p>Com pCO₂ e HCO₃⁻ altos: dentro da faixa crônica, acidose respiratória crônica compensada. Acima dela, alcalose metabólica, simples ou associada.</p>
+ <p class="sec">Gravidade</p>
+ ${table(['pH','Leitura'],[['≤ 7,20','Acidemia grave'],['≥ 7,55 com alcalose metabólica','Alcalemia grave'],['≥ 7,60 com alcalose respiratória','Alcalemia grave']])}
+ <p>Cortes: SRLF/SFMU 2019 (7,20), Do 2022 (7,55 na alcalose metabólica) e Anderson 1987 (7,60).</p>
+ <p>Em 409 pacientes com pH acima de 7,48, a mortalidade foi de 27,9%, e de 48,5% com pH acima de 7,60 (Anderson 1987).</p>
+ <p><b>Entre alcalêmicos, o mecanismo pesa mais que o grau:</b> em 2.440 pacientes com pH de 7,55 ou mais, a mortalidade em 30 dias foi de 21,1% na alcalemia metabólica e de 4,7% na respiratória, e o grau do pH não se associou ao desfecho (Gur 2024).</p>
+ <p>O alerta vale nos dois mecanismos: na série de 1987, a alcalose respiratória pura era 61,9% dos casos.</p>
+ <p>pH fora desses cortes não exclui gravidade: o pH isolado não identifica o paciente crítico (SRLF/SFMU 2019).</p>
+ <p><b>Bicarbonato de sódio na acidose lática:</b> a SBN 2021 indica com pH menor que 7,10, ou menor que 7,20 com lesão renal aguda KDIGO 2 ou 3. Na lesão renal, o estudo de 2025 com 627 pacientes não mostrou redução de mortalidade, só menos diálise, de 50% para 35% (BICARICU-2).</p>
+ <p><b>Bicarbonato na cetoacidose diabética:</b> só com pH abaixo de 6,9 (Sociedade Brasileira de Diabetes, recomendação fraca; SBN 2021).</p>
+ <p class="sec">Ânion gap</p>
+ <p><code>AG = Na⁺ − (Cl⁻ + HCO₃⁻)</code><br><code>AG corrigido = AG + 2,5 × (4 − albumina)</code></p>
+ <p>Com albumina informada, todos os cálculos usam o AG corrigido.</p>
+ <p><b>Acima de 14 sem acidose metabólica evidente:</b> possível acidose metabólica associada, mesmo com pH normal ou alto (Palmer e Clegg 2025). A alcalose metabólica também pode elevar o AG (Kraut e Madias 2007).</p>
+ <p><b>AG normal com HCO₃⁻ baixo:</b> o AG urinário (Na⁺ + K⁺ − Cl⁻) é negativo na perda digestiva e positivo na acidose tubular renal (SBN 2021). Também é positivo na alcalose respiratória crônica (Batlle 2017).</p>
+ <p class="sec">Delta-delta e delta gap</p>
+ ${table(['Delta-delta (SBN 2021)','Leitura'],[['&lt; 1,0','AG elevado + acidose de AG normal'],['1,0 a 1,6','AG elevado como único distúrbio metabólico'],['1,6 a 2,0','Sem classificação definida'],['&gt; 2,0','AG elevado + alcalose metabólica']])}
+ <p><code>Delta-delta = (AG − 10) ÷ (24 − HCO₃⁻)</code></p>
+ <p>Usado com AG acima de 12 e HCO₃⁻ abaixo de 24. Acima de 2 também pode ser HCO₃⁻ basal alto, como na hipercapnia crônica.</p>
+ <p><code>Delta gap = (AG − 15) − (25 − HCO₃⁻)</code></p>
+ <p>Acima de 6, sugere alcalose metabólica associada (Wrenn 1990). Usado com AG acima de 15 e HCO₃⁻ de 24 ou mais. Não vale na acidose respiratória, em que o HCO₃⁻ já sobe pela compensação.</p>
+ <p>Os dois são pista, não diagnóstico isolado (Rastegar 2007).</p>
+ <p class="sec">Conferência dos valores</p>
+ <p><code>HCO₃⁻ calculado = 24 × pCO₂ ÷ [H⁺]</code></p>
+ <p>Diferença maior que 10% gera aviso, sem mudar o diagnóstico. A margem cobre o erro usual do aparelho, de 0,01 no pH e 2 mmHg na pCO₂ (Yee 2022), com pCO₂ de 26 ou mais.</p>
+ <p>HCO₃⁻ da bioquímica pode diferir do calculado. Acima de 4 mEq/L, investigar (Yee 2022). Em 51 pacientes em hemodiálise no Brasil, a diferença média foi de 1,15 mEq/L, com limites de −4,75 a 7,07 (J Bras Nefrol 2020).</p>
+ <p class="sec">Amostra venosa: só triagem</p>
+ <p><code>pH arterial = 1,023 × pH venoso − 0,1224</code><br><code>pCO₂ arterial = 0,9224 × pCO₂ venosa − 3,642</code></p>
+ <p>HCO₃⁻ recalculado com os dois valores estimados (Batlle 2026, 5.419 pares). O estudo excluiu os pares mais discordantes, e o erro real pode ser maior.</p>
+ <p><b>Distúrbio metabólico:</b> evidência insuficiente para diagnosticar, com sensibilidade de 43 a 89% (Cochrane 2025). Kelly 2010 aceita pH e HCO₃⁻ venosos fora do choque. Em 50 intubados, pH, HCO₃⁻, base e lactato venosos serviram como substitutos, e a pCO₂ venosa só para triagem e tendência (Schütz 2019).</p>
+ <p><b>Hipercapnia:</b> improvável com pCO₂ venosa até 45 (Kelly 2016). Sensibilidade de 98% e especificidade de 54%, com baixa certeza (Cochrane 2025).</p>
+ <p><b>Cetoacidose diabética:</b> a diretriz da Sociedade Brasileira de Diabetes define a acidose da CAD por pH venoso abaixo de 7,3 ou bicarbonato abaixo de 15 mEq/L, e classifica a gravidade pelo pH venoso. O consenso ADA/EASD 2024 também usa gasometria venosa na avaliação inicial e no controle.</p>
+ <p><b>Trauma:</b> pH e base venosos fora do limite aceitável em cerca de 1 em cada 4 casos (AGREE 2021).</p>`},
 
 {id:'infusao',cat:'Terapia intensiva',name:'Infusão contínua',sub:'Vazão ou dose de medicamentos em infusão',
  src:'Cálculo de concentração (sem diluições pré-definidas)',

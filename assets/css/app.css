@@ -633,6 +633,8 @@ button.slink:first-child{border-top:0}
 .lnk{flex:1;min-width:0;overflow-wrap:break-word;font:700 .8rem var(--mono);color:var(--fg)}
 .shnat{display:block;width:100%;margin-top:8px;padding:11px}
 .lines{list-style:none;margin:8px 0 0;padding:0}.lines li{padding:3px 0}.lines+.lines{margin-top:10px}
+/* Título de seção dentro do "Cálculo e interpretação" */
+details>.sec{margin:22px 0 6px}details>summary+.sec{margin-top:10px}
 /* Instruções do formulário em linhas (noteLines) */
 .nl{display:block}.nl+.nl{margin-top:6px}
 .rit{display:grid;gap:8px;margin-top:10px}
