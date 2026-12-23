@@ -103,8 +103,8 @@
   "ids": [
    "air"
   ],
-  "fonte": "WSES 2025",
-  "conferida": "2026-12-14",
+  "fonte": "Andersson 2021 (faixas do autor) e WSES 2025",
+  "conferida": "2026-12-22",
   "revisar_ate": "2027-12-14",
   "motivo": "Padrão"
  },
@@ -164,5 +164,1230 @@
   "conferida": "2026-12-21",
   "revisar_ate": "2027-12-21",
   "motivo": "Padrão"
+ },
+ {
+  "nome": "QT corrigido e Eixo cardíaco",
+  "ids": [
+   "qtc",
+   "eixo"
+  ],
+  "fonte": "Diretriz SBC de laudos de ECG 2022",
+  "conferida": "2026-12-22",
+  "revisar_ate": "2027-12-22",
+  "motivo": "Padrão"
+ },
+ {
+  "nome": "CHA₂DS₂-VA e HAS-BLED",
+  "ids": [
+   "cha",
+   "hasbled"
+  ],
+  "fonte": "Diretriz Brasileira de FA SBC 2025",
+  "conferida": "2026-12-22",
+  "revisar_ate": "2027-12-22",
+  "motivo": "Padrão"
+ },
+ {
+  "nome": "LDL-c e PREVENT",
+  "ids": [
+   "ldl",
+   "prevent"
+  ],
+  "fonte": "Diretriz Brasileira de Dislipidemias SBC 2025",
+  "conferida": "2026-12-22",
+  "revisar_ate": "2027-12-22",
+  "motivo": "Padrão"
+ },
+ {
+  "nome": "Lee, VSG-CRI e AUB-HAS2",
+  "ids": [
+   "rcri",
+   "vsg",
+   "aub"
+  ],
+  "fonte": "Diretriz SBC perioperatória 2024",
+  "conferida": "2026-12-22",
+  "revisar_ate": "2027-12-22",
+  "motivo": "Padrão"
+ },
+ {
+  "nome": "Espirometria",
+  "ids": [
+   "espiro"
+  ],
+  "fonte": "SBPT 2024",
+  "conferida": "2026-12-22",
+  "revisar_ate": "2027-12-22",
+  "motivo": "Padrão"
+ },
+ {
+  "nome": "sPESI e Hestia",
+  "ids": [
+   "spesi",
+   "hestia"
+  ],
+  "fonte": "AHA/ACC 2026, lida (3.2.1, 3.3, Tabela 6); errata de 14/07/2026 lida: muda só a Tabela 4 (ecocardiograma) e a referência 44",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Padrão"
+ },
+ {
+  "nome": "LRA (KDIGO)",
+  "ids": [
+   "lra"
+  ],
+  "fonte": "KDIGO 2012; rascunho 2026",
+  "conferida": "2026-12-22",
+  "revisar_ate": "2027-03-22",
+  "motivo": "Versão final do KDIGO 2026 pode sair"
+ },
+ {
+  "nome": "Tokyo: colecistite e colangite",
+  "ids": [
+   "tkcole",
+   "tkcolang"
+  ],
+  "fonte": "Tokyo Guidelines 2018",
+  "conferida": "2026-12-22",
+  "revisar_ate": "2027-06-22",
+  "motivo": "TG18 lido só no resumo (critérios lidos no TG13)"
+ },
+ {
+  "nome": "Dengue",
+  "ids": [
+   "dengue"
+  ],
+  "fonte": "MS, 6ª ed., 2024",
+  "conferida": "2026-12-22",
+  "revisar_ate": "2027-12-22",
+  "motivo": "Padrão"
+ },
+ {
+  "nome": "Dor torácica (HEART)",
+  "ids": [
+   "heart"
+  ],
+  "fonte": "SBC Dor Torácica 2025",
+  "conferida": "2026-12-22",
+  "revisar_ate": "2027-12-22",
+  "motivo": "Padrão"
+ },
+ {
+  "nome": "Manutenção venosa e vancomicina",
+  "ids": [
+   "manutad",
+   "vanco"
+  ],
+  "fonte": "NICE CG174; ASHP/IDSA 2020",
+  "conferida": "2026-12-22",
+  "revisar_ate": "2027-12-22",
+  "motivo": "Padrão"
+ },
+ {
+  "nome": "Forrest",
+  "ids": [
+   "forrest"
+  ],
+  "fonte": "ESGE 2026, lida (seção 2)",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-22",
+  "motivo": "Padrão"
+ },
+ {
+  "nome": "Albuminúria e hepatite alcoólica",
+  "ids": [
+   "rac",
+   "maddrey"
+  ],
+  "fonte": "KDIGO 2024; ACG 2024",
+  "conferida": "2026-12-22",
+  "revisar_ate": "2027-12-22",
+  "motivo": "Padrão"
+ },
+ {
+  "nome": "ASA",
+  "ids": [
+   "asa"
+  ],
+  "fonte": "ASA, revisão de 15/10/2025",
+  "conferida": "2026-12-22",
+  "revisar_ate": "2027-12-22",
+  "motivo": "Padrão"
+ },
+ {
+  "nome": "Icterícia (AAP)",
+  "ids": [
+   "ictaap"
+  ],
+  "fonte": "AAP 2022",
+  "conferida": "2026-12-22",
+  "revisar_ate": "2027-12-22",
+  "motivo": "Padrão"
+ },
+ {
+  "nome": "Controle da asma",
+  "ids": [
+   "ginactl"
+  ],
+  "fonte": "GINA 2026",
+  "conferida": "2026-12-22",
+  "revisar_ate": "2027-06-22",
+  "motivo": "GINA sai todo ano"
+ },
+ {
+  "nome": "ITB, IVCF-20 e CIWA-Ar",
+  "ids": [
+   "itb",
+   "ivcf",
+   "ciwa"
+  ],
+  "fonte": "ACC/AHA 2024; Ministério da Saúde 2026; ASAM 2020",
+  "conferida": "2026-12-22",
+  "revisar_ate": "2027-12-22",
+  "motivo": "Padrão"
+ },
+ {
+  "nome": "AUDIT e AUDIT-C (dose-padrão)",
+  "ids": [
+   "audit",
+   "auditc"
+  ],
+  "fonte": "Nota Técnica Conjunta 263/2024, Ministério da Saúde",
+  "conferida": "2026-12-22",
+  "revisar_ate": "2027-12-22",
+  "motivo": "Padrão"
+ },
+ {
+  "nome": "Sepse (ILAS)",
+  "ids": [
+   "ilas"
+  ],
+  "fonte": "ILAS, protocolo clínico revisado em julho/2026",
+  "conferida": "2026-12-22",
+  "revisar_ate": "2027-12-22",
+  "motivo": "Padrão"
+ },
+ {
+  "nome": "Glasgow-Blatchford (corte de alta)",
+  "ids": [
+   "blatch"
+  ],
+  "fonte": "ESGE 2026, lida (1.3): ≤ 1 mantido; ACG 2021",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Padrão"
+ },
+ {
+  "nome": "Centor / McIsaac",
+  "ids": [
+   "centor"
+  ],
+  "fonte": "IDSA 2025 (parte 1)",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Padrão"
+ },
+ {
+  "nome": "Apgar",
+  "ids": [
+   "apgar"
+  ],
+  "fonte": "SBP Reanimação ≥ 34 semanas 2026",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Padrão"
+ },
+ {
+  "nome": "Ferro (Ganzoni)",
+  "ids": [
+   "ganz"
+  ],
+  "fonte": "PCDT 2014, em vigor; texto novo aprovado na Conitec em 02/2025, sem portaria",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-03-23",
+  "motivo": "Portaria pode sair"
+ },
+ {
+  "nome": "CURB-65",
+  "ids": [
+   "curb"
+  ],
+  "fonte": "SBPT 2018; sem versão mais nova achada",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Padrão"
+ },
+ {
+  "nome": "Icterícia (SBP)",
+  "ids": [
+   "ictsbp"
+  ],
+  "fonte": "SBP 2021; sem versão mais nova achada",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Padrão"
+ },
+ {
+  "nome": "AVC: ABCD² e ASPECTS",
+  "ids": [
+   "abcd2",
+   "aspects"
+  ],
+  "fonte": "AHA/ASA 2026, lida (4.7.2 e 4.8)",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 14)"
+ },
+ {
+  "nome": "ICH Score",
+  "ids": [
+   "ich"
+  ],
+  "fonte": "AHA/ASA 2026 e ESO/EANS 2025, lidas",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 14)"
+ },
+ {
+  "nome": "Pancreatite: Ranson, BISAP, Marshall",
+  "ids": [
+   "ranson",
+   "bisap",
+   "marshall"
+  ],
+  "fonte": "IAP 2025, lida",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 14)"
+ },
+ {
+  "nome": "Síndrome coronariana: TIMI, CRUSADE, GRACE",
+  "ids": [
+   "timi",
+   "timist",
+   "crusade",
+   "grace"
+  ],
+  "fonte": "ACC/AHA 2025, lida (3.1.3, 6.1, Fig. 8); não usa o CRUSADE",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 14)"
+ },
+ {
+  "nome": "TEP: Wells, Genebra, PERC",
+  "ids": [
+   "wellsp",
+   "genebra",
+   "perc"
+  ],
+  "fonte": "AHA/ACC 2026, lida (3.1, Fig. 1, Tabela 3); errata de 14/07/2026 lida: muda só a Tabela 4 (ecocardiograma) e a referência 44",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 14)"
+ },
+ {
+  "nome": "4Ts",
+  "ids": [
+   "quatrots"
+  ],
+  "fonte": "ASH 2018, lida; AATS 2026 só no resumo",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 14)"
+ },
+ {
+  "nome": "Neutropenia febril",
+  "ids": [
+   "mascc",
+   "cisne"
+  ],
+  "fonte": "MASCC 2026 e ASCO/IDSA 2018, lidas",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 14)"
+ },
+ {
+  "nome": "SIC",
+  "ids": [
+   "sic"
+  ],
+  "fonte": "ISTH 2025, lida, Tabela 1: mesmos critérios",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 14)"
+ },
+ {
+  "nome": "Lesão por pressão",
+  "ids": [
+   "lpp"
+  ],
+  "fonte": "EPUAP/NPIAP/PPPIA 2026, capítulo Classification lido",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 14)"
+ },
+ {
+  "nome": "FIB-4",
+  "ids": [
+   "fib4"
+  ],
+  "fonte": "EASL 2024, lida (Fig. 2)",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 14)"
+ },
+ {
+  "nome": "Khorana",
+  "ids": [
+   "khorana"
+  ],
+  "fonte": "ASCO 2023",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 14)"
+ },
+ {
+  "nome": "NEWS2",
+  "ids": [
+   "news2"
+  ],
+  "fonte": "RCP 2017, em vigor",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 14)"
+ },
+ {
+  "nome": "Correção do sódio",
+  "ids": [
+   "adrogue"
+  ],
+  "fonte": "SBN 2021; europeia 2014",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 14)"
+ },
+ {
+  "nome": "Endocardite: escores",
+  "ids": [
+   "handoc",
+   "denova",
+   "virsta",
+   "duke"
+  ],
+  "fonte": "AHA 2026, lida: não avalia os escores; mantém Duke-ISCVID; ESC 2023, trecho",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 14)"
+ },
+ {
+  "nome": "UTI: BPS, RASS, CAM-ICU",
+  "ids": [
+   "bps",
+   "rass",
+   "camicu"
+  ],
+  "fonte": "PADIS 2018 e 2025",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 14)"
+ },
+ {
+  "nome": "PECARN lactente febril",
+  "ids": [
+   "pecarnfi"
+  ],
+  "fonte": "AAP 2021, lida; prazo de 5 anos venceu em 07/2026 e nenhuma versão nova ou reafirmação foi achada",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-03-23",
+  "motivo": "Busca de versão em vigor (lote 14)"
+ },
+ {
+  "nome": "AR e lúpus",
+  "ids": [
+   "aracr",
+   "lesacr"
+  ],
+  "fonte": "ACR/EULAR 2010 e 2019, em vigor",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 14)"
+ },
+ {
+  "nome": "Síndrome metabólica",
+  "ids": [
+   "smet"
+  ],
+  "fonte": "I Diretriz Brasileira 2005, Quadro 1 lido; JIS 2009",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 14)"
+ },
+ {
+  "nome": "PImáx e PEmáx",
+  "ids": [
+   "pimax"
+  ],
+  "fonte": "Neder 1999; sem norma nova da SBPT achada",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 14)"
+ },
+ {
+  "nome": "Candida score",
+  "ids": [
+   "candida"
+  ],
+  "fonte": "Diretriz Brasileira de candidemia 2026 (PMC13393635), lida",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 15)"
+ },
+ {
+  "nome": "TUG",
+  "ids": [
+   "tug"
+  ],
+  "fonte": "World Falls Guidelines 2022 (PMC9523684), lida",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 15)"
+ },
+ {
+  "nome": "TCE leve do adulto: Canadian CT Head",
+  "ids": [
+   "cchr"
+  ],
+  "fonte": "ACEP 2023 (PMC10617828), lida",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 15)"
+ },
+ {
+  "nome": "Critérios de Light",
+  "ids": [
+   "light"
+  ],
+  "fonte": "ERS 2024, lida em parte; BTS 2023: 200 mil de 393 mil caracteres por leitura assistida, sem Light",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 15)"
+ },
+ {
+  "nome": "Wells TVP",
+  "ids": [
+   "wellst"
+  ],
+  "fonte": "NICE NG158, recomendações 1.1.2 a 1.1.10",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 15)"
+ },
+ {
+  "nome": "Apfel",
+  "ids": [
+   "apfel"
+  ],
+  "fonte": "5º consenso de NVPO 2025/2026, suplemento lido em parte",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 15)"
+ },
+ {
+  "nome": "LRINEC",
+  "ids": [
+   "lrinec"
+  ],
+  "fonte": "WSES 2022 (PMC8761341), lida",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 15)"
+ },
+ {
+  "nome": "PSI",
+  "ids": [
+   "psi"
+  ],
+  "fonte": "ATS/IDSA 2019 (PMC6812437), lida; ATS 2025 no resumo",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 15)"
+ },
+ {
+  "nome": "FINDRISC",
+  "ids": [
+   "findrisc"
+  ],
+  "fonte": "SBD 2025 (Rodacki), lida",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 15)"
+ },
+ {
+  "nome": "TFG e Cockcroft-Gault",
+  "ids": [
+   "tfg",
+   "cg"
+  ],
+  "fonte": "SBN 2026 (PMC13638185), lida; KDIGO 2024 já citada",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 15)"
+ },
+ {
+  "nome": "Toxicidade de quimioterapia",
+  "ids": [
+   "carg"
+  ],
+  "fonte": "ASCO 2023 (PMC12803700), lida",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 15)"
+ },
+ {
+  "nome": "Triagem nutricional e ASG",
+  "ids": [
+   "nrs",
+   "asg",
+   "man",
+   "mnasf"
+  ],
+  "fonte": "GLIM 2025 (PMC12053077), lida",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 15)"
+ },
+ {
+  "nome": "Finnegan",
+  "ids": [
+   "finnegan"
+  ],
+  "fonte": "AAP 2020 (cópia da SPP, leitura assistida) e ESC-NOW 2023; limiar de tratamento ilegível na cópia",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 15)"
+ },
+ {
+  "nome": "Saturação de transferrina",
+  "ids": [
+   "tsat"
+  ],
+  "fonte": "KDIGO 2026 (resumo executivo), lido",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 15)"
+ },
+ {
+  "nome": "ROX, P/F e ventilação",
+  "ids": [
+   "rox",
+   "pf",
+   "vm",
+   "mecvent",
+   "irrs"
+  ],
+  "fonte": "ESICM 2023 (PMC10354163), lida em parte; AMIB/SBPT 2025; SBA 2026 no resumo",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 15)"
+ },
+ {
+  "nome": "IMC",
+  "ids": [
+   "imc"
+  ],
+  "fonte": "Diretriz Brasileira de Obesidade 2025 (PMC12625227), lida em parte",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 15)"
+ },
+ {
+  "nome": "Bacterial Meningitis Score",
+  "ids": [
+   "bms"
+  ],
+  "fonte": "OMS 2025 (NBK614846), sem menção ao escore",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 15)"
+ },
+ {
+  "nome": "MEEM",
+  "ids": [
+   "meem"
+  ],
+  "fonte": "Academia Brasileira de Neurologia 2022 (PMC9745999), Tabela 2: mesmos cortes",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 15)"
+ },
+ {
+  "nome": "Kocher",
+  "ids": [
+   "kocher"
+  ],
+  "fonte": "PIDS/IDSA 2023, recomendações: sem menção ao escore",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 15)"
+ },
+ {
+  "nome": "Queimaduras",
+  "ids": [
+   "queim"
+  ],
+  "fonte": "ABA 2023 (resumo) e ATLS 11: 2 mL/kg/%SCQ, igual",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 15)"
+ },
+ {
+  "nome": "STOP-Bang",
+  "ids": [
+   "stopbang"
+  ],
+  "fonte": "AASM 2025 (resumo): aceita questionário validado",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 15)"
+ },
+ {
+  "nome": "qSOFA e Phoenix",
+  "ids": [
+   "qsofa",
+   "phoenix"
+  ],
+  "fonte": "SSC 2026 adulto (já citada); SSC pediátrica 2026, sumário executivo aceito (UCL), leitura assistida",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-06-23",
+  "motivo": "Busca de versão em vigor (lote 15)"
+ },
+ {
+  "nome": "GASA",
+  "ids": [
+   "gasa"
+  ],
+  "fonte": "KASL 2026 (PMC13430399), lida; BSG/BASL 2021",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 15)"
+ },
+ {
+  "nome": "Padua e Caprini",
+  "ids": [
+   "padua",
+   "caprini"
+  ],
+  "fonte": "Busca sem diretriz nova que mude as faixas",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 15)"
+ },
+ {
+  "nome": "Hemorragia subaracnóidea: Hunt-Hess, WFNS, Fisher",
+  "ids": [
+   "hunt",
+   "wfns",
+   "fisher"
+  ],
+  "fonte": "AHA/ASA 2023, lida (seção 3)",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 15)"
+ },
+ {
+  "nome": "Gineco e Obstetrícia (13 ferramentas)",
+  "ids": [
+   "amsel",
+   "nugent",
+   "ferriman",
+   "rotterdam",
+   "bishop",
+   "pbf",
+   "ila",
+   "epds",
+   "ig",
+   "gpg",
+   "hadlock",
+   "tace",
+   "fgrbcn"
+  ],
+  "fonte": "MS 2022, FEBRASGO 2025, ACOG, SOP 2023, PCDT IST 2022",
+  "conferida": "2026-12-09",
+  "revisar_ate": "2027-12-09",
+  "motivo": "Busca de versão em vigor (lote 15)"
+ },
+ {
+  "nome": "Ferro na criança",
+  "ids": [
+   "ferroped"
+  ],
+  "fonte": "SBP 2026",
+  "conferida": "2026-11-07",
+  "revisar_ate": "2027-11-07",
+  "motivo": "Busca de versão em vigor (lote 15)"
+ },
+ {
+  "nome": "NYHA e TSAT",
+  "ids": [
+   "nyha"
+  ],
+  "fonte": "Diretriz Brasileira de IC 2026 (PMC13843536), lida",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
+ },
+ {
+  "nome": "Holliday-Segar",
+  "ids": [
+   "holl"
+  ],
+  "fonte": "ESPNIC 2022 (PMC9705511), lida",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
+ },
+ {
+  "nome": "Alvarado",
+  "ids": [
+   "alvarado"
+  ],
+  "fonte": "Diretriz sueca 2025 (PMC11980984), lida; WSES 2025",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
+ },
+ {
+  "nome": "Lille",
+  "ids": [
+   "lille"
+  ],
+  "fonte": "ACG 2024 (PMC11040545), lida",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
+ },
+ {
+  "nome": "TV: Brugada e Steurer; Sgarbossa",
+  "ids": [
+   "brugada",
+   "steurer",
+   "sgarbossa"
+  ],
+  "fonte": "SBC ECG 2022 (PMC9563889), lida: mesmos critérios",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
+ },
+ {
+  "nome": "CPIS",
+  "ids": [
+   "cpis"
+  ],
+  "fonte": "IDSA/ATS 2016 (PMC4981763), leitura assistida; diretriz coreana 2025 não cita",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
+ },
+ {
+  "nome": "Quedas no internado",
+  "ids": [
+   "morse"
+  ],
+  "fonte": "NICE NG249 2025 (trecho das recomendações) e World Falls 2022 lida",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
+ },
+ {
+  "nome": "Queda na criança",
+  "ids": [
+   "humpty"
+  ],
+  "fonte": "NICE e World Falls não cobrem criança; busca sem diretriz pediátrica",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
+ },
+ {
+  "nome": "Risco de lesão por pressão",
+  "ids": [
+   "braden",
+   "norton"
+  ],
+  "fonte": "EPUAP/NPIAP/PPPIA, capítulo de risco (internationalguideline.com/risk), leitura assistida",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
+ },
+ {
+  "nome": "Tabagismo",
+  "ids": [
+   "fager",
+   "hsi"
+  ],
+  "fonte": "PCDT do Tabagismo 2020 (resumido), leitura assistida; nenhum PCDT mais novo achado",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
+ },
+ {
+  "nome": "SNAP-IV",
+  "ids": [
+   "snap"
+  ],
+  "fonte": "PCDT TDAH 2022: cita a SNAP-IV; só trecho lido, sem corte; PDF da Conitec não abre no ambiente",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
+ },
+ {
+  "nome": "Fugulin",
+  "ids": [
+   "fugulin"
+  ],
+  "fonte": "Cofen, Parecer Normativo 1/2024, leitura assistida",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
+ },
+ {
+  "nome": "HDA: Rockall e AIMS65",
+  "ids": [
+   "rockall",
+   "aims65"
+  ],
+  "fonte": "ESGE 2026, lida (1.3): só o Glasgow-Blatchford; ESGE 2021 por leitura assistida (sensibilidades)",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
+ },
+ {
+  "nome": "Fragilidade",
+  "ids": [
+   "cfs",
+   "frail"
+  ],
+  "fonte": "SBC perioperatória 2024 (PMC12094288) e Cardiogeriatria 2026 (PMC13862470), lidas em parte: ≥ 5 na CFS",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
+ },
+ {
+  "nome": "Funcionalidade e cognição do idoso",
+  "ids": [
+   "katz",
+   "barthel",
+   "lawton",
+   "gds15",
+   "tencs"
+  ],
+  "fonte": "Cardiogeriatria 2026 e ABN 2022, lidas em parte: citam os instrumentos, sem cortes novos",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
+ },
+ {
+  "nome": "Glicemia média estimada",
+  "ids": [
+   "eag"
+  ],
+  "fonte": "ADA 2026, seção 6 (PMC12690178), leitura assistida: tabela idêntica",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
+ },
+ {
+  "nome": "Osmolalidade, sódio corrigido, ânion gap",
+  "ids": [
+   "osm",
+   "nac",
+   "ag"
+  ],
+  "fonte": "ADA/EASD 2024 (PMC11272983), leitura assistida em parte",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
+ },
+ {
+  "nome": "Livedo (mottling)",
+  "ids": [
+   "mottling"
+  ],
+  "fonte": "Surviving Sepsis 2026 (página das recomendações), leitura assistida",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
+ },
+ {
+  "nome": "SOFA, SOFA-2, APACHE II, SAPS 3",
+  "ids": [
+   "sofa",
+   "sofa2",
+   "apache2",
+   "saps3"
+  ],
+  "fonte": "SOFA-2 de 2025 é a versão atual; Surviving Sepsis 2026 não cita o SOFA na página; APACHE II e SAPS 3 não vencem",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
+ },
+ {
+  "nome": "Epworth",
+  "ids": [
+   "epworth"
+  ],
+  "fonte": "Associação Brasileira do Sono 2024 (PMC11651843), lida: sem corte de Epworth",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
+ },
+ {
+  "nome": "Child-Pugh e ECOG",
+  "ids": [
+   "child",
+   "ecog"
+  ],
+  "fonte": "Consenso brasileiro de CHC 2026 (PMC13529307), lido: recomenda os dois, sem mudar pontos",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
+ },
+ {
+  "nome": "Risco perioperatório antigo",
+  "ids": [
+   "goldman",
+   "detsky",
+   "mfi5"
+  ],
+  "fonte": "SBC 2024 lida em parte: usa RCRI; não cita estes 3",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
+ },
+ {
+  "nome": "PHQ-9 e GAD-7",
+  "ids": [
+   "phq9",
+   "gad7"
+  ],
+  "fonte": "USPSTF 2023, resumo clínico das duas recomendações",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
+ },
+ {
+  "nome": "Hamilton",
+  "ids": [
+   "hama",
+   "hamd"
+  ],
+  "fonte": "ABP 2024 (PMC11302992), lida: usa a HAM-A como desfecho, sem cortes; ABP 2026 (depressão) só no resumo",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
+ },
+ {
+  "nome": "CAGE",
+  "ids": [
+   "cage"
+  ],
+  "fonte": "Canadá 2026 (PMC13155889), lida: deixa de recomendar CAGE e AUDIT-C",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
+ },
+ {
+  "nome": "Índice de choque",
+  "ids": [
+   "indchoque"
+  ],
+  "fonte": "Metanálise 2023 (PMC9985849), lida; ATLS 11",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
+ },
+ {
+  "nome": "Pitt",
+  "ids": [
+   "pitt"
+  ],
+  "fonte": "IDSA 2026, resumo: escore sem mudança",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
+ },
+ {
+  "nome": "Ultrassom pulmonar",
+  "ids": [
+   "lus"
+  ],
+  "fonte": "Diretriz internacional 2023 (PMC10086956), lida em parte: cita os 4 estágios; ESICM/ESPNIC 2025 só no resumo",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
+ },
+ {
+  "nome": "Mobilidade e força na UTI",
+  "ids": [
+   "ims",
+   "mrc"
+  ],
+  "fonte": "Diretrizes de 2024 e 2025, só resumos",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
+ },
+ {
+  "nome": "Dor na criança e no idoso",
+  "ids": [
+   "flacc",
+   "nips",
+   "painad",
+   "eva"
+  ],
+  "fonte": "SCCM 2022 (FLACC), resumo; as outras: original não vence; busca sem diretriz que mude a conta",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
+ },
+ {
+  "nome": "Disfagia",
+  "ids": [
+   "eat10",
+   "fois",
+   "pas"
+  ],
+  "fonte": "ESO/ESSD 2021 (PMC8564153), leitura assistida em parte: sem cortes das escalas",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
+ },
+ {
+  "nome": "Charlson",
+  "ids": [
+   "charlson"
+  ],
+  "fonte": "Cardiogeriatria 2026 cita o índice; original não vence",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
+ },
+ {
+  "nome": "Corticoides: equivalência",
+  "ids": [
+   "cort"
+  ],
+  "fonte": "ESE/Endocrine Society 2024 (PMC11180513), lida: dexametasona e betametasona 0,5 mg, diferente de Liu 2013",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
+ },
+ {
+  "nome": "TC6M",
+  "ids": [
+   "tc6m"
+  ],
+  "fonte": "Sem equação brasileira mais nova achada na busca",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
+ },
+ {
+  "nome": "Crupe",
+  "ids": [
+   "westley"
+  ],
+  "fonte": "Canadian Paediatric Society 2026 já citada; busca sem documento novo da SBP",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
+ },
+ {
+  "nome": "4PEPS",
+  "ids": [
+   "peps4"
+  ],
+  "fonte": "AHA/ACC 2026, lida: não cita o 4PEPS; original não vence",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
+ },
+ {
+  "nome": "Trauma",
+  "ids": [
+   "gcs",
+   "gcsped",
+   "cspine",
+   "nexus"
+  ],
+  "fonte": "ATLS 11ª ed. já citado",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
+ },
+ {
+  "nome": "Pediatria: PECARN e emergência",
+  "ids": [
+   "pecarn",
+   "pedem"
+  ],
+  "fonte": "PALS 2025 já citada; PECARN: original não vence; busca sem diretriz que mude a conta",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
+ },
+ {
+  "nome": "TTKG",
+  "ids": [
+   "ttkg"
+  ],
+  "fonte": "Halperin 2017, lido em 23/12/2026",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
+ },
+ {
+  "nome": "Fórmulas e escalas clássicas",
+  "ids": [
+   "agualivre",
+   "aldrete",
+   "berg",
+   "borg",
+   "ca",
+   "capurro",
+   "cirsg",
+   "cpod",
+   "defbic",
+   "fe",
+   "four",
+   "homa",
+   "karnofsky",
+   "ohis",
+   "oms",
+   "ottawaj",
+   "ottawat",
+   "ramsay",
+   "rankin",
+   "rnclass",
+   "rodwell",
+   "sc",
+   "silverman",
+   "tmb"
+  ],
+  "fonte": "Original não vence. Sem busca individual de diretriz nova: nenhuma diretriz muda a conta",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2028-12-23",
+  "motivo": "Classificada como clássica (lote 16)"
+ },
+ {
+  "nome": "NIHSS e Killip",
+  "ids": [
+   "nihss",
+   "killip"
+  ],
+  "fonte": "AHA/ASA 2026 e ACC/AHA 2025, lidas",
+  "conferida": "2026-12-23",
+  "revisar_ate": "2027-12-23",
+  "motivo": "Busca de versão em vigor (lote 16)"
  }
 ]

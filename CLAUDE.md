@@ -67,6 +67,7 @@ Este arquivo tem as regras completas e vale como instrução. A seção "Regras 
 - claude/HISTORICO.md, claude/FERRAMENTAS.md e os docs de consulta: não ler inteiros; buscar (project_search) pelo id ou nome da ferramenta só quando a tarefa mexer nela.
 - docs/testes.md e docs/cronometros.md: ler só quando a tarefa rodar ou mudar teste, ou mexer no cronômetro.
 - docs/codigo.md (padrões de texto e visual, estrutura, como escrever uma ferramenta, segurança): ler só quando a tarefa mudar código, texto ou visual do app.
+- docs/fontes.md (onde e como procurar fonte, o que não abre, como registrar): ler antes de conferir qualquer fonte médica.
 - Cada conversa cuida de um bloco de trabalho. Não reler o projeto: abrir só os trechos de app.js ligados ao pedido (grep pelo id).
 - Tudo o que se sabe vem dos arquivos, não de chats anteriores. Usar sempre o repo como base, nunca uma cópia antiga.
 
@@ -117,7 +118,7 @@ Estrutura completa: docs/codigo.md (seção R1).
 
 - Não rodar a cada mudança. Rodar só antes de enviar ou quando o dono pedir ("bug testing", "checa", "testa").
 - Mudança pequena: só `node --check` e, se for visual, uma captura. Sem checar.py, sem teste extra e sem relatório não pedido.
-- **Antes do envio, escolher pelo que mudou desde o último envio testado:**
+- **Antes do envio: `python3 testes/checar.py --envio`**, que escolhe sozinho pelo que mudou desde o GitHub (na dúvida, o completo). Mexeu em teste, rodar também o teste mexido; na busca, `macaco.py` com semente nova; no cronômetro, os testes extras. A regra que ele aplica:
   - **Só o rápido (`checar.py`, 0 Erro, 0 Aviso, 0 Limpeza):** texto, cor ou token de cor (o contraste já está no `fixas.py`), versão e CHANGELOG, dados de ferramenta com caso no `ref.js`, testes e workflows (rodar também o teste mexido), e volta a um estado já testado. Vale também para versão nova (0.X.0) sem mudança estrutural.
   - **Rápido + `antigos.py` (cerca de 1 min no total):** conta, conduta ou texto de ferramenta que já existe, inclusive Dosagem, sem mudar campos nem CSS. O `antigos.py` acusa se outra ferramenta mudou junto. Busca: idem, mais `macaco.py` com semente nova.
   - **`--completo`:** CSS de layout (tamanho, grid, espaçamento, área segura), HTML gerado ou componente novo, muitas ferramentas novas de uma vez (telas e axe), CSP, service worker, `pwa.js`, cronômetro (mais os testes extras de docs/testes.md), campo novo em formulário, e mudança de texto que afete muitas ferramentas (golden do `antigos.py`).
@@ -138,12 +139,12 @@ Estrutura completa: docs/codigo.md (seção R1).
 - Nunca inventar número, dose, ponto de corte, escore, incidência ou nome de estudo.
 - Conferir na fonte primária mais recente (artigo original, diretriz em vigor) antes de colocar.
 - Antes de usar qualquer fonte (inclusive numa revisão), confirmar que é a versão em vigor: procurar se foi substituída ("replaces", "replaced by"), reafirmada ou atualizada, e usar a edição final, nunca versão preliminar ou rascunho. Procurar também protocolo brasileiro mais novo sobre o mesmo tema. Dizer na resposta qual versão foi conferida. Preferir diretrizes brasileiras (Ministério da Saúde, SBC, SBPT, SBP, FEBRASGO, SBGG) e citar a internacional quando divergir, dizendo qual é qual.
-- Sociedade brasileira vence a internacional (SBN, AMIB, SBEM, SBQ e as acima), mesmo quando for só material de discussão clínica e não diretriz formal: usar, dizer na fonte e no "Como funciona" que não é diretriz formal, e citar a internacional que diverge. Protocolo de hospital, apostila e site de cursinho não contam como sociedade.
+- Sociedade brasileira vence a internacional (SBN, AMIB, SBEM, SBQ e as acima), mesmo quando for só material de discussão clínica e não diretriz formal: usar, dizer na fonte e no "Cálculo e interpretação" que não é diretriz formal, e citar a internacional que diverge. Protocolo de hospital, apostila e site de cursinho não contam como sociedade.
 - Itens e pontos de escore seguem o artigo original; conduta e limites seguem a diretriz mais recente, brasileira primeiro. Número sem fonte primária sai do app.
 - Escalas: preferir a versão brasileira validada (texto dos itens) e citar o original junto.
 - Se a fonte não define algo, não completar: dizer o que falta e perguntar.
 - Cada ferramenta tem "Fonte: …" no rodapé.
-- Toda conferência de fonte ou de lógica de uma ferramenta vai para claude/AUDITORIA_FONTES.md (Project): data, versão da fonte conferida, se foi o original completo ou só parte, o que bateu, o que mudou e o que ficou em aberto. Antes de revisar uma ferramenta, ler a linha dela lá.
+- Toda conferência de fonte atualiza `testes/fontes_registro.json` (uma linha por ferramenta: tipo, data, o que foi lido) e, se a fonte pode mudar, `testes/fontes_revisao.json`. Detalhe longo vai para claude/AUDITORIA_FONTES.md (Project). **Só rechecar** se passou do prazo, se saiu versão nova da fonte, se o tipo não é P ou se o dono pedir. Secundária não fecha conferência. Passo a passo, rotas que funcionam e as que não funcionam: docs/fontes.md.
 - Sinônimos de busca (CID_SIN, MED_SIN): cada trecho tem que existir no texto da tabela do app.
 - Z-Library e pirataria: não. Caminho legal para texto pago: CAPES/CAFe, COMUT, biblioteca, ou pedir o PDF ao dono.
 

@@ -96,7 +96,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tag.red{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
 .tag.tGen{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
 .rx{display:grid;gap:3px;margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent)}.rx b{font-size:1rem}.rx span{font-size:.9rem}
-.legend{display:grid;gap:8px;margin-top:6px}.legend div{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:start;font-size:.9rem;color:var(--muted)}.legend .tag{justify-self:start}
+.legend{display:grid;grid-template-columns:max-content 1fr;gap:8px 12px;align-items:start;margin-top:6px;font-size:.9rem;color:var(--muted)}.legend div{display:contents}.legend .tag{justify-self:start}
 .tag.tSim{background:color-mix(in srgb,var(--warn) 10%,transparent);color:var(--warn-t)}
 .tag.tRef{background:var(--accent);color:var(--surface)}
 .plist{display:grid;gap:0;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
@@ -112,6 +112,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .item.cid{width:100%;text-align:left;font:inherit;cursor:pointer}
 .pick{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:start;padding-block:10px}
+/* Nas pontas da lista a folga da pergunta não soma com a da tela nem com a do resultado */
+.tf>.stack:first-child>.pick:first-child{padding-top:0}
+.tf>.stack:last-child>.pick:last-child,.tf>.stack:last-child>.pick:has(+[hidden]:last-child){padding-bottom:0}
+.tf>.form:not(:has(>:not([hidden]))){display:none}
 .pick .pl{font-weight:700;font-size:1rem;line-height:1.3}
 .po{display:grid;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
 .po button{display:flex;justify-content:flex-start;align-items:baseline;gap:12px;text-align:left;font:inherit;font-size:1rem;color:var(--fg);background:transparent;border:0;border-top:1px solid var(--line);padding:12px 14px;cursor:pointer;line-height:1.3}
@@ -188,7 +192,7 @@ body.nobar::before{background:var(--bg)}
 .ctl .seg3{border:0;border-left:1px solid var(--line);border-radius:0;background:transparent}
 .tgl{display:flex;align-items:center;gap:12px;text-align:left;font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);padding:10px 12px;cursor:pointer;min-width:0}
 .tgl b{display:block;font-size:1rem}.tgl small{display:block;font-size:.8rem;color:var(--muted)}
-.tgl .sw{flex:none;width:38px;height:22px;border-radius:99px;background:var(--line);position:relative;transition:background .15s}
+.tgl .sw{flex:none;width:38px;height:22px;border-radius:99px;background:var(--field);position:relative;transition:background .15s}
 .tgl .sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--surface);transition:transform .15s}
 .tgl[aria-pressed="true"] .sw{background:var(--accent)}
 .tgl[aria-pressed="true"] .sw::after{transform:translateX(16px)}
@@ -409,6 +413,8 @@ input.num{font-variant-numeric:tabular-nums}
 .shero h2{font:700 2rem/1 var(--display);margin:0}.shero h2 em{font-style:normal;color:var(--accent)}
 .ver{display:inline-block;margin-top:6px;font:700 .75rem var(--body);color:var(--accent);background:var(--accent-soft);border-radius:99px;padding:3px 10px}
 .nw{white-space:nowrap}
+/* Termo que não quebra no hífen (NOBR): herda tudo do texto em volta */
+#app .nb{color:inherit;font:inherit}
 .dev2{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:14px}
 .dev2>div{display:grid;gap:2px}.dev2 b{font-size:1.1rem}
 .slink{gap:12px;justify-content:flex-start}
@@ -446,6 +452,10 @@ details:not(.prod)>summary::after{content:"›";flex:none;color:var(--accent);fo
 details:not(.prod)[open]>summary::after{transform:rotate(-90deg)}
 details[open]>summary{margin-bottom:8px}
 details:not(.prod)[open]>summary{margin-bottom:-4px}
+/* Mesmo vão do título ao conteúdo com texto, lista ou tabela, e nada sobrando no fim da caixa */
+details:not(.prod)>summary+p{margin-top:4px}
+details:not(.prod)>summary+ul{margin-top:4px}
+details:not(.prod)>p:last-child,details:not(.prod)>ul:last-child,details:not(.prod)>.tbl:last-child{margin-bottom:0}
 details.srcs>summary{margin-inline:-14px;padding-inline:14px}
 details.prod>summary{margin:-10px -14px;padding:10px 14px}
 details.prod[open]>summary{margin-bottom:-2px}
@@ -631,12 +641,15 @@ button.slink:first-child{border-top:0}
 .btns button.due{background:#b3261e;border-color:#b3261e;color:#fff}
 
 /* Filtros da lista de ferramentas */
-.frow{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px}
-.fopen{display:inline-flex;align-items:center;gap:8px;font:700 1rem var(--body);color:var(--accent);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 16px;cursor:pointer;touch-action:manipulation}
-.fopen b{display:grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--accent);color:var(--surface);font-size:.8rem}
+/* Busca e botão de filtros (só o ícone) na mesma linha; as etiquetas só aparecem com filtro ligado */
+.frow{display:flex;gap:8px}
+.frow .hsearch{flex:1;min-width:0}
+.frow .hsearch input{text-overflow:ellipsis}
+.fopen{position:relative;flex:none;width:52px;display:grid;place-items:center;color:var(--accent);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0;cursor:pointer;touch-action:manipulation}
+.fopen b{position:absolute;top:-6px;right:-6px;display:grid;place-items:center;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:99px;background:var(--accent);color:var(--surface);font-size:.75rem}
 .fclear{font:700 .9rem var(--body);color:var(--accent);background:transparent;border:0;padding:8px 6px;cursor:pointer;touch-action:manipulation}
 .fclear:disabled{color:var(--muted);cursor:default}
-.fact{display:flex;flex-wrap:wrap;gap:8px}
+.fact{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .fpill{display:inline-flex;align-items:center;gap:8px;font:700 .9rem var(--body);color:var(--surface);background:var(--accent);border:0;border-radius:99px;padding:6px 8px 6px 12px;min-height:36px;cursor:pointer;touch-action:manipulation}
 .fpill span{font-size:1.1rem;line-height:1}
 .fcount{font-size:.9rem;color:var(--muted);margin:0}
@@ -775,3 +788,6 @@ details::details-content{block-size:0;overflow:hidden;transition:block-size .15s
 details[open]::details-content{block-size:auto}
 }
 @media (prefers-reduced-motion:reduce){details::details-content{transition:none!important}}
+/* Conduta na nota do resultado: cor do texto e tamanho normal; o resto da nota fica cinza */
+.result .note.cdt{font-size:1rem;color:var(--fg)}
+@media (max-width:374px){.frow .hsearch{padding-inline:10px;gap:7px}.frow .hsearch input{font-size:1rem}}

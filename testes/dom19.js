@@ -11,9 +11,17 @@ setTimeout(()=>{const d=w.document;const txt=()=>d.getElementById('out').textCon
   Object.entries(campos).forEach(([k,v])=>{const i=d.getElementById(k);i.value=v;i.dispatchEvent(new w.Event('input',{bubbles:true}))});
   const t=txt(),falta=ex.filter(e=>!t.includes(e));if(falta.length)fail++;console.log(falta.length?'FALHA '+id+' faltou '+JSON.stringify(falta)+' em: ':'OK   ',t.slice(0,200))};
  // Dose por peso: 20 kg x 15 mg/kg = 300 mg; 300 / 50 mg/mL = 6 mL
- run('dosekg',{dkb:'d'},{dkw:'20',dkd:'15',dkc:'50'},['300','Dose total','6,00 mL']);
+ run('dosekg',{dkb:'d'},{dkw:'20',dkd:'15',dkq:'250',dkv:'5'},['300','Dose total','250 mg em 5 mL','6,00 mL']);
+ // Dose máxima: 300 mg contra 300 (igual, sem aviso) e 299 (acima). Só um campo da apresentação: pede os dois
+ run('dosekg',{dkb:'d'},{dkw:'20',dkd:'15',dkm:'300'},['300','20 kg.']);if(txt().includes('Acima')){fail++;console.log('FALHA dose máxima igual')}
+ run('dosekg',{dkb:'d'},{dkw:'20',dkd:'15',dkm:'299'},['300','Acima da dose máxima informada (299 mg/dose)']);
+ run('dosekg',{dkb:'p',dkf:'3'},{dkw:'12',dkd:'50',dkm:'500'},['200','Acima da dose máxima informada (500 mg/dia)']);
+ run('dosekg',{dkb:'d'},{dkw:'20',dkd:'15',dkq:'250'},['Informe a quantidade e o volume']);
+ // Gotejamento: 100 mL em 30 min = 200 mL/h = 66,7 gotas/min; igual a 0,5 h
+ run('got',{gtu:'m'},{gtv:'100',gtm:'30'},['67','200,0 mL/h','em 30 min']);
+ run('got',{},{gtv:'100',gtt:'0,5'},['67','200,0 mL/h','em 0,5 h']);
  // 12 kg x 50 mg/kg/dia = 600 mg/dia; em 3 doses = 200 mg de 8 em 8 h; 200 / 40 mg/mL = 5 mL
- run('dosekg',{dkb:'p',dkf:'3'},{dkw:'12',dkd:'50',dkc:'40'},['200','Por dose','600','8 em 8 h','5,00 mL']);
+ run('dosekg',{dkb:'p',dkf:'3'},{dkw:'12',dkd:'50',dkq:'200',dkv:'5'},['200','Por dose','600','8 em 8 h','5,00 mL']);
  run('dosekg',{dkb:'p',dkf:'1'},{dkw:'70',dkd:'5'},['350','24 em 24 h']);
  run('dosekg',{},{dkw:'20',dkd:'15'},['Faltam itens']);
  // Gotas: 200 mg/mL e 20 gotas/mL = 10 mg por gota; 500 mg = 50 gotas = 2,5 mL

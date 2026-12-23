@@ -10,8 +10,9 @@ Playwright e Chromium precisam estar instalados no sistema.
 
 ## Checagem rápida (recomendado)
 ```
-python3 testes/checar.py              # ~20 s: lógica, páginas, lint, código morto e hash do cache
-python3 testes/checar.py --completo   # ~2,5 min: + temas, celular, cores, segurança, offline, atualização do app
+python3 testes/checar.py --envio      # antes de enviar: escolhe sozinho entre os modos abaixo pelo que mudou desde origin/main
+python3 testes/checar.py              # ~40 s: lógica, páginas, lint, código morto e hash do cache
+python3 testes/checar.py --completo   # ~3,5 min: + temas, celular, cores, segurança, offline, atualização do app
 python3 testes/checar.py --tudo       # + aparelhos e macaco (~25 min)
 ```
 Roda `tools/version.py` (versão e hash do cache em `sw.js`), gera o bundle, roda os testes em paralelo (`--seguido` roda um por vez) e junta tudo em `testes/relatorio.html` (filtro por Erro, Aviso e Limpeza, busca por texto, arquivo:linha copiável, log de cada teste). Também imprime o resumo no terminal e grava `relatorio.json`. Sai com código 1 se houver Erro.
@@ -25,7 +26,7 @@ Roda `tools/version.py` (versão e hash do cache em `sw.js`), gera o bundle, rod
 | Modo | Testes | Para quê |
 |---|---|---|
 | rápido | `audit`, `allpages`, `fuzz`, `numero`, `nenhum`, `dom19`, `dom20`, `ref`, `branco`, `relogio`, `fontes`, lint, `limpeza` | lógica das ferramentas, valores esperados (`ref`), campo obrigatório vazio (`branco`), resultado que muda com a data de hoje (`relogio`), PMID das fontes e prazo de revisão (`fontes`), páginas, código morto |
-| rápido + `antigos.py` | + `antigos` (20 s) | conta, conduta ou texto de ferramenta que já existe |
+| rápido + `antigos.py` (escolhido pelo `--envio`) | + `antigos` (20 s) | conta, conduta ou texto de ferramenta que já existe |
 | `--completo` | + `telas`, `antigos`, `temas`, `cores`, `axe`, `cron17`, `seguranca`, `pwatest`, `pwa2` | visual, campo novo, cronômetro, offline, segurança |
 | `--tudo` | + `telas --todos` (45 aparelhos), `macaco` | antes de versão grande |
 

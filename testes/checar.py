@@ -4,6 +4,7 @@
 Uso (de qualquer pasta):
   python3 testes/checar.py              rápido (~30 s): lógica, páginas, lint, código morto
   python3 testes/checar.py --completo   + temas, celular, cores, segurança, offline (~3 min)
+  python3 testes/checar.py --envio      escolhe sozinho pelo que mudou desde origin/main (usar antes de enviar)
   python3 testes/checar.py --seguido    um teste por vez (mais lento; para máquina fraca ou resultado instável)
 
 Os testes rodam em paralelo (dois por núcleo, até 4; a maior parte do tempo é espera). Cada um usa sua própria porta e só lê os arquivos do app.
@@ -17,7 +18,41 @@ from concurrent.futures import ThreadPoolExecutor
 
 T = os.path.dirname(os.path.abspath(__file__))
 R = os.path.dirname(T)
+
+
+def modo_envio():
+    """Escolhe o teste do envio pelo que mudou desde origin/main (regra da seção Testes do CLAUDE.md)."""
+    git = lambda *a: subprocess.run(['git', *a], cwd=R, capture_output=True, text=True).stdout
+    arq = set(git('diff', '--name-only', 'origin/main').split()) | set(git('ls-files', '--others', '--exclude-standard').split())
+    arq = {a for a in arq if not a.endswith('.md') and a != 'sw.js' and not a.startswith(('docs/', 'testes/', '.github/'))}
+    if 'sw.js' in git('diff', '--name-only', 'origin/main').split():
+        # só o hash do cache muda sozinho; outra linha do service worker pede o completo
+        if [l for l in git('diff', '-U0', 'origin/main', '--', 'sw.js').splitlines() if re.match(r'[+-](?![+-])', l) and "const V='medprumo-" not in l]:
+            return 'completo', 'service worker mudou'
+    if not arq:
+        return 'rapido', 'só texto, testes ou workflows'
+    if arq - {'assets/js/app.js'}:
+        return 'completo', 'mudou ' + ', '.join(sorted(arq - {'assets/js/app.js'}))[:120]
+    # app.js: dentro da lista TOOLS, fora de form e sync, é conta, conduta ou texto
+    lin = open(os.path.join(R, 'assets/js/app.js'), encoding='utf-8').read().split('\n')
+    ini = next(i for i, l in enumerate(lin, 1) if l.startswith('const TOOLS='))
+    fim = next(i for i, l in enumerate(lin, 1) if i > ini and l.startswith('];'))
+    for m in re.finditer(r'^@@ -\S+ \+(\d+)(?:,(\d+))? @@.*\n((?:[+-].*\n?)*)', git('diff', '-U0', 'origin/main', '--', 'assets/js/app.js'), re.M):
+        n, corpo = int(m[1]), [l for l in m[3].splitlines() if 'const CHANGES=' not in l and 'APP_VERSION=' not in l]
+        if not corpo:
+            continue
+        if not ini < n < fim:
+            return 'completo', f'app.js linha {n}, fora das ferramentas'
+        ids = lambda c: sorted(re.findall(r"(?:field|chkw?0?|sel|segd?|radios)\('(\w+)'", '\n'.join(l for l in corpo if l[0] == c)))
+        if ids('+') != ids('-') or any('sync(' in l for l in corpo):
+            return 'completo', f'app.js linha {n}, campo ou formulário mudou'
+    return 'antigos', 'conta, conduta ou texto de ferramenta que já existe'
+
+
 MODO = 'tudo' if '--tudo' in sys.argv else 'completo' if '--completo' in sys.argv else 'rapido'
+if '--envio' in sys.argv:
+    MODO, motivo = modo_envio()
+    print(f'Envio: {MODO} ({motivo})')
 HTMLF = os.path.join(T, 'medcalc.html')
 
 # Avisos do lint que são intencionais (regra, trecho da linha)
@@ -120,6 +155,8 @@ if MODO in ('completo', 'tudo'):
     FILA += [('temas', f'node temas.js "{HTMLF}" shoot.py', 900), ('seguranca', 'python3 seguranca.py', 900),
              ('telas', 'python3 telas.py', 900), ('antigos', 'python3 antigos.py', 900), ('cron17', f'node cron17.js "{HTMLF}"', 900),
              ('cores', 'python3 colors.py', 900), ('axe', 'python3 axe.py', 900), ('pwatest', 'python3 pwatest.py', 900), ('pwa2', 'python3 pwa2.py', 900)]
+if MODO == 'antigos':
+    FILA += [('antigos', 'python3 antigos.py', 900)]
 if MODO == 'tudo':
     FILA += [('aparelhos', 'python3 telas.py --todos', 1800), ('macaco', 'python3 macaco.py', 1800)]
 N = 1 if '--seguido' in sys.argv else max(1, min(4, 2 * (os.cpu_count() or 1)))
@@ -167,9 +204,6 @@ if MODO in ('completo', 'tudo'):
         if ln.startswith('AVISO '):
             add('Aviso', 'telas', ln[6:].strip()[:400], dica='Rodar python3 testes/telas.py para ver a lista.')
     listas_cheias('telas', OUT['telas'])
-    for ln in OUT['antigos'].splitlines():
-        if ln.startswith('MUDOU '):
-            add('Aviso', 'antigos', 'Saída de teste antigo mudou: ' + ln[6:], dica='Conferir com python3 testes/antigos.py; se a mudança for esperada, python3 testes/antigos.py --aceitar.')
     out = OUT['cron17']
     for ln in out.splitlines():
         if ln.startswith('ERRO '):
@@ -180,6 +214,10 @@ if MODO in ('completo', 'tudo'):
             add('Aviso', 'cores', 'Cor fora dos tokens: ' + ln.strip()[:300], dica='Trocar por var(--...) se não for intencional.')
     for n in ['seguranca', 'pwatest', 'pwa2']:
         listas_cheias(n, OUT[n])
+
+for ln in OUT.get('antigos', '').splitlines():
+    if ln.startswith('MUDOU '):
+        add('Aviso', 'antigos', 'Saída de teste antigo mudou: ' + ln[6:], dica='Conferir com python3 testes/antigos.py; se a mudança for esperada, python3 testes/antigos.py --aceitar.')
 
 if MODO == 'tudo':
     listas_cheias('aparelhos', OUT['aparelhos'])

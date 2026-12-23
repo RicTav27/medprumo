@@ -40,6 +40,58 @@ const C=[
 ['vm',{vmh:170},{vms:'M'},['66,0kg','VC 6 mL/kg (alvo)396 mL']],    // 50 + 0,91×(170 − 152,4)
 ['fib4',{fba:50,fbs:40,fbl:25,fbp:200},{},['2,00','Indeterminado']], // entre 1,3 e 2,67
 ['ttkg',{tku:40,tkp:4,tkuo:600,tkpo:300},{},['5,0']],
+// TTKG (Choi 2008: < 6 inadequado; Ethier 1990: esperado >= 10 na hipercalemia, até 3 na hipocalemia; Osm U >= Osm P)
+['ttkg',{tku:71,tkp:6,tkuo:600,tkpo:300,tkna:60},{},['5,9','Baixo para hipercalemia']],
+['ttkg',{tku:72,tkp:6,tkuo:600,tkpo:300,tkna:60},{},['6,0','Indeterminado']],
+['ttkg',{tku:120,tkp:6,tkuo:600,tkpo:300,tkna:60},{},['10,0','Resposta renal adequada']],
+['ttkg',{tku:18,tkp:3,tkuo:600,tkpo:300,tkna:60},{},['3,0','extrarrenal']],
+['ttkg',{tku:19,tkp:3,tkuo:600,tkpo:300,tkna:60},{},['Perda renal de K']],
+['ttkg',{tku:40,tkp:6,tkuo:295,tkpo:300,tkna:60},{},['Inválido']],
+['ttkg',{tku:30,tkp:6,tkuo:295,tkpo:290,tkna:60},{},['4,9','Baixo para hipercalemia']],
+// Glasgow-Blatchford (Lancet 2000, Tabela 1): ureia >= 10 e < 25 mmol/L = 4, >= 25 = 6. Ureia 150,15 mg/dL = 25,0 mmol/L
+['blatch',{bur:150.15,bhb:14,bpa:120},{bsx:'M'},['6pontos','25,0 mmol/L: 6']],
+['blatch',{bur:149.5,bhb:14,bpa:120},{bsx:'M'},['4pontos']],
+// PECARN lactente febril: cortes de 2019 (4.090 e 1,71) e da AAP 2021 (4.000 e 0,5)
+['pecarnfi',{pf1:'0',pf2:3000,pf3:0.5},{},['Infecção bacteriana grave improvável']],
+['pecarnfi',{pf1:'0',pf2:3000,pf3:0.6},{},['Baixo risco só pelo PECARN']],
+['pecarnfi',{pf1:'0',pf2:3000,pf3:1.72},{},['Não é baixo risco']],
+// ASH 2018: intermediaria (4 a 5) x alta (6 a 8)
+['quatrots',{ft1:'2',ft2:'2',ft3:'0',ft4:'1'},{},['profilática se alto risco de sangramento']],
+['quatrots',{ft1:'2',ft2:'2',ft3:'0',ft4:'2'},{},['em dose terapêutica e pedir imunoensaio']],
+['quatrots',{ft1:'2',ft2:'1',ft3:'0',ft4:'0'},{},['alto valor preditivo negativo']],
+// NICE NG158: >= 2 provável (ultrassom), <= 1 improvável (D-dímero)
+['wellst',{wt1:true,wt2:true,wt3:false,wt4:false,wt5:false,wt6:false,wt7:false,wt8:false,wt9:false,wt10:false},{},['TVP provável','Ultrassom venoso proximal em até 4 h']],
+['wellst',{wt1:true,wt2:false,wt3:false,wt4:false,wt5:false,wt6:false,wt7:false,wt8:false,wt9:false,wt10:false},{},['TVP improvável','D-dímero. Se positivo']],
+// KASL 2026: GASA >= 1,1 com proteína >= 2,5 g/dL = causa cardíaca; < 2,5 = cirrose
+['gasa',{gsa1:3.5,gsa2:1.5,gsa3:2.5},{},['2,0','doença cardíaca']],
+['gasa',{gsa1:3.5,gsa2:1.5,gsa3:2.4},{},['2,0','compatível com cirrose']],
+// AHA/ACC 2026, Fig. 1 e Tabela 3: Wells < 2 PERC, 2 a 6 D-dímero, > 6 imagem
+['wellsp',{wp1:false,wp2:false,wp3:true,wp4:false,wp5:false,wp6:false,wp7:false},{},['1,5','TEP improvável','PERC']],
+['wellsp',{wp1:false,wp2:false,wp3:true,wp4:true,wp5:false,wp6:false,wp7:false},{},['3,0','TEP improvável','D-dímero com YEARS']],
+['wellsp',{wp1:true,wp2:true,wp3:false,wp4:false,wp5:false,wp6:false,wp7:false},{},['6,0','TEP provável','Faixa moderada']],
+['wellsp',{wp1:true,wp2:true,wp3:false,wp4:false,wp5:false,wp6:true,wp7:false},{},['7,0','TEP provável','Probabilidade alta']],
+['genebra',{gb0:'3',gb1:false,gb2:false,gb3:false,gb4:false,gb5:false,gb6:false,gb7:false},{},['Probabilidade baixa','PERC']],
+['genebra',{gb0:'3',gb1:true,gb2:false,gb3:false,gb4:false,gb5:false,gb6:false,gb7:false},{},['Probabilidade intermediária','D-dímero com YEARS']],
+['genebra',{gb0:'5',gb1:false,gb2:true,gb3:false,gb4:false,gb5:true,gb6:false,gb7:false},{},['11','Probabilidade alta','Exame de imagem']],
+// EASL 2024, Fig. 2: < 1,3 baixo, 1,3 a 2,67 indeterminado, > 2,67 alto; > 65 anos, corte inferior 2,0. TGP 25: FIB-4 = idade x TGO / (plaquetas x 5)
+['fib4',{fba:50,fbs:26,fbl:25,fbp:200},{},['Indeterminado','Elastografia']],
+['fib4',{fba:50,fbs:25,fbl:25,fbp:200},{},['Baixo risco','1 a 3 anos']],
+['fib4',{fba:50,fbs:53.4,fbl:25,fbp:200},{},['Indeterminado']],
+['fib4',{fba:50,fbs:54,fbl:25,fbp:200},{},['Alto risco','hepatologia']],
+['fib4',{fba:65,fbs:25,fbl:25,fbp:200},{},['1,63','Indeterminado']],
+['fib4',{fba:66,fbs:25,fbl:25,fbp:200},{},['1,65','Baixo risco']],
+// AHA/ASA 2026: dupla antiagregação a partir de ABCD2 4
+['abcd2',{ab1:'1',ab2:'1',ab3:'2',ab4:'0',ab5:'0'},{},['4/ 7','AAS + clopidogrel']],
+['abcd2',{ab1:'1',ab2:'1',ab3:'1',ab4:'0',ab5:'0'},{},['3/ 7','1,0%']],
+// Diretriz Brasileira de IC 2026: ferritina < 100, ou 100 a 299 com TSAT < 20%
+['tsat',{tsfe:19,tsct:100},{},['Abaixo de 20%','abaixo de 300 µg/L']],
+['tsat',{tsfe:20,tsct:100},{},['Entre 20% e 45%']],
+// NICE NG249: escore baixo não afasta o risco
+['morse',{mo1:'25',mo2:'0',mo3:'0',mo4:'0',mo5:'0',mo6:'0'},{},['Risco médio','não afasta o risco']],
+['morse',{mo1:'25',mo2:'0',mo3:'0',mo4:'20',mo5:'0',mo6:'0'},{},['Risco alto']],
+// ESGE e ACG 2021: <= 1 é risco muito baixo. PAS 105 = 1, 95 = 2
+['blatch',{bur:30,bhb:14,bpa:105},{bsx:'M'},['1ponto','Risco muito baixo']],
+['blatch',{bur:30,bhb:14,bpa:95},{bsx:'M'},['2pontos','Risco não baixo']],
 ['phoenix',{px0:'_3',px1:'_2',px2:'0',px3:'0',pxp:100,pxf:50},{},['Respiratório2']], // Phoenix Tabela 2: P/F 200 com VMI = 2 (100 a 200)
 ['phoenix',{px0:'_3',px1:'_2',px2:'0',px3:'0',pxp:201,pxf:100},{},['Respiratório1']], // P/F 201 com VMI = 1 (< 400)
 ['phoenix',{px0:'_3',px1:'_2',px2:'0',px3:'0',pxs:88,pxf:40},{},['Respiratório2']], // S/F 220 com VMI = 2 (148 a 220)
@@ -105,6 +157,33 @@ const C=[
 ['pedem',{pa:4,pw:18},{},['5,00 sem cuff, 4,50 com cuff']],            // idade/4 + 4 e + 3,5
 ['tug',{tugs:11.96},{},['11,96s','Abaixo do corte de quedas']],        // CDC: ≥ 12 s
 ['gold',{gdv:49.6,gdr:1,gde:'_0',gds:'_0'},{},['GOLD 3','49,6%']],
+// STOP-Bang (stopbang.ca, Chung 2016): 2 dos 4 primeiros + homem, IMC ou pescoço = alto risco mesmo com 3 pontos
+['stopbang',{sb1:true,sb2:true,sb3:false,sb4:false,sb5:false,sb6:false,sb7:false,sb8:true},{},['3/ 8','Alto risco']],
+['stopbang',{sb1:true,sb2:true,sb3:false,sb4:false,sb5:false,sb6:true,sb7:false,sb8:false},{},['3/ 8','Risco intermediário']],
+['stopbang',{sb1:true,sb2:false,sb3:false,sb4:false,sb5:true,sb6:false,sb7:true,sb8:true},{},['4/ 8','Risco intermediário']],
+// AAP 2022, tabelas suplementares: 40 sem, 48 h = 17,0; com risco e 35 sem, 1 h = 4,9; exsanguineo 38 sem, 24 h = 21,4
+// Sepse ILAS: 1 disfunção já é sepse; 2 critérios de SRIS sem disfunção é alerta
+['ilas',{il1:true,il2:true,il3:false,il4:false,id1:false,id2:false,id3:false,id4:false,id5:false,id6:false,id7:false,id8:false},{},['Alerta','SIRS 2/4']],
+['ilas',{il1:false,il2:false,il3:false,il4:false,id1:false,id2:true,id3:false,id4:false,id5:false,id6:false,id7:false,id8:false},{},['Sepse','1 disfunção']],
+// FEureia (Carvounis 2002, texto): <= 35% pré-renal, > 50% NTA. Plasma 100 e Cr 1 e 10: FE = U/10
+['fe',{fes:'Ur',feu:350,feuc:10,fep:100,fepc:1},{},['Sugere pré-renal','35']],
+['fe',{fes:'Ur',feu:360,feuc:10,fep:100,fepc:1},{},['Indeterminado','36']],
+['fe',{fes:'Ur',feu:500,feuc:10,fep:100,fepc:1},{},['Indeterminado','50']],
+['fe',{fes:'Ur',feu:510,feuc:10,fep:100,fepc:1},{},['Compatível com NTA','51']],
+// AIR: pontos de 2008, faixas da revisão do autor em 2021 (0 a 3 baixo, 4 a 8 intermediário, 9 a 12 alto)
+['air',{ai1:false,ai2:false,ai3:false,ai4:'3',ai5:8,ai6:60,ai7:5},{},['3/ 12','Risco Baixo']],
+['air',{ai1:false,ai2:true,ai3:false,ai4:'3',ai5:8,ai6:60,ai7:5},{},['4/ 12','Risco Intermediário']],
+['air',{ai1:true,ai2:true,ai3:true,ai4:'2',ai5:15,ai6:85,ai7:9},{},['9/ 12','Risco Alto']],
+['ictaap',{iag:'_40',iab:16.9,iah:48},{},['Abaixo do limite de fototerapia','17 mg/dL']],
+['ictaap',{iag:'_40',iab:17,iah:48},{},['No limite de fototerapia']],
+['ictaap',{iag:'_35',iab:4.8,iah:1,iar0:true},{},['Abaixo do limite','4,9 mg/dL','13,1 mg/dL']],
+['ictaap',{iag:'_38',iab:21.4,iah:24},{},['No limite de exsanguineotransfusão']],
+['qtc',{qt:465,fc:60},{sex2:'F'},['Normal','465']],                     // SBC 2022: normal até 470 na mulher
+['qtc',{qt:471,fc:60},{sex2:'F'},['Prolongado']],
+['qtc',{qt:450,fc:60},{sex2:'M'},['Normal']],                         // até 450 no homem
+['qtc',{qt:451,fc:60},{sex2:'M'},['Prolongado']],
+['qtc',{qt:339,fc:60},{sex2:'M'},['Curto']],                          // < 340
+['qtc',{qt:360,fc:95},{sex2:'M'},['Framingham ou Hodges']],           // Bazett limitado fora de 60 a 90
 ['dosekg',{dkw:0.85,dkd:0.015},{dkb:'d'},['0,0128mg','0,015 mg/kg × 0,85 kg']] // 0,01275
 ];
 setTimeout(()=>{const d=w.document;let fail=0;

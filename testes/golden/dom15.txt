@@ -1,12 +1,12 @@
 OK   sgarbossa  3/ 10Sgarbossa positivoEscore ≥ 3: alta especificidade para IAM.
 OK   sgarbossa  2/ 10Sgarbossa negativoEscore < 3: não exclui IAM, a sensibilidade é baixa.
 OK   sgarbossa  10/ 10Sgarbossa positivoEscore ≥ 3: alta especificidade para IAM.
-OK   quatrots   8/ 8Probabilidade alta
-OK   quatrots   4/ 8Probabilidade intermediária
+OK   quatrots   8/ 8Probabilidade altaSuspender a heparina, iniciar outro anticoagulante em dose terapêutica e pedir imunoensaio (ASH 2018).
+OK   quatrots   4/ 8Probabilidade intermediáriaSuspender a heparina, iniciar outro anticoagulante e pedir imunoensaio.Dose terapêutica, ou profilática se alto risco d
 OK   quatrots   1/ 8Probabilidade baixaEscore baixo tem alto valor preditivo negativo.
-OK   genebra    12pontosProbabilidade altaPrevalência de TEP na validação: 74%.
-OK   genebra    4pontosProbabilidade intermediáriaPrevalência de TEP na validação: 28%.
-OK   genebra    2pontosProbabilidade baixaPrevalência de TEP na validação: 8%.
+OK   genebra    12pontosProbabilidade altaPrevalência de TEP na validação: 74%.Exame de imagem, de preferência angio-TC (AHA/ACC 2026).
+OK   genebra    4pontosProbabilidade intermediáriaPrevalência de TEP na validação: 28%.D-dímero com YEARS ou corte por idade (AHA/ACC 2026).
+OK   genebra    2pontosProbabilidade baixaPrevalência de TEP na validação: 8%.Aplicar o PERC. Se algum critério presente, D-dímero (AHA/ACC 2026).
 OK   ecog       2ECOG 2Ambulatorial, incapaz de trabalhar.
 OK   karnofsky  60%KPS 60Não trabalha, vive em casa com ajuda variável.
 OK   karnofsky  100%KPS 100Atividade normal, sem cuidado especial.

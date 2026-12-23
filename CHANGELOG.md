@@ -3,6 +3,16 @@
 Notas de versão (Keep a Changelog + SemVer), em lista única por versão, no máximo 8 itens de uma linha, só o que muda para quem usa o app.
 Ordem: correção que mudou um resultado clínico ("Corrigido o resultado do ..., que ..."), "Novas ferramentas: ...", outras novidades e melhorias, "Fontes atualizadas: ...", por fim as outras correções ("Corrigido o ...", sem dois-pontos).
 
+## 0.29.3 Beta (23/12/2026)
+- Corrigido o resultado da Dengue, que mandava o grupo C sem melhora direto ao grupo D
+- Corrigido o resultado da Sepse (ILAS), que só aceitava lactato acima do dobro do normal como disfunção
+- Corrigidos os resultados de STOP-Bang, AIR, AUDIT, Fração de excreção, TTKG, Borg modificada (CR-10) e PECARN: lactente febril, que classificavam errado parte dos casos
+- Corrigidos os resultados de LRA (KDIGO), FIB-4, Glasgow-Blatchford, Relação P/F e S/F, Phoenix, IMC e Índice tornozelo-braquial (ITB), que podiam errar a classe com o valor exatamente no corte
+- Corrigidos os resultados de Doses e TOT na PCR pediátrica, Dose por peso e Dinâmica uterina, que erravam o tubo só com o peso, arredondavam demais doses pequenas e somavam contrações antigas
+- Dose por peso aceita a apresentação do rótulo e a dose máxima, Gotejamento do soro aceita minutos e Infusão contínua mostra a duração da solução
+- Conduta com mais destaque no resultado, filtros ao lado da busca e "Cálculo e interpretação" no lugar de "Como funciona"
+- Fontes atualizadas: Wells TEP, Wells TVP, Genebra revisado, PERC, sPESI, Hestia, QT corrigido, CHA₂DS₂-VA, GRACE, ABCD², ICH Score, ASPECTS, NIHSS, Forrest, Critérios de Duke-ISCVID, 4Ts, GASA, Lille, Corticoides, Candida score, Saturação de transferrina, Holliday-Segar, Ferro (Ganzoni)
+
 ## 0.29.2 Beta (22/12/2026)
 - Corrigido o resultado das Curvas OMS, que usava a tabela errada na virada entre faixas de idade e omitia o peso/idade no fim da faixa
 - Fontes atualizadas: GOLD (DPOC), mMRC

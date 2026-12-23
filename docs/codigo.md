@@ -10,13 +10,15 @@ Parte do CLAUDE.md: seções "Padrões de texto e visual do app", R1, R2 e R5. L
 - Decimal com vírgula; milhar com ponto (4.090/µL). Espaço entre número e unidade e depois de ≥, ≤, <, > (o app junta com espaço inquebrável).
 - Na digitação, ponto e vírgula são decimais, sem ponto de milhar ("1.500" = 1,5).
 - Sem travessão (—) no texto do app. Meia-risca (–) só em intervalo, sem espaço ("10–20 mg"); entre duas ideias, nenhum traço: vírgula, dois-pontos ou ponto. Hífen só em palavra composta. Sinal de menos (−) nos números. Texto oficial (CID-10, CMED) e questionário validado ficam como a fonte.
-- Título dentro da ferramenta (rótulo de campo, título de escolha e de grupo, "Como funciona"): Barlow Condensed 700 maiúsculo, espaçamento .05em, cor do texto; título de grupo fora e acima da caixa (8px), rótulo a 4px do campo ou dos botões, 29px acima do título de grupo. "[opcional]" em Barlow 700 minúsculo, na cor do rótulo (classe `.opc`, gerada por `unitLab` e `radios`). Botões de escolha (`.seg`) com a mesma borda, tamanho de letra e altura do campo de texto. Etapa do formulário (`.sec`) um nível acima. Os símbolos que Atkinson e Barlow não têm (₀ a ₄, ⁺ ⁻, α β κ τ, →, ↑) vêm da fonte "MedPrumo Símbolos" (Inter, OFL), no fim das pilhas `--body` e `--display`.
+- Título dentro da ferramenta (rótulo de campo, título de escolha e de grupo, "Cálculo e interpretação"): Barlow Condensed 700 maiúsculo, espaçamento .05em, cor do texto; título de grupo fora e acima da caixa (8px), rótulo a 4px do campo ou dos botões, 29px acima do título de grupo. "[opcional]" em Barlow 700 minúsculo, na cor do rótulo (classe `.opc`, gerada por `unitLab` e `radios`). Botões de escolha (`.seg`) com a mesma borda, tamanho de letra e altura do campo de texto. Etapa do formulário (`.sec`) um nível acima. Os símbolos que Atkinson e Barlow não têm (₀ a ₄, ⁺ ⁻, α β κ τ, →, ↑) vêm da fonte "MedPrumo Símbolos" (Inter, OFL), no fim das pilhas `--body` e `--display`.
 - Rótulos começam com maiúscula. Etiqueta do resultado sem ponto final; notas do resultado terminam com ponto.
 - Rótulo opcional: "Nome (unidade) [opcional]". Medida em duas partes: grupo com título + "Anos"/"Meses" ou "Semanas"/"Dias", nunca "Nome: parte".
 - Descrição curta (sub) da ferramenta na barra do topo, sem ponto final.
-- "Como funciona" / "Pontuação e interpretação": uma frase por linha; ordem cálculo → faixas → conduta → limites, notas de fonte por último.
+- "Cálculo e interpretação" / "Pontuação e interpretação": uma frase por linha; ordem cálculo → faixas → conduta → limites, notas de fonte por último.
+- **Conduta na nota do resultado:** `out()` reconhece a frase de conduta (`CDT`, no app.js) e põe a classe `.cdt`: cor do texto e 1rem. Dado e observação ficam em cinza, .9rem. Frase nova de conduta: começar com verbo no infinitivo já listado em `CDT_V` ou somar o padrão, e conferir na tela.
+- **Lista de Ferramentas:** todas abertas, por especialidade. Termo com hífen que não pode quebrar (D-dímero): `NOBR`.
 - Instrução ao usuário no imperativo ("Informe", "Confira"); conduta clínica no infinitivo ("Iniciar", "Usar").
-- Texto enxuto e profissional, só o que muda a conduta ou a leitura do resultado. Sem frases sobre o próprio app ("o app mostra", "o app usa", "ao digitar, o outro é apagado") nem sobre o processo de busca da fonte ("não foi localizada", "não foi conferida", "fonte conferida em"): isso vai no CONTEXTO. Divergência entre fontes que muda a conduta fica (ex.: SBN contra diretriz europeia, MS contra ACOG). Falta de diretriz brasileira só entra, em uma linha, quando o médico precisa saber que o protocolo local pode diferir. Sem repetir no "Como funciona" o que o formulário ou o resultado já dizem.
+- Texto enxuto e profissional, só o que muda a conduta ou a leitura do resultado. Sem frases sobre o próprio app ("o app mostra", "o app usa", "ao digitar, o outro é apagado") nem sobre o processo de busca da fonte ("não foi localizada", "não foi conferida", "fonte conferida em"): isso vai no CONTEXTO. Divergência entre fontes que muda a conduta fica (ex.: SBN contra diretriz europeia, MS contra ACOG). Falta de diretriz brasileira só entra, em uma linha, quando o médico precisa saber que o protocolo local pode diferir. Sem repetir no "Cálculo e interpretação" o que o formulário ou o resultado já dizem.
 - "Medicamentos", não "drogas" (exceto "drogas vasoativas"). Transaminases sempre "TGO/AST" e "TGP/ALT".
 - Aviso de itens faltando: `falta()` (= `out('acc','','','Faltam itens','Preencha os itens que faltam.')`).
 - Aviso de rodapé: "Não substitui o julgamento clínico, confira antes de usar" (uma linha).
@@ -29,7 +31,7 @@ Parte do CLAUDE.md: seções "Padrões de texto e visual do app", R1, R2 e R5. L
   - **Botões lado a lado** (`segd`): 2 a 5 opções curtas que configuram o formulário ou a conta (sexo, unidade, método, tipo de SCA), não pontos de escore.
   - **Sim/Não em lista** (exceção à caixa): questionário validado lido ao paciente (GDS-15, Fagerström, FINDRISC, MAN, Morse), item que pontua no "Não" (MASCC) e resultado de exame (positivo/negativo): exigem resposta explícita.
   - Caixas que se excluem só valem em lista longa em que vale a pior categoria (Escolha da anticoncepção); no resto, opções que se excluem vão em lista.
-- Instruções do formulário (`.note`, `.pln`) com 2 ou mais frases saem uma por linha (`noteLines`, como o "Como funciona"); passos "1. ... 2. ..." saem um passo por linha. Escrever a instrução em frases curtas, sem `<br>`.
+- Instruções do formulário (`.note`, `.pln`) com 2 ou mais frases saem uma por linha (`noteLines`, como o "Cálculo e interpretação"); passos "1. ... 2. ..." saem um passo por linha. Escrever a instrução em frases curtas, sem `<br>`.
 - Pontos das opções (`.po button b`, `.opt>b`): à esquerda, logo antes do texto, só o número (Atkinson 700 1rem, `--accent`, sem fundo), alinhado à direita numa coluna da largura do maior valor do grupo (`ptsW` põe `--pw` em ch). Não voltar à coluna da direita.
 - Escala de texto em Atkinson: só .8rem (rodapé, fonte), .9rem (secundário, notas do resultado) e 1rem (corpo); títulos e números grandes à parte. Não usar .85rem nem .95rem em Atkinson. Rótulos em maiúsculas usam Barlow (`var(--display)`); selos com fundo (`.pill`, `.tag`) ficam em Atkinson.
 
@@ -51,6 +53,7 @@ assets/data/medicamentos.js  base CMED (atualizar com `python3 tools/cmed.py Lis
 assets/data/cid10.js     CID-10 (ortografia AO1990)
 assets/data/growth.js    curvas OMS (LMS) e INTERGROWTH
 docs/img/logo.svg        logo do README
+docs/fontes.md           como procurar e registrar fontes; ler antes de conferir fonte médica
 docs/testes.md           detalhe dos testes (antiga seção R4); ler só ao rodar ou mudar teste
 docs/cronometros.md      cronômetros e RCP (antiga seção R3); ler só ao mexer no cronômetro
 tools/version.py         lê o CHANGELOG ("## X.Y.Z Beta (DD/MM/AAAA)", lista única), grava CHANGES no app e atualiza o cache do sw.js

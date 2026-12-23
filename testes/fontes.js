@@ -1,16 +1,19 @@
 // Fontes: o PMID/DOI guardado leva ao artigo que a ferramenta cita, e as fontes que mudam têm prazo de revisão.
 // Sem rede (padrão, roda no checar.py):
 //   1. cada linha de fontes_pmid.json aponta para uma ferramenta que existe, e o src dela cita o mesmo autor e ano;
-//   2. fontes_revisao.json: lista as fontes com "revisar até" vencido (só avisa, não bloqueia).
+//   2. fontes_revisao.json: lista as fontes com "revisar até" vencido (só avisa, não bloqueia);
+//   3. fontes_registro.json: toda ferramenta tem uma linha com o tipo e a data da última conferência de fonte (faltar = erro).
+//      Tipos: P primária lida, A resumo do original com todos os itens, pontos e cortes do app, R primária só no resumo ou em trecho, S secundária, ? conferida sem anotar o tipo, C só conta, N nunca conferida.
 // Com rede (node fontes.js --rede, à mão, por exemplo na revisão mensal): busca cada PMID no PubMed e cada DOI no
 //   Crossref e confere o primeiro autor e o ano do registro com o src da ferramenta. Autor e ano diferentes = artigo errado.
 // Adaptado de scripts/check-citation-agreement.mjs e check-citation-cadence.mjs do sophiewell.com
 // (MIT, Copyright (c) 2026 Clay Good): norm(), regra de ano ±1 e "duas discordâncias = registro errado".
-// Uso: node fontes.js [--rede] [--hoje AAAA-MM-DD]   (de dentro de testes/)
+// Uso: node fontes.js [--rede] [--fila] [--hoje AAAA-MM-DD]   (de dentro de testes/; --fila lista o que falta conferir na primária)
 const fs = require('fs');
 const SRC = fs.readFileSync('../assets/js/app.js', 'utf8');
 const PM = JSON.parse(fs.readFileSync('fontes_pmid.json', 'utf8'));
 const REV = JSON.parse(fs.readFileSync('fontes_revisao.json', 'utf8'));
+const REG = JSON.parse(fs.readFileSync('fontes_registro.json', 'utf8'));
 const arg = k => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
 
 // Autor sem acento e sem pontuação ("Jiménez" = "Jimenez", "van Swieten" = "van swieten")
@@ -40,6 +43,17 @@ for (const [id, e] of Object.entries(PM)) {
 const hoje = arg('--hoje') || new Date().toISOString().slice(0, 10);
 const vencidas = REV.filter(r => r.revisar_ate < hoje);
 for (const r of REV) for (const id of r.ids) if (!(id in srcs)) avisos.push('revisão: ' + r.nome + ' cita ' + id + ', que não está no app (pendente?)');
+
+// 3. Registro da última conferência de cada ferramenta
+const TIPOS = { P: 'primária lida', A: 'resumo do original com tudo que o app usa', R: 'só resumo ou trecho', S: 'secundária', '?': 'tipo não anotado', C: 'só conta', N: 'nunca conferida' }, porTipo = {};
+for (const id of Object.keys(srcs)) {
+  const e = REG[id];
+  if (!e) { erros.push(id + ': sem linha em fontes_registro.json'); continue; }
+  if (!(e.tipo in TIPOS)) erros.push(id + ': tipo inválido em fontes_registro.json');
+  if (e.tipo !== 'N' && !/^\d{4}-\d\d-\d\d$/.test(e.data || '')) erros.push(id + ': sem data em fontes_registro.json');
+  (porTipo[e.tipo] = porTipo[e.tipo] || []).push(id);
+}
+for (const id of Object.keys(REG)) if (!(id in srcs)) erros.push(id + ': está em fontes_registro.json e não existe no app');
 
 async function rede() {
   const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -88,6 +102,8 @@ async function rede() {
   console.log('ferramentas com PMID', Object.keys(PM).length, 'de', Object.keys(srcs).length, 'problemas', erros.length);
   erros.forEach(x => console.log('  ERRO', x));
   avisos.forEach(x => console.log('  aviso', x));
+  console.log('registro de fontes: ' + Object.keys(TIPOS).map(t => (porTipo[t] || []).length + ' ' + TIPOS[t]).join(', '));
+  if (process.argv.includes('--fila')) for (const t of ['N', '?', 'S', 'R']) console.log('  ' + TIPOS[t] + ': ' + (porTipo[t] || []).join(' '));
   console.log('revisão das fontes: ' + vencidas.length + ' vencida(s) em ' + hoje);
   vencidas.forEach(r => console.log('  vencida: ' + r.nome + ' (' + r.fonte + '), revisar até ' + r.revisar_ate.split('-').reverse().join('/') + '. ' + r.motivo));
   process.exit(erros.length ? 1 : 0);

@@ -18,11 +18,11 @@ OK   lille     0,36Resposta (< 0,45)Sobrevida em 6 meses de 85% no estudo origin
 OK   four      15/ 16FOUR 15Menor pontuação, maior gravidade.Ocular (E)4Motor (M)3Tronco (B)4Respiração (R)4
 OK   aspects   7/ 10ASPECTS ≤ 7No estudo original, ≤ 7 se associou a mais dependência ou morte em 3 meses.
 OK   aspects   10/ 10TC normal no território da ACM
-OK   cpis      11/ 12Sugere pneumoniaCorte: > 6.
-OK   cpis      5/ 12Não sugere pneumoniaCorte: > 6.
+OK   cpis      11/ 12Sugere pneumoniaCorte: > 6.A IDSA/ATS 2016 sugere não usar o CPIS para iniciar nem para suspender antibiótico.
+OK   cpis      5/ 12Não sugere pneumoniaCorte: > 6.A IDSA/ATS 2016 sugere não usar o CPIS para iniciar nem para suspender antibiótico.
 OK   sic       4/ 6SIC presenteEscore ≥ 4 com INR + plaquetas > 2.INR + plaquetas3
 OK   sic       4/ 6Não preenche SICCritério: escore ≥ 4 com INR + plaquetas > 2.INR + plaquetas2
-OK   candida   3/ 5Alto riscoEscore ≥ 3: maior risco de candidíase invasiva.
+OK   candida   3/ 5Alto riscoEscore ≥ 3: maior risco de candidíase invasiva.Sozinho, não indica antifúngico.
 OK   candida   2/ 5Baixo riscoEscore < 3: candidíase invasiva em 2,3% na validação.
 OK   rodwell   4/ 8Sepse possívelQuanto maior o escore, maior a chance de sepse.
 OK   rodwell   0/ 8Sepse improvável≤ 2: ausência de sepse em 99% no estudo original.
