@@ -150,6 +150,11 @@ Estrutura completa: docs/codigo.md (seção R1).
 - Sociedade brasileira vence a internacional (SBN, AMIB, SBEM, SBQ e as acima), mesmo quando for só material de discussão clínica e não diretriz formal: usar, dizer na fonte e no "Cálculo e interpretação" que não é diretriz formal, e citar a internacional que diverge. Protocolo de hospital, apostila e site de cursinho não contam como sociedade.
 - **Buscar a sociedade brasileira é passo obrigatório, não opcional (23/12/2026):** antes de fechar corte, critério ou conduta, procurar pelo TEMA no site da sociedade da área (SBD, SBN, AMIB, SBC, SBPT, SBP, FEBRASGO, SBGG, SBEM, ABRAMEDE), não só pela palavra "diretriz". Material educativo, capítulo e consenso contam. Quando não existir documento brasileiro, anotar no `testes/fontes_registro.json` que foi procurado e não achado, com a data, para o próximo chat não repetir a busca. Na gasometria isso falhou: a diretriz de cetoacidose da SBD (critério por pH venoso) só foi achada depois que o dono cobrou.
 - Itens e pontos de escore seguem o artigo original; conduta e limites seguem a diretriz mais recente, brasileira primeiro. Número sem fonte primária sai do app.
+- **Antes de mudar fórmula, corte ou conduta (23/12/2026, dono: "Não pode fazer erros assim, nunca mais"):** na Gasometria o Claude trocou 3,5 por 5 com base em um estudo, sem ler a revisão de 2025 que já sabia existir, e o app passou a errar casos clássicos. Ordem obrigatória:
+  1. Ler o original E a revisão ou diretriz mais nova. Se uma delas não abrir, pedir o PDF ao dono e não mudar o código.
+  2. Fontes divergentes: mostrar a divergência e o efeito no resultado ao dono e esperar a escolha dele.
+  3. Rodar no app casos clínicos publicados, com resposta conhecida, de cada fonte, antes e depois da mudança. Caso que piora bloqueia a mudança.
+  4. Pôr esses casos no `testes/ref.js` e só então atualizar o artefato.
 - Escalas: preferir a versão brasileira validada (texto dos itens) e citar o original junto.
 - Se a fonte não define algo, não completar: dizer o que falta e perguntar.
 - Cada ferramenta tem "Fonte: …" no rodapé.
