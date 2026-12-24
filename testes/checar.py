@@ -21,7 +21,7 @@ R = os.path.dirname(T)
 
 
 def modo_envio():
-    """Escolhe o teste do envio pelo que mudou desde origin/main (regra da seção Testes do CLAUDE.md)."""
+    """Escolhe o teste do envio pelo que mudou desde origin/main (regra em docs/testes.md, "Qual teste rodar")."""
     git = lambda *a: subprocess.run(['git', *a], cwd=R, capture_output=True, text=True).stdout
     arq = set(git('diff', '--name-only', 'origin/main').split()) | set(git('ls-files', '--others', '--exclude-standard').split())
     arq = {a for a in arq if not a.endswith('.md') and a != 'sw.js' and not a.startswith(('docs/', 'testes/', '.github/'))}

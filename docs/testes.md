@@ -1,6 +1,25 @@
 # MedPrumo: testes (referência técnica)
 
-Parte do CLAUDE.md, seção R4. Ler antes de rodar, criar ou mudar um teste. Comandos e tabela de cada modo: testes/README.md.
+Ler antes de rodar, criar ou mudar um teste. Comandos e tabela de cada modo: testes/README.md.
+
+## Qual teste rodar
+
+- Não rodar a cada mudança. Rodar só antes de enviar ou quando o dono pedir ("bug testing", "checa", "testa").
+- Mudança pequena: só `node --check` e, se for visual, uma captura. Sem checar.py, sem teste extra e sem relatório não pedido.
+- **Antes do envio: `python3 testes/checar.py --envio`**, que escolhe sozinho pelo que mudou desde o GitHub (na dúvida, o completo). Mexeu em teste, rodar também o teste mexido; na busca, `macaco.py` com semente nova; no cronômetro, os testes extras. A regra que ele aplica:
+  - **Só o rápido (`checar.py`, 0 Erro, 0 Aviso, 0 Limpeza):** texto, cor ou token de cor (o contraste já está no `fixas.py`), versão e CHANGELOG, dados de ferramenta com caso no `ref.js`, testes e workflows (rodar também o teste mexido), e volta a um estado já testado. Vale também para versão nova (0.X.0) sem mudança estrutural.
+  - **Rápido + `antigos.py` (cerca de 1 min no total):** conta, conduta ou texto de ferramenta que já existe, inclusive Dosagem, sem mudar campos nem CSS. O `antigos.py` acusa se outra ferramenta mudou junto. Busca: idem, mais `macaco.py` com semente nova.
+  - **`--completo`:** CSS de layout (tamanho, grid, espaçamento, área segura), HTML gerado ou componente novo, muitas ferramentas novas de uma vez (telas e axe), CSP, service worker, `pwa.js`, cronômetro (mais os testes extras de docs/testes.md), campo novo em formulário, e mudança de texto que afete muitas ferramentas (golden do `antigos.py`).
+  - **Dúvida:** rodar o completo. Pedido do dono ("checa", "bug testing") também manda rodar o completo.
+  - Erro bloqueia o envio. O job "completo" do GitHub Actions roda a cada push que mexe em app ou testes e é a segunda rede (o site publica mesmo se ele falhar, por isso o teste local vem antes): conferir depois do push. Sem Playwright no ambiente, vale só o rápido + Actions.
+- Ferramenta nova ou com corte mudado: 2 a 3 casos no `testes/ref.js`, um de cada lado de cada corte, com o valor da fonte (nunca copiado do app).
+- Mandar o relatório (testes/relatorio.html) quando o dono pedir checagem.
+- `./preparar.sh` (de dentro de testes/) só ao testar.
+- Pesquisa na web só quando o fato pode ter mudado ou a conduta depende dele.
+- Ao mexer em layout da tela inicial ou área segura: repetir em todas as famílias de iPhone (lista no HISTORICO, "Depois da 0.19.0 (28af094)").
+- **Antes de versão grande (0.X.0):** rodar de novo a auditoria de segurança da Cloudflare (a mesma de 12/12/2026) e comparar com a linha de base (`baseline.json`, só no PC do dono, em `Downloads\medprumo-validacao-resumo`; pedir o arquivo). Achado novo ou pior que a linha de base bloqueia o envio até o dono decidir; achado que sumiu sai da linha de base.
+
+## Detalhe de cada teste
 
 **Rotina padrão: `python3 testes/checar.py`** (~25 s: `tools/version.py` + hash do cache, bundle, audit, allpages, fuzz, numero, nenhum, dom19, dom20, ref, branco, relogio, fontes, lint, `limpeza.js` e `fixas.py`); **`--completo`** (~3 min: + telas, antigos, temas, cores, cron17, seguranca, pwatest, pwa2); **`--tudo`** (+ `telas.py --todos` com 45 aparelhos e macaco, rodar em segundo plano); **`--seguido`** roda um teste por vez. Gera `testes/relatorio.html` e `.json` (Erro, Aviso, Limpeza; Erro bloqueia o envio; Aviso e Limpeza devem ser zero antes de enviar). Preparar com `./preparar.sh` (rodar de dentro de `testes/`).
 - O `checar.py` roda `tools/version.py` no início e acusa Erro se o hash do `sw.js` não bater com os arquivos ou se um arquivo faltar na lista offline.

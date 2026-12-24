@@ -78,9 +78,34 @@ Texto pago: ficar com o resumo, marcar R e dizer na resposta o que falta. O dono
 
 1. Corrigir o app só se a fonte diferir, com caso no `testes/ref.js` (valor da fonte).
 2. Atualizar a linha em `testes/fontes_registro.json`: tipo, data (AAAA-MM-DD) e nota curta com o que foi lido (artigo, PMCID, tabela) e o que não foi.
-3. Fonte que pode mudar (diretriz, portaria, PCDT): data nova em `testes/fontes_revisao.json`.
+3. Validade nova em `testes/fontes_revisao.json`: `conferida`, `ciclo`, `revisar_ate` e `motivo` (seção 6).
 4. Detalhe longo (o que mudou, dúvida): claude/AUDITORIA_FONTES.md.
 5. `node fontes.js` (de dentro de testes/) sem erro. Ferramenta nova sem linha no registro é erro.
+
+## 6. Validade e quando rechecar (24/12/2026)
+
+Toda ferramenta com fonte médica tem validade (`revisar_ate`) em `testes/fontes_revisao.json`. Sem validade, ou com prazo maior que o do ciclo, o `fontes.js` dá erro. Só conta (tipo C) não tem.
+
+| Ciclo | Quando usar | Prazo depois da conferência |
+|---|---|---|
+| mensal | Lista CMED | 1 mês |
+| pendente | Versão nova anunciada, ou diretriz em vigor lida só no resumo ou em trecho | 3 a 6 meses |
+| anual | Documento com edição todo ano (GOLD, GINA, ADA, calendário vacinal) | Até a próxima edição, no máximo 12 meses |
+| diretriz | Diretriz, PCDT, portaria, consenso | 12 meses |
+| classica | Escala ou fórmula cujo original não muda | 24 meses |
+
+**Rechecar antes do prazo quando:**
+1. Sair versão nova, errata, retratação ou revogação da fonte.
+2. A tarefa for mudar fórmula, corte, dose ou conduta da ferramenta.
+3. Alguém apontar erro ou um caso publicado não bater.
+4. Chegar o texto completo de uma fonte lida só no resumo, em trecho ou por cópia secundária.
+5. Sair documento brasileiro sobre um tema que hoje usa fonte internacional.
+
+**Não rechecar** fora disso: fonte dentro da validade está conferida.
+
+**Venceu:** procurar se há versão em vigor mais nova (brasileira primeiro). Não há → só renovar `conferida` e `revisar_ate`. Há → ler, comparar e seguir a ordem do CLAUDE.md antes de mudar corte. Vencida avisa, não bloqueia o envio.
+
+Comandos (de dentro de testes/): `node fontes.js` mostra vencidas e as que vencem em 30 dias; `--agenda` lista todas por data; `--id gaso` mostra uma.
 
 ## Resumo e texto gratuito em lote (22/12/2026)
 - Resumo do original pelo navegador (aba em pmc.ncbi.nlm.nih.gov): `eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&retmode=xml&id=PMID,PMID`.
@@ -111,3 +136,4 @@ Texto pago: ficar com o resumo, marcar R e dizer na resposta o que falta. O dono
 - **Versão em vigor:** `testes/fontes_revisao.json` cobre todas as ferramentas (fora as de tipo C, só conta). O campo `fonte` diz se foi lida, só resumo ou só busca.
 - **PDF grande do dono (23/12/2026):** o Google Drive só entrega até 10 MB por arquivo, e a leitura direta de PDF maior vem vazia. Pedir anexo no chat, dividido em partes, ou Downloads com o PC ligado.
 - Diretriz em PDF: ler também as figuras (algoritmo) com `pdftoppm`, porque o `pdftotext` não traz os cortes das caixas (ACC/AHA 2025, Fig. 8).
+- **Fontes em PDF:** WebFetch não abre PMC com reCAPTCHA; usar o PubMed MCP (`convert_article_ids` mostra se há PMC; `get_full_text_article`; `lookup_article_by_citation` + `get_article_metadata` dão PMID e DOI; alguns textos completos o PMC não entrega). Downloads por curl são bloqueados pelo proxy; WebFetch com `offset` lê PDFs grandes por partes. PDFs mandados pelo dono: `pdftotext -layout` (escaneados: `pdftoppm -r 200 -png` + `tesseract`; imagem da página com o Read); iris.who.int, NCBI, ResearchGate e rbqueimaduras.com.br não abrem no ambiente: pedir o PDF ao dono, que salva em `C:\Users\Ricar\Downloads` (a única pasta do PC que o chat usa, e só quando precisa de arquivo); `device_stage_files` traz o arquivo. Chat sem o PC ligado: pedir o anexo.

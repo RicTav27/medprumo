@@ -1,6 +1,6 @@
 # MedPrumo: código, texto e visual (referência técnica)
 
-Parte do CLAUDE.md: seções "Padrões de texto e visual do app", R1, R2 e R5. Ler antes de mudar código, texto ou visual do app (app.js, app.css, index.html, dados, sw.js, pwa.js). Tarefa só de documentação, fonte, envio ou teste não precisa.
+Ler antes de mudar código, texto ou visual do app (app.js, app.css, index.html, dados, sw.js, pwa.js). Tarefa só de documentação, fonte, envio ou teste não precisa.
 
 ---
 
@@ -130,3 +130,4 @@ Comportamentos globais:
 - Service worker: ao ativar, apaga só caches que começam com `medprumo-` (nunca os dos outros apps do mesmo site); instalação com `cache:'no-cache'` (confere cada arquivo com o servidor; 304 reaproveita a cópia do navegador; nunca usar `'force-cache'` nem `'default'`); na primeira visita o registro espera CID-10 e medicamentos; a página do app abre sempre da cópia guardada; outros endereços do site vão à rede e, sem internet, abrem o app guardado.
 - O app não usa bibliotecas de terceiros.
 - Não dá para impedir o app de abrir dentro de outro site (frame-ancestors não funciona por meta no GitHub Pages); risco baixo.
+- Fontes das letras: geradas com `pyftsubset` (fontTools, `pip install fonttools brotli`); faixa e comando no HISTORICO, "Depois da 0.17.0 (2b95017)".

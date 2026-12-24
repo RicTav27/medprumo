@@ -1,6 +1,6 @@
 # MedPrumo: cronômetros (referência técnica)
 
-Parte do CLAUDE.md, seção R3. Ler antes de mexer no cronômetro.
+Ler antes de mexer no cronômetro.
 
 Modos: Simples, RCP e Dinâmica uterina (título "Cronômetros"). Estado `CR` {s, r, u} em localStorage 'cron', gravado a cada 1 s **só com cronômetro rodando** (`crOn()`), em cliques e ao ocultar a página; ao abrir, cada campo é saneado (`crFix`, `isT`, `crLoad`); `crTick` (setTimeout encadeado) comanda alertas e `CRON_PAINT`; tempo por `Date.now()`; Wake Lock enquanto roda. Em paisagem e tela larga, `#cv` vira duas colunas (relógio, ciclo e botões à esquerda; ritmo, drogas, metrônomo e registro à direita; DU com o resultado ao lado); o Simples sem ritmo nem resultado fica em uma coluna de 520 px.
 

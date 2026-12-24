@@ -5,27 +5,30 @@
   "fonte": "Lista PMC da Anvisa",
   "conferida": "2026-12-14",
   "revisar_ate": "2027-01-14",
-  "motivo": "Lista sai todo mês"
+  "motivo": "Lista sai todo mês",
+  "ciclo": "mensal"
  },
  {
   "nome": "Hanseníase",
   "ids": [
    "hansen"
   ],
-  "fonte": "PCDT 2022 + Conitec 1.123/2026",
-  "conferida": "2026-12-15",
-  "revisar_ate": "2027-03-15",
-  "motivo": "Claritromicina aprovada pela Conitec, sem portaria"
+  "fonte": "PCDT 2022; Portaria SCTIE/MS 47/2026 (claritromicina)",
+  "conferida": "2026-12-24",
+  "revisar_ate": "2027-03-24",
+  "motivo": "Claritromicina incorporada em 07/2026; falta o PCDT atualizado",
+  "ciclo": "pendente"
  },
  {
   "nome": "Profilaxia antirrábica",
   "ids": [
    "raiva"
   ],
-  "fonte": "NT 8/2022",
-  "conferida": "2026-12-15",
-  "revisar_ate": "2027-03-15",
-  "motivo": "NT 35/2026, 134/2022 e 160/2024 não lidas"
+  "fonte": "NT 8/2022, NT 134/2022 (escassez), NT 160/2024 (pré-exposição) e NT 35/2026 (VINRAB)",
+  "conferida": "2026-12-24",
+  "revisar_ate": "2027-12-24",
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "MELD",
@@ -33,9 +36,10 @@
    "meld"
   ],
   "fonte": "Portaria GM/MS 8.041/2025",
-  "conferida": "2026-12-14",
-  "revisar_ate": "2027-03-14",
-  "motivo": "Fórmula oficial da CGSNT ainda não publicada"
+  "conferida": "2026-12-24",
+  "revisar_ate": "2027-06-24",
+  "motivo": "Fórmula oficial da CGSNT não achada na busca de 24/12/2026",
+  "ciclo": "pendente"
  },
  {
   "nome": "Profilaxia do tétano",
@@ -44,8 +48,9 @@
   ],
   "fonte": "GVS 2024, CRIE 2023, Calendário 2026",
   "conferida": "2026-12-15",
-  "revisar_ate": "2027-12-15",
-  "motivo": "Padrão"
+  "revisar_ate": "2027-06-15",
+  "motivo": "Calendário de vacinação tem edição por ano",
+  "ciclo": "anual"
  },
  {
   "nome": "Tuberculose adulto",
@@ -55,7 +60,8 @@
   "fonte": "Manual TB 2019",
   "conferida": "2026-12-15",
   "revisar_ate": "2027-12-15",
-  "motivo": "Padrão"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Aranha e Lonomia",
@@ -66,7 +72,8 @@
   "fonte": "GVS 2024",
   "conferida": "2026-12-15",
   "revisar_ate": "2027-12-15",
-  "motivo": "Padrão"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Chagas",
@@ -76,7 +83,8 @@
   "fonte": "PCDT 2018",
   "conferida": "2026-12-15",
   "revisar_ate": "2027-12-15",
-  "motivo": "Padrão"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Acidente ofídico",
@@ -86,7 +94,8 @@
   "fonte": "PCDT 2026",
   "conferida": "2026-12-15",
   "revisar_ate": "2027-12-15",
-  "motivo": "Padrão"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Acidente escorpiônico",
@@ -96,7 +105,8 @@
   "fonte": "PCDT 2026",
   "conferida": "2026-12-15",
   "revisar_ate": "2027-12-15",
-  "motivo": "Padrão"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "AIR",
@@ -106,7 +116,8 @@
   "fonte": "Andersson 2021 (faixas do autor) e WSES 2025",
   "conferida": "2026-12-22",
   "revisar_ate": "2027-12-14",
-  "motivo": "Padrão"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Gasometria",
@@ -116,15 +127,8 @@
   "fonte": "SBN 2021; Palmer & Clegg 2025; Cochrane 2025 (venoso)",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Padrão"
- },
- {
-  "nome": "Gineco e Obstetrícia (12 ferramentas)",
-  "ids": [],
-  "fonte": "MS Alto Risco 2022, FEBRASGO 2025, ACOG, PCDT IST 2022",
-  "conferida": "2026-12-09",
-  "revisar_ate": "2027-12-09",
-  "motivo": "Padrão"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Escolha da anticoncepção",
@@ -134,15 +138,8 @@
   "fonte": "MEC 6 OMS 2025",
   "conferida": "2026-12-07",
   "revisar_ate": "2027-12-07",
-  "motivo": "Padrão"
- },
- {
-  "nome": "Caprini a GRACE (versão 0.23.0)",
-  "ids": [],
-  "fonte": "Ver HISTORICO 0.23.0",
-  "conferida": "2026-12-11",
-  "revisar_ate": "2027-12-11",
-  "motivo": "Padrão"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "GOLD (DPOC) e mMRC",
@@ -153,7 +150,8 @@
   "fonte": "GOLD Report 2027",
   "conferida": "2026-12-21",
   "revisar_ate": "2027-11-21",
-  "motivo": "Relatório sai todo mês de novembro"
+  "motivo": "Relatório sai todo mês de novembro",
+  "ciclo": "anual"
  },
  {
   "nome": "Classificação da flebite",
@@ -163,7 +161,8 @@
   "fonte": "INS 9ª ed. 2024",
   "conferida": "2026-12-21",
   "revisar_ate": "2027-12-21",
-  "motivo": "Padrão"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "QT corrigido e Eixo cardíaco",
@@ -174,7 +173,8 @@
   "fonte": "Diretriz SBC de laudos de ECG 2022",
   "conferida": "2026-12-22",
   "revisar_ate": "2027-12-22",
-  "motivo": "Padrão"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "CHA₂DS₂-VA e HAS-BLED",
@@ -185,7 +185,8 @@
   "fonte": "Diretriz Brasileira de FA SBC 2025",
   "conferida": "2026-12-22",
   "revisar_ate": "2027-12-22",
-  "motivo": "Padrão"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "LDL-c e PREVENT",
@@ -196,7 +197,8 @@
   "fonte": "Diretriz Brasileira de Dislipidemias SBC 2025",
   "conferida": "2026-12-22",
   "revisar_ate": "2027-12-22",
-  "motivo": "Padrão"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Lee, VSG-CRI e AUB-HAS2",
@@ -208,7 +210,8 @@
   "fonte": "Diretriz SBC perioperatória 2024",
   "conferida": "2026-12-22",
   "revisar_ate": "2027-12-22",
-  "motivo": "Padrão"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Espirometria",
@@ -218,7 +221,8 @@
   "fonte": "SBPT 2024",
   "conferida": "2026-12-22",
   "revisar_ate": "2027-12-22",
-  "motivo": "Padrão"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "sPESI e Hestia",
@@ -229,17 +233,19 @@
   "fonte": "AHA/ACC 2026, lida (3.2.1, 3.3, Tabela 6); errata de 14/07/2026 lida: muda só a Tabela 4 (ecocardiograma) e a referência 44",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Padrão"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "LRA (KDIGO)",
   "ids": [
    "lra"
   ],
-  "fonte": "KDIGO 2012; rascunho 2026",
-  "conferida": "2026-12-22",
-  "revisar_ate": "2027-03-22",
-  "motivo": "Versão final do KDIGO 2026 pode sair"
+  "fonte": "KDIGO 2012; em 23/12/2026 o site do KDIGO ainda dizia que a versão nova está em preparo",
+  "conferida": "2026-12-24",
+  "revisar_ate": "2027-03-24",
+  "motivo": "Versão final do KDIGO 2026 pode sair",
+  "ciclo": "pendente"
  },
  {
   "nome": "Tokyo: colecistite e colangite",
@@ -247,10 +253,11 @@
    "tkcole",
    "tkcolang"
   ],
-  "fonte": "Tokyo Guidelines 2018",
-  "conferida": "2026-12-22",
-  "revisar_ate": "2027-06-22",
-  "motivo": "TG18 lido só no resumo (critérios lidos no TG13)"
+  "fonte": "TG18: o resumo diz que manteve os critérios do TG13 sem mudança; TG13 lido inteiro",
+  "conferida": "2026-12-24",
+  "revisar_ate": "2027-12-24",
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Dengue",
@@ -260,7 +267,8 @@
   "fonte": "MS, 6ª ed., 2024",
   "conferida": "2026-12-22",
   "revisar_ate": "2027-12-22",
-  "motivo": "Padrão"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Dor torácica (HEART)",
@@ -270,7 +278,8 @@
   "fonte": "SBC Dor Torácica 2025",
   "conferida": "2026-12-22",
   "revisar_ate": "2027-12-22",
-  "motivo": "Padrão"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Manutenção venosa e vancomicina",
@@ -281,7 +290,8 @@
   "fonte": "NICE CG174; ASHP/IDSA 2020",
   "conferida": "2026-12-22",
   "revisar_ate": "2027-12-22",
-  "motivo": "Padrão"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Forrest",
@@ -291,7 +301,8 @@
   "fonte": "ESGE 2026, lida (seção 2)",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-22",
-  "motivo": "Padrão"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Albuminúria e hepatite alcoólica",
@@ -302,7 +313,8 @@
   "fonte": "KDIGO 2024; ACG 2024",
   "conferida": "2026-12-22",
   "revisar_ate": "2027-12-22",
-  "motivo": "Padrão"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "ASA",
@@ -312,7 +324,8 @@
   "fonte": "ASA, revisão de 15/10/2025",
   "conferida": "2026-12-22",
   "revisar_ate": "2027-12-22",
-  "motivo": "Padrão"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Icterícia (AAP)",
@@ -322,7 +335,8 @@
   "fonte": "AAP 2022",
   "conferida": "2026-12-22",
   "revisar_ate": "2027-12-22",
-  "motivo": "Padrão"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Controle da asma",
@@ -332,7 +346,8 @@
   "fonte": "GINA 2026",
   "conferida": "2026-12-22",
   "revisar_ate": "2027-06-22",
-  "motivo": "GINA sai todo ano"
+  "motivo": "GINA sai todo ano",
+  "ciclo": "anual"
  },
  {
   "nome": "ITB, IVCF-20 e CIWA-Ar",
@@ -344,7 +359,8 @@
   "fonte": "ACC/AHA 2024; Ministério da Saúde 2026; ASAM 2020",
   "conferida": "2026-12-22",
   "revisar_ate": "2027-12-22",
-  "motivo": "Padrão"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "AUDIT e AUDIT-C (dose-padrão)",
@@ -355,7 +371,8 @@
   "fonte": "Nota Técnica Conjunta 263/2024, Ministério da Saúde",
   "conferida": "2026-12-22",
   "revisar_ate": "2027-12-22",
-  "motivo": "Padrão"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Sepse (ILAS)",
@@ -365,7 +382,8 @@
   "fonte": "ILAS, protocolo clínico revisado em julho/2026",
   "conferida": "2026-12-22",
   "revisar_ate": "2027-12-22",
-  "motivo": "Padrão"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Glasgow-Blatchford (corte de alta)",
@@ -375,7 +393,8 @@
   "fonte": "ESGE 2026, lida (1.3): ≤ 1 mantido; ACG 2021",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Padrão"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Centor / McIsaac",
@@ -385,7 +404,8 @@
   "fonte": "IDSA 2025 (parte 1)",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Padrão"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Apgar",
@@ -395,17 +415,19 @@
   "fonte": "SBP Reanimação ≥ 34 semanas 2026",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Padrão"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Ferro (Ganzoni)",
   "ids": [
    "ganz"
   ],
-  "fonte": "PCDT 2014, em vigor; texto novo aprovado na Conitec em 02/2025, sem portaria",
-  "conferida": "2026-12-23",
-  "revisar_ate": "2027-03-23",
-  "motivo": "Portaria pode sair"
+  "fonte": "PCDT 2014, ainda em vigor na lista da Conitec; texto novo aprovado em 02/2025, sem portaria",
+  "conferida": "2026-12-24",
+  "revisar_ate": "2027-06-24",
+  "motivo": "Portaria do PCDT novo pode sair",
+  "ciclo": "pendente"
  },
  {
   "nome": "CURB-65",
@@ -415,7 +437,8 @@
   "fonte": "SBPT 2018; sem versão mais nova achada",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Padrão"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Icterícia (SBP)",
@@ -425,7 +448,8 @@
   "fonte": "SBP 2021; sem versão mais nova achada",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Padrão"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "AVC: ABCD² e ASPECTS",
@@ -436,7 +460,8 @@
   "fonte": "AHA/ASA 2026, lida (4.7.2 e 4.8)",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 14)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "ICH Score",
@@ -446,7 +471,8 @@
   "fonte": "AHA/ASA 2026 e ESO/EANS 2025, lidas",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 14)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Pancreatite: Ranson, BISAP, Marshall",
@@ -458,7 +484,8 @@
   "fonte": "IAP 2025, lida",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 14)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Síndrome coronariana: TIMI, CRUSADE, GRACE",
@@ -471,7 +498,8 @@
   "fonte": "ACC/AHA 2025, lida (3.1.3, 6.1, Fig. 8); não usa o CRUSADE",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 14)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "TEP: Wells, Genebra, PERC",
@@ -483,7 +511,8 @@
   "fonte": "AHA/ACC 2026, lida (3.1, Fig. 1, Tabela 3); errata de 14/07/2026 lida: muda só a Tabela 4 (ecocardiograma) e a referência 44",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 14)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "4Ts",
@@ -492,8 +521,9 @@
   ],
   "fonte": "ASH 2018, lida; AATS 2026 só no resumo",
   "conferida": "2026-12-23",
-  "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 14)"
+  "revisar_ate": "2027-06-23",
+  "motivo": "AATS 2026 lida só no resumo",
+  "ciclo": "pendente"
  },
  {
   "nome": "Neutropenia febril",
@@ -504,7 +534,8 @@
   "fonte": "MASCC 2026 e ASCO/IDSA 2018, lidas",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 14)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "SIC",
@@ -514,7 +545,8 @@
   "fonte": "ISTH 2025, lida, Tabela 1: mesmos critérios",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 14)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Lesão por pressão",
@@ -524,7 +556,8 @@
   "fonte": "EPUAP/NPIAP/PPPIA 2026, capítulo Classification lido",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 14)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "FIB-4",
@@ -534,7 +567,8 @@
   "fonte": "EASL 2024, lida (Fig. 2)",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 14)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Khorana",
@@ -544,7 +578,8 @@
   "fonte": "ASCO 2023",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 14)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "NEWS2",
@@ -554,7 +589,8 @@
   "fonte": "RCP 2017, em vigor",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 14)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Correção do sódio",
@@ -564,7 +600,8 @@
   "fonte": "SBN 2021; europeia 2014",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 14)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Endocardite: escores",
@@ -577,7 +614,8 @@
   "fonte": "AHA 2026, lida: não avalia os escores; mantém Duke-ISCVID; ESC 2023, trecho",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 14)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "UTI: BPS, RASS, CAM-ICU",
@@ -589,17 +627,19 @@
   "fonte": "PADIS 2018 e 2025",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 14)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "PECARN lactente febril",
   "ids": [
    "pecarnfi"
   ],
-  "fonte": "AAP 2021, lida; prazo de 5 anos venceu em 07/2026 e nenhuma versão nova ou reafirmação foi achada",
-  "conferida": "2026-12-23",
-  "revisar_ate": "2027-03-23",
-  "motivo": "Busca de versão em vigor (lote 14)"
+  "fonte": "AAP 2021, lida; segue como versão atual",
+  "conferida": "2026-12-24",
+  "revisar_ate": "2027-06-24",
+  "motivo": "Passou de 5 anos; busca de 24/12/2026 sem versão nova",
+  "ciclo": "pendente"
  },
  {
   "nome": "AR e lúpus",
@@ -610,7 +650,8 @@
   "fonte": "ACR/EULAR 2010 e 2019, em vigor",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 14)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Síndrome metabólica",
@@ -620,7 +661,8 @@
   "fonte": "I Diretriz Brasileira 2005, Quadro 1 lido; JIS 2009",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 14)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "PImáx e PEmáx",
@@ -630,7 +672,8 @@
   "fonte": "Neder 1999; sem norma nova da SBPT achada",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 14)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Candida score",
@@ -640,7 +683,8 @@
   "fonte": "Diretriz Brasileira de candidemia 2026 (PMC13393635), lida",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 15)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "TUG",
@@ -650,7 +694,8 @@
   "fonte": "World Falls Guidelines 2022 (PMC9523684), lida",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 15)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "TCE leve do adulto: Canadian CT Head",
@@ -660,7 +705,8 @@
   "fonte": "ACEP 2023 (PMC10617828), lida",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 15)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Critérios de Light",
@@ -670,7 +716,8 @@
   "fonte": "ERS 2024, lida em parte; BTS 2023: 200 mil de 393 mil caracteres por leitura assistida, sem Light",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 15)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Wells TVP",
@@ -680,7 +727,8 @@
   "fonte": "NICE NG158, recomendações 1.1.2 a 1.1.10",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 15)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Apfel",
@@ -690,7 +738,8 @@
   "fonte": "5º consenso de NVPO 2025/2026, suplemento lido em parte",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 15)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "LRINEC",
@@ -700,7 +749,8 @@
   "fonte": "WSES 2022 (PMC8761341), lida",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 15)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "PSI",
@@ -709,8 +759,9 @@
   ],
   "fonte": "ATS/IDSA 2019 (PMC6812437), lida; ATS 2025 no resumo",
   "conferida": "2026-12-23",
-  "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 15)"
+  "revisar_ate": "2027-06-23",
+  "motivo": "ATS 2025 lida só no resumo",
+  "ciclo": "pendente"
  },
  {
   "nome": "FINDRISC",
@@ -720,7 +771,8 @@
   "fonte": "SBD 2025 (Rodacki), lida",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 15)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "TFG e Cockcroft-Gault",
@@ -731,7 +783,8 @@
   "fonte": "SBN 2026 (PMC13638185), lida; KDIGO 2024 já citada",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 15)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Toxicidade de quimioterapia",
@@ -741,7 +794,8 @@
   "fonte": "ASCO 2023 (PMC12803700), lida",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 15)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Triagem nutricional e ASG",
@@ -754,7 +808,8 @@
   "fonte": "GLIM 2025 (PMC12053077), lida",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 15)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Finnegan",
@@ -763,8 +818,9 @@
   ],
   "fonte": "AAP 2020 (cópia da SPP, leitura assistida) e ESC-NOW 2023; limiar de tratamento ilegível na cópia",
   "conferida": "2026-12-23",
-  "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 15)"
+  "revisar_ate": "2027-06-23",
+  "motivo": "Limiar de tratamento ilegível na cópia da AAP 2020",
+  "ciclo": "pendente"
  },
  {
   "nome": "Saturação de transferrina",
@@ -772,9 +828,10 @@
    "tsat"
   ],
   "fonte": "KDIGO 2026 (resumo executivo), lido",
-  "conferida": "2026-12-23",
-  "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 15)"
+  "conferida": "2026-12-24",
+  "revisar_ate": "2027-01-31",
+  "motivo": "PCDT de anemia na DRC novo (Portaria 116/2026, DOU de 21/12/2026); texto ainda não achado",
+  "ciclo": "pendente"
  },
  {
   "nome": "ROX, P/F e ventilação",
@@ -788,7 +845,8 @@
   "fonte": "ESICM 2023 (PMC10354163), lida em parte; AMIB/SBPT 2025; SBA 2026 no resumo",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 15)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "IMC",
@@ -798,7 +856,8 @@
   "fonte": "Diretriz Brasileira de Obesidade 2025 (PMC12625227), lida em parte",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 15)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Bacterial Meningitis Score",
@@ -808,7 +867,8 @@
   "fonte": "OMS 2025 (NBK614846), sem menção ao escore",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 15)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "MEEM",
@@ -818,7 +878,8 @@
   "fonte": "Academia Brasileira de Neurologia 2022 (PMC9745999), Tabela 2: mesmos cortes",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 15)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Kocher",
@@ -828,27 +889,30 @@
   "fonte": "PIDS/IDSA 2023, recomendações: sem menção ao escore",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 15)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Queimaduras",
   "ids": [
    "queim"
   ],
-  "fonte": "ABA 2023 (resumo) e ATLS 11: 2 mL/kg/%SCQ, igual",
-  "conferida": "2026-12-23",
-  "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 15)"
+  "fonte": "ABA 2023, resumo com a recomendação usada (2 mL/kg/%SCQ), e ATLS 11",
+  "conferida": "2026-12-24",
+  "revisar_ate": "2027-12-24",
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "STOP-Bang",
   "ids": [
    "stopbang"
   ],
-  "fonte": "AASM 2025 (resumo): aceita questionário validado",
-  "conferida": "2026-12-23",
-  "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 15)"
+  "fonte": "AASM 2025, resumo com as 4 recomendações: aceita questionário validado, não muda o escore",
+  "conferida": "2026-12-24",
+  "revisar_ate": "2027-12-24",
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "qSOFA e Phoenix",
@@ -859,7 +923,8 @@
   "fonte": "SSC 2026 adulto (já citada); SSC pediátrica 2026, sumário executivo aceito (UCL), leitura assistida",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-06-23",
-  "motivo": "Busca de versão em vigor (lote 15)"
+  "motivo": "SSC pediátrica 2026 lida só no sumário executivo",
+  "ciclo": "pendente"
  },
  {
   "nome": "GASA",
@@ -869,7 +934,8 @@
   "fonte": "KASL 2026 (PMC13430399), lida; BSG/BASL 2021",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 15)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Padua e Caprini",
@@ -880,7 +946,8 @@
   "fonte": "Busca sem diretriz nova que mude as faixas",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 15)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Hemorragia subaracnóidea: Hunt-Hess, WFNS, Fisher",
@@ -892,7 +959,8 @@
   "fonte": "AHA/ASA 2023, lida (seção 3)",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 15)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Gineco e Obstetrícia (13 ferramentas)",
@@ -914,7 +982,8 @@
   "fonte": "MS 2022, FEBRASGO 2025, ACOG, SOP 2023, PCDT IST 2022",
   "conferida": "2026-12-09",
   "revisar_ate": "2027-12-09",
-  "motivo": "Busca de versão em vigor (lote 15)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Ferro na criança",
@@ -924,7 +993,8 @@
   "fonte": "SBP 2026",
   "conferida": "2026-11-07",
   "revisar_ate": "2027-11-07",
-  "motivo": "Busca de versão em vigor (lote 15)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "NYHA e TSAT",
@@ -934,7 +1004,8 @@
   "fonte": "Diretriz Brasileira de IC 2026 (PMC13843536), lida",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Holliday-Segar",
@@ -944,7 +1015,8 @@
   "fonte": "ESPNIC 2022 (PMC9705511), lida",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Alvarado",
@@ -954,7 +1026,8 @@
   "fonte": "Diretriz sueca 2025 (PMC11980984), lida; WSES 2025",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Lille",
@@ -964,7 +1037,8 @@
   "fonte": "ACG 2024 (PMC11040545), lida",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "TV: Brugada e Steurer; Sgarbossa",
@@ -976,7 +1050,8 @@
   "fonte": "SBC ECG 2022 (PMC9563889), lida: mesmos critérios",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "CPIS",
@@ -986,7 +1061,8 @@
   "fonte": "IDSA/ATS 2016 (PMC4981763), leitura assistida; diretriz coreana 2025 não cita",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Quedas no internado",
@@ -995,8 +1071,9 @@
   ],
   "fonte": "NICE NG249 2025 (trecho das recomendações) e World Falls 2022 lida",
   "conferida": "2026-12-23",
-  "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "revisar_ate": "2027-06-23",
+  "motivo": "NICE NG249 lida só em trecho",
+  "ciclo": "pendente"
  },
  {
   "nome": "Queda na criança",
@@ -1006,7 +1083,8 @@
   "fonte": "NICE e World Falls não cobrem criança; busca sem diretriz pediátrica",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Risco de lesão por pressão",
@@ -1017,7 +1095,8 @@
   "fonte": "EPUAP/NPIAP/PPPIA, capítulo de risco (internationalguideline.com/risk), leitura assistida",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Tabagismo",
@@ -1028,7 +1107,8 @@
   "fonte": "PCDT do Tabagismo 2020 (resumido), leitura assistida; nenhum PCDT mais novo achado",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "SNAP-IV",
@@ -1037,8 +1117,9 @@
   ],
   "fonte": "PCDT TDAH 2022: cita a SNAP-IV; só trecho lido, sem corte; PDF da Conitec não abre no ambiente",
   "conferida": "2026-12-23",
-  "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "revisar_ate": "2027-06-23",
+  "motivo": "PCDT TDAH 2022 lido só em trecho",
+  "ciclo": "pendente"
  },
  {
   "nome": "Fugulin",
@@ -1048,7 +1129,8 @@
   "fonte": "Cofen, Parecer Normativo 1/2024, leitura assistida",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "HDA: Rockall e AIMS65",
@@ -1059,7 +1141,8 @@
   "fonte": "ESGE 2026, lida (1.3): só o Glasgow-Blatchford; ESGE 2021 por leitura assistida (sensibilidades)",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Fragilidade",
@@ -1070,7 +1153,8 @@
   "fonte": "SBC perioperatória 2024 (PMC12094288) e Cardiogeriatria 2026 (PMC13862470), lidas em parte: ≥ 5 na CFS",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Funcionalidade e cognição do idoso",
@@ -1084,17 +1168,19 @@
   "fonte": "Cardiogeriatria 2026 e ABN 2022, lidas em parte: citam os instrumentos, sem cortes novos",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Glicemia média estimada",
   "ids": [
    "eag"
   ],
-  "fonte": "ADA 2026, seção 6 (PMC12690178), leitura assistida: tabela idêntica",
-  "conferida": "2026-12-23",
-  "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "fonte": "ADA 2027, seção 6 (PMC13875141), leitura assistida: tabela idêntica",
+  "conferida": "2026-12-24",
+  "revisar_ate": "2027-12-15",
+  "motivo": "ADA publica edição nova todo mês de dezembro",
+  "ciclo": "anual"
  },
  {
   "nome": "Osmolalidade, sódio corrigido, ânion gap",
@@ -1106,7 +1192,8 @@
   "fonte": "ADA/EASD 2024 (PMC11272983), leitura assistida em parte",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Livedo (mottling)",
@@ -1116,7 +1203,8 @@
   "fonte": "Surviving Sepsis 2026 (página das recomendações), leitura assistida",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "SOFA, SOFA-2, APACHE II, SAPS 3",
@@ -1129,7 +1217,8 @@
   "fonte": "SOFA-2 de 2025 é a versão atual; Surviving Sepsis 2026 não cita o SOFA na página; APACHE II e SAPS 3 não vencem",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Epworth",
@@ -1139,7 +1228,8 @@
   "fonte": "Associação Brasileira do Sono 2024 (PMC11651843), lida: sem corte de Epworth",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Child-Pugh e ECOG",
@@ -1150,7 +1240,8 @@
   "fonte": "Consenso brasileiro de CHC 2026 (PMC13529307), lido: recomenda os dois, sem mudar pontos",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Risco perioperatório antigo",
@@ -1162,7 +1253,8 @@
   "fonte": "SBC 2024 lida em parte: usa RCRI; não cita estes 3",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "PHQ-9 e GAD-7",
@@ -1170,10 +1262,11 @@
    "phq9",
    "gad7"
   ],
-  "fonte": "USPSTF 2023, resumo clínico das duas recomendações",
-  "conferida": "2026-12-23",
-  "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "fonte": "USPSTF 2023, as duas recomendações finais, leitura assistida",
+  "conferida": "2026-12-24",
+  "revisar_ate": "2027-12-24",
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Hamilton",
@@ -1181,10 +1274,11 @@
    "hama",
    "hamd"
   ],
-  "fonte": "ABP 2024 (PMC11302992), lida: usa a HAM-A como desfecho, sem cortes; ABP 2026 (depressão) só no resumo",
-  "conferida": "2026-12-23",
-  "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "fonte": "ABP 2024, lida; ABP 2026 (depressão), resumo: só tratamento, não trata das escalas",
+  "conferida": "2026-12-24",
+  "revisar_ate": "2027-12-24",
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "CAGE",
@@ -1194,7 +1288,8 @@
   "fonte": "Canadá 2026 (PMC13155889), lida: deixa de recomendar CAGE e AUDIT-C",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Índice de choque",
@@ -1204,7 +1299,8 @@
   "fonte": "Metanálise 2023 (PMC9985849), lida; ATLS 11",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Pitt",
@@ -1213,8 +1309,9 @@
   ],
   "fonte": "IDSA 2026, resumo: escore sem mudança",
   "conferida": "2026-12-23",
-  "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "revisar_ate": "2027-06-23",
+  "motivo": "IDSA 2026 lida só no resumo",
+  "ciclo": "pendente"
  },
  {
   "nome": "Ultrassom pulmonar",
@@ -1223,8 +1320,9 @@
   ],
   "fonte": "Diretriz internacional 2023 (PMC10086956), lida em parte: cita os 4 estágios; ESICM/ESPNIC 2025 só no resumo",
   "conferida": "2026-12-23",
-  "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "revisar_ate": "2027-06-23",
+  "motivo": "ESICM/ESPNIC 2025 lida só no resumo",
+  "ciclo": "pendente"
  },
  {
   "nome": "Mobilidade e força na UTI",
@@ -1234,8 +1332,9 @@
   ],
   "fonte": "Diretrizes de 2024 e 2025, só resumos",
   "conferida": "2026-12-23",
-  "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "revisar_ate": "2027-06-23",
+  "motivo": "Diretrizes de 2024 e 2025 lidas só no resumo",
+  "ciclo": "pendente"
  },
  {
   "nome": "Dor na criança e no idoso",
@@ -1247,8 +1346,9 @@
   ],
   "fonte": "SCCM 2022 (FLACC), resumo; as outras: original não vence; busca sem diretriz que mude a conta",
   "conferida": "2026-12-23",
-  "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "revisar_ate": "2027-06-23",
+  "motivo": "SCCM 2022 lida só no resumo",
+  "ciclo": "pendente"
  },
  {
   "nome": "Disfagia",
@@ -1260,7 +1360,8 @@
   "fonte": "ESO/ESSD 2021 (PMC8564153), leitura assistida em parte: sem cortes das escalas",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Charlson",
@@ -1270,7 +1371,8 @@
   "fonte": "Cardiogeriatria 2026 cita o índice; original não vence",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Corticoides: equivalência",
@@ -1280,7 +1382,8 @@
   "fonte": "ESE/Endocrine Society 2024 (PMC11180513), lida: dexametasona e betametasona 0,5 mg, diferente de Liu 2013",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "TC6M",
@@ -1290,7 +1393,8 @@
   "fonte": "Sem equação brasileira mais nova achada na busca",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Crupe",
@@ -1300,7 +1404,8 @@
   "fonte": "Canadian Paediatric Society 2026 já citada; busca sem documento novo da SBP",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "4PEPS",
@@ -1310,7 +1415,8 @@
   "fonte": "AHA/ACC 2026, lida: não cita o 4PEPS; original não vence",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Trauma",
@@ -1323,7 +1429,8 @@
   "fonte": "ATLS 11ª ed. já citado",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Pediatria: PECARN e emergência",
@@ -1334,7 +1441,8 @@
   "fonte": "PALS 2025 já citada; PECARN: original não vence; busca sem diretriz que mude a conta",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "TTKG",
@@ -1344,7 +1452,8 @@
   "fonte": "Halperin 2017, lido em 23/12/2026",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Fórmulas e escalas clássicas",
@@ -1377,7 +1486,8 @@
   "fonte": "Original não vence. Sem busca individual de diretriz nova: nenhuma diretriz muda a conta",
   "conferida": "2026-12-23",
   "revisar_ate": "2028-12-23",
-  "motivo": "Classificada como clássica (lote 16)"
+  "motivo": "Original não vence",
+  "ciclo": "classica"
  },
  {
   "nome": "NIHSS e Killip",
@@ -1388,6 +1498,7 @@
   "fonte": "AHA/ASA 2026 e ACC/AHA 2025, lidas",
   "conferida": "2026-12-23",
   "revisar_ate": "2027-12-23",
-  "motivo": "Busca de versão em vigor (lote 16)"
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  }
 ]

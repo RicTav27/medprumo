@@ -1,14 +1,16 @@
 // Fontes: o PMID/DOI guardado leva ao artigo que a ferramenta cita, e as fontes que mudam têm prazo de revisão.
 // Sem rede (padrão, roda no checar.py):
 //   1. cada linha de fontes_pmid.json aponta para uma ferramenta que existe, e o src dela cita o mesmo autor e ano;
-//   2. fontes_revisao.json: lista as fontes com "revisar até" vencido (só avisa, não bloqueia);
+//   2. fontes_revisao.json: validade de cada fonte ("revisar até") pelo ciclo dela. Vencida ou a vencer em 30 dias só avisa;
+//      ferramenta com fonte médica sem validade, ou prazo maior que o do ciclo, é erro. Regras: docs/fontes.md, seção 6;
 //   3. fontes_registro.json: toda ferramenta tem uma linha com o tipo e a data da última conferência de fonte (faltar = erro).
 //      Tipos: P primária lida, A resumo do original com todos os itens, pontos e cortes do app, R primária só no resumo ou em trecho, S secundária, ? conferida sem anotar o tipo, C só conta, N nunca conferida.
 // Com rede (node fontes.js --rede, à mão, por exemplo na revisão mensal): busca cada PMID no PubMed e cada DOI no
 //   Crossref e confere o primeiro autor e o ano do registro com o src da ferramenta. Autor e ano diferentes = artigo errado.
 // Adaptado de scripts/check-citation-agreement.mjs e check-citation-cadence.mjs do sophiewell.com
 // (MIT, Copyright (c) 2026 Clay Good): norm(), regra de ano ±1 e "duas discordâncias = registro errado".
-// Uso: node fontes.js [--rede] [--fila] [--hoje AAAA-MM-DD]   (de dentro de testes/; --fila lista o que falta conferir na primária)
+// Uso: node fontes.js [--rede] [--fila] [--agenda] [--id ferramenta] [--hoje AAAA-MM-DD]   (de dentro de testes/; --fila lista o que falta
+//   conferir na primária, --agenda todas as validades por data, --id a validade de uma ferramenta)
 const fs = require('fs');
 const SRC = fs.readFileSync('../assets/js/app.js', 'utf8');
 const PM = JSON.parse(fs.readFileSync('fontes_pmid.json', 'utf8'));
@@ -41,7 +43,19 @@ for (const [id, e] of Object.entries(PM)) {
 }
 // 2. Prazo de revisão
 const hoje = arg('--hoje') || new Date().toISOString().slice(0, 10);
+const br = d => d.split('-').reverse().join('/');
+const emDias = n => new Date(Date.parse(hoje) + n * 864e5).toISOString().slice(0, 10);
 const vencidas = REV.filter(r => r.revisar_ate < hoje);
+const aVencer = REV.filter(r => r.revisar_ate >= hoje && r.revisar_ate <= emDias(30));
+// Prazo máximo de cada ciclo, em dias depois da conferência
+const CICLO = { mensal: 31, pendente: 184, anual: 366, diretriz: 366, classica: 731 };
+const validade = {};
+for (const r of REV) {
+  for (const id of r.ids) { if (validade[id]) erros.push('revisão: ' + id + ' está em duas linhas'); validade[id] = r; }
+  const dias = (Date.parse(r.revisar_ate) - Date.parse(r.conferida)) / 864e5;
+  if (!(r.ciclo in CICLO)) erros.push('revisão: ' + r.nome + ' com ciclo inválido');
+  else if (!(dias > 0 && dias <= CICLO[r.ciclo])) erros.push('revisão: ' + r.nome + ' com prazo fora do ciclo ' + r.ciclo + ' (' + dias + ' dias)');
+}
 for (const r of REV) for (const id of r.ids) if (!(id in srcs)) avisos.push('revisão: ' + r.nome + ' cita ' + id + ', que não está no app (pendente?)');
 
 // 3. Registro da última conferência de cada ferramenta
@@ -51,6 +65,7 @@ for (const id of Object.keys(srcs)) {
   if (!e) { erros.push(id + ': sem linha em fontes_registro.json'); continue; }
   if (!(e.tipo in TIPOS)) erros.push(id + ': tipo inválido em fontes_registro.json');
   if (e.tipo !== 'N' && !/^\d{4}-\d\d-\d\d$/.test(e.data || '')) erros.push(id + ': sem data em fontes_registro.json');
+  if (e.tipo !== 'C' && !validade[id]) erros.push(id + ': sem validade em fontes_revisao.json');
   (porTipo[e.tipo] = porTipo[e.tipo] || []).push(id);
 }
 for (const id of Object.keys(REG)) if (!(id in srcs)) erros.push(id + ': está em fontes_registro.json e não existe no app');
@@ -104,7 +119,12 @@ async function rede() {
   avisos.forEach(x => console.log('  aviso', x));
   console.log('registro de fontes: ' + Object.keys(TIPOS).map(t => (porTipo[t] || []).length + ' ' + TIPOS[t]).join(', '));
   if (process.argv.includes('--fila')) for (const t of ['N', '?', 'S', 'R']) console.log('  ' + TIPOS[t] + ': ' + (porTipo[t] || []).join(' '));
-  console.log('revisão das fontes: ' + vencidas.length + ' vencida(s) em ' + hoje);
-  vencidas.forEach(r => console.log('  vencida: ' + r.nome + ' (' + r.fonte + '), revisar até ' + r.revisar_ate.split('-').reverse().join('/') + '. ' + r.motivo));
+  const linha = r => br(r.revisar_ate) + ', ' + r.ciclo + ': ' + r.nome + ' (' + r.fonte + '). ' + r.motivo;
+  if (process.argv.includes('--agenda')) [...REV].sort((a, b) => a.revisar_ate < b.revisar_ate ? -1 : a.revisar_ate > b.revisar_ate ? 1 : 0).forEach(r => console.log('  ' + linha(r)));
+  const um = arg('--id');
+  if (um) console.log('  ' + um + ': ' + (validade[um] ? 'conferida em ' + br(validade[um].conferida) + ', válida até ' + linha(validade[um]) : REG[um] ? 'só conta, sem validade' : 'não existe'));
+  console.log('revisão das fontes: ' + vencidas.length + ' vencida(s) em ' + hoje + ', ' + aVencer.length + ' a vencer em 30 dias');
+  aVencer.forEach(r => console.log('  a vencer: ' + linha(r)));
+  vencidas.forEach(r => console.log('  vencida: ' + r.nome + ' (' + r.fonte + '), revisar até ' + br(r.revisar_ate) + '. ' + r.motivo));
   process.exit(erros.length ? 1 : 0);
 })();
