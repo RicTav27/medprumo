@@ -1,5 +1,5 @@
 pré-operatório → rcri,asa,apfel,vsg,aub,stopbang,mfi5,goldman,detsky
 perioperatório → rcri,asa,apfel,vsg,aub,stopbang,mfi5,goldman,detsky
 Pré-op → rcri,asa,apfel,vsg,aub,stopbang,mfi5,goldman,detsky
-cirurgia → alvarado,rcri,asa,apfel,air,vsg,aub,stopbang,mfi5,aldrete,goldman,detsky
+cirurgia → alvarado,rcri,asa,apfel,air,vsg,aub,stopbang,mfi5,aldrete,goldman,detsky,quatrots
 Rass → rass

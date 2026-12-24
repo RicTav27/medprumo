@@ -519,11 +519,11 @@
   "ids": [
    "quatrots"
   ],
-  "fonte": "ASH 2018, lida; AATS 2026 só no resumo",
-  "conferida": "2026-12-23",
-  "revisar_ate": "2027-06-23",
-  "motivo": "AATS 2026 lida só no resumo",
-  "ciclo": "pendente"
+  "fonte": "ASH 2018 lida; AATS 2026 (J Thorac Cardiovasc Surg, set/2026), PDF original lido: recomendações 2.1 a 2.11 e 5.1, Tabela 3",
+  "conferida": "2026-12-24",
+  "revisar_ate": "2027-12-24",
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Neutropenia febril",
@@ -757,11 +757,11 @@
   "ids": [
    "psi"
   ],
-  "fonte": "ATS/IDSA 2019 (PMC6812437), lida; ATS 2025 no resumo",
-  "conferida": "2026-12-23",
-  "revisar_ate": "2027-06-23",
-  "motivo": "ATS 2025 lida só no resumo",
-  "ciclo": "pendente"
+  "fonte": "ATS/IDSA 2019 (PMC6812437), lida; ATS 2025 (academic.oup.com, 212(1):24), leitura assistida do texto: não cita PSI nem CURB-65; gravidade pelos critérios IDSA/ATS",
+  "conferida": "2026-12-24",
+  "revisar_ate": "2027-12-24",
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "FINDRISC",
@@ -816,22 +816,22 @@
   "ids": [
    "finnegan"
   ],
-  "fonte": "AAP 2020 (cópia da SPP, leitura assistida) e ESC-NOW 2023; limiar de tratamento ilegível na cópia",
-  "conferida": "2026-12-23",
-  "revisar_ate": "2027-06-23",
-  "motivo": "Limiar de tratamento ilegível na cópia da AAP 2020",
-  "ciclo": "pendente"
+  "fonte": "AAP 2020 (cópia em oregonperinatalcollaborative.org), leitura assistida, com limiar de tratamento; ESC-NOW 2023",
+  "conferida": "2026-12-24",
+  "revisar_ate": "2027-12-24",
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Saturação de transferrina",
   "ids": [
    "tsat"
   ],
-  "fonte": "KDIGO 2026 (resumo executivo), lido",
+  "fonte": "PCDT de anemia na DRC (Portaria SAES/SCTIE 116/2026), PDF oficial lido: Quadro 4, Figura 2 e item 6.1.5; KDIGO 2026 (resumo executivo), lido",
   "conferida": "2026-12-24",
-  "revisar_ate": "2027-01-31",
-  "motivo": "PCDT de anemia na DRC novo (Portaria 116/2026, DOU de 21/12/2026); texto ainda não achado",
-  "ciclo": "pendente"
+  "revisar_ate": "2027-12-24",
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "ROX, P/F e ventilação",
@@ -920,11 +920,11 @@
    "qsofa",
    "phoenix"
   ],
-  "fonte": "SSC 2026 adulto (já citada); SSC pediátrica 2026, sumário executivo aceito (UCL), leitura assistida",
-  "conferida": "2026-12-23",
-  "revisar_ate": "2027-06-23",
-  "motivo": "SSC pediátrica 2026 lida só no sumário executivo",
-  "ciclo": "pendente"
+  "fonte": "SSC 2026 adulto (já citada); SSC pediátrica 2026, manuscrito aceito (discovery.ucl.ac.uk 10224104), leitura assistida da parte de definição, triagem, pressão e lactato",
+  "conferida": "2026-12-24",
+  "revisar_ate": "2027-12-24",
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "GASA",
@@ -1069,11 +1069,11 @@
   "ids": [
    "morse"
   ],
-  "fonte": "NICE NG249 2025 (trecho das recomendações) e World Falls 2022 lida",
-  "conferida": "2026-12-23",
-  "revisar_ate": "2027-06-23",
-  "motivo": "NICE NG249 lida só em trecho",
-  "ciclo": "pendente"
+  "fonte": "NICE NG249 2025, PDF oficial, recomendações 1.1.1 a 1.1.7, leitura assistida; World Falls 2022 lida",
+  "conferida": "2026-12-24",
+  "revisar_ate": "2027-12-24",
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Queda na criança",
@@ -1115,11 +1115,11 @@
   "ids": [
    "snap"
   ],
-  "fonte": "PCDT TDAH 2022: cita a SNAP-IV; só trecho lido, sem corte; PDF da Conitec não abre no ambiente",
-  "conferida": "2026-12-23",
-  "revisar_ate": "2027-06-23",
-  "motivo": "PCDT TDAH 2022 lido só em trecho",
-  "ciclo": "pendente"
+  "fonte": "PCDT TDAH (Portaria 14/2022), Apêndice 2 lido na imagem: 18 itens, 4 opções, 6 ou mais itens por bloco",
+  "conferida": "2026-12-24",
+  "revisar_ate": "2027-12-24",
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Fugulin",
@@ -1307,22 +1307,22 @@
   "ids": [
    "pitt"
   ],
-  "fonte": "IDSA 2026, resumo: escore sem mudança",
-  "conferida": "2026-12-23",
-  "revisar_ate": "2027-06-23",
-  "motivo": "IDSA 2026 lida só no resumo",
-  "ciclo": "pendente"
+  "fonte": "Henderson 2020 lida; IDSA 2026 de gram-negativos resistentes (página completa) e IDSA/ESCMID 2026 de S. aureus (versão resumida do site), leitura assistida: não citam o Pitt",
+  "conferida": "2026-12-24",
+  "revisar_ate": "2027-12-24",
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Ultrassom pulmonar",
   "ids": [
    "lus"
   ],
-  "fonte": "Diretriz internacional 2023 (PMC10086956), lida em parte: cita os 4 estágios; ESICM/ESPNIC 2025 só no resumo",
-  "conferida": "2026-12-23",
-  "revisar_ate": "2027-06-23",
-  "motivo": "ESICM/ESPNIC 2025 lida só no resumo",
-  "ciclo": "pendente"
+  "fonte": "Atualização internacional 2026 (Volpicelli, Intensive Care Med 52:1415) e ESICM/ESPNIC 2025 (51:1022), PDFs originais lidos na parte do escore",
+  "conferida": "2026-12-24",
+  "revisar_ate": "2027-12-24",
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Mobilidade e força na UTI",
@@ -1330,11 +1330,11 @@
    "ims",
    "mrc"
   ],
-  "fonte": "Diretrizes de 2024 e 2025, só resumos",
-  "conferida": "2026-12-23",
-  "revisar_ate": "2027-06-23",
-  "motivo": "Diretrizes de 2024 e 2025 lidas só no resumo",
-  "ciclo": "pendente"
+  "fonte": "Diretriz australiana 2023 e diretriz alemã 2024 (10.1007/s00134-024-07532-2), leitura assistida: nenhuma muda a escala nem o corte do MRC",
+  "conferida": "2026-12-24",
+  "revisar_ate": "2027-12-24",
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Dor na criança e no idoso",
@@ -1344,11 +1344,11 @@
    "painad",
    "eva"
   ],
-  "fonte": "SCCM 2022 (FLACC), resumo; as outras: original não vence; busca sem diretriz que mude a conta",
-  "conferida": "2026-12-23",
-  "revisar_ate": "2027-06-23",
-  "motivo": "SCCM 2022 lida só no resumo",
-  "ciclo": "pendente"
+  "fonte": "SCCM 2022, recomendações de dor na página oficial (sccm.org), leitura assistida; as outras: original não vence",
+  "conferida": "2026-12-24",
+  "revisar_ate": "2027-12-24",
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
  },
  {
   "nome": "Disfagia",

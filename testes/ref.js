@@ -260,6 +260,102 @@ const C=[
 ['qtc',{qt:451,fc:60},{sex2:'M'},['Prolongado']],
 ['qtc',{qt:339,fc:60},{sex2:'M'},['Curto']],                          // < 340
 ['qtc',{qt:360,fc:95},{sex2:'M'},['Framingham ou Hodges']],           // Bazett limitado fora de 60 a 90
+// 24/12/2026: ferramentas de dose e emergência que não tinham caso. Valor da fonte ou conta à mão pela fórmula da fonte
+['adrogue',{adn:112,adw:46,adf:'0.5',ads:'513',adk:0,adt:6},{},['16,7mEq/L por litro','359 mL']], // caso do NEJM 2000: (513-112)/(23+1) = 16,7
+['adrogue',{adn:118,adw:60,adf:'0.6',ads:'130',adk:4,adt:8},{},['0,4mEq/L','Fórmula não considera']], // (130+4-118)/37 = 0,43
+['adrogue',{adn:118,adw:60,adf:'0.6',ads:'513',adk:0,adt:9},{},['10,7mEq/L','acima do limite da SBN']], // 395/37 = 10,68; limite 8 em 24 h
+['agualivre',{awn:160,awt:150,aww:70,awf:'_0.6'},{},['2,8L','117 mL/h']],     // 42 x (160/150 - 1); queda de 10
+['agualivre',{awn:161,awt:150,aww:70,awf:'_0.6'},{},['3,1L','edema cerebral']], // queda de 11
+['vanco',{vti:1,vtau:12,vc1:30,vt1:1,vc2:15,vdt:6},{},['463mg','No alvo','Meia-vida6,0 h']], // k = ln2/6; Cmax 33,67; Cmin 9,45; AUC 462,5
+['vanco',{vti:1,vtau:12,vc1:25.8,vt1:1,vc2:12.9,vdt:6},{},['Abaixo do alvo']], // 397,7
+['vanco',{vti:1,vtau:12,vc1:26.1,vt1:1,vc2:13.05,vdt:6},{},['No alvo']],       // 402,3
+['vanco',{vti:1,vtau:12,vc1:38.7,vt1:1,vc2:19.35,vdt:6},{},['No alvo']],       // 596,5
+['vanco',{vti:1,vtau:12,vc1:39,vt1:1,vc2:19.5,vdt:6},{},['Acima do alvo']],    // 601,1
+['queim',{qw:70,qa:35,qta:'1',qma:'1'},{qtype:'T'},['27','3.780','236']],      // ATLS 11: 2 x 70 x 27; /16
+['queim',{qw:70,qa:35,qta:'1',qma:'1'},{qtype:'E'},['27','7.560']],            // elétrica 4 mL
+['queim',{qw:40,qa:12,qta:'1',qma:'1'},{qtype:'T'},['27','3.240']],            // menos de 13 anos: 3 x 40 x 27
+['queim',{qw:40,qa:13,qta:'1',qma:'1'},{qtype:'T'},['27','2.160']],            // 13 anos: 2 mL
+['dil',{dlq:50,dlv:250},{},['200']],                                           // 0,2 mg/mL
+['dil',{dlq:100,dlv:50,dld:10},{},['2,00mg/mL','5,00 mL']],
+['gotas',{goc:500,gon:20,god:750},{gou:'mg',gob:'c'},['30gotas','1,50 mL']],   // 25 mg por gota
+['got',{gtv:1000,gtt:8},{gtu:'h'},['42gotas/min','125 microgotas/min','41,7']],
+['got',{gtv:500,gtm:30},{gtu:'m'},['333gotas/min','1.000']],
+['meq',{mqe:20},{mqs:'0',mqp0:'2'},['7,81mL','2,56 mEq/mL']],                  // KCl 19,1%: 191/74,55
+['meq',{mql:10},{mqs:'3',mqp3:'9'},['40,6mEq']],                               // MgSO4.7H2O 50%: 500 x 2/246,47 x 10
+['meq',{mql:10},{mqs:'5'},['4,65mEq']],                                        // rótulo 0,465 mEq/mL
+['defbic',{bdw:70,bdh:10,bda:15},{},['231mEq','46,2 L (66% do peso)']],        // (0,4 + 0,26) x 70 x 5
+['ganz',{gzw:60,gza:8,gzt:15},{},['1.508mg','500 mg']],                        // 60 x 7 x 2,4 + 500
+['ganz',{gzw:34,gza:8,gzt:13},{},['918mg','510 mg']],                          // menos de 35 kg: 15 mg/kg
+['ganz',{gzw:35,gza:8,gzt:15},{},['1.088mg','500 mg']],
+['smet',{smcc:'_i',smw:90,smt:150,smh:40,smps:129,smpd:84,smg:100},{smsx:'M'},['3/ 5','Síndrome metabólica']],
+['smet',{smcc:'_i',smw:89,smt:150,smh:40,smps:129,smpd:84,smg:100},{smsx:'M'},['2/ 5','Sem síndrome']],
+['smet',{smcc:'_i',smw:79,smt:149,smh:49,smps:130,smpd:84,smg:99},{smsx:'F'},['2/ 5','Sem síndrome']], // HDL < 50 na mulher + PA
+['cort',{cod:'_20',cdd:80},{},['20,0mg','Dexametasona3,00 mg']],               // Liu 2013, Tabela 3
+['cort',{cod:'_0.75',cdd:6},{},['40,0mg','Hidrocortisona160,0 mg']],
+['manutad',{hvw:70},{},['1,75 a 2,1L/dia']],                                   // 25 a 30 mL/kg
+['manutad',{hvw:70,hva:true},{},['1,4 a 1,75L/dia']],                          // 20 a 25 mL/kg
+['manutad',{hvw:84},{},['2,1 a 2,52L/dia','hiponatremia']],                    // passa de 2,5 L
+['curb',{c1:true},{},['1/ 5','Baixo risco','1,5%']],                           // Lim 2003
+['curb',{c1:true,c3:true},{},['2/ 5','Risco intermediário','9,2%']],
+['curb',{c1:true,c3:true,c2:true},{},['3/ 5','Alto risco','22%']],
+['qsofa',{q1:true},{},['1/ 3','Negativo']],
+['qsofa',{q1:true,q3:true},{},['2/ 3','Positivo']],
+['abcd2',{ab1:'1',ab2:'1',ab3:'0',ab4:'1',ab5:'0'},{},['3/ 7','Baixo','1,0%']], // Johnston 2007
+['abcd2',{ab1:'1',ab2:'1',ab3:'1',ab4:'1',ab5:'0'},{},['4/ 7','Moderado','4,1%']],
+['abcd2',{ab1:'1',ab2:'1',ab3:'2',ab4:'1',ab5:'0'},{},['5/ 7','Moderado']],
+['abcd2',{ab1:'1',ab2:'1',ab3:'2',ab4:'2',ab5:'0'},{},['6/ 7','Alto','8,1%']],
+['news2',{nfr:21,nsp:95,npa:110,nfc:90,nt:38},{nesc:'1',no2:'0',ncon:'A'},['4pontos','Risco Baixo']], // RCP 2017: FR 2, SpO2 1, PAS 1
+['news2',{nfr:21,nsp:95,npa:110,nfc:91,nt:38},{nesc:'1',no2:'0',ncon:'A'},['5pontos','Risco Médio']],
+['news2',{nfr:21,nsp:95,npa:110,nfc:91,nt:39.1},{nesc:'1',no2:'0',ncon:'A'},['7pontos','Risco Alto']],
+['news2',{nfr:16,nsp:98,npa:120,nfc:80,nt:37},{nesc:'1',no2:'0',ncon:'C'},['3pontos','Baixo-médio']],
+['news2',{nfr:16,nsp:97,npa:120,nfc:80,nt:37},{nesc:'2',no2:'1',ncon:'A'},['5pontos','Risco Médio']],  // escala 2 com O2: 97% = 3, O2 = 2
+['news2',{nfr:16,nsp:92,npa:120,nfc:80,nt:37},{nesc:'2',no2:'1',ncon:'A'},['2pontos','Risco Baixo']],
+['maddrey',{mdp:18,mdc:12,mdb:4.4},{},['32','Hepatite alcoólica grave']],      // 4,6 x 6 + 4,4 = 32,0
+['maddrey',{mdp:18,mdc:12,mdb:4.3},{},['31,9','Abaixo do corte']],
+['sic',{sc1:'2',sc2:'1',sc3:'1'},{},['4/ 6','SIC presente']],                  // Iba 2017
+['sic',{sc1:'1',sc2:'1',sc3:'2'},{},['4/ 6','Não preenche']],                  // total 4, INR + plaquetas = 2
+['child',{cp1:'1',cp2:'1',cp3:'1',cp4:'1',cp5:'2'},{},['6/ 15','Classe A']],
+['child',{cp1:'1',cp2:'1',cp3:'1',cp4:'2',cp5:'2'},{},['7/ 15','Classe B']],
+['child',{cp1:'2',cp2:'2',cp3:'1',cp4:'2',cp5:'2'},{},['9/ 15','Classe B']],
+['child',{cp1:'2',cp2:'2',cp3:'2',cp4:'2',cp5:'2'},{},['10/ 15','Classe C']],
+['perc',{pe1:false},{},['0/ 8','PERC negativo']],
+['perc',{pe5:true},{},['1/ 8','PERC positivo']],
+['light',{lpp:3,lps:6,llp:120,lls:200,lln:180},{},['Transudato','0 de 3']],    // 0,5, 0,6 e 2/3 exatos não contam
+['light',{lpp:3.1,lps:6,llp:120,lls:200,lln:180},{},['Exsudato','1 de 3']],
+['light',{lpp:3,lps:6,llp:121,lls:200,lln:180},{},['Exsudato','2 de 3']],
+['heart',{h1:'1',h2:'1',h3:'1',h4:'0',h5:'0'},{},['3/ 10','Baixo risco','1,7%']], // Backus 2013
+['heart',{h1:'1',h2:'1',h3:'1',h4:'1',h5:'0'},{},['4/ 10','Risco moderado','16,6%']],
+['heart',{h1:'2',h2:'1',h3:'1',h4:'1',h5:'1'},{},['6/ 10','Risco moderado']],
+['heart',{h1:'2',h2:'2',h3:'1',h4:'1',h5:'1'},{},['7/ 10','Alto risco','50,1%']],
+['genebra',{gb0:'3'},{},['3pontos','baixa','8%']],                             // Le Gal 2006
+['genebra',{gb0:'3',gb1:true},{},['4pontos','intermediária','28%']],
+['genebra',{gb0:'5',gb2:true,gb3:true},{},['10pontos','intermediária']],
+['genebra',{gb0:'5',gb2:true,gb3:true,gb1:true},{},['11pontos','alta','74%']],
+['mascc',{ma1:'5',ma2:'0',ma3:'4',ma4:'4',ma5:'3',ma6:'3',ma7:'2'},{},['21/ 26','Baixo risco']], // Klastersky 2000
+['mascc',{ma1:'3',ma2:'5',ma3:'0',ma4:'4',ma5:'3',ma6:'3',ma7:'2'},{},['20/ 26','Alto risco']],
+['candida',{cn4:true},{},['2/ 5','Baixo risco','2,3%']],                       // León 2009
+['candida',{cn4:true,cn1:true},{},['3/ 5','Alto risco']],
+['aims65',{am1x:false},{},['0/ 5','0,3%']],                                    // Saltzman 2011
+['aims65',{am1x:true,am2x:true,am3x:true,am4x:true,am5x:true},{},['5/ 5','31,8%']],
+['blatch',{bur:39,bhb:12.5,bpa:110},{bsx:'M'},['1ponto','muito baixo']],      // ureia 6,49 mmol/L = 0; Hb 12 a 13 no homem = 1
+['blatch',{bur:39.1,bhb:13,bpa:110},{bsx:'M'},['2pontos','não baixo']],        // 6,51 mmol/L = 2
+['blatch',{bur:30,bhb:9.9,bpa:110},{bsx:'F'},['6pontos','Alto risco']],
+['rox',{rxs:96,rxf:50,rxr:39,rxt:'12'},{},['4,92','Menor risco']],             // Roca 2019: 4,88; 12 h 3,85; 6 h 3,47; 2 h 2,85
+['rox',{rxs:96,rxf:50,rxr:40,rxt:'12'},{},['4,80','intermediária']],
+['rox',{rxs:88,rxf:100,rxr:31,rxt:'2'},{},['2,84','Maior risco de falha']],
+['rox',{rxs:88,rxf:100,rxr:30,rxt:'2'},{},['2,93','intermediária']],
+['apgar',{a1:'2',a2:'2',a3:'1',a4:'1',a5:'1'},{},['7/ 10','Tranquilizador']],
+['apgar',{a1:'2',a2:'1',a3:'1',a4:'1',a5:'1'},{},['6/ 10','Moderadamente anormal']],
+['apgar',{a1:'1',a2:'1',a3:'1',a4:'0',a5:'0'},{},['3/ 10','Baixo']],
+['pitt',{pt1:'1',pt2:'0',pt3:true},{},['3/ 14','Menor risco']],                // Henderson 2020
+['pitt',{pt1:'2',pt2:'0',pt3:true},{},['4/ 14','Alto risco']],
+['cisne',{cs1:false},{},['0/ 8','Baixo risco','1,1%']],                        // Carmona-Bayonas 2015
+['cisne',{cs1:true},{},['2/ 8','Risco intermediário']],
+['cisne',{cs1:true,cs3:true},{},['3/ 8','Alto risco']],
+['lesacr',{lu1:'0',lu2:'0',lu3:'0',lu4:'0',lu5:'0',lu6:'0',lu7:'10',lu8:'0',lu9:'0',lu10:'0'},{lufan:'s'},['10pontos','Classifica como LES']], // Aringer 2019: classe III ou IV basta
+['lesacr',{lu1:'0',lu2:'3',lu3:'0',lu4:'0',lu5:'0',lu6:'6',lu7:'0',lu8:'0',lu9:'0',lu10:'0'},{lufan:'s'},['9pontos','Não classifica']],
+['lesacr',{lu1:'0',lu2:'0',lu3:'0',lu4:'0',lu5:'0',lu6:'0',lu7:'0',lu8:'2',lu9:'4',lu10:'6'},{lufan:'s'},['12pontos','Não classifica','ao menos 1 critério clínico']],
+['lesacr',{lu1:'0',lu2:'0',lu3:'0',lu4:'0',lu5:'0',lu6:'0',lu7:'10',lu8:'0',lu9:'0',lu10:'0'},{lufan:'n'},['Não classifica']],
 ['dosekg',{dkw:0.85,dkd:0.015},{dkb:'d'},['0,0128mg','0,015 mg/kg × 0,85 kg']] // 0,01275
 ];
 setTimeout(()=>{const d=w.document;let fail=0;

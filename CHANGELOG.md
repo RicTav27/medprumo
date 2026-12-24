@@ -3,6 +3,12 @@
 Notas de versão (Keep a Changelog + SemVer), em lista única por versão, no máximo 8 itens de uma linha, só o que muda para quem usa o app.
 Ordem: correção que mudou um resultado clínico ("Corrigido o resultado do ..., que ..."), "Novas ferramentas: ...", outras novidades e melhorias, "Fontes atualizadas: ...", por fim as outras correções ("Corrigido o ...", sem dois-pontos).
 
+## 0.29.4 Beta (24/12/2026)
+- Corrigido o resultado da Gasometria, que apontava distúrbio misto em parte das alterações respiratórias simples
+- Gasometria aceita amostra venosa, como triagem, e avisa quando o pH indica acidemia ou alcalemia grave
+- Fontes atualizadas: Gasometria, Glicemia média estimada, Profilaxia antirrábica pós-exposição, Saturação de transferrina, 4Ts, CISNE, Lúpus, Finnegan, LUS (escore de ultrassom pulmonar)
+- Corrigido o texto do MRC, que trazia uma nota da PImáx
+
 ## 0.29.3 Beta (23/12/2026)
 - Corrigido o resultado da Dengue, que mandava o grupo C sem melhora direto ao grupo D
 - Corrigido o resultado da Sepse (ILAS), que só aceitava lactato acima do dobro do normal como disfunção
