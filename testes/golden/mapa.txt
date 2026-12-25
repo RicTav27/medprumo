@@ -1,0 +1,2327 @@
+tfg base: ~1cd2uv2
+tfg sex: F:~1cd2uv2 M:~oswefv
+tfg soma0: ~oswefv
+tfg soma1: ~1cd2uv2 ~oswefv
+tfg a cr: 0.8~ftyi7w 0.99~1cd2uv2 1.12~sxoyo2 1.43~t9sv35 2~5rb1rh 3.56~63ey6k
+tfg a age: 0.1~1ewdcmz 18~ftyi7w 44.9~1cd2uv2 71.7~sxoyo2 117.9~t9sv35
+tfg b cr: 1.02~gsxk64 1.28~161gnku 1.43~81edcq 1.81~igracb 2.54~1yvnn0v 4.53~a9wi1c
+tfg b age: 0.1~1ewdcmz 18~oswefv 53~gsxk64 118.2~13wl34o
+ag base: ~elm5jv
+ag a na: 28 mudanças ~1xof3vg
+ag a cl: 24 mudanças ~1jl8um0
+ag a hco3: 22 mudanças ~bx0zg8
+ca base: ~8mz9xo
+nac base: ~10217gd
+ldl base: ~ycos14
+ldl a ct: 40 mudanças ~17zmw1t
+ldl a hdl: 39 mudanças ~ckowca
+ldl a tg: 19 mudanças ~8fh3oc
+qtc base: ~rlve5a
+qtc sex2: M:~rlve5a F:~rlve5a
+qtc soma0: ~rlve5a
+qtc soma1: ~rlve5a ~rlve5a
+qtc a qt: 41 mudanças ~fu66jr
+qtc a fc: 42 mudanças ~bmd4kj
+qtc b qt: 41 mudanças ~a0lp05
+qtc b fc: 42 mudanças ~1xlvz0a
+eixo base: ~dogpov
+eixo a d1: 0~1449scy 0.1~dogpov
+eixo a avf: -1.1~v18a7r 0.1~dogpov
+imc base: ~eg09a3
+imc a wt: 39 mudanças ~ckalxf
+imc a ht: 132.3~h1xyd6 141.5~wr9ouf 152.8~19fhp7i 167.4~eg09a3 194.6~nh118y
+gcs base: 15/15~1xvg01h
+gcs o: 4:15/15~1xvg01h 3:14/15~sjpf9x 2:13/15~1m92whh 1:12/15~1r52tsw NT:~i3pr7p
+gcs v: 5:15/15~1xvg01h 4:14/15~1x7nu2f 3:13/15~1wjvo3d 2:12/15~172py86 1:11/15~acimiw NT:~1m6ujfy
+gcs m: 6:15/15~1xvg01h 5:14/15~1xopfpx 4:13/15~1xhyved 3:12/15~18hur6o 2:11/15~c8p14w 1:10/15~1f0nd28 NT:~r6u7sj
+gcs p: X:15/15~1xvg01h 0:15/15~1qupt6w 1:15/15~1qupt6w 2:15/15~1qupt6w
+gcs soma0: ~i3pr7p ~1x0d47k ~1hfzrze ~1hfzrze
+gcs soma1: 15/15~1xvg01h 15/15~1qupt6w 15/15~1qupt6w 15/15~1qupt6w 15/15~1qupt6w 14/15~1tkg23s 13/15~1wa6b0o 12/15~12xpwj7 11/15~ekjhzn 10/15~1p8h5f7 ~r6u7sj ~r6u7sj ~16g6j02 ~1lpiu7l ~1xr3g0 ~h73enj ~25g43w ~25g43w ~9kl8nf ~gzqd6y ~oevhqh ~1hfzrze
+qsofa base: ~vcash8
+qsofa q1: x:1/3~y3c6y2
+qsofa q2: x:1/3~y3c6y2
+qsofa q3: x:1/3~y3c6y2
+qsofa soma0: 1/3~y3c6y2 2/3~1diov8i 3/3~hoa083
+qsofa soma1: 1/3~y3c6y2 2/3~1diov8i 3/3~hoa083
+curb base: ~vcash8
+curb c1: x:1/5~1rzs7sm
+curb c2: x:1/5~1rzs7sl
+curb c3: x:1/5~1rzs7sm
+curb c4: x:1/5~1rzs7sm
+curb c5: x:1/5~1rzs7sm
+curb soma0: 1/5~1rzs7sm 2/5~4cziqn 3/5~1xa80wp 4/5~bhq8v0 5/5~oqcisf
+curb soma1: 1/5~1rzs7sm 2/5~4cziqo 3/5~1xa80wq 4/5~bhq8v0 5/5~oqcisf
+heart base: 0/10~kl63tn
+heart h1: 0:0/10~kl63tn 1:1/10~4s9yvw 2:2/10~1o0hvx9
+heart h2: 0:0/10~kl63tn 1:1/10~4s9yvw 2:2/10~1o0hvx9
+heart h3: 0:0/10~kl63tn 1:1/10~4s9yvw 2:2/10~1o0hvx9
+heart h4: 0:0/10~kl63tn 1:1/10~4s9yvw 2:2/10~1o0hvx9
+heart h5: 0:0/10~kl63tn 1:1/10~4s9yvw 2:2/10~1o0hvx9
+heart soma0: 2/10~1o0hvx9 4/10~6oldtv 6/10~kk4sch 8/10~130wi9x 10/10~rpvpf0
+heart soma1: 0/10~kl63tn 1/10~4s9yvw 2/10~1o0hvx9 2/10~1o0hvx9 3/10~187lqzi 4/10~6oldtv 4/10~6oldtv 5/10~dmd336 6/10~kk4sch 6/10~kk4sch 7/10~1itsn7o 8/10~130wi9x 8/10~130wi9x 9/10~n80dc6 10/10~rpvpf0
+timi base: ~vcash8
+timi t1: x:1/7~143whsa
+timi t2: x:1/7~143whsa
+timi t3: x:1/7~143whsa
+timi t4: x:1/7~143whsa
+timi t5: x:1/7~143whsa
+timi t6: x:1/7~143whsa
+timi t7: x:1/7~143whsa
+timi soma0: 1/7~143whsa 2/7~1jw0xih 3/7~1ep4mip 4/7~1590q8w 5/7~ucv5pk 6/7~1a4zlfr 7/7~1px415y
+timi soma1: 1/7~143whsa 2/7~1jw0xih 3/7~1ep4mip 4/7~1590q8w 5/7~ucv5pk 6/7~1a4zlfr 7/7~1px415y
+meld base: ~7xmkjc
+meld dial: x:~w3tavr
+meld sexm: F:~7xmkjc M:~7xmkjc
+meld soma0: ~w3tavr ~w3tavr
+meld soma1: ~7xmkjc ~7xmkjc ~w3tavr
+meld a bil: 15 mudanças ~4q6i4b
+meld a crm: 1.09~12gb6ye 1.21~n6yvqv 1.49~1rpebax 1.84~1vw3fdc 2.04~1gmr45t 2.51~m42hqr 3.1~1qmhxat 3.82~w3tavr
+meld a inr: 19 mudanças ~l8bdot
+meld b bil: 15 mudanças ~4q6i4b
+meld b crm: 1.09~12gb6ye 1.21~n6yvqv 1.49~1rpebax 1.84~1vw3fdc 2.04~1gmr45t 2.51~m42hqr 3.1~1qmhxat 3.82~w3tavr
+meld b inr: 19 mudanças ~l8bdot
+nihss base: 0/42~1b5jupb
+nihss n1a: 0:0/42~1b5jupb 1:1/42~p3zwdk 2:2/42~1qfpc1z 3:3/42~sqapra
+nihss n1b: 0:0/42~1b5jupb 1:1/42~p3zwdk 2:2/42~1qfpc1z
+nihss n1c: 0:0/42~1b5jupb 1:1/42~p3zwdk 2:2/42~1qfpc1z
+nihss n2: 0:0/42~1b5jupb 1:1/42~p3zwdk 2:2/42~1qfpc1z
+nihss n3: 0:0/42~1b5jupb 1:1/42~p3zwdk 2:2/42~1qfpc1z 3:3/42~sqapra
+nihss n4: 0:0/42~1b5jupb 1:1/42~p3zwdk 2:2/42~1qfpc1z 3:3/42~sqapra
+nihss n5a: 0:0/42~1b5jupb 1:1/42~p3zwdk 2:2/42~1qfpc1z 3:3/42~sqapra 4:4/42~1u205fp UN:0/42~hlrtbx
+nihss n5b: 0:0/42~1b5jupb 1:1/42~p3zwdk 2:2/42~1qfpc1z 3:3/42~sqapra 4:4/42~1u205fp UN:0/42~hlrtbx
+nihss n6a: 0:0/42~1b5jupb 1:1/42~p3zwdk 2:2/42~1qfpc1z 3:3/42~sqapra 4:4/42~1u205fp UN:0/42~hlrtbx
+nihss n6b: 0:0/42~1b5jupb 1:1/42~p3zwdk 2:2/42~1qfpc1z 3:3/42~sqapra 4:4/42~1u205fp UN:0/42~hlrtbx
+nihss n7: 0:0/42~1b5jupb 1:1/42~p3zwdk 2:2/42~1qfpc1z UN:0/42~hlrtbx
+nihss n8: 0:0/42~1b5jupb 1:1/42~p3zwdk 2:2/42~1qfpc1z
+nihss n9: 0:0/42~1b5jupb 1:1/42~p3zwdk 2:2/42~1qfpc1z 3:3/42~sqapra
+nihss n10: 0:0/42~1b5jupb 1:1/42~p3zwdk 2:2/42~1qfpc1z UN:0/42~hlrtbx
+nihss n11: 0:0/42~1b5jupb 1:1/42~p3zwdk 2:2/42~1qfpc1z
+nihss soma0: 3/42~sqapra 5/42~1gimdju 7/42~mnpkf0 9/42~1rtwt9a 12/42~7hmdxi 15/42~1x8x96x 15/42~h4yy8n 15/42~rprq7b 15/42~kamlns 15/42~cvhh49 15/42~5gcckq 17/42~1wj5kfv 20/42~crgiw3 20/42~5cbeck 22/42~skd4i
+nihss soma1: 0/42~1b5jupb 1/42~p3zwdk 2/42~1qfpc1z 2/42~1qfpc1z 3/42~sqapra 4/42~1u205fp 2/42~6xh1lh 2/42~6xh1lh 3/42~1c28nhw 4/42~i5w7f7 5/42~3ntq20 5/42~3ntq20 6/42~7klex 7/42~1vsfiqy 7/42~1vsfiqy 8/42~1sc6e3v 9/42~1ovx9gs 7/42~1bsxlru 7/42~1bsxlru 8/42~1xdjaez 9/42~jx0x30 10/42~1pwzexu 11/42~cgh1lv 7/42~14dsh8b 7/42~14dsh8b 8/42~1pye5vg 9/42~chvsjh 10/42~1ihuaeb 11/42~51bx2c 7/42~wyncos 7/42~wyncos 8/42~1ij91bx 9/42~52qnzy 10/42~1b2p5us 11/42~1wnauhx 7/42~pji859 7/42~pji859 8/42~1b43wse 9/42~1woplfj 10/42~13nk1b9 11/42~1p85pye 7/42~i4d3lq 7/42~i4d3lq 8/42~13oys8v 9/42~1p9kgw0 10/42~w8ewrq 10/42~w8ewrq 11/42~1ht0lev 12/42~4ci82w 13/42~px3wq1 13/42~px3wq1 14/42~1bhpld6 15/42~1x2ba0b 15/42~1x2ba0b 16/42~oykae5 17/42~1p40fwc 17/42~1p40fwc 18/42~q8cjff 19/42~1qdsoxm 19/42~1qdsoxm 20/42~5cbeck 21/42~k36prl 22/42~skd4i
+apgar base: 0/10~1fm26u1
+apgar a1: 0:0/10~1fm26u1 1:1/10~1v4u6go 2:2/10~bmi447
+apgar a2: 0:0/10~1fm26u1 1:1/10~1v4u6go 2:2/10~bmi447
+apgar a3: 0:0/10~1fm26u1 1:1/10~1v4u6go 2:2/10~bmi447
+apgar a4: 0:0/10~1fm26u1 1:1/10~1v4u6go 2:2/10~bmi447
+apgar a5: 0:0/10~1fm26u1 1:1/10~1v4u6go 2:2/10~bmi447
+apgar soma0: 2/10~bmi447 4/10~3jsdll 6/10~135oxgb 8/10~1qchbpy 10/10~11z4gpb
+apgar soma1: 0/10~1fm26u1 1/10~1v4u6go 2/10~bmi447 2/10~bmi447 3/10~r5a3qu 4/10~3jsdll 4/10~3jsdll 5/10~lcqniy 6/10~135oxgb 6/10~135oxgb 7/10~72votz 8/10~1qchbpy 8/10~1qchbpy 9/10~1akywmt 10/10~11z4gpb
+ig base: ~1wnh0c5
+bishop base: 0/13~d3xvks
+bishop bi1: 0:0/13~d3xvks 1:1/13~q2cenv 2:2/13~130qxqy 3:3/13~1fz5gu1
+bishop bi2: 0:0/13~d3xvks 1:1/13~q2cenv 2:2/13~130qxqy 3:3/13~1fz5gu1
+bishop bi3: 0:0/13~d3xvks 1:1/13~q2cenv 2:2/13~130qxqy 3:3/13~1fz5gu1
+bishop bi4: 0:0/13~d3xvks 1:1/13~q2cenv 2:2/13~130qxqy
+bishop bi5: 0:0/13~d3xvks 1:1/13~q2cenv 2:2/13~130qxqy
+bishop soma0: 3/13~1fz5gu1 6/13~5fjrob 9/13~16us67s 11/13~18s51v5 13/13~1a1xawf
+bishop soma1: 0/13~d3xvks 1/13~q2cenv 2/13~130qxqy 2/13~130qxqy 3/13~1fz5gu1 4/13~1sxjzx4 4/13~1sxjzx4 5/13~6uuh13 6/13~5fjrob 7/13~15kzx6i 7/13~15kzx6i 8/13~6pc0pl 9/13~16us67s 10/13~8mowcy 10/13~8mowcy 11/13~18s51v5 12/13~9wh5e8 13/13~1a1xawf
+pecarnfi base: ~11b44vc
+pecarnfi pf1: 0:~11b44vc 1:~axxpte
+pecarnfi soma0: ~axxpte
+pecarnfi soma1: ~11b44vc ~axxpte
+pecarnfi a pf2: 4091~11b44vc
+pecarnfi a pf3: 1.8~11b44vc
+pecarnfi b pf2: 4091~axxpte
+pecarnfi b pf3: 1.8~axxpte
+kocher base: ~vcash8
+kocher kc1: x:1/4~1hwtegn
+kocher kc2: x:1/4~1hwtegn
+kocher kc3: x:1/4~1hwtegn
+kocher kc4: x:1/4~1hwtegn
+kocher soma0: 1/4~1hwtegn 2/4~oluvv2 3/4~1ao6jjs 4/4~1i0aobb
+kocher soma1: 1/4~1hwtegn 2/4~oluvv2 3/4~1ao6jjs 4/4~1i0aobb
+bms base: ~vcash8
+bms bm1: x:1/5critérios~27s4hi
+bms bm2: x:1/5critérios~27s4hi
+bms bm3: x:1/5critérios~27s4hi
+bms bm4: x:1/5critérios~27s4hi
+bms bm5: x:1/5critérios~27s4hi
+bms soma0: 1/5critérios~27s4hi 2/5critérios~1l77h4n 3/5critérios~155irso 4/5critérios~p3u2gp 5/5critérios~925d4q
+bms soma1: 1/5critérios~27s4hi 2/5critérios~1l77h4n 3/5critérios~155irso 4/5critérios~p3u2gp 5/5critérios~925d4q
+pedem base: ~4ts72g
+pedem a pa: 0.95~5np2lf 8.01~122vw89
+pedem a pm: 1.2~5np2lf
+oms base: ~1wnh0c5
+oms osx: 1:~1wnh0c5 2:~1wnh0c5
+oms opos: L:~1wnh0c5 H:~1wnh0c5
+oms soma0: ~1wnh0c5 ~1wnh0c5
+oms soma1: ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5
+sc base: ~dipzm5
+sc a scw: 17.2~rhhya4 21~dipzm5 84.3~1yl22xa 190~9kci8 229.1~exymq9 338~z6o2a
+sc a sch: 51~1xvfrd8 74.5~dipzm5 194.5~s749u6 204.7~e8cb67
+queim base: ~195q6b9
+queim qh: 0:~195q6b9 0.25:~en74t5 0.5:~iw1522 0.75:~1ju57hr 1:~1o2z7qo
+queim qma: 0:~195q6b9 0.25:~t9kxpk 0.5:~1mq73tg 0.75:~fiibhy 1:~xqcjdm
+queim qmb: 0:~195q6b9 0.25:~t9kxpk 0.5:~1mq73tg 0.75:~fiibhy 1:~xqcjdm
+queim qta: 0:~195q6b9 0.25:~1mq73tg 0.5:~xqcjdm 0.75:~1q2ia4p 1:~1unwzyy
+queim qtp: 0:~195q6b9 0.25:~1mq73tg 0.5:~xqcjdm 0.75:~1q2ia4p 1:~1unwzyy
+queim qia: 0:~195q6b9 0.25:~dwsu5v 0.5:~1k7zgy5 0.75:~1u6fec3 1:~1v1r9fc
+queim qib: 0:~195q6b9 0.25:~dwsu5v 0.5:~1k7zgy5 0.75:~1u6fec3 1:~1v1r9fc
+queim qp: 0:~195q6b9 0.25:~195q6b9 0.5:~195q6b9 0.75:~195q6b9 1:~195q6b9
+queim qtype: T:~195q6b9 E:~195q6b9
+queim qmet: r:~195q6b9 l:~ktis2v
+queim soma0: ~1o2z7qo ~1xclkme ~1ev8h3z ~1oqi73a ~mm0rvl ~u5rip8 ~cgwry9 ~cgwry9 ~rm2p26 ~ktis2v
+queim soma1: ~195q6b9 ~ktis2v ~ktis2v ~ktis2v
+queim b qw: 43 mudanças ~e8icx7
+queim b qa: 1~rz86ds 5~w20vv8 9~195q6b9
+snap base: ~12rble1
+snap sn0: 0:~12rble1 1:~12rble1 2:~12rble1 3:~12rble1
+snap sn1: 0:~12rble1 1:~12rble1 2:~12rble1 3:~12rble1
+snap sn2: 0:~12rble1 1:~12rble1 2:~12rble1 3:~12rble1
+snap sn3: 0:~12rble1 1:~12rble1 2:~12rble1 3:~12rble1
+snap sn4: 0:~12rble1 1:~12rble1 2:~12rble1 3:~12rble1
+snap sn5: 0:~12rble1 1:~12rble1 2:~12rble1 3:~12rble1
+snap sn6: 0:~12rble1 1:~12rble1 2:~12rble1 3:~12rble1
+snap sn7: 0:~12rble1 1:~12rble1 2:~12rble1 3:~12rble1
+snap sn8: 0:~12rble1 1:~12rble1 2:~12rble1 3:~12rble1
+snap sn9: 0:~12rble1 1:~12rble1 2:~12rble1 3:~12rble1
+snap sn10: 0:~12rble1 1:~12rble1 2:~12rble1 3:~12rble1
+snap sn11: 0:~12rble1 1:~12rble1 2:~12rble1 3:~12rble1
+snap sn12: 0:~12rble1 1:~12rble1 2:~12rble1 3:~12rble1
+snap sn13: 0:~12rble1 1:~12rble1 2:~12rble1 3:~12rble1
+snap sn14: 0:~12rble1 1:~12rble1 2:~12rble1 3:~12rble1
+snap sn15: 0:~12rble1 1:~12rble1 2:~12rble1 3:~12rble1
+snap sn16: 0:~12rble1 1:~12rble1 2:~12rble1 3:~12rble1
+snap sn17: 0:~12rble1 1:~12rble1 2:~12rble1 3:~12rble1
+snap soma0: ~12rble1 ~12rble1 ~12rble1 ~12rble1 ~12rble1 ~igafys ~igafys ~igafys ~igafys ~igafys ~igafys ~igafys ~igafys ~igafys ~8grmfv ~8grmfv ~8grmfv ~8grmfv
+snap soma1: ~12rble1 ~12rble1 ~12rble1 ~12rble1 ~12rble1 ~12rble1 ~12rble1 ~12rble1 ~12rble1 ~12rble1 ~12rble1 ~12rble1 ~12rble1 ~12rble1 ~12rble1 ~12rble1 ~12rble1 ~12rble1 ~12rble1 ~12rble1 ~12rble1 ~12rble1 ~32hqdq ~32hqdq ~32hqdq ~32hqdq ~32hqdq ~32hqdq ~32hqdq ~32hqdq ~32hqdq ~32hqdq ~32hqdq ~32hqdq ~32hqdq ~32hqdq ~32hqdq ~32hqdq ~32hqdq ~32hqdq ~32hqdq ~32hqdq ~32hqdq ~32hqdq ~32hqdq ~32hqdq ~32hqdq ~32hqdq ~32hqdq ~32hqdq ~32hqdq ~32hqdq ~32hqdq ~32hqdq ~32hqdq ~32hqdq ~32hqdq ~32hqdq ~8grmfv ~8grmfv ~8grmfv ~8grmfv ~8grmfv ~8grmfv ~8grmfv ~8grmfv ~8grmfv ~8grmfv ~8grmfv ~8grmfv ~8grmfv ~8grmfv
+itb base: ~j27vgu
+itb a itbtd: 16.7~1mdutl0 86~13p1cer 94.6~1jqbs0u 133.5~1uccze7 189.6~1q9pn00 284.6~1m72alt
+itb a itbpd: 16.7~1mdutl0 86~13p1cer 94.6~1jqbs0u 133.5~1uccze7 189.6~1q9pn00 284.6~1m72alt
+itb a itbte: 86~1q7ced5 94.6~3o8m3s 133.5~ea3su1 189.6~yv7f96 284.6~1jgb1ob
+itb a itbpe: 86~1q7ced5 94.6~3o8m3s 133.5~ea3su1 189.6~yv7f96 284.6~1jgb1ob
+wellsp base: ~vcash8
+wellsp wp1: x:3,0pontos~z326l7
+wellsp wp2: x:3,0pontos~z326l7
+wellsp wp3: x:1,5pontos~1e7kxoe
+wellsp wp4: x:1,5pontos~1e7kxoe
+wellsp wp5: x:1,5pontos~1e7kxoe
+wellsp wp6: x:1,0ponto~1rmptmp
+wellsp wp7: x:1,0ponto~1rmptmp
+wellsp soma0: 3,0pontos~z326l7 6,0pontos~aepm8t 7,5pontos~a4x4vh 9,0pontos~14uj5nu 10,5pontos~9et9ed 11,5pontos~r7rjbq 12,5pontos~190pt93
+wellsp soma1: 1,0ponto~1rmptmp 2,0pontos~1j30fve 3,5pontos~1icgtk0 5,0pontos~196ghr0 6,5pontos~1rd2wx8 9,5pontos~19qtoq7 12,5pontos~190pt93
+perc base: ~vcash8
+perc pe1: x:1/8~lgt0in
+perc pe2: x:1/8~lgt0in
+perc pe3: x:1/8~lgt0in
+perc pe4: x:1/8~lgt0in
+perc pe5: x:1/8~lgt0in
+perc pe6: x:1/8~lgt0in
+perc pe7: x:1/8~lgt0in
+perc pe8: x:1/8~lgt0in
+perc soma0: 1/8~lgt0in 2/8~zt0yao 3/8~1e58w2p 4/8~1shgtuq 5/8~7skpnn 6/8~m4snfo 7/8~10h0l7p 8/8~1et8izq
+perc soma1: 1/8~lgt0in 2/8~zt0yao 3/8~1e58w2p 4/8~1shgtuq 5/8~7skpnn 6/8~m4snfo 7/8~10h0l7p 8/8~1et8izq
+wellst base: ~vcash8
+wellst wt1: x:1ponto~1v8t494
+wellst wt2: x:1ponto~1v8t494
+wellst wt3: x:1ponto~1v8t494
+wellst wt4: x:1ponto~1v8t494
+wellst wt5: x:1ponto~1v8t494
+wellst wt6: x:1ponto~1v8t494
+wellst wt7: x:1ponto~1v8t494
+wellst wt8: x:1ponto~1v8t494
+wellst wt9: x:1ponto~1v8t494
+wellst wt10: x:−2pontos~13lzyad
+wellst soma0: 1ponto~1v8t494 2pontos~miypyx 3pontos~ni80ze 4pontos~ohhbzv 5pontos~pgqn0c 6pontos~qfzy0t 7pontos~rf991a 8pontos~seik1r 9pontos~tdrv28 7pontos~rf991a
+wellst soma1: −2pontos~13lzyad −1ponto~5r0cfq 0pontos~foryud 1ponto~1v8t494 2pontos~miypyx 3pontos~ni80ze 4pontos~ohhbzv 5pontos~pgqn0c 6pontos~qfzy0t 7pontos~rf991a
+cha base: 0/8~ahladd
+cha ch1: x:1/8~s2w7x1
+cha ch2: x:1/8~s2w7x1
+cha ch3: x:1/8~s2w7x1
+cha ch4: x:2/8~euxwps
+cha ch5: x:1/8~s2w7x1
+cha cha: 0:0/8~ahladd 1:1/8~s2w7x1 2:2/8~euxwps
+cha soma0: 1/8~s2w7x1 2/8~euxwps 3/8~paatpd 5/8~1a50noj 6/8~1kkdko4 8/8~6dzco6
+cha soma1: 0/8~ahladd 1/8~s2w7x1 2/8~euxwps 3/8~paatpd 5/8~1a50noj 6/8~1kkdko4 7/8~1uzqhnp 8/8~6dzco6
+hasbled base: ~vcash8
+hasbled hb1: x:1/9~11og956
+hasbled hb2: x:1/9~11og956
+hasbled hb3: x:1/9~11og956
+hasbled hb4: x:1/9~11og956
+hasbled hb5: x:1/9~11og956
+hasbled hb6: x:1/9~11og956
+hasbled hb7: x:1/9~11og956
+hasbled hb8: x:1/9~11og956
+hasbled hb9: x:1/9~11og956
+hasbled soma0: 1/9~11og956 2/9~5r0dwp 3/9~15g4vwr 4/9~1da21gq 5/9~1l3z70p 6/9~1sxwcko 7/9~1qpg5j 8/9~9kmlpi 9/9~hejr9h
+hasbled soma1: 1/9~11og956 2/9~5r0dwp 3/9~15g4vwr 4/9~1da21gq 5/9~1l3z70p 6/9~1sxwcko 7/9~1qpg5j 8/9~9kmlpi 9/9~hejr9h
+child base: 5/15~pkzgc9
+child cp1: 1:5/15~pkzgc9 2:6/15~t2tfqy 3:7/15~ow1ih0
+child cp2: 1:5/15~pkzgc9 2:6/15~t2tfqy 3:7/15~ow1ih0
+child cp3: 1:5/15~pkzgc9 2:6/15~t2tfqy 3:7/15~ow1ih0
+child cp4: 1:5/15~pkzgc9 2:6/15~t2tfqy 3:7/15~ow1ih0
+child cp5: 1:5/15~pkzgc9 2:6/15~t2tfqy 3:7/15~ow1ih0
+child soma0: 7/15~ow1ih0 9/15~1u28rba 11/15~14h07h5 13/15~183b0uv 15/15~1bplu8l
+child soma1: 5/15~pkzgc9 6/15~t2tfqy 7/15~ow1ih0 7/15~ow1ih0 8/15~19h54w5 9/15~1u28rba 9/15~1u28rba 10/15~35arsq 11/15~14h07h5 11/15~14h07h5 12/15~6rll6g 13/15~183b0uv 13/15~183b0uv 14/15~adwek6 15/15~1bplu8l
+cg base: ~orpg70
+cg cgs: F:~orpg70 M:~orpg70
+cg soma0: ~orpg70
+cg soma1: ~orpg70 ~orpg70
+osm base: ~3f1u44
+osm a osn: 42 mudanças ~77aax8
+osm a osg: 38 mudanças ~1rxwlxn
+osm a osu: 33 mudanças ~c81kd0
+osm a osmm: 22 mudanças ~13yb12w
+adrogue base: ~dcvsnd
+adrogue adf: 0.6:~dcvsnd 0.5:~g70uwb 0.45:~189u2oe
+adrogue ads: 513:~dcvsnd 154:~5x9rj3 130:~za2bz5 855:~17kb30c
+adrogue soma0: ~189u2oe ~3mstmb
+adrogue soma1: ~dcvsnd ~5x9rj3 ~za2bz5 ~17kb30c ~17kb30c ~ho1ree ~3mstmb
+adrogue a adn: 30 mudanças ~3q9c6v
+adrogue a adw: 42 mudanças ~14zayym
+adrogue a adk: 22 mudanças ~7cpurc
+adrogue a adt: 31 mudanças ~r5oz36
+adrogue b adn: 94.3~w5k2lv 111.9~w63v78 113.2~3mstmb 128.7~3ncm7o 144.8~3nwet1 145.7~1a5pf78 160.1~1a697sl 174.8~1a6t0dy 178.2~hnhyt1 188.9~ho1ree
+adrogue b adw: 43 mudanças ~1nbb84h
+adrogue b adk: 10.9~w63v78 29.8~w50a0i 43.4~1oobblf 48.2~1onrj02 67.5~1on7qep 75.9~i5eq0i 87.8~htb8yk
+adrogue b adt: 42 mudanças ~1ci5o8y
+virsta base: ~vcash8
+virsta vi1: x:5/30~7ajpip
+virsta vi2: x:5/30~7ajpip
+virsta vi3: x:4/30~9hbv6a
+virsta vi4: x:4/30~9hbv6a
+virsta vi5: x:3/30~bo40tv
+virsta vi6: x:3/30~bo40tv
+virsta vi7: x:2/30~18eu2d0
+virsta vi8: x:2/30~18eu2d0
+virsta vi9: x:1/30~14du845
+virsta vi10: x:1/30~14du845
+virsta soma0: 5/30~7ajpip 10/30~wiogjr 14/30~nrjtxf 18/30~f0f7b3 21/30~xirhk7 24/30~qyf0lg 26/30~mkupaa 28/30~i7adz4 29/30~g0i8bj 30/30~12wetvt
+virsta soma1: 1/30~14du845 2/30~18eu2d0 4/30~9hbv6a 6/30~53rjv4 9/30~1xkj4vh 12/30~s5458l 16/30~jdzim9 20/30~zpjn7s 25/30~ormuxv 30/30~12wetvt
+dengue base: ~vcash8
+dengue dg1: x:~1nx0c5k
+dengue dg2: x:~1nx0c5k
+dengue dg3: x:~1nx0c5k
+dengue dg4: x:~1anhrc1
+dengue dg5: x:~1anhrc1
+dengue dg6: x:~1anhrc1
+dengue dg7: x:~1anhrc1
+dengue dg8: x:~1anhrc1
+dengue dg9: x:~1anhrc1
+dengue dg10: x:~1anhrc1
+dengue dg11: x:~1anhrc1
+dengue dg12: x:~10imwyl
+dengue dg13: x:~10imwyl
+dengue soma0: ~1nx0c5k ~1nx0c5k ~1nx0c5k ~1nx0c5k ~1nx0c5k ~1nx0c5k ~1nx0c5k ~1nx0c5k ~1nx0c5k ~1nx0c5k ~1nx0c5k ~1nx0c5k ~1nx0c5k
+dengue soma1: ~10imwyl ~10imwyl ~1anhrc1 ~1anhrc1 ~1anhrc1 ~1anhrc1 ~1anhrc1 ~1anhrc1 ~1anhrc1 ~1anhrc1 ~1nx0c5k ~1nx0c5k ~1nx0c5k
+duke base: ~vcash8
+duke dk1: x:~1trk9su
+duke dk2: x:~1ku0r99
+duke dk3: x:~1ku0r99
+duke dk4: x:~1ku0r99
+duke dk5: x:~1rlfa2l
+duke dk6: x:~1rlfa2l
+duke dk7: x:~1rlfa2l
+duke dk8: x:~1rlfa2l
+duke dk9: x:~1rlfa2l
+duke dk10: x:~1rlfa2l
+duke dk11: x:~1rlfa2l
+duke dk12: x:~1qlr9lk
+duke dk13: x:~1qlr9lk
+duke dk14: x:~1qlr9lk
+duke soma0: ~1trk9su ~1n05r0d ~1g8r87w ~19hcpff ~19hcpga ~19hcph5 ~19hcpi0 ~19hcpiv ~19hcpjq ~19hcpkl ~19hcplg ~19hcplg ~19hcplg ~19hcplg
+duke soma1: ~1qlr9lk ~1qlr9lk ~1qlr9lk ~1qlr9mf ~1qlr9na ~1qlr9o5 ~1qlr9p0 ~wk9biz ~wk9bju ~wk9bkp ~psuss8 ~j1g9zr ~ca1r7a ~19hcplg
+handoc base: 1/6~9lhljj
+handoc hd1: x:2/6~i4ezo0
+handoc hd3: x:2/6~i4ezo0
+handoc hd4: x:2/6~i4ezo0
+handoc hd5: x:2/6~i4ezo0
+handoc hd6: x:2/6~i4ezo0
+handoc hd2: 1:1/6~9lhljj 0:0/6~12k7f2 -1:−1/6~1l60hz1
+handoc soma0: 2/6~i4ezo0 3/6~18ccih4 4/6~149p62x 5/6~1071toq 6/6~w4ehaj 4/6~149p62x
+handoc soma1: 1/6~9lhljj 0/6~12k7f2 −1/6~1l60hz1 0/6~12k7f2 1/6~9lhljj 2/6~i4ezo0 3/6~18ccih4 4/6~149p62x
+denova base: ~vcash8
+denova dn1: x:1/6~snug2k
+denova dn2: x:1/6~snug2k
+denova dn3: x:1/6~snug2k
+denova dn4: x:1/6~snug2k
+denova dn5: x:1/6~snug2k
+denova dn6: x:1/6~snug2k
+denova soma0: 1/6~snug2k 2/6~1jyalrv 3/6~1scvjdh 4/6~nzsjkm 5/6~1intlqv 6/6~eaqly0
+denova soma1: 1/6~snug2k 2/6~1jyalrv 3/6~1scvjdh 4/6~nzsjkm 5/6~1intlqv 6/6~eaqly0
+lrinec base: 2/13~13sg8lt
+lrinec a lr1: 1~13sg8lt 150~gjq7v1
+lrinec a lr2: 1~13sg8lt 15000~amw24w 25001~1gifxn3
+lrinec a lr3: 11~1sf9wgi 13.6~i0zic3
+lrinec a lr4: 135~13sg8lt
+lrinec a lr5: 1.61~1k7n5g3
+lrinec a lr6: 181~13nj1o2
+pitt base: 0/14~1utyodw
+pitt pt3: x:2/14~1sm6awi
+pitt pt4: x:2/14~1sm6awi
+pitt pt5: x:4/14~5vm2rv
+pitt pt1: 0:0/14~1utyodw 1:1/14~1tq2hn7 2:2/14~1sm6awi
+pitt pt2: 0:0/14~1utyodw 1:1/14~1tq2hn7 2:2/14~1sm6awi 4:4/14~5vm2rv
+pitt soma0: 2/14~1sm6awi 4/14~5vm2rv 8/14~1om4r67 10/14~e4099y 14/14~1wuixoa
+pitt soma1: 0/14~1utyodw 1/14~1tq2hn7 2/14~1sm6awi 4/14~5vm2rv 4/14~5vm2rv 5/14~1syqdo 6/14~1wrffyl 10/14~e4099y 12/14~5ypkhk 14/14~1wuixoa
+centor base: 1ponto~14zt1qh
+centor ce1: x:2pontos~1sygmdp
+centor ce2: x:2pontos~1sygmdp
+centor ce3: x:2pontos~1sygmdp
+centor ce4: x:2pontos~1sygmdp
+centor cea: 1:1ponto~14zt1qh 0:0pontos~12t3aee -1:−1ponto~1r8rpkn
+centor soma0: 2pontos~1sygmdp 3pontos~75ytla 4pontos~1hoyhjc 5pontos~dbvhqh 3pontos~75ytla
+centor soma1: 1ponto~14zt1qh 0pontos~12t3aee −1ponto~1r8rpkn 0pontos~12t3aee 1ponto~14zt1qh 2pontos~1sygmdp 3pontos~75ytla
+alvarado base: ~vcash8
+alvarado av1: x:1/10~1x4qm5j
+alvarado av2: x:1/10~1x4qm5j
+alvarado av3: x:1/10~1x4qm5j
+alvarado av4: x:2/10~1tohhig
+alvarado av5: x:1/10~1x4qm5j
+alvarado av6: x:1/10~1x4qm5j
+alvarado av7: x:2/10~1tohhig
+alvarado av8: x:1/10~1x4qm5j
+alvarado soma0: 1/10~1x4qm5j 2/10~1tohhig 3/10~1q88cvd 5/10~1ecvxsc 6/10~wdkgd 7/10~1r4juds 9/10~17aspre 10/10~lb4x50
+alvarado soma1: 1/10~1x4qm5j 3/10~1q88cvd 4/10~1mrz88a 5/10~1ecvxsc 7/10~1r4juds 8/10~x87eb3 9/10~17aspre 10/10~lb4x50
+gaso base: ~10duf1h
+gaso gam: a:~10duf1h v:~fabv44
+gaso soma0: ~fabv44
+gaso soma1: ~10duf1h ~fabv44
+gaso a gph: 6.51~xh52gd 7.21~186lksc 7.32~1wv93b0 7.35~h31k83 7.36~10duf1h 7.45~h31k83 7.46~1h52spe 7.6~bk1ke4
+gaso a gpc: 35 mudanças ~1goruts
+gaso a ghc: 33 mudanças ~1oxt3xr
+gaso a gna: 29 mudanças ~788rv
+gaso a gcl: 25 mudanças ~ug3upq
+gaso a gal: 3.2~1xggkoa 4~1pxyyvr
+gaso b gph: 6.51~pujptw 6.96~1afnc91 7.16~1xa89hd 7.19~rprxnk 7.22~1l6fnsv 7.28~192n24d 7.3~3i6qak 7.36~1ipam1v 7.4~fabv44 7.44~vjph7m 7.46~1pekipn 7.5~2e2oo5
+gaso b gpc: 33.2~101y4v8 38.1~ayne2p 41.4~11mwqme 44.3~xvzsxr
+gaso b ghc: 20.2~xvzsxr 22.1~fh2eoz 23.1~fabv44 26.6~xvzsxr 27.3~c84jse
+gaso b gna: 125.8~1q4ks3q 128~1yqjnec 129~55rmb9 132~lirozc 133~qz3pvd 136.8~pzku2c 138~ewurye 141~fh2eoz 142~fnsy9u
+gaso b gcl: 99.3~g1a1fk 100.1~fujhup 105.1~ewurye 110.1~qz3pvd 111.1~lirozc 115.1~1yqjnec 118.3~1sa66q0
+gaso b gal: 3.2~1uq8ano 4~158exzh
+infusao base: ~54l5ns
+infusao ifu: ugkgmin:~54l5ns ugmin:~1cxkftd mgkgh:~h4kqba mgh:~t5jqjz
+infusao soma0: ~t5jqjz
+infusao soma1: ~54l5ns ~1cxkftd ~h4kqba ~t5jqjz
+infusao a ifm: 40 mudanças ~1uhorow
+infusao a ifv: 30 mudanças ~3z24nc
+infusao a ifx: 32 mudanças ~1k33dap
+infusao a ifr: 18 mudanças ~ri6eii
+infusao b ifm: 40 mudanças ~1ionm9g
+infusao b ifv: 30 mudanças ~10p956g
+infusao b ifx: 34 mudanças ~1mhkmi4
+infusao b ifr: 18 mudanças ~1p8npdl
+vm base: ~2832og
+vm vms: F:~2832og M:~1lx9f9e
+vm soma0: ~1lx9f9e
+vm soma1: ~2832og ~1lx9f9e
+vm a vmh: 43 mudanças ~r4dyit
+vm b vmh: 43 mudanças ~1fpk2ri
+lra base: ~196o0bg
+lra lrt: x:~uulyil
+lra lr48: x:~1xj11bl
+lra lran: x:~qx7v0a
+lra soma0: ~uulyil ~tmzgp6 ~1gbhr4d
+lra soma1: ~qx7v0a ~1gbhr4d ~1gbhr4d
+lra a lrb: 0.11~1ctq3fs 0.14~ua2m04 0.17~gdbzxd 0.23~1owa2dv 0.29~1fmgbo1 0.34~1azjgb4 0.51~11pppla 0.67~1x6wm4s 1.01~1xj11bl 1.34~196o0bg 2.02~tejkl9
+lra a lra: 22 mudanças ~26uvqs
+lra a lrd: 0.5~196o0bg
+fe base: ~19h9foc
+fe fes: Na:~19h9foc Ur:~18yry6w K:~1hdb8vf P:~1rmnuiu
+fe soma0: ~1rmnuiu
+fe soma1: ~19h9foc ~18yry6w ~1hdb8vf ~1rmnuiu
+fe a feu: 31~1m07uee 91~19h9foc
+fe a feuc: 67~1m07uee 201~yxnp9n
+fe a fep: 199~1m07uee 596~yxnp9n
+fe a fepc: 0.5~1m07uee 1.4~19h9foc
+ttkg base: ~1xy15zs
+ttkg a tku: 0.1~1xy15zs
+lus base: 0/36~1a4d7e1
+lus ls1d: 0:0/36~1a4d7e1 1:1/36~b9cgbv 2:2/36~1bffr8t 3:3/36~ckf06n
+lus ls1e: 0:0/36~1a4d7e1 1:1/36~9qi15 2:2/36~pg7und 3:3/36~1emp79l
+lus ls2d: 0:0/36~1a4d7e1 1:1/36~b9cgbv 2:2/36~1bffr8t 3:3/36~ckf06n
+lus ls2e: 0:0/36~1a4d7e1 1:1/36~9qi15 2:2/36~pg7und 3:3/36~1emp79l
+lus ls3d: 0:0/36~1a4d7e1 1:1/36~b9cgbv 2:2/36~1bffr8t 3:3/36~ckf06n
+lus ls3e: 0:0/36~1a4d7e1 1:1/36~9qi15 2:2/36~pg7und 3:3/36~1emp79l
+lus ls4d: 0:0/36~1a4d7e1 1:1/36~b9cgbv 2:2/36~1bffr8t 3:3/36~ckf06n
+lus ls4e: 0:0/36~1a4d7e1 1:1/36~9qi15 2:2/36~pg7und 3:3/36~1emp79l
+lus ls5d: 0:0/36~1a4d7e1 1:1/36~b9cgbv 2:2/36~1bffr8t 3:3/36~ckf06n
+lus ls5e: 0:0/36~1a4d7e1 1:1/36~9qi15 2:2/36~pg7und 3:3/36~1emp79l
+lus ls6d: 0:0/36~1a4d7e1 1:1/36~b9cgbv 2:2/36~1bffr8t 3:3/36~ckf06n
+lus ls6e: 0:0/36~1a4d7e1 1:1/36~9qi15 2:2/36~pg7und 3:3/36~1emp79l
+lus lsm: o:0/36~1a4d7e1 t:0/36~1uv4g1q
+lus soma0: 3/36~ckf06n 6/36~h2r027 9/36~1ijwutx 12/36~1e2e862 15/36~gig0yo 18/36~l0s0u8 21/36~1ik9qvu 24/36~4q6ekj 27/36~1pe42xv 30/36~ef8xco 33/36~22jqw 36/36~1lkxgk8 36/36~17oezwv
+lus soma1: 0/36~1a4d7e1 0/36~1uv4g1q 0/36~1uv4g1q 1/36~1jp3uam 2/36~18j38ji 3/36~xd2mse 3/36~xd2mse 4/36~x6nzc0 5/36~x09bvm 6/36~wtuof8 6/36~wtuof8 7/36~lnu2o4 8/36~ahtgx0 9/36~1ycwx50 9/36~1ycwx50 10/36~1d50b6z 11/36~1cylnql 12/36~1cs70a7 12/36~1cs70a7 13/36~1dll0gf 14/36~1u1hzvz 15/36~bgaxcf 15/36~bgaxcf 16/36~12vtv2p 17/36~1ubcssz 18/36~1pw6alz 18/36~1pw6alz 19/36~r5t90k 20/36~187ao4t 21/36~12yzju3 21/36~12yzju3 22/36~1csgm0q 23/36~e7ga3e 24/36~1enk056 24/36~1enk056 25/36~gcur16 26/36~1h39jwa 27/36~iskasa 27/36~iskasa 28/36~1j8o0u2 29/36~knnowq 30/36~1187l3j 30/36~1187l3j 31/36~2xibzj 32/36~13nx4un 33/36~5d7vqn 33/36~5d7vqn 34/36~15tblsf 35/36~78b9v3 36/36~17oezwv
+sofa base: 0/24~1ogu136
+sofa so1: 0:0/24~1ogu136 1:1/24~3rxww3 2:2/24~kbtj4j 3:3/24~12nzaeq 4:4/24~1l051ox
+sofa so2: 0:0/24~1ogu136 1:1/24~3rxww3 2:2/24~kbtj4j 3:3/24~12nzaeq 4:4/24~1l051ox
+sofa so3: 0:0/24~1ogu136 1:1/24~3rxww3 2:2/24~kbtj4j 3:3/24~12nzaeq 4:4/24~1l051ox
+sofa so4: 0:0/24~1ogu136 1:1/24~3rxww3 2:2/24~kbtj4j 3:3/24~12nzaeq 4:4/24~1l051ox
+sofa so5: 0:0/24~1ogu136 1:1/24~3rxww3 2:2/24~kbtj4j 3:3/24~12nzaeq 4:4/24~1l051ox
+sofa so6: 0:0/24~1ogu136 1:1/24~3rxww3 2:2/24~kbtj4j 3:3/24~12nzaeq 4:4/24~1l051ox
+sofa soma0: 4/24~1l051ox 8/24~1nbo0ul 12/24~vam7yc 16/24~xm5740 20/24~1tvgtc7 24/24~1w6zshv
+sofa soma1: 0/24~1ogu136 1/24~3rxww3 2/24~kbtj4j 3/24~12nzaeq 4/24~1l051ox 4/24~1l051ox 5/24~4b6r00 6/24~mncia7 7/24~14zi9ke 8/24~1nbo0ul 8/24~1nbo0ul 9/24~6mpq5o 10/24~1tnerd2 11/24~cyggo5 12/24~vam7yc 12/24~vam7yc 13/24~1dmrz8j 14/24~1vyxqiq 15/24~f9zftt 16/24~xm5740 16/24~xm5740 17/24~1fyaye7 18/24~1yagpoe 19/24~hliezh 20/24~1tvgtc7 20/24~1tvgtc7 21/24~d6iina 22/24~vio9xh 23/24~1duu17o 24/24~1w6zshv
+light base: ~9vh66n
+light a lpp: 0.01~9vh66n 1.96~71mocv 3.89~y1rbzi 7.79~1p1vzm5
+light a lps: 1.4~9vh66n
+light a llp: 31 mudanças ~1dn1drl
+light a lls: 11~1ac80k8 15~1xi3vm5 20~12d6kc1 27~2soi35 36~101i4bz 50~1v2jd3f 69~1kw8ts 100~3841qh 128~5fwf7v 179~7nosp9 299~9vh66n 449~azdcxc 899~c39jo1 1490~1hxcwk1
+psi base: 60pontos~a8exxa
+psi ps1: x:70pontos~hh707x
+psi ps2: x:90pontos~cisia8
+psi ps3: x:80pontos~23flan
+psi ps4: x:70pontos~hh707x
+psi ps5: x:70pontos~hh707x
+psi ps6: x:70pontos~hh707x
+psi ps7: x:80pontos~23flan
+psi ps8: x:80pontos~23flan
+psi ps9: x:80pontos~23flan
+psi ps10: x:75pontos~1sdq8dl
+psi ps11: x:70pontos~hh707x
+psi ps12: x:90pontos~cisia8
+psi ps13: x:80pontos~23flan
+psi ps14: x:80pontos~23flan
+psi ps15: x:70pontos~hh707x
+psi ps16: x:70pontos~hh707x
+psi ps17: x:70pontos~hh707x
+psi ps18: x:70pontos~hh707x
+psi pss: M:60pontos~a8exxa F:50pontos~2zmvmn
+psi soma0: 70pontos~hh707x 100pontos~qexiil 120pontos~1dcl4zj 130pontos~1otey80 140pontos~aj326y 150pontos~hrv4hl 170pontos~w9f92v 190pontos~1aqzdo5 210pontos~9koji 225pontos~1pdmlpe 235pontos~1wmeo01 265pontos~jbmswu 285pontos~xt6xi4 305pontos~1mcwacl 315pontos~1tlocn8 325pontos~1tccyr 335pontos~924f9e 345pontos~gawhk1 335pontos~924f9e
+psi soma1: 60pontos~a8exxa 50pontos~2zmvmn 60pontos~a8exxa 70pontos~hh707x 80pontos~23flan 90pontos~cisia8 110pontos~11vrbr2 130pontos~1otey80 160pontos~p0n6s8 170pontos~w9f92v 185pontos~mcd49n 205pontos~1aw2h44 225pontos~1pdmlpe 245pontos~4u2obk 255pontos~c2uqm7 265pontos~jbmswu 275pontos~qkev7h 295pontos~151yzsr 325pontos~1tccyr 335pontos~924f9e
+psi a psa: 37 mudanças ~f5dxay
+psi b psa: 37 mudanças ~173rfve
+fib4 base: ~11op076
+fib4 a fba: 66~7l4o6d
+fib4 a fbs: 49~1vymkjm 101~11op076
+fib4 a fbl: 8847~1vymkjm
+fib4 a fbp: 396~1vymkjm 814~1yw9mw2
+ranson base: ~vcash8
+ranson ra1: x:1/11~1qhfen4
+ranson ra2: x:1/11~1qhfen4
+ranson ra3: x:1/11~1qhfen4
+ranson ra4: x:1/11~1qhfen4
+ranson ra5: x:1/11~1qhfen4
+ranson ra6: x:1/11~1qhfen4
+ranson ra7: x:1/11~1qhfen4
+ranson ra8: x:1/11~1qhfen4
+ranson ra9: x:1/11~1qhfen4
+ranson ra10: x:1/11~1qhfen4
+ranson ra11: x:1/11~1qhfen4
+ranson soma0: 1/11~1qhfen4 2/11~469c1r 3/11~n01zei 4/11~u8u1p5 5/11~11hm3zs 6/11~18qe6af 7/11~1fz68l2 8/11~1n7yavp 9/11~1ugqd6c 10/11~1tyi77y 11/11~2667jh
+ranson soma1: 1/11~1qhfen4 2/11~469c1r 3/11~n01zei 4/11~u8u1p5 5/11~11hm3zs 6/11~18qe6af 7/11~1fz68l2 8/11~1n7yavp 9/11~1ugqd6c 10/11~1tyi77y 11/11~2667jh
+bisap base: ~vcash8
+bisap bs1: x:1/5~1ijeue6
+bisap bs2: x:1/5~1ijeue6
+bisap bs3: x:1/5~1ijeue6
+bisap bs4: x:1/5~1ijeue6
+bisap bs5: x:1/5~1ijeue6
+bisap soma0: 1/5~1ijeue6 2/5~1f6gm30 3/5~1sulevx 4/5~na5324 5/5~1gqst7f
+bisap soma1: 1/5~1ijeue6 2/5~1f6gm30 3/5~1sulevx 4/5~na5324 5/5~1gqst7f
+marshall base: 2sistemas~1xwkqw6
+marshall mscv: 0:2sistemas~1xwkqw6 1:2sistemas~146puco 2:3sistemas~17lrihq 3:3sistemas~dvwly8 4:3sistemas~1j75rdu
+marshall soma0: 3sistemas~1j75rdu
+marshall soma1: 2sistemas~1xwkqw6 2sistemas~146puco 3sistemas~17lrihq 3sistemas~dvwly8 3sistemas~1j75rdu
+marshall a msp: 27 mudanças ~jncfcm
+marshall a msf: 42 mudanças ~14um11n
+marshall a msc: 1.4~105f4bf 1.9~1xwkqw6 3.7~1yf1mo6 5~1yxiig6
+marshall b msp: 27 mudanças ~rq7lrj
+marshall b msf: 42 mudanças ~419n3m
+marshall b msc: 1.4~1g8h6pn 1.9~1j75rdu 3.7~1jpmn5u 5~1k83ixu
+katz base: ~vcash8
+katz kz1: x:5/6~1n87knl
+katz kz2: x:5/6~13rp7vl
+katz kz3: x:5/6~fmv9rs
+katz kz4: x:5/6~1295305
+katz kz5: x:5/6~izlft5
+katz kz6: x:5/6~147gbej
+katz soma0: 5/6~1n87knl 4/6~93b4iy 3/6~plc69y 2/6~ap1ki3 1/6~nxarbs 0/6~188b08h
+katz soma1: 5/6~147gbej 4/6~1nxgi4 3/6~uezujt 2/6~1dze4r1 1/6~1v3ja5c 0/6~188b08h
+lawton base: 27/27~12wajyv
+lawton lw1: 3:27/27~12wajyv 2:26/27~1snnys0 1:25/27~mn23m0
+lawton lw2: 3:27/27~12wajyv 2:26/27~1178e23 1:25/27~190e0j7
+lawton lw3: 3:27/27~12wajyv 2:26/27~226689 1:25/27~1d4hdld
+lawton lw4: 3:27/27~12wajyv 2:26/27~15ehz3b 1:25/27~lxz8in
+lawton lw5: 3:27/27~12wajyv 2:26/27~82dga9 1:25/27~1p3u4zd
+lawton lw6: 3:27/27~12wajyv 2:26/27~1u63jt3 1:25/27~o5hon3
+lawton lw7: 3:27/27~12wajyv 2:26/27~1bj58ke 1:25/27~5ijdee
+lawton lw8: 3:27/27~12wajyv 2:26/27~12aewua 1:25/27~5mp3ne
+lawton lw9: 3:27/27~12wajyv 2:26/27~1bu7bxk 1:25/27~1jncyeo
+lawton soma0: 25/27~mn23m0 23/27~c6lviv 21/27~10jxptu 19/27~1aehrs0 17/27~pn7lfp 15/27~1988924 13/27~1cj4czu 11/27~prqhr0 9/27~gm9nbr
+lawton soma1: 27/27~12wajyv 26/27~1bu7bxk 25/27~1jncyeo 25/27~1jncyeo 24/27~1afjon5 23/27~j53ixu 23/27~j53ixu 22/27~fxp593 21/27~vp7kc8 21/27~vp7kc8 20/27~7nwl9g 19/27~bgtx16 19/27~bgtx16 18/27~jr6g6s 17/27~1f8g7eb 17/27~1f8g7eb 16/27~11jqi7b 15/27~10z03vq 15/27~10z03vq 14/27~lppwi4 13/27~nwi25p 13/27~nwi25p 12/27~cu5i75 11/27~9zi2n4 11/27~9zi2n4 10/27~1iytinx 9/27~gm9nbr
+tug base: ~15rjkka
+tug a tugs: 10~cdi5yi 12~15rjkka 20~5lw4xt 30~1bdq7zw
+barthel base: 100/100~15340jr
+barthel bt1: 10:100/100~15340jr 5:95/100~ai0sju 0:90/100~d7njma
+barthel bt2: 5:100/100~15340jr 0:95/100~ai0sju
+barthel bt3: 10:100/100~15340jr 5:95/100~ai0sju 0:90/100~d7njma
+barthel bt4: 5:100/100~15340jr 0:95/100~ai0sju
+barthel bt5: 10:100/100~15340jr 5:95/100~ai0sju 0:90/100~d7njma
+barthel bt6: 10:100/100~15340jr 5:95/100~ai0sju 0:90/100~d7njma
+barthel bt7: 10:100/100~15340jr 5:95/100~ai0sju 0:90/100~d7njma
+barthel bt8: 15:100/100~15340jr 10:95/100~ai0sju 5:90/100~d7njma 0:85/100~qyvxbg
+barthel bt9: 15:100/100~15340jr 10:95/100~ai0sju 5:90/100~d7njma 0:85/100~qyvxbg
+barthel bt10: 10:100/100~15340jr 5:95/100~ai0sju 0:90/100~d7njma
+barthel soma0: 90/100~d7njma 85/100~qyvxbg 75/100~lijwff 70/100~2azhu8 60/100~qdbud2 50/100~1qhfm9h 40/100~rkfc6s 25/100~4lxfpp 10/100~1yzw0lu 0/100~1st7mch
+barthel soma1: 100/100~15340jr 95/100~ai0sju 90/100~d7njma 90/100~d7njma 85/100~qyvxbg 80/100~7rbiq9 75/100~lijwff 75/100~lijwff 70/100~2azhu8 65/100~g27vje 60/100~qdbud2 60/100~qdbud2 55/100~12bu7yo 50/100~1qhfm9h 50/100~1qhfm9h 45/100~3etxvz 40/100~rkfc6s 40/100~rkfc6s 35/100~13ixpse 30/100~1roj437 30/100~1roj437 25/100~4lxfpp 25/100~4lxfpp 20/100~yvs8pf 15/100~1auamb1 15/100~1auamb1 10/100~1yzw0lu 10/100~1yzw0lu 5/100~14nm81o 0/100~1st7mch
+news2 base: 0pontos~do02o3
+news2 nesc: 1:0pontos~do02o3 2:0pontos~do02o3
+news2 no2: 0:0pontos~do02o3 1:2pontos~lrwkxb
+news2 ncon: A:0pontos~do02o3 C:3pontos~9yj7m9
+news2 soma0: 0pontos~do02o3 5pontos~153jc9o 8pontos~o3td86
+news2 soma1: 0pontos~do02o3 3pontos~9yj7m9 3pontos~9yj7m9 5pontos~zwg6jj 5pontos~zwg6jj 8pontos~o3td86
+news2 a nfr: 8.1~5a63po 11.1~do02o3 20.1~fb7ep9 24.1~14gda97
+news2 a nsp: 92~m4etf3 94~187bu25 96~do02o3
+news2 a npa: 90.1~17zjs19 100.1~jmcado 110.1~do02o3 219.1~cfrsa3
+news2 a nfc: 40.1~1moe7zi 50.1~do02o3 90.1~1moe7zi 110.1~1f2jl9t 130.1~1mktj4h
+news2 a nt: 35.1~rtmr1q 36.1~do02o3 38.1~rtmr1q 39.1~1oe4pdd
+news2 b nfr: 8.1~cnpd7b 11.1~o3td86 20.1~15p4f1 24.1~1oqp6da
+news2 b nsp: 83.1~1vnvovo 85.1~1ie7qtb 87.1~zwg6jj 92.1~1ie7qtb 94.1~1vnvovo 96.1~o3td86
+news2 b npa: 90.1~tu1hr1 100.1~qzvjvb 110.1~o3td86 219.1~wq3oe6
+news2 b nfc: 40.1~1u1xhh5 50.1~o3td86 90.1~1u1xhh5 110.1~10x1azl 130.1~7u1d9g
+news2 b nt: 35.1~z760jd 36.1~o3td86 38.1~z760jd 39.1~1a8mf35
+blatch base: 6pontos~1d6i47f
+blatch bb1: x:7pontos~1v2l0tm
+blatch bb2: x:7pontos~1v2l0tm
+blatch bb3: x:8pontos~dxjvgp
+blatch bb4: x:8pontos~dxjvgp
+blatch bb5: x:8pontos~dxjvgp
+blatch bsx: F:6pontos~1d6i47f M:6pontos~1d6i47f
+blatch soma0: 7pontos~1v2l0tm 8pontos~dxjvgp 10pontos~1joq0ea 12pontos~kfrrnk 14pontos~1k7xkvy 14pontos~1k7xkvy
+blatch soma1: 6pontos~1d6i47f 6pontos~1d6i47f 8pontos~dxjvgp 10pontos~1joq0ea 12pontos~kfrrnk 13pontos~12buo9r 14pontos~1k7xkvy
+blatch a bur: 33 mudanças ~1xb6dlx
+blatch a bhb: 10~1nrfn9j 12~yhhs6a
+blatch a bpa: 90~dyngnh 100~1v34tf0 110~1d6i47f
+blatch b bur: 33 mudanças ~1xb6dlx
+blatch b bhb: 10~crvvbk 12~1nrfn9j 13~yhhs6a
+blatch b bpa: 90~dyngnh 100~1v34tf0 110~1d6i47f
+abcd2 base: 0/7~olhhqb
+abcd2 ab1: 0:0/7~olhhqb 1:1/7~km9vs2
+abcd2 ab2: 0:0/7~olhhqb 1:1/7~km9vs2
+abcd2 ab3: 0:0/7~olhhqb 1:1/7~km9vs2 2:2/7~gn29tt
+abcd2 ab4: 0:0/7~olhhqb 1:1/7~km9vs2 2:2/7~gn29tt
+abcd2 ab5: 0:0/7~olhhqb 1:1/7~km9vs2
+abcd2 soma0: 1/7~km9vs2 2/7~gn29tt 4/7~rqcoq1 6/7~foc369 7/7~11tefn4
+abcd2 soma1: 0/7~olhhqb 1/7~km9vs2 1/7~km9vs2 2/7~gn29tt 3/7~cnunvk 3/7~cnunvk 4/7~rqcoq1 5/7~cy4k4q 5/7~cy4k4q 6/7~foc369 6/7~foc369 7/7~11tefn4
+cchr base: ~vcash8
+cchr cc1: x:~1c7ty15
+cchr cc2: x:~1c7ty15
+cchr cc3: x:~1c7ty15
+cchr cc4: x:~1c7ty15
+cchr cc5: x:~1c7ty15
+cchr cc6: x:~hh86tf
+cchr cc7: x:~hh86tf
+cchr soma0: ~1c7ty15 ~1c7ty15 ~1c7ty15 ~1c7ty15 ~1c7ty15 ~1c7ty15 ~1c7ty15
+cchr soma1: ~hh86tf ~hh86tf ~1c7ty15 ~1c7ty15 ~1c7ty15 ~1c7ty15 ~1c7ty15
+nexus base: ~vcash8
+nexus nx1: x:~iqv977
+nexus nx2: x:~iqv977
+nexus nx3: x:~iqv977
+nexus nx4: x:~iqv977
+nexus nx5: x:~iqv977
+nexus soma0: ~iqv977 ~iqv977 ~iqv977 ~iqv977 ~iqv977
+nexus soma1: ~iqv977 ~iqv977 ~iqv977 ~iqv977 ~iqv977
+pecarn base: ~1hi1clp
+pecarn pc1: x:~1nedig7
+pecarn pc2: x:~1nedig7
+pecarn pc3: x:~1nedig7
+pecarn pc4: x:~1gc8a5u
+pecarn pc5: x:~1gc8a5u
+pecarn pc6: x:~1gc8a5u
+pecarn pc7: x:~1gc8a5u
+pecarn pcage: 0:~1hi1clp 2:~1hi1clp
+pecarn soma0: ~1nedig7 ~1nedig7 ~1nedig7 ~1nedig7 ~1nedig7 ~1nedig7 ~1nedig7 ~1nedig7
+pecarn soma1: ~1hi1clp ~1hi1clp ~1gc8a5u ~1gc8a5u ~1gc8a5u ~1gc8a5u ~1nedig7 ~1nedig7 ~1nedig7
+rass base: ~bniw4f
+rass rs: 4:~bniw4f 3:~bniw4f 2:~14a9k2g 1:~14a9k2g 0:~hlg2kw -1:~44m9o0 -2:~44m9o0 -3:~6zbjhz -4:~czam15 -5:~czam15
+rass soma0: ~czam15
+rass soma1: ~bniw4f ~bniw4f ~14a9k2g ~14a9k2g ~hlg2kw ~44m9o0 ~44m9o0 ~6zbjhz ~czam15 ~czam15
+camicu base: ~1wnh0c5
+camicu cm3: 4:~1wnh0c5 3:~1wnh0c5 2:~1wnh0c5 1:~1wnh0c5 0:~1wnh0c5 -1:~1wnh0c5 -2:~1wnh0c5 -3:~1wnh0c5 -4:~1rvukcn -5:~1rvukcn
+camicu cm1: 1:~1wnh0c5 0:~16mz1xj
+camicu soma0: ~1rvukcn ~1rvukcn
+camicu soma1: ~1wnh0c5 ~16mz1xj ~16mz1xj ~16mz1xj ~16mz1xj ~16mz1xj ~16mz1xj ~16mz1xj ~16mz1xj ~16mz1xj ~1rvukcn ~1rvukcn
+braden base: 6/23~1unzo18
+braden br1: 1:6/23~1unzo18 2:7/23~yjo1jf 3:8/23~2fcf1m 4:9/23~15c4uix
+braden br2: 1:6/23~1unzo18 2:7/23~yjo1jf 3:8/23~2fcf1m 4:9/23~15c4uix
+braden br3: 1:6/23~1unzo18 2:7/23~yjo1jf 3:8/23~2fcf1m 4:9/23~15c4uix
+braden br4: 1:6/23~1unzo18 2:7/23~yjo1jf 3:8/23~2fcf1m 4:9/23~15c4uix
+braden br5: 1:6/23~1unzo18 2:7/23~yjo1jf 3:8/23~2fcf1m 4:9/23~15c4uix
+braden br6: 1:6/23~1unzo18 2:7/23~yjo1jf 3:8/23~2fcf1m
+braden soma0: 9/23~15c4uix 12/23~1xu5bwl 15/23~tzcaup 18/23~12zxto4 21/23~2fj0bp 23/23~1sivs83
+braden soma1: 6/23~1unzo18 7/23~yjo1jf 8/23~2fcf1m 8/23~2fcf1m 9/23~15c4uix 10/23~pk0myv 11/23~1bp2zfq 11/23~1bp2zfq 12/23~1xu5bwl 13/23~xw20h6 14/23~j3tvvv 14/23~j3tvvv 15/23~tzcaup 16/23~wzjh4i 17/23~zzqneb 17/23~zzqneb 18/23~12zxto4 19/23~1xp6p7g 20/23~16eyocm 20/23~16eyocm 21/23~2fj0bp 22/23~xh7e9w 23/23~1sivs83
+morse base: 0/125~1l8flx4
+morse mo1: 0:0/125~1l8flx4 25:25/125~zoooes
+morse mo2: 0:0/125~1l8flx4 15:15/125~1eeo1ws
+morse mo3: 0:0/125~1l8flx4 15:15/125~1eeo1ws 30:30/125~pty5ri
+morse mo4: 0:0/125~1l8flx4 20:20/125~mlszt2
+morse mo5: 0:0/125~1l8flx4 10:10/125~ervu93 20:20/125~mlszt2
+morse mo6: 0:0/125~1l8flx4 15:15/125~1eeo1ws
+morse soma0: 25/125~zoooes 40/125~ma1mj1 70/125~7b4wc6 90/125~8c2mes 110/125~25koh9 125/125~17zsoi9
+morse soma1: 0/125~1l8flx4 15/125~1eeo1ws 15/125~1eeo1ws 25/125~zoooes 35/125~w4s56b 35/125~w4s56b 55/125~1blyb99 55/125~1blyb99 70/125~7b4wc6 85/125~1d5cwd6 85/125~1d5cwd6 100/125~1n3tfy 100/125~1n3tfy 125/125~17zsoi9
+padua base: ~vcash8
+padua pd1: x:3/20~14nuyrg
+padua pd2: x:3/20~14nuyrg
+padua pd3: x:3/20~14nuyrg
+padua pd4: x:3/20~14nuyrg
+padua pd5: x:2/20~5lhuot
+padua pd6: x:1/20~15k8sla
+padua pd7: x:1/20~15k8sla
+padua pd8: x:1/20~15k8sla
+padua pd9: x:1/20~15k8sla
+padua pd10: x:1/20~15k8sla
+padua pd11: x:1/20~15k8sla
+padua soma0: 3/20~14nuyrg 6/20~1gua8le 9/20~7dyczp 12/20~15r1nal 14/20~1mswfjj 15/20~1vbtto0 16/20~4tn5td 17/20~dckjxu 18/20~lvhy2b 19/20~uefc6s 20/20~4vhszu
+padua soma1: 1/20~15k8sla 2/20~5lhuot 3/20~14nuyrg 4/20~zsfgcg 5/20~18bcugx 6/20~1gua8le 8/20~1xw50uc 11/20~x84964 14/20~1mswfjj 17/20~dckjxu 20/20~4vhszu
+caprini base: 0pontos~1nl49wi
+caprini k1_0: x:1ponto~oke3ln
+caprini k1_1: x:1ponto~oke3ln
+caprini k1_2: x:1ponto~oke3ln
+caprini k1_3: x:1ponto~oke3ln
+caprini k1_4: x:1ponto~oke3ln
+caprini k1_5: x:1ponto~oke3ln
+caprini k1_6: x:1ponto~oke3ln
+caprini k1_7: x:1ponto~oke3ln
+caprini k1_8: x:1ponto~oke3ln
+caprini k1_9: x:1ponto~oke3ln
+caprini k1_10: x:1ponto~oke3ln
+caprini k1_11: x:1ponto~oke3ln
+caprini k1_12: x:1ponto~oke3ln
+caprini k1_13: x:1ponto~oke3ln
+caprini k1_14: x:1ponto~oke3ln
+caprini k2_0: x:2pontos~18yrmyk
+caprini k2_1: x:2pontos~18yrmyk
+caprini k2_2: x:2pontos~18yrmyk
+caprini k2_3: x:2pontos~18yrmyk
+caprini k2_4: x:2pontos~18yrmyk
+caprini k2_5: x:2pontos~18yrmyk
+caprini k2_6: x:2pontos~18yrmyk
+caprini k3_0: x:3pontos~1izxkt1
+caprini k3_1: x:3pontos~1izxkt1
+caprini k3_2: x:3pontos~1izxkt1
+caprini k3_3: x:3pontos~1izxkt1
+caprini k3_4: x:3pontos~1izxkt1
+caprini k3_5: x:3pontos~1izxkt1
+caprini k3_6: x:3pontos~1izxkt1
+caprini k3_7: x:3pontos~1izxkt1
+caprini k3_8: x:3pontos~1izxkt1
+caprini k5_0: x:5pontos~19uyzuz
+caprini k5_1: x:5pontos~19uyzuz
+caprini k5_2: x:5pontos~19uyzuz
+caprini k5_3: x:5pontos~19uyzuz
+caprini k5_4: x:5pontos~19uyzuz
+caprini cpa: 0:0pontos~1nl49wi 1:1ponto~oke3ln 2:2pontos~18yrmyk 3:3pontos~1izxkt1
+caprini soma0: 1ponto~oke3ln 2pontos~18yrmyk 3pontos~1izxkt1 4pontos~ci4keu 5pontos~19uyzuz 6pontos~1a1pjfu 7pontos~1a8g30p 8pontos~1af6mlk 9pontos~1alx66f 10pontos~192u7a9 11pontos~199kqv4 12pontos~19gbafz 13pontos~19n1u0u 14pontos~19tsdlp 15pontos~1a0ix6k 17pontos~1ae00ca 19pontos~1arh3i0 21pontos~1f2fltt 23pontos~1ffwozj 25pontos~1ftds59 27pontos~1g6uvaz 29pontos~1gkbygp 32pontos~1l210dd 35pontos~1lm8n3y 38pontos~1m6g9uj 41pontos~1qo5br7 44pontos~1r8cyhs 47pontos~1rskl8d 50pontos~1wa9n51 53pontos~1wuh9vm 56pontos~1xeowm7 61pontos~38qzph 66pontos~46fpls 71pontos~91luo6 76pontos~9zakkh 81pontos~eugpmv 84pontos~feocdg
+caprini soma1: 0pontos~1nl49wi 1ponto~oke3ln 2pontos~18yrmyk 3pontos~1izxkt1 8pontos~1af6mlk 13pontos~19n1u0u 18pontos~1akqjx5 23pontos~1ffwozj 28pontos~1gdlevu 31pontos~1kvagsi 34pontos~1lfi3j3 37pontos~1lzpq9o 40pontos~1qhes6c 43pontos~1r1mewx 46pontos~1rlu1ni 49pontos~1s61oe3 52pontos~1wnqqar 55pontos~1x7yd1c 57pontos~1xlfg72 59pontos~1xywjcs 61pontos~38qzph 63pontos~3m82v7 65pontos~3zp60x 67pontos~4d696n 69pontos~4qnccd 70pontos~8uvb3b 71pontos~91luo6 72pontos~98ce91 73pontos~9f2xtw 74pontos~9lther 75pontos~9sk0zm 76pontos~9zakkh 77pontos~a6145c 78pontos~acrnq7 79pontos~aji7b2 80pontos~enq620 81pontos~eugpmv 82pontos~f1797q 83pontos~f7xssl 84pontos~feocdg
+ciwa base: 0/67~fusj5z
+ciwa cw1: 0:0/67~fusj5z 1:1/67~bs56rs 2:2/67~7phudl 3:3/67~3muhze 4:4/67~1ylb7kb 5:5/67~1uinv64 6:6/67~1qg0irx 7:7/67~1mdd6dq
+ciwa cw2: 0:0/67~fusj5z 1:1/67~bs56rs 2:2/67~7phudl 3:3/67~3muhze 4:4/67~1ylb7kb 5:5/67~1uinv64 6:6/67~1qg0irx 7:7/67~1mdd6dq
+ciwa cw3: 0:0/67~fusj5z 1:1/67~bs56rs 2:2/67~7phudl 3:3/67~3muhze 4:4/67~1ylb7kb 5:5/67~1uinv64 6:6/67~1qg0irx 7:7/67~1mdd6dq
+ciwa cw4: 0:0/67~fusj5z 1:1/67~bs56rs 2:2/67~7phudl 3:3/67~3muhze 4:4/67~1ylb7kb 5:5/67~1uinv64 6:6/67~1qg0irx 7:7/67~1mdd6dq
+ciwa cw5: 0:0/67~fusj5z 1:1/67~bs56rs 2:2/67~7phudl 3:3/67~3muhze 4:4/67~1ylb7kb 5:5/67~1uinv64 6:6/67~1qg0irx 7:7/67~1mdd6dq
+ciwa cw6: 0:0/67~fusj5z 1:1/67~bs56rs 2:2/67~7phudl 3:3/67~3muhze 4:4/67~1ylb7kb 5:5/67~1uinv64 6:6/67~1qg0irx 7:7/67~1mdd6dq
+ciwa cw7: 0:0/67~fusj5z 1:1/67~bs56rs 2:2/67~7phudl 3:3/67~3muhze 4:4/67~1ylb7kb 5:5/67~1uinv64 6:6/67~1qg0irx 7:7/67~1mdd6dq
+ciwa cw8: 0:0/67~fusj5z 1:1/67~bs56rs 2:2/67~7phudl 3:3/67~3muhze 4:4/67~1ylb7kb 5:5/67~1uinv64 6:6/67~1qg0irx 7:7/67~1mdd6dq
+ciwa cw9: 0:0/67~fusj5z 1:1/67~bs56rs 2:2/67~7phudl 3:3/67~3muhze 4:4/67~1ylb7kb 5:5/67~1uinv64 6:6/67~1qg0irx 7:7/67~1mdd6dq
+ciwa cw10: 0:0/67~fusj5z 1:1/67~bs56rs 2:2/67~7phudl 3:3/67~3muhze 4:4/67~1ylb7kb
+ciwa soma0: 7/67~1mdd6dq 14/67~5rj3t4 21/67~1ilpvtt 28/67~f0kz8o 35/67~1xrditg 42/67~1hh20f4 49/67~dvx3tz 56/67~1wmpner 63/67~1gce50f 67/67~1o5xn8j
+ciwa soma1: 0/67~fusj5z 1/67~bs56rs 2/67~7phudl 3/67~3muhze 4/67~1ylb7kb 4/67~1ylb7kb 5/67~1uinv64 6/67~1qg0irx 7/67~1mdd6dq 8/67~1iaptzj 9/67~1e82hlc 10/67~4vavwk 11/67~53cxvp 11/67~53cxvp 12/67~5bezuu 13/67~5jh1tz 14/67~5rj3t4 15/67~5zl5s9 16/67~67n7re 17/67~6fp9qj 18/67~6nrbpo 18/67~6nrbpo 19/67~1qworii 20/67~1yem0rk 21/67~1ilpvtt 22/67~12stqw2 23/67~mzxlyb 24/67~771h0k 25/67~1qf9e1x 25/67~1qf9e1x 26/67~1amd946 27/67~uth46f 28/67~f0kz8o 29/67~1y8swa1 30/67~6pm3jz 31/67~1pxu0lc 32/67~1a4xvnl 32/67~1a4xvnl 33/67~uc1qpu 34/67~ej5ls3 35/67~1xrditg 36/67~1hyhdvp 37/67~125l8xy 38/67~mcp407 39/67~6jsz2g 39/67~6jsz2g 40/67~e1q8bi 41/67~1x9y5cv 42/67~1hh20f4 43/67~11o5vhd 44/67~lv9qjm 45/67~62dllv 46/67~1palin8 46/67~1palin8 47/67~19hpdph 48/67~tot8rq 49/67~dvx3tz 50/67~ldud31 51/67~5ky85a 52/67~1ot656n 53/67~190a08w 53/67~190a08w 54/67~t7dvb5 55/67~dehqde 56/67~1wmpner 57/67~1gttih0 58/67~110xdj9 59/67~l818li 60/67~spyhuk 60/67~spyhuk 61/67~cx2cwt 62/67~1w5a9y6 63/67~1gce50f 64/67~10ji02o 65/67~kqlv4x 66/67~4xpq76 67/67~1o5xn8j
+agualivre base: ~17cxdkx
+agualivre awf: _0.6:~17cxdkx _0.5:~17cxdkx _0.45:~17cxdkx
+agualivre soma0: ~17cxdkx
+agualivre soma1: ~17cxdkx ~17cxdkx ~17cxdkx
+agualivre a awn: 145.1~8bpvze 155.1~17cxdkx
+agualivre a awt: 150~8bpvze 160~ks23tl
+agualivre b awn: 145.1~8bpvze 155.1~17cxdkx
+agualivre b awt: 150~8bpvze 160~ks23tl
+silverman base: 0/10~7jpz2l
+silverman sv1: 0:0/10~7jpz2l 1:1/10~1aywpqj 2:2/10~v60kss
+silverman sv2: 0:0/10~7jpz2l 1:1/10~1aywpqj 2:2/10~v60kss
+silverman sv3: 0:0/10~7jpz2l 1:1/10~1aywpqj 2:2/10~v60kss
+silverman sv4: 0:0/10~7jpz2l 1:1/10~1aywpqj 2:2/10~v60kss
+silverman sv5: 0:0/10~7jpz2l 1:1/10~1aywpqj 2:2/10~v60kss
+silverman soma0: 2/10~v60kss 4/10~1ylccwe 6/10~5ccp12 8/10~17zdp10 10/10~d2y5z
+silverman soma1: 0/10~7jpz2l 1/10~1aywpqj 2/10~v60kss 2/10~v60kss 3/10~fd4fv1 4/10~1ylccwe 4/10~1ylccwe 5/10~1l1y907 6/10~5ccp12 6/10~5ccp12 7/10~onv711 8/10~17zdp10 8/10~17zdp10 9/10~1raw70z 10/10~d2y5z
+capurro base: ~zvzct6
+capurro cpu1: 0:~zvzct6 8:~zvzct6 16:~zvzct6 24:~zvzct6
+capurro cpu2: 0:~zvzct6 5:~zvzct6 10:~zvzct6 15:~zvzct6
+capurro cpu3: 0:~zvzct6 5:~zvzct6 10:~zvzct6 15:~zvzct6
+capurro cpu4: 0:~zvzct6 5:~zvzct6 10:~zvzct6 15:~zvzct6 20:~zvzct6
+capurro cpu5: 0:~zvzct6 5:~zvzct6 10:~zvzct6 15:~zvzct6 20:~zvzct6
+capurro soma0: ~zvzct6 ~zvzct6 ~zvzct6 ~1pi4ruy ~mtlryp
+capurro soma1: ~zvzct6 ~zvzct6 ~zvzct6 ~zvzct6 ~zvzct6 ~zvzct6 ~zvzct6 ~zvzct6 ~zvzct6 ~zvzct6 ~zvzct6 ~zvzct6 ~zvzct6 ~1pi4ruy ~1pi4ruy ~1pi4ruy ~1pi4ruy ~1pi4ruy ~1pi4ruy ~1pi4ruy ~1pi4ruy ~mtlryp
+rcri base: ~vcash8
+rcri lc1: x:1/6~1bftm27
+rcri lc2: x:1/6~1bftm27
+rcri lc3: x:1/6~1bftm27
+rcri lc4: x:1/6~1bftm27
+rcri lc5: x:1/6~1bftm27
+rcri lc6: x:1/6~1bftm27
+rcri soma0: 1/6~1bftm27 2/6~1aax4w7 3/6~1l0msn3 4/6~14p8wke 5/6~odv0hp 6/6~82h4f0
+rcri soma1: 1/6~1bftm27 2/6~1aax4w7 3/6~1l0msn3 4/6~14p8wke 5/6~odv0hp 6/6~82h4f0
+asa base: ~p4g2k6
+asa asae: x:~g6bom3
+asa asa: 1:~p4g2k6 2:~vfmd7j 3:~zkpn7k 4:~kl8lgb 5:~13jetbo 6:~1g4v31d
+asa soma0: ~g6bom3 ~15wfps
+asa soma1: ~p4g2k6 ~vfmd7j ~zkpn7k ~kl8lgb ~13jetbo ~1g4v31d ~15wfps
+apfel base: ~vcash8
+apfel ap1: x:1/4~vgixzm
+apfel ap2: x:1/4~vgixzm
+apfel ap3: x:1/4~vgixzm
+apfel ap4: x:1/4~vgixzm
+apfel soma0: 1/4~vgixzm 2/4~w803l5 3/4~1c6f9zn 4/4~v8cj3m
+apfel soma1: 1/4~vgixzm 2/4~w803l5 3/4~1c6f9zn 4/4~v8cj3m
+sofa2 base: 0/24~gdk9ds
+sofa2 s21: 0:0/24~gdk9ds 1:1/24~1jk9gch 2:2/24~yfnqdt 3:3/24~15ofsog 4:4/24~1cx7uz3
+sofa2 s22: 0:0/24~gdk9ds 1:1/24~1jk9gch 2:2/24~yfnqdt 3:3/24~15ofsog 4:4/24~1cx7uz3
+sofa2 s23: 0:0/24~gdk9ds 1:1/24~1jk9gch 2:2/24~yfnqdt 3:3/24~15ofsog 4:4/24~1cx7uz3
+sofa2 s24: 0:0/24~gdk9ds 1:1/24~1jk9gch 2:2/24~yfnqdt 3:3/24~15ofsog 4:4/24~1cx7uz3
+sofa2 s25: 0:0/24~gdk9ds 1:1/24~1jk9gch 2:2/24~yfnqdt 3:3/24~15ofsog 4:4/24~1cx7uz3
+sofa2 s26: 0:0/24~gdk9ds 1:1/24~1jk9gch 2:2/24~yfnqdt 3:3/24~15ofsog 4:4/24~1cx7uz3
+sofa2 soma0: 4/24~1cx7uz3 8/24~6v826j 12/24~s3c342 16/24~1l2gcam 20/24~p2lrr9 24/24~1i1q0xt
+sofa2 soma1: 0/24~gdk9ds 1/24~1jk9gch 2/24~yfnqdt 3/24~15ofsog 4/24~1cx7uz3 4/24~1cx7uz3 5/24~1k5zx9q 6/24~1rerzkd 7/24~1ynk1v0 8/24~6v826j 8/24~6v826j 9/24~e404h6 10/24~dlryis 11/24~kuk0tf 12/24~s3c342 12/24~s3c342 13/24~zc45ep 14/24~16kw7pc 15/24~1dto9zz 16/24~1l2gcam 16/24~1l2gcam 17/24~1sb8el9 18/24~iwews 19/24~7roh7f 20/24~p2lrr9 20/24~p2lrr9 21/24~wbdu1w 22/24~13k5wcj 23/24~1asxyn6 24/24~1i1q0xt
+vanco base: ~1g2y541
+vanco a vc1: 29 mudanças ~1mcd2pe
+vanco a vc2: 0.2~txjdqv 0.3~9dp1ku 0.4~1aowbaz 0.5~1jvyneg 0.7~1l32586 0.9~zc4b8f 1.2~1c01mam 1.7~1d7544c 2.5~1ee8ly2 3.9~1r25x09 5~13lzg61 6.4~184cv31 9~1g2y541
+grace base: 108pontos~142zftn
+grace gca: x:147pontos~19qdov6
+grace gst: x:136pontos~18nzmdn
+grace gen: x:122pontos~1e0vv9q
+grace gkil: 0:108pontos~142zftn 20:128pontos~1bqbhuw 39:147pontos~1no4g3m 59:167pontos~2755kw
+grace grt: N:108pontos~142zftn S:108pontos~1wzl2aq
+grace soma0: 147pontos~19qdov6 175pontos~1rtdha5 189pontos~1cwyazk 248pontos~bcw35w 248pontos~1f8eown
+grace soma1: 108pontos~142zftn 108pontos~1wzl2aq 108pontos~1wzl2aq 128pontos~ur6f3 147pontos~p6vkde 167pontos~133fa8r 181pontos~d0le8z 209pontos~15acuya 248pontos~1f8eown
+grace a gage: 30~1nj8854 40~ulk17a 50~1eb75r0 60~142zftn 70~z5a4az 80~rt8j98 90~tr0nxf
+grace a ghr: 50~1xzi0tp 70~142zftn 90~ighwnt 110~20glmj 150~u6hs2g 200~1tlptda
+grace a gsbp: 80~1x877dv 100~1fy515w 120~142zftn 140~15y5rlj 160~7qf4xg 200~r0xenl
+grace a gcr: 0.4~9xwkny 0.8~142zftn 1.2~9wc58s 1.6~1lyzfvz 2~1d55lm4 4~1ulujtf
+grace b gage: 30~l0a2qk 40~of96x0 50~w921hj 60~133fa8r 70~1d64qd2 80~1c24d3g 90~vsaxhm
+grace b ghr: 50~g3di5d 70~133fa8r 90~1jw5k8w 110~1qv0ke 150~194cskh 200~c50x9v
+grace b gsbp: 80~1qo7ehq 100~nwp81p 120~133fa8r 140~bx3sq 160~2q74km 200~1nq4kw9
+grace b gcr: 0.4~dhy5ok 0.8~133fa8r 1.2~wwoxj8 1.6~1r8rsy2 2~yzk759 4~kthxye
+air base: 1/12~ayyotr
+air ai1: x:2/12~1e2mvke
+air ai2: x:2/12~1e2mvke
+air ai3: x:2/12~1e2mvke
+air ai4: 0:1/12~ayyotr 1:2/12~1e2mvke 2:3/12~i570bx 3:4/12~13nzk02
+air soma0: 2/12~1e2mvke 3/12~i570bx 4/12~13nzk02 7/12~nncrvj
+air soma1: 1/12~ayyotr 2/12~1e2mvke 3/12~i570bx 4/12~13nzk02 5/12~1m05ba9 6/12~5b70lc 7/12~nncrvj
+air a ai5: 10~1e2mvke 15~i570bx
+air a ai6: 70~1e2mvke 85~i570bx
+air a ai7: 10~ayyotr 50~1e2mvke
+air b ai5: 10~1m05ba9 15~5b70lc
+air b ai6: 70~1m05ba9 85~5b70lc
+air b ai7: 10~13nzk02 50~1m05ba9
+vsg base: 0pontos~b9ph7z
+vsg vs1: x:2pontos~1f818h9
+vsg vs2: x:2pontos~1f818h9
+vsg vs3: x:2pontos~1f818h9
+vsg vs4: x:2pontos~1f818h9
+vsg vs5: x:1ponto~1y4z7vw
+vsg vs6: x:1ponto~1y4z7vw
+vsg vs7: x:1ponto~1y4z7vw
+vsg vs8: x:−1ponto~f3i3b2
+vsg vsa: 0:0pontos~b9ph7z 2:2pontos~1f818h9 3:3pontos~6324s 4:4pontos~k58xrf
+vsg soma0: 2pontos~1f818h9 4pontos~k58xrf 6pontos~1k0qwx0 8pontos~q2u1ax 9pontos~1a1zwxk 10pontos~mtp902 11pontos~16sv4mp 10pontos~mtp902 14pontos~vp8pji
+vsg soma1: 0pontos~b9ph7z 2pontos~1f818h9 3pontos~6324s 4pontos~k58xrf 3pontos~6324s 4pontos~k58xrf 5pontos~1xep1fp 6pontos~1k0qwx0 8pontos~q2u1ax 10pontos~mtp902 12pontos~1qs109c 14pontos~vp8pji
+aub base: ~vcash8
+aub au1: x:1/6~lcgmhs
+aub au2: x:1/6~lcgmhs
+aub au3: x:1/6~lcgmhs
+aub au4: x:1/6~lcgmhs
+aub au5: x:1/6~lcgmhs
+aub au6: x:1/6~lcgmhs
+aub soma0: 1/6~lcgmhs 2/6~1k84t88 3/6~566mvr 4/6~4oxl73 5/6~c11pym 6/6~jd5uq5
+aub soma1: 1/6~lcgmhs 2/6~1k84t88 3/6~566mvr 4/6~4oxl73 5/6~c11pym 6/6~jd5uq5
+ilas base: ~vcash8
+ilas il1: x:Semcritério~1dd2xes
+ilas il2: x:Semcritério~1dd2xes
+ilas il3: x:Semcritério~1dd2xes
+ilas il4: x:Semcritério~1dd2xes
+ilas id1: x:~v3zqae
+ilas id2: x:~v3zqae
+ilas id3: x:~v3zqae
+ilas id4: x:~v3zqae
+ilas id5: x:~v3zqae
+ilas id6: x:~v3zqae
+ilas id7: x:~v3zqae
+ilas id8: x:~v3zqae
+ilas soma0: Semcritério~1dd2xes ~kq0yjz ~kq0yjz ~kq0yjz ~v3zqae ~ytuc40 ~ylcwmn ~ycvh5a ~y4e1nx ~xvwm6k ~xnf6p7 ~xexr7u
+ilas soma1: ~v3zqae ~ytuc40 ~ylcwmn ~ycvh5a ~y4e1nx ~xvwm6k ~xnf6p7 ~xexr7u ~xexr7u ~xexr7u ~xexr7u ~xexr7u
+got base: ~tfonxa
+got gtu: h:~tfonxa m:~1wnh0c5
+got soma0: ~1wnh0c5
+got soma1: ~tfonxa ~1wnh0c5
+got a gtv: 43 mudanças ~b69sor
+got a gtt: 32 mudanças ~1x9dhbs
+got b gtv: 44 mudanças ~12z88li
+got b gtm: 37 mudanças ~1ran6m2
+dosekg base: ~1k3mlud
+dosekg dkb: d:~1k3mlud p:~1wnh0c5
+dosekg soma0: ~1wnh0c5
+dosekg soma1: ~1k3mlud ~1wnh0c5
+dosekg a dkw: 100.1~26sq0f
+dosekg a dkd: 28 mudanças ~tartpd
+dosekg a dkm: 8046~1k3mlud
+dosekg b dkw: 41 mudanças ~1wrotby
+dosekg b dkd: 42 mudanças ~1dgfr79
+dosekg b dkm: 8046~qise92
+gotas base: ~3oq6pa
+gotas gou: mg:~3oq6pa ui:~jpweo0
+gotas gob: c:~3oq6pa g:~1wnh0c5
+gotas soma0: ~jpweo0 ~1wnh0c5
+gotas soma1: ~3oq6pa ~1wnh0c5 ~1wnh0c5 ~1wnh0c5
+gotas a goc: 32 mudanças ~bolrxd
+gotas a gon: 42 mudanças ~1079y9u
+gotas a god: 38 mudanças ~1bg13uq
+gotas b gog: 42 mudanças ~1q601xq
+gotas b god: 31 mudanças ~mza8rd
+dil base: ~1hotgid
+dil a dlq: 43 mudanças ~1lw3vya
+dil a dlv: 42 mudanças ~19zi1k9
+dil a dld: 60~frmp04 80~ug0z85 120~1nstjo7 160~i4i255 200~1vxwurq 300~1yas7wr 400~pqf9ut 579~frrpwu 799~cck603 1138~1uqio9 1598~1kly09r 2256~142wq0k 3175~ucg5o6 4472~1hotgid
+meq base: ~1nnx0sw
+meq mqs: 0:~1nnx0sw 1:~1wnh0c5 2:~1wnh0c5 3:~1wnh0c5 4:~1bukhmh 5:~2pt0eu 6:~1la4sxj 7:~1mc40oh 8:~1mc40oh 9:~1wnh0c5
+meq mqp0: 0:~3ra6xs 1:~3ra6xs 2:~3ra6xs
+meq soma0: ~1wnh0c5
+meq soma1: ~1nnx0sw ~drjxsl ~1m1ox5f ~1m1ox5f ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1bukhmh ~2pt0eu ~1la4sxj ~1mc40oh ~1mc40oh ~1wnh0c5
+meq a mqe: 25 mudanças ~1yz2hrm
+meq a mql: 39 mudanças ~ot7hvr
+meq a mqg: 43 mudanças ~ou7hwi
+holl base: ~1qll4o9
+holl a hsw: 45.1~1cdeq91
+manutad base: ~1dzdje7
+manutad hva: x:~108d0al
+manutad hvr: x:~108d0al
+manutad hvn: x:~108d0al
+manutad hvo: x:~1ncblqs
+manutad hvi: x:~1b86nki
+manutad soma0: ~108d0al ~108d0al ~108d0al ~1w6t5xd ~h12w6u
+manutad soma1: ~1b86nki ~1b86nki ~h12w6u ~h12w6u ~h12w6u
+manutad a hvw: 42 mudanças ~2rv9ar
+ferroped base: ~1k4oypo
+ferroped frs: _T:~1k4oypo _P:~1wnh0c5 _D:~1wnh0c5
+ferroped soma0: ~1wnh0c5
+ferroped soma1: ~1k4oypo ~1wnh0c5 ~1wnh0c5
+ferroped a fri: 6~1adt3vv 9~1q3kgvd 12~1yzik3a 15~12qevyo 24~1cecs6g
+cort base: ~19d31y0
+cort cod: _25:~19d31y0 _20:~1wjzvn4 _5:~195cng9 _5p:~195cng9 _4:~gk2zv6 _0.75:~m82jao _0.6:~8p8ev7
+cort soma0: ~8p8ev7
+cort soma1: ~19d31y0 ~1wjzvn4 ~195cng9 ~195cng9 ~gk2zv6 ~m82jao ~8p8ev7
+cort a cdd: 43 mudanças ~1yl8joy
+cort b cdd: 42 mudanças ~cxnxu7
+pam base: ~riwdev
+pam a pms: 80.1~riwdev
+pam a pmd: 37.5~riwdev 120~hzvkl2
+pid base: ~bq3frx
+pid pis: F:~bq3frx M:~1y478bh
+pid soma0: ~1y478bh
+pid soma1: ~bq3frx ~1y478bh
+pid a pih: 42 mudanças ~eri320
+pid a piw: 42 mudanças ~1wci0kw
+pid b pih: 41 mudanças ~bv7z5r
+pid b piw: 42 mudanças ~159465d
+cl24 base: ~m7spb6
+cl24 a cuc: 25 mudanças ~6r7o36
+cl24 a cuv: 24 mudanças ~1d5se7o
+cl24 a cpc: 0.37~m7spb6
+rac base: ~j20f9o
+rac a raa: 14~19gogtm 136~j20f9o
+rac a rac2: 298~19gogtm
+homa base: ~431h0u
+homa a hog: 64~431h0u
+ganz base: ~ijr3na
+ganz a gzw: 26 mudanças ~1ltqemn
+ganz a gza: 21 mudanças ~qfxept
+ganz a gzt: 43 mudanças ~lyes85
+phq9 base: 0/27~uzgtpu
+phq9 pq1: 0:0/27~uzgtpu 1:1/27~h0ov1v 2:2/27~31wwdw 3:3/27~1o48zp1
+phq9 pq2: 0:0/27~uzgtpu 1:1/27~h0ov1v 2:2/27~31wwdw 3:3/27~1o48zp1
+phq9 pq3: 0:0/27~uzgtpu 1:1/27~h0ov1v 2:2/27~31wwdw 3:3/27~1o48zp1
+phq9 pq4: 0:0/27~uzgtpu 1:1/27~h0ov1v 2:2/27~31wwdw 3:3/27~1o48zp1
+phq9 pq5: 0:0/27~uzgtpu 1:1/27~h0ov1v 2:2/27~31wwdw 3:3/27~1o48zp1
+phq9 pq6: 0:0/27~uzgtpu 1:1/27~h0ov1v 2:2/27~31wwdw 3:3/27~1o48zp1
+phq9 pq7: 0:0/27~uzgtpu 1:1/27~h0ov1v 2:2/27~31wwdw 3:3/27~1o48zp1
+phq9 pq8: 0:0/27~uzgtpu 1:1/27~h0ov1v 2:2/27~31wwdw 3:3/27~1o48zp1
+phq9 pq9: 0:0/27~uzgtpu 1:1/27~d2wp12 2:2/27~1d8cuj9 3:3/27~ecoy2c
+phq9 soma0: 3/27~1o48zp1 6/27~oeh8db 9/27~1fl963k 12/27~qvrf6z 15/27~1atp9qb 18/27~ut2hls 21/27~f7u4sw 24/27~1vl0wj1 27/27~1ubrou2
+phq9 soma1: 0/27~uzgtpu 1/27~d2wp12 2/27~1d8cuj9 3/27~ecoy2c 3/27~ecoy2c 4/27~1ei53kj 5/27~133vkk9 6/27~1iw00ag 6/27~1iw00ag 7/27~1yo4g0n 8/27~ff4trq 9/27~1vgu4o1 9/27~1vgu4o1 10/27~1whjybs 11/27~hqilnr 12/27~120layu 12/27~120layu 13/27~1mao09x 14/27~7jmnlw 15/27~76ei3l 15/27~76ei3l 16/27~1ydajaa 17/27~1qj2ihv 18/27~1iouhpg 18/27~1iouhpg 19/27~1aumgx1 20/27~1p7ws37 21/27~15nklx0 21/27~15nklx0 22/27~m38fqt 23/27~2iw9km 24/27~1hzo5dj 24/27~1hzo5dj 25/27~yfbz7c 26/27~euzt15 27/27~1ubrou2
+gad7 base: 0/21~am3vw8
+gad7 ga1: 0:0/21~am3vw8 1:1/21~1vofz7d 2:2/21~1hpo0je 3:3/21~13qw1vf
+gad7 ga2: 0:0/21~am3vw8 1:1/21~1vofz7d 2:2/21~1hpo0je 3:3/21~13qw1vf
+gad7 ga3: 0:0/21~am3vw8 1:1/21~1vofz7d 2:2/21~1hpo0je 3:3/21~13qw1vf
+gad7 ga4: 0:0/21~am3vw8 1:1/21~1vofz7d 2:2/21~1hpo0je 3:3/21~13qw1vf
+gad7 ga5: 0:0/21~am3vw8 1:1/21~1vofz7d 2:2/21~1hpo0je 3:3/21~13qw1vf
+gad7 ga6: 0:0/21~am3vw8 1:1/21~1vofz7d 2:2/21~1hpo0je 3:3/21~13qw1vf
+gad7 ga7: 0:0/21~am3vw8 1:1/21~1vofz7d 2:2/21~1hpo0je 3:3/21~13qw1vf
+gad7 soma0: 3/21~13qw1vf 6/21~3jcfl1 9/21~1yoisx4 12/21~1aw8yop 15/21~16ftfsp 18/21~2os4sc 21/21~13u1yl0
+gad7 soma1: 0/21~am3vw8 1/21~1vofz7d 2/21~1hpo0je 3/21~13qw1vf 3/21~13qw1vf 4/21~ps437g 5/21~1g6qd44 6/21~3jcfl1 6/21~3jcfl1 7/21~px2k12 8/21~1casoh3 9/21~1yoisx4 9/21~1yoisx4 10/21~egdlzr 11/21~1u6vbbs 12/21~1aw8yop 12/21~1aw8yop 13/21~rlmm1m 14/21~8b09ej 15/21~16ftfsp 15/21~16ftfsp 16/21~1gv6csa 17/21~1raj9rv 18/21~2os4sc 18/21~2os4sc 19/21~d451rx 20/21~tep1lf 21/21~13u1yl0
+fager base: 7/10~vzfxgf
+fager fg1: 3:7/10~vzfxgf 2:6/10~hn7zoe 1:5/10~171oy6a 0:4/10~1ebdxp6
+fager fg2: 1:7/10~vzfxgf 0:6/10~hn7zoe
+fager fg3: 1:7/10~vzfxgf 0:6/10~hn7zoe
+fager fg4: 0:7/10~vzfxgf 1:8/10~m8dxms 2:9/10~dhhd39 3:10/10~gq9xez
+fager fg5: 1:7/10~vzfxgf 0:6/10~hn7zoe
+fager fg6: 1:7/10~vzfxgf 0:6/10~hn7zoe
+fager soma0: 4/10~1ebdxp6 3/10~1ut0nnf 2/10~1m2ihhc 5/10~171oy6a 4/10~1ebdxp6 3/10~1ut0nnf
+fager soma1: 7/10~vzfxgf 6/10~hn7zoe 6/10~hn7zoe 5/10~171oy6a 5/10~171oy6a 6/10~hn7zoe 7/10~vzfxgf 8/10~m8dxms 8/10~m8dxms 7/10~vzfxgf 7/10~vzfxgf 6/10~hn7zoe 6/10~hn7zoe 5/10~171oy6a 4/10~1ebdxp6 3/10~1ut0nnf
+findrisc base: 6/26~b7w3k6
+findrisc fd1: 0:6/26~b7w3k6 2:8/26~61mkhe
+findrisc fd2: 0:6/26~b7w3k6 1:7/26~1s4c3df
+findrisc fd3: 0:6/26~b7w3k6 2:8/26~61mkhe
+findrisc fd4: 0:6/26~b7w3k6 5:11/26~1phx2ru
+findrisc fd5: 0:6/26~b7w3k6 3:9/26~j013kh 5:11/26~1phx2ru
+findrisc fds: F:6/26~b7w3k6 M:5/26~1ugvpt3
+findrisc soma0: 8/26~61mkhe 9/26~j013kh 11/26~1phx2ru 16/26~1g9gqvp 21/26~124htw7 20/26~klvc7w
+findrisc soma1: 6/26~b7w3k6 5/26~1ugvpt3 5/26~1ugvpt3 8/26~61mkhe 10/26~1cjijor 10/26~1cjijor 15/26~10hcb5i 15/26~10hcb5i 17/26~1w1l6lw 17/26~1w1l6lw 18/26~cslkcz 18/26~cslkcz 20/26~klvc7w
+findrisc a fda: 45~b7w3k6 55~1s4c3df 65~61mkhe
+findrisc a fdw: 40 mudanças ~1undkmu
+findrisc a fdh: 34 mudanças ~1zeva8
+findrisc a fdc: 80~1ugvpt3 88.1~b7w3k6
+findrisc b fda: 45~klvc7w 55~124htw7 65~1kgnl6e
+findrisc b fdw: 40 mudanças ~uwg62q
+findrisc b fdh: 34 mudanças ~4j3fo4
+findrisc b fdc: 94~klvc7w 102.1~124htw7
+meem base: 0/30~14h55w
+meem mt1: x:1/30~1x7grgk
+meem mt2: x:1/30~1x7grgk
+meem mt3: x:1/30~1x7grgk
+meem mt4: x:1/30~1x7grgk
+meem mt5: x:1/30~1x7grgk
+meem ms1: x:1/30~obmd50
+meem ms2: x:1/30~obmd50
+meem ms3: x:1/30~obmd50
+meem ms4: x:1/30~obmd50
+meem ms5: x:1/30~obmd50
+meem mr1: x:1/30~s4hgme
+meem mr2: x:1/30~s4hgme
+meem mr3: x:1/30~s4hgme
+meem mc1: x:1/30~k4ygh2
+meem mc2: x:1/30~k4ygh2
+meem mc3: x:1/30~k4ygh2
+meem mc4: x:1/30~k4ygh2
+meem mc5: x:1/30~k4ygh2
+meem mv1: x:1/30~1dhnpl0
+meem mv2: x:1/30~1dhnpl0
+meem mv3: x:1/30~1dhnpl0
+meem ml1: x:1/30~1kq3uro
+meem ml2: x:1/30~1kq3uro
+meem ml3: x:1/30~1kq3uro
+meem ml4: x:1/30~1kq3uro
+meem ml5: x:1/30~1kq3uro
+meem ml6: x:1/30~1kq3uro
+meem ml7: x:1/30~1kq3uro
+meem ml8: x:1/30~1kq3uro
+meem ml9: x:1/30~1kq3uro
+meem mesc: _20:0/30~14h55w _25:0/30~14h55w _26.5:0/30~14h55w _28:0/30~14h55w _29:0/30~14h55w
+meem soma0: 1/30~1x7grgk 2/30~1u9cbs4 3/30~1rb7w3o 4/30~1od3gf8 5/30~1lez0qs 6/30~9l06qs 7/30~ws5epw 8/30~1jzamp0 9/30~85bsp0 10/30~15dkcg9 11/30~1wdknwr 12/30~ocgxe5 13/30~1fch8un 14/30~1ycyk5t 15/30~icbthv 16/30~11ct4t1 17/30~1kdag47 18/30~4cnpg9 19/30~1gpu9vd 20/30~13a9f28 21/30~10n9sps 22/30~158qbk0 23/30~19u6ue8 24/30~1efnd8g 25/30~1j13w2o 26/30~1nmkeww 27/30~1s80xr4 28/30~1wthglc 29/30~2dtxgg 30/30~mivbo5 30/30~mivbo5
+meem soma1: 0/30~14h55w 0/30~14h55w 0/30~14h55w 0/30~14h55w 0/30~14h55w 1/30~1kq3uro 2/30~15amiec 3/30~pv5610 4/30~afntno 5/30~1u1aj9g 6/30~1elt6w4 7/30~z6buis 8/30~jqui5g 9/30~4bd5s4 10/30~1qpn1zd 11/30~141pkfd 12/30~hds2vd 13/30~10e9e6j 14/30~1jeqphp 15/30~3e3ytr 16/30~mela4x 17/30~15f2lg3 18/30~1wf2wwl 19/30~odz6dz 20/30~1jdfou 21/30~oqinny 22/30~1bxnvn2 23/30~3p1n2 24/30~nau9m6 25/30~1ahzhla 26/30~17jv1wu 27/30~14lqm8e 28/30~11nm6jy 29/30~1oxl2qo 30/30~mivbo5
+spesi base: ~vcash8
+spesi sp1: x:1ponto~1v056il
+spesi sp2: x:1ponto~1v056il
+spesi sp3: x:1ponto~1v056il
+spesi sp4: x:1ponto~1v056il
+spesi sp5: x:1ponto~1v056il
+spesi sp6: x:1ponto~1v056il
+spesi soma0: 1ponto~1v056il 2pontos~h9ddbc 3pontos~wy2so9 4pontos~1cms816 5pontos~1sbhne3 6pontos~8z30rw
+spesi soma1: 1ponto~1v056il 2pontos~h9ddbc 3pontos~wy2so9 4pontos~1cms816 5pontos~1sbhne3 6pontos~8z30rw
+westley base: 0/17~78sj88
+westley wy1: 0:0/17~78sj88 5:5/17~883tde
+westley wy2: 0:0/17~78sj88 4:4/17~1mo48xd 5:5/17~883tde
+westley wy3: 0:0/17~78sj88 1:1/17~tmino9 2:2/17~1g08s4a
+westley wy4: 0:0/17~78sj88 1:1/17~tmino9 2:2/17~1g08s4a
+westley wy5: 0:0/17~78sj88 1:1/17~tmino9 2:2/17~1g08s4a 3:3/17~1230mi8
+westley soma0: 5/17~883tde 10/17~ehhfd3 12/17~jjdlk7 14/17~ja4z8p 17/17~iwa1rg
+westley soma1: 0/17~78sj88 1/17~tmino9 2/17~1g08s4a 3/17~1230mi8 3/17~1230mi8 4/17~1mo48xd 5/17~883tde 5/17~883tde 6/17~1cw9272 7/17~yxh3j3 7/17~yxh3j3 11/17~ipgp4 12/17~jjdlk7 12/17~jjdlk7 17/17~iwa1rg
+ich base: 4/6~1soqa7w
+ich ih3: x:5/6~1bhd7wd
+ich ih4: x:5/6~1bhd7wd
+ich ih1: 2:4/6~1soqa7w 1:3/6~auzakb 0:2/6~hmmfs1
+ich ih2: 1:4/6~1soqa7w 0:3/6~auzakb
+ich ih5: 1:4/6~1soqa7w 0:3/6~auzakb
+ich soma0: 5/6~1bhd7wd 6/6~1rapsdv 4/6~1soqa7w 3/6~auzakb 2/6~hmmfs1
+ich soma1: 4/6~1soqa7w 3/6~auzakb 3/6~auzakb 2/6~hmmfs1 2/6~hmmfs1 1/6~1asn76g 0/6~16rncxl 1/6~1asn76g 2/6~hmmfs1
+hunt base: ~6hd1t1
+hunt hh: 1:~6hd1t1 2:~1yjy3p1 3:~aegixb 4:~13sqebq 5:~w03434
+hunt soma0: ~w03434
+hunt soma1: ~6hd1t1 ~1yjy3p1 ~aegixb ~13sqebq ~w03434
+rankin base: 0/6~5r7pzt
+rankin rk: 0:0/6~5r7pzt 1:1/6~o3dha0 2:2/6~16fj8k7 3:3/6~ux2v51 4:4/6~pd5eqp 5:5/6~13pdciq 6:6/6~15q57gm
+rankin soma0: 6/6~15q57gm
+rankin soma1: 0/6~5r7pzt 1/6~o3dha0 2/6~16fj8k7 3/6~ux2v51 4/6~pd5eqp 5/6~13pdciq 6/6~15q57gm
+killip base: ~1wrw45a
+killip kl: 1:~1wrw45a 2:~gtlv3g 3:~ipsmen 4:~1p5ikr7
+killip soma0: ~1p5ikr7
+killip soma1: ~1wrw45a ~gtlv3g ~ipsmen ~1p5ikr7
+stopbang base: ~vcash8
+stopbang sb1: x:1/8~1xridd0
+stopbang sb2: x:1/8~1xridd0
+stopbang sb3: x:1/8~1xridd0
+stopbang sb4: x:1/8~1xridd0
+stopbang sb5: x:1/8~1xridd0
+stopbang sb6: x:1/8~1xridd0
+stopbang sb7: x:1/8~1xridd0
+stopbang sb8: x:1/8~1xridd0
+stopbang soma0: 1/8~1xridd0 2/8~jbhxt1 3/8~18q5lfx 4/8~8m1tji 5/8~29a7gm 6/8~mudtvr 7/8~17fhgaw 8/8~1s0l2q1
+stopbang soma1: 1/8~1xridd0 2/8~jbhxt1 3/8~18q5lfx 4/8~8m1tji 5/8~29a7gm 6/8~mudtvr 7/8~17fhgaw 8/8~1s0l2q1
+cage base: ~vcash8
+cage cg1: x:1/4~1nhviq8
+cage cg2: x:1/4~1nhviq8
+cage cg3: x:1/4~1nhviq8
+cage cg4: x:1/4~1nhviq8
+cage soma0: 1/4~1nhviq8 2/4~1rks63w 3/4~1ampf7v 4/4~tomobu
+cage soma1: 1/4~1nhviq8 2/4~1rks63w 3/4~1ampf7v 4/4~tomobu
+fois base: 1/7~1apgit7
+fois fo: 1:1/7~1apgit7 2:2/7~1hy8l3u 3:3/7~1p70neh 4:4/7~1upxeaz 5:5/7~p5h2h6 6:6/7~1im4smh 7:7/7~1or222i
+fois soma0: 7/7~1or222i
+fois soma1: 1/7~1apgit7 2/7~1hy8l3u 3/7~1p70neh 4/7~1upxeaz 5/7~p5h2h6 6/7~1im4smh 7/7~1or222i
+pas base: 1/8~u46dxm
+pas pa: 1:1/8~u46dxm 2:2/8~1kk17oo 3:3/8~6suxt5 4:4/8~s2spwq 5:5/8~1dcqi0b 6:6/8~gv1ddi 7:7/8~1wbt96f 8:8/8~1crh308
+pas soma0: 8/8~1crh308
+pas soma1: 1/8~u46dxm 2/8~1kk17oo 3/8~6suxt5 4/8~s2spwq 5/8~1dcqi0b 6/8~gv1ddi 7/8~1wbt96f 8/8~1crh308
+eat10 base: 0/40~1eufbln
+eat10 ea1: 0:0/40~1eufbln 1:1/40~v9w2ze 2:2/40~bpcud5 3:3/40~1qo96zs 4:4/40~ixlapz
+eat10 ea2: 0:0/40~1eufbln 1:1/40~v9w2ze 2:2/40~bpcud5 3:3/40~1qo96zs 4:4/40~ixlapz
+eat10 ea3: 0:0/40~1eufbln 1:1/40~v9w2ze 2:2/40~bpcud5 3:3/40~1qo96zs 4:4/40~ixlapz
+eat10 ea4: 0:0/40~1eufbln 1:1/40~v9w2ze 2:2/40~bpcud5 3:3/40~1qo96zs 4:4/40~ixlapz
+eat10 ea5: 0:0/40~1eufbln 1:1/40~v9w2ze 2:2/40~bpcud5 3:3/40~1qo96zs 4:4/40~ixlapz
+eat10 ea6: 0:0/40~1eufbln 1:1/40~v9w2ze 2:2/40~bpcud5 3:3/40~1qo96zs 4:4/40~ixlapz
+eat10 ea7: 0:0/40~1eufbln 1:1/40~v9w2ze 2:2/40~bpcud5 3:3/40~1qo96zs 4:4/40~ixlapz
+eat10 ea8: 0:0/40~1eufbln 1:1/40~v9w2ze 2:2/40~bpcud5 3:3/40~1qo96zs 4:4/40~ixlapz
+eat10 ea9: 0:0/40~1eufbln 1:1/40~v9w2ze 2:2/40~bpcud5 3:3/40~1qo96zs 4:4/40~ixlapz
+eat10 ea10: 0:0/40~1eufbln 1:1/40~v9w2ze 2:2/40~bpcud5 3:3/40~1qo96zs 4:4/40~ixlapz
+eat10 soma0: 4/40~ixlapz 8/40~1l29vk3 12/40~77tmgq 16/40~19ci7au 20/40~halm4d 24/40~1jfa6yh 28/40~miupth 32/40~1ti26m4 36/40~wlmph4 40/40~4jq4an
+eat10 soma1: 0/40~1eufbln 1/40~v9w2ze 2/40~bpcud5 3/40~1qo96zs 4/40~ixlapz 4/40~ixlapz 5/40~1a81gfa 6/40~2hdk5h 7/40~trtpus 8/40~1l29vk3 8/40~1l29vk3 9/40~dblzaa 10/40~no1d18 11/40~1eyhiqj 12/40~77tmgq 12/40~77tmgq 13/40~yi9s61 14/40~1pspxvc 15/40~i221lj 16/40~19ci7au 16/40~19ci7au 17/40~1lub11 18/40~swagqc 19/40~1k6qmfn 20/40~halm4d 20/40~halm4d 21/40~18l1rto 22/40~udvjv 23/40~s4u196 24/40~1jfa6yh 24/40~1jfa6yh 25/40~bomaoo 26/40~12z2gdz 27/40~1u9im3a 28/40~miupth 28/40~miupth 29/40~1dtavis 30/40~ax5v7i 31/40~127m0wt 32/40~1ti26m4 32/40~1ti26m4 33/40~lreacb 34/40~1d1ug1m 35/40~5b6jrt 36/40~wlmph4 36/40~wlmph4 37/40~1nw2v6f 38/40~g5eywm 39/40~17fv4lx 40/40~4jq4an
+ohis base: ~vcash8
+ohis oh0d: x:~vcash8 0:~172ksmo 1:~172ksmo 2:~172ksmo 3:~172ksmo
+ohis oh0c: x:~172ksmo 0:~172ksmo 1:~172ksmo 2:~172ksmo 3:~172ksmo
+ohis oh1d: x:~172ksmo 0:~172ksmo 1:~172ksmo 2:~172ksmo 3:~172ksmo
+ohis oh1c: x:~172ksmo 0:~172ksmo 1:~172ksmo 2:~172ksmo 3:~172ksmo
+ohis oh2d: x:~172ksmo 0:~172ksmo 1:~172ksmo 2:~172ksmo 3:~172ksmo
+ohis oh2c: x:~172ksmo 0:~172ksmo 1:~172ksmo 2:~172ksmo 3:~172ksmo
+ohis oh3d: x:~172ksmo 0:~172ksmo 1:~172ksmo 2:~172ksmo 3:~172ksmo
+ohis oh3c: x:~172ksmo 0:~172ksmo 1:~172ksmo 2:~172ksmo 3:~172ksmo
+ohis oh4d: x:~172ksmo 0:~172ksmo 1:~172ksmo 2:~172ksmo 3:~172ksmo
+ohis oh4c: x:~172ksmo 0:~172ksmo 1:~172ksmo 2:~172ksmo 3:~172ksmo
+ohis oh5d: x:~172ksmo 0:~172ksmo 1:~172ksmo 2:~172ksmo 3:~172ksmo
+ohis oh5c: x:~172ksmo 0:~172ksmo 1:~172ksmo 2:~172ksmo 3:~172ksmo
+ohis soma0: ~172ksmo ~172ksmo ~172ksmo 6,00/6~7b5emv 6,00/6~7b5emv 6,00/6~7b5emv 6,00/6~7b5emv 6,00/6~7b5emv 6,00/6~7b5emv 6,00/6~7b5emv 6,00/6~7b5emv 6,00/6~7b5emv
+ohis soma1: ~vcash8 ~172ksmo ~172ksmo ~172ksmo ~172ksmo ~172ksmo ~172ksmo ~172ksmo ~172ksmo ~172ksmo ~172ksmo ~172ksmo ~172ksmo ~172ksmo ~172ksmo ~172ksmo 4,50/6~jgmxcq 5,00/6~1v5z0uu 5,50/6~umxd3v 6,00/6~7b5emv 6,00/6~7b5emv 5,00/6~1v5z0uu 5,33/6~18jhqk6 5,67/6~loj0s5 6,00/6~7b5emv 6,00/6~7b5emv 5,00/6~1v5z0uu 5,33/6~18jhqk6 5,67/6~loj0s5 6,00/6~7b5emv 6,00/6~7b5emv 5,25/6~1fdj7jn 5,50/6~umxd3v 5,75/6~euhjso 6,00/6~7b5emv 6,00/6~7b5emv 5,25/6~1fdj7jn 5,50/6~umxd3v 5,75/6~euhjso 6,00/6~7b5emv 6,00/6~7b5emv 5,40/6~11xxp22 5,60/6~nbx15o 5,80/6~8pwd9a 6,00/6~7b5emv 6,00/6~7b5emv 5,40/6~11xxp22 5,60/6~nbx15o 5,80/6~8pwd9a 6,00/6~7b5emv 6,00/6~7b5emv 5,50/6~umxd3v 5,67/6~loj0s5 5,83/6~80g2t7 6,00/6~7b5emv 6,00/6~7b5emv 5,50/6~umxd3v 5,67/6~loj0s5 5,83/6~80g2t7 6,00/6~7b5emv
+cpod base: 3/32~1xdhh48
+cpod cpt: p:3/32~1xdhh48 d:~lhe5ah
+cpod soma0: ~lhe5ah
+cpod soma1: 3/32~1xdhh48 ~lhe5ah
+cpod a cpoc: 24 mudanças ~14uj9jc
+cpod a cpop: 24 mudanças ~19778rh
+cpod a cpoo: 24 mudanças ~1eptprv
+cpod b ceoc: 19 mudanças ~1u9qxi6
+cpod b ceoe: 19 mudanças ~1wwzojn
+cpod b ceoo: 19 mudanças ~1igqa9y
+auditc base: 0/12~1n1xyg3
+auditc au1: 0:0/12~1n1xyg3 1:1/12~r7j3fo 2:2/12~1ue8aed 3:3/12~1eju3xg 4:4/12~1q0nx5x
+auditc au2: 0:0/12~1n1xyg3 1:1/12~r7j3fo 2:2/12~1ue8aed 3:3/12~1eju3xg 4:4/12~1q0nx5x
+auditc au3: 0:0/12~1n1xyg3 1:1/12~r7j3fo 2:2/12~1ue8aed 3:3/12~1eju3xg 4:4/12~1q0nx5x
+auditc aus: F:0/12~1n1xyg3 M:0/12~1ki2b9k
+auditc soma0: 4/12~1q0nx5x 8/12~10uv44p 12/12~1jkbf82 12/12~r08mev
+auditc soma1: 0/12~1n1xyg3 0/12~1ki2b9k 0/12~1ki2b9k 1/12~47mgqx 2/12~myao7e 3/12~15oyvnv 4/12~yjw3re 4/12~yjw3re 5/12~2ph8qz 6/12~15w6fpo 7/12~a1rkp9 8/12~1d8grny 8/12~1d8grny 9/12~he1wnj 10/12~jnyagl 11/12~1munhfa 12/12~r08mev
+audit base: 0/40~15qtfkf
+audit ad1: 0:0/40~15qtfkf 1:1/40~9tdkby 2:2/40~1cx1r2l 3:3/40~gzlvu4 4:4/40~1k3a2kr
+audit ad2: 0:0/40~15qtfkf 1:1/40~9tdkby 2:2/40~1cx1r2l 3:3/40~gzlvu4 4:4/40~1k3a2kr
+audit ad3: 0:0/40~15qtfkf 1:1/40~9tdkby 2:2/40~1cx1r2l 3:3/40~gzlvu4 4:4/40~1k3a2kr
+audit ad4: 0:0/40~15qtfkf 1:1/40~9tdkby 2:2/40~1cx1r2l 3:3/40~gzlvu4 4:4/40~1k3a2kr
+audit ad5: 0:0/40~15qtfkf 1:1/40~9tdkby 2:2/40~1cx1r2l 3:3/40~gzlvu4 4:4/40~1k3a2kr
+audit ad6: 0:0/40~15qtfkf 1:1/40~9tdkby 2:2/40~1cx1r2l 3:3/40~gzlvu4 4:4/40~1k3a2kr
+audit ad7: 0:0/40~15qtfkf 1:1/40~9tdkby 2:2/40~1cx1r2l 3:3/40~gzlvu4 4:4/40~1k3a2kr
+audit ad8: 0:0/40~15qtfkf 1:1/40~9tdkby 2:2/40~1cx1r2l 3:3/40~gzlvu4 4:4/40~1k3a2kr
+audit ad9: 0:0/40~15qtfkf 2:2/40~1cx1r2l 4:4/40~1k3a2kr
+audit ad10: 0:0/40~15qtfkf 2:2/40~1cx1r2l 4:4/40~1k3a2kr
+audit soma0: 4/40~1k3a2kr 8/40~33lwex 12/40~dd99g0 16/40~dtjibt 20/40~1shlwx9 24/40~1c70jch 28/40~vwf5rp 32/40~13blvy 36/40~1jtuaaa 40/40~p0qqej
+audit soma1: 0/40~15qtfkf 2/40~1cx1r2l 4/40~1k3a2kr 4/40~1k3a2kr 6/40~1r9ie2x 8/40~33lwex 8/40~33lwex 9/40~188dibc 10/40~24u3ma 11/40~179lpip 12/40~dd99g0 12/40~dd99g0 13/40~1ii0vcf 14/40~olof9q 15/40~1tqg165 16/40~dtjibt 16/40~dtjibt 17/40~fhmei0 18/40~h5pao7 19/40~its6ue 20/40~1shlwx9 20/40~1shlwx9 21/40~1oeykj2 22/40~1kcb84v 23/40~1g9nvqo 24/40~1c70jch 24/40~1c70jch 25/40~184d6ya 26/40~141puk3 27/40~zz2i5w 28/40~vwf5rp 28/40~vwf5rp 29/40~rtrtdi 30/40~98maoc 31/40~55yya5 32/40~13blvy 32/40~13blvy 33/40~1w1sbgv 34/40~1rz4z2o 35/40~1nwhmoh 36/40~1jtuaaa 36/40~1jtuaaa 37/40~1fr6xw3 38/40~1bojlhw 39/40~17lw93p 40/40~p0qqej
+tace base: 0/5~904rlv
+tace ta2: x:1/5~15lku84
+tace ta3: x:1/5~15lku84
+tace ta4: x:1/5~15lku84
+tace ta1: 0:0/5~904rlv 1:1/5~15lku84 2:2/5~h7gmkg
+tace soma0: 1/5~15lku84 2/5~h7gmkg 3/5~x8q42n 5/5~1tb9331
+tace soma1: 0/5~904rlv 1/5~15lku84 2/5~h7gmkg 3/5~x8q42n 4/5~1d9zlku 5/5~1tb9331
+hsi base: 3/6~lyidn5
+hsi hs1: 3:3/6~lyidn5 2:2/6~ljjz4e 1:1/6~a2wefh 0:0/6~1xncvpo
+hsi hs2: 0:3/6~lyidn5 1:4/6~12x28c0 2:5/6~6nkfmt 3:6/6~i480bq
+hsi soma0: 0/6~1xncvpo 3/6~lyidn5
+hsi soma1: 3/6~lyidn5 4/6~12x28c0 5/6~6nkfmt 6/6~i480bq 6/6~i480bq 5/6~6nkfmt 4/6~12x28c0 3/6~lyidn5
+anosmaco base: ~ry506l
+anosmaco a am1: 20~ry5n64 40~ry6a5n 59.9~ry6x56 79.9~ry7k4p 99.9~ry8748 119.9~ry8u3r 139.9~ry9h3a 159.9~rya42t 179.9~ryar2c 199.9~e1kz5a
+brugada base: ~1hcvt9
+brugada bg1: s:~1hcvt9 n:~1wnh0c5
+brugada bg2: s:~1hcvt9 n:~1hcvt9
+brugada bg3: s:~1hcvt9 n:~1hcvt9
+brugada bg4: s:~1hcvt9 n:~1hcvt9
+brugada soma0: ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~e4n2zs
+brugada soma1: ~1hcvt9 ~1hcvt9 ~1hcvt9 ~1hcvt9 ~1hcvt9 ~1hcvt9 ~1hcvt9 ~1wnh0c5
+steurer base: ~1hcvt9
+steurer st1: s:~1hcvt9 n:~1wnh0c5
+steurer st2: s:~1hcvt9 n:~1hcvt9
+steurer st3: s:~1hcvt9 n:~1hcvt9
+steurer soma0: ~1wnh0c5 ~1wnh0c5 ~1bau0ny
+steurer soma1: ~1hcvt9 ~1hcvt9 ~1hcvt9 ~1hcvt9 ~1hcvt9 ~1wnh0c5
+mascc base: 26/26~1ciijld
+mascc ma1: 5:26/26~1ciijld 3:24/26~138osvj 0:21/26~pby6ss
+mascc ma2: 5:26/26~1ciijld 0:21/26~pby6ss
+mascc ma3: 4:26/26~1ciijld 0:22/26~tyv25p
+mascc ma4: 4:26/26~1ciijld 0:22/26~tyv25p
+mascc ma5: 3:26/26~1ciijld 0:23/26~ylrxim
+mascc ma6: 3:26/26~1ciijld 0:23/26~ylrxim
+mascc ma7: 2:26/26~1ciijld 0:24/26~138osvj
+mascc soma0: 21/26~pby6ss 16/26~14c5k0z 12/26~pzox0n 8/26~xezcvk 5/26~1m66wlv 2/26~bwaed2 0/26~4q22uw
+mascc soma1: 26/26~1ciijld 24/26~138osvj 24/26~138osvj 21/26~pby6ss 21/26~pby6ss 18/26~1bidvj5 18/26~1bidvj5 14/26~x5x8it 14/26~x5x8it 10/26~itglih 10/26~itglih 5/26~1m66wlv 5/26~1m66wlv 3/26~1ezyl3p 0/26~4q22uw
+idcor base: ~1k3f4c4
+idcor a icg: 28~y30dul 29~y2zqv2 30~1k3f4c4 31~1k3ehcl 32~1k3dud2 33~1k3d7dj 34~1k3cke0 35~1k3bxeh 36~1k3baey 37~1uj21mc
+idcor a icd: 0.36~1k3f4c4
+idcor a icw: 10~1k3f4c4
+cfs base: 1/9~stuqg2
+cfs cf: 1:1/9~stuqg2 2:2/9~105yv7l 3:3/9~17i2zz4 4:4/9~1reilyi 5:5/9~1uq1t2r 6:6/9~1mq2yt0 7:7/9~1eq44j9 8:8/9~16q5a9i 9:9/9~yq6fzr
+cfs soma0: 9/9~yq6fzr
+cfs soma1: 1/9~stuqg2 2/9~105yv7l 3/9~17i2zz4 4/9~1reilyi 5/9~1uq1t2r 6/9~1mq2yt0 7/9~1eq44j9 8/9~16q5a9i 9/9~yq6fzr
+painad base: 0/10~dmoyof
+painad pn1: 0:0/10~dmoyof 1:1/10~dq6et1 2:2/10~vj4oqe
+painad pn2: 0:0/10~dmoyof 1:1/10~dq6et1 2:2/10~vj4oqe
+painad pn3: 0:0/10~dmoyof 1:1/10~dq6et1 2:2/10~vj4oqe
+painad pn4: 0:0/10~dmoyof 1:1/10~dq6et1 2:2/10~vj4oqe
+painad pn5: 0:0/10~dmoyof 1:1/10~dq6et1 2:2/10~vj4oqe
+painad soma0: 2/10~vj4oqe 4/10~1y6eaxn 6/10~rpkyjh 8/10~1b1pb0t 10/10~1qvykdw
+painad soma1: 0/10~dmoyof 1/10~dq6et1 2/10~vj4oqe 2/10~vj4oqe 3/10~1dc2ynr 4/10~1y6eaxn 4/10~1y6eaxn 5/10~1cxzmqk 6/10~rpkyjh 6/10~rpkyjh 7/10~1oo3npo 8/10~1b1pb0t 8/10~1b1pb0t 9/10~xfayby 10/10~1qvykdw
+frail base: ~vcash8
+frail fr1: x:1/5~9hj88f
+frail fr2: x:1/5~9hj88f
+frail fr3: x:1/5~9hj88f
+frail fr4: x:1/5~9hj88f
+frail frd0: x:0/5~11x3zcx
+frail frd1: x:0/5~11x3zcx
+frail frd2: x:0/5~11x3zcx
+frail frd3: x:0/5~11x3zcx
+frail frd4: x:0/5~11x3zcx
+frail frd5: x:0/5~11x3zcx
+frail frd6: x:0/5~11x3zcx
+frail frd7: x:0/5~11x3zcx
+frail frd8: x:0/5~11x3zcx
+frail frd9: x:0/5~11x3zcx
+frail frd10: x:0/5~11x3zcx
+frail soma0: 1/5~9hj88f 2/5~1t9az00 3/5~1srhljm 4/5~aoxe9d 4/5~aoxe9d 4/5~aoxe9d 4/5~aoxe9d 4/5~aoxe9d 5/5~royeq1 5/5~royeq1 5/5~royeq1 5/5~royeq1 5/5~royeq1 5/5~royeq1 5/5~royeq1
+frail soma1: 0/5~11x3zcx 0/5~11x3zcx 0/5~11x3zcx 0/5~11x3zcx 1/5~6q2mlk 1/5~6q2mlk 1/5~6q2mlk 1/5~6q2mlk 1/5~6q2mlk 1/5~6q2mlk 1/5~6q2mlk 2/5~39thyh 3/5~kiq37v 4/5~1nme9yi 5/5~royeq1
+tkcole base: ~vcash8
+tkcole tc1: x:~rr0zo2
+tkcole tc2: x:~rr0zo2
+tkcole tc3: x:~rr0zo2
+tkcole tc4: x:~rr0zo2
+tkcole tc5: x:~rr0zo2
+tkcole tc6: x:~rr0zo2
+tkcole tc7: x:~rr0zo2
+tkcole tc8: x:~rr0zo2
+tkcole tc9: x:~rr0zo2
+tkcole tc10: x:~rr0zo2
+tkcole tc11: x:~rr0zo2
+tkcole tc12: x:~rr0zo2
+tkcole tc13: x:~rr0zo2
+tkcole tc14: x:~rr0zo2
+tkcole tc15: x:~rr0zo2
+tkcole tc16: x:~rr0zo2
+tkcole soma0: ~rr0zo2 ~rr0zo2 ~ql7cxd ~ql7cxd ~ql7cxd ~drf4ku ~p7sp7c ~p7sp7c ~p7sp7c ~p7sp7c ~1d5jb4y ~1d5jb4y ~1d5jb4y ~1d5jb4y ~1d5jb4y ~1d5jb4y
+tkcole soma1: ~rr0zo2 ~rr0zo2 ~rr0zo2 ~rr0zo2 ~rr0zo2 ~rr0zo2 ~rr0zo2 ~rr0zo2 ~rr0zo2 ~rr0zo2 ~rr0zo2 ~rr0zo2 ~rr0zo2 ~rr0zo2 ~1d5jb4y ~1d5jb4y
+tkcolang base: ~vcash8
+tkcolang tg1: x:~ggjjx0
+tkcolang tg2: x:~ggjjx0
+tkcolang tg3: x:~ggjjx0
+tkcolang tg4: x:~ggjjx0
+tkcolang tg5: x:~ggjjx0
+tkcolang tg6: x:~ggjjx0
+tkcolang tg7: x:~ggjjx0
+tkcolang tg8: x:~ggjjx0
+tkcolang tg9: x:~ggjjx0
+tkcolang tg10: x:~ggjjx0
+tkcolang tg11: x:~ggjjx0
+tkcolang tg12: x:~ggjjx0
+tkcolang tg13: x:~ggjjx0
+tkcolang tg14: x:~ggjjx0
+tkcolang tg15: x:~ggjjx0
+tkcolang tg16: x:~ggjjx0
+tkcolang tg17: x:~ggjjx0
+tkcolang soma0: ~ggjjx0 ~ggjjx0 ~ql7cxd ~ql7cxd ~drf4ku ~drf4ku ~drf4ku ~p7sp7c ~p7sp7c ~p7sp7c ~p7sp7c ~1d5jb4y ~1d5jb4y ~1d5jb4y ~1d5jb4y ~1d5jb4y ~1d5jb4y
+tkcolang soma1: ~ggjjx0 ~ggjjx0 ~ggjjx0 ~ggjjx0 ~ggjjx0 ~ggjjx0 ~ggjjx0 ~ggjjx0 ~ggjjx0 ~ggjjx0 ~ggjjx0 ~ggjjx0 ~ggjjx0 ~ggjjx0 ~ggjjx0 ~1d5jb4y ~1d5jb4y
+pf base: ~zkje9t
+pf a pfp: 47~1azxj0z 93~zkje9t 139~mrroji 328~12i1h56
+pf a pff: 41 mudanças ~1h9bw25
+pf a pfs: 40 mudanças ~j387nj
+pf a pfe: 5~1ug2tp5
+bps base: 3/12~29dmi5
+bps bp1: 1:3/12~29dmi5 2:4/12~24rbce 3:5/12~20506n 4:6/12~13pmjmu
+bps bp2: 1:3/12~29dmi5 2:4/12~24rbce 3:5/12~20506n 4:6/12~13pmjmu
+bps bp3: 1:3/12~29dmi5 2:4/12~24rbce 3:5/12~20506n 4:6/12~13pmjmu
+bps soma0: 6/12~13pmjmu 9/12~qd0acp 12/12~19n3k29
+bps soma1: 3/12~29dmi5 4/12~24rbce 5/12~20506n 6/12~13pmjmu 6/12~13pmjmu 7/12~bl1rvr 8/12~1ihl23s 9/12~qd0acp 9/12~qd0acp 10/12~uv51lb 11/12~2qk9u8 12/12~19n3k29
+wfns base: ~i1ev2
+wfns wf1: _15:~i1ev2 _13:~1rgv4l4 _7:~1hjbuiv _3:~eqvzrn
+wfns wf2: _0:~i1ev2 _1:~ndjlxp
+wfns soma0: ~eqvzrn ~eqvzrn
+wfns soma1: ~i1ev2 ~ndjlxp ~ndjlxp ~1ntk904 ~1hjbuiv ~eqvzrn
+fisher base: 0/4~o3wnnp
+fisher fm: 0:0/4~o3wnnp 1:1/4~19oicau 2:2/4~oor6e5 3:3/4~empza6 4:4/4~b5bdgm
+fisher soma0: 4/4~b5bdgm
+fisher soma1: 0/4~o3wnnp 1/4~19oicau 2/4~oor6e5 3/4~empza6 4/4~b5bdgm
+phoenix base: 0pontos~1n4vqz6
+phoenix pxc1: x:1ponto~1gwh8t1
+phoenix pxc2: x:1ponto~1gwh8t1
+phoenix pxc3: x:1ponto~1gwh8t1
+phoenix pxc4: x:1ponto~1gwh8t1
+phoenix pxi: x:0pontos~83hbdg
+phoenix px0: _0:0pontos~1n4vqz6 _1:1ponto~g6fj77 _2:1ponto~g6fj77 _3:1ponto~g6fj77 _4:2pontos~1cfxphs _5:2pontos~1cfxphs
+phoenix px1: _0:0pontos~1n4vqz6 _1:1ponto~pndjit _2:2pontos~1vdtq50
+phoenix px2: 0:0pontos~1n4vqz6 1:1ponto~g6fj77 2:2pontos~1cfxphs
+phoenix px3: 0:0pontos~1n4vqz6 1:1ponto~jij7v9 2:2pontos~1j452tw
+phoenix soma0: 1ponto~1gwh8t1 2pontos~1eux2qc 2pontos~1eux2qc 2pontos~1eux2qc 2pontos~1sw2scj 4pontos~krn8dj 6pontos~1gj1oz1 8pontos~1tck4xb 10pontos~1j4z47u
+phoenix soma1: 0pontos~1n4vqz6 1ponto~jij7v9 2pontos~1j452tw 2pontos~1j452tw 3pontos~1dro237 4pontos~18f71ci 4pontos~18f71ci 5pontos~1cjo0xf 6pontos~1go50ic 6pontos~1go50ic 7pontos~1bbnzrn 7pontos~1bbnzrn 7pontos~1bbnzrn 8pontos~15z6z0y 8pontos~15z6z0y 8pontos~1xls50v 9pontos~66wzn6 10pontos~1j4z47u 10pontos~1j4z47u 10pontos~1j4z47u
+phoenix a pxp: 328~12i1h56
+phoenix a pxl: 5~g6fj77 11~1cfxphs
+phoenix a pxm: 17~g6fj77 31~1n4vqz6
+phoenix b pxp: 46~15z6z0y 93~11upzg1 184~xq8zv4 328~12i1h56
+phoenix b pxf: 22.6~11upzg1 45~15z6z0y 90.1~1a3nylv
+phoenix b pxl: 5~10mpya9 11~1ih6fij
+phoenix b pxm: 38~1bbnzrn 52~1go50ic
+pbf base: 10/10~oxvif2
+pbf pb1: 2:10/10~oxvif2 0:8/10~1facqtz
+pbf pb2: 2:10/10~oxvif2 0:8/10~1facqtz
+pbf pb3: 2:10/10~oxvif2 0:8/10~1facqtz
+pbf pb4: 2:10/10~oxvif2 0:8/10~r7n1r4
+pbf pb5: 2:10/10~oxvif2 0:8/10~1facqtz _n:8/8~1idayss
+pbf soma0: 8/10~1facqtz 6/10~1h9xxmz 4/10~tce5k2 2/10~1wei9c9 0/8~10wltq2
+pbf soma1: 10/10~oxvif2 8/10~1facqtz 8/8~1idayss 8/8~1idayss 6/8~16acxh0 6/8~16acxh0 4/8~1s658vq 4/8~1s658vq 2/8~f0tibc 2/8~f0tibc 0/8~10wltq2
+ila base: ~uk4dz2
+ila a il1: 2~1n5xq5f 21~1hen32p
+ila a il2: 2~1n5xq5f 21~1hen32p
+ila a il3: 2~1n5xq5f 21~1hen32p
+ila a il4: 2~1n5xq5f 21~1hen32p
+ila a ilb: 24 mudanças ~1k7dlzq
+gpg base: ~ezmw3l
+gpg a gwp: 43 mudanças ~14okxd7
+gpg a gwh: 29 mudanças ~104uqtz
+gpg a gwa: 43 mudanças ~cv5vu2
+hadlock base: ~1lcmyxj
+fgrbcn base: ~j35dwe
+fgrbcn bc5: x:~j35dwe
+fgrbcn bc6: x:~j35dwe
+fgrbcn bc7: x:~j35dwe
+fgrbcn bc2: 0:~j35dwe 2:~j35dwe 3:~j35dwe
+fgrbcn bc3: 0:~j35dwe 3:~j35dwe 4:~j35dwe
+fgrbcn bc4: 0:~j35dwe 4:~j35dwe
+fgrbcn bc1: u:~j35dwe g:~j35dwe
+fgrbcn bcs: m:~j35dwe f:~j35dwe
+fgrbcn soma0: ~j35dwe ~j35dwe ~j35dwe ~j35dwe ~j35dwe ~j35dwe ~j35dwe ~j35dwe
+fgrbcn soma1: ~j35dwe ~j35dwe ~j35dwe ~j35dwe ~j35dwe ~j35dwe ~j35dwe ~j35dwe ~j35dwe ~j35dwe ~j35dwe ~j35dwe ~j35dwe ~j35dwe ~j35dwe
+fgrbcn a bcw: 23 mudanças ~vl47so
+fgrbcn b bcw: 19 mudanças ~h6uvgc
+amsel base: ~vcash8
+amsel am1: x:1/4~1qdf9lp
+amsel am2: x:1/4~1qdf9lp
+amsel am3: x:1/4~1qdf9lp
+amsel am4: x:1/4~1qdf9lp
+amsel soma0: 1/4~1qdf9lp 2/4~1qlhbku 3/4~131tssp 4/4~1adxxk8
+amsel soma1: 1/4~1qdf9lp 2/4~1qlhbku 3/4~131tssp 4/4~1adxxk8
+nugent base: 4/10~1uytnfk
+nugent ng1: 0:4/10~1uytnfk 1:3/10~14wpo5q 2:2/10~uwe8nf 3:1/10~kw2t54 4:0/10~avrdmt
+nugent ng2: 0:4/10~1uytnfk 1:5/10~1c4vutd 2:6/10~tay276 3:7/10~kmgely 4:8/10~1wh543d
+nugent ng3: 0:4/10~1uytnfk 1:5/10~q4vvb5 2:5/10~q4vvb5 3:6/10~1kc255u 4:6/10~1kc255u
+nugent soma0: 0/10~avrdmt 4/10~1vmeo68 6/10~1kzn5wi
+nugent soma1: 4/10~1uytnfk 5/10~q4vvb5 5/10~q4vvb5 6/10~1kc255u 6/10~1kc255u 6/10~1kc255u 7/10~1bnkhkm 8/10~oh552x 9/10~1apsl8 10/10~6g3sis 10/10~6g3sis 9/10~j7w29o 8/10~1obhoft 7/10~udz8mu 6/10~1kzn5wi
+anticon base: ~1lkccqf
+anticon acnu: x:~1lkccqf
+anticon acob: x:~1lkccqf
+anticon act1: x:~1lkccqf
+anticon act2: x:~1lkccqf
+anticon acmf: x:~s8ewx5
+anticon acha: x:~1vt25vx
+anticon ach1: x:~1vt25vx
+anticon ach2: x:~1vt25vx
+anticon ach3: x:~16y5m25
+anticon acvd: x:~rn64e8
+anticon achg: x:~1lkccqf
+anticon actv: x:~1vt25vx
+anticon acta: x:~1as293u
+anticon actf: x:~1lkccqf
+anticon acci: x:~1vt25vx
+anticon acsm: x:~1lkccqf
+anticon actm: x:~1vt25vx
+anticon acts: x:~1lkccqf
+anticon aciq: x:~1oi9fmw
+anticon acav: x:~1i9x6l0
+anticon acdl: x:~1lkccqf
+anticon acvn: x:~1lkccqf
+anticon acvv: x:~1vt25vx
+anticon acms: x:~1lkccqf
+anticon acma: x:~1vt25vx
+anticon acle: x:~xe60mc
+anticon acl2: x:~1219emx
+anticon acl3: x:~1lkccqf
+anticon acl4: x:~1lkccqf
+anticon acd1: x:~1lkccqf
+anticon acd2: x:~4db4m
+anticon acvb: x:~1lkccqf
+anticon acvc: x:~1lkccqf
+anticon accl: x:~1lkccqf
+anticon acgp: x:~1lkccqf
+anticon achp: x:~1vt25vx
+anticon acci2: x:~1ekut75
+anticon acfn: x:~1lkccqf
+anticon acad: x:~z0smoa
+anticon achc: x:~19nguh0
+anticon acfc: x:~1lkccqf
+anticon acfe: x:~1lkccqf
+anticon actl: x:~1lkccqf
+anticon acm1: x:~1j5xue6
+anticon acm2: x:~6w7o3v
+anticon acm3: x:~1lkccqf
+anticon acsg: x:~dt9uu0
+anticon acsi: x:~1lkccqf
+anticon acir: x:~1lkccqf
+anticon acen: x:~1lkccqf
+anticon acdm: x:~1lkccqf
+anticon acni: x:~1lkccqf
+anticon accc: x:~10qpgrb
+anticon acce: x:~10qpgrb
+anticon acco: x:~10qpgrb
+anticon acmi: x:~10qpgrb
+anticon acan: x:~1lkccqf
+anticon acdi: x:~10qpgrb
+anticon acis: x:~10qpgrb
+anticon acvg: x:~1lkccqf
+anticon acit: x:~4kuc22
+anticon acdp: x:~1lkccqf
+anticon acec: x:~1lkccqf
+anticon actp: x:~10qpgrb
+anticon acdt: x:~10qpgrb
+anticon acdu: x:~10qpgrb
+anticon achv: x:~1lkccqf
+anticon achw: x:~10qpgrb
+anticon acef: x:~1lkccqf
+anticon acac: x:~e2vuth
+anticon aclt: x:~1vt25vx
+anticon acrf: x:~e2vuth
+anticon acut: s:~1lkccqf n:~tzwo7q
+anticon acdg: b:~1lkccqf m:~h5d9rv x:~2rt718
+anticon acpf: x:~1lkccqf l:~1lkccqf i:~113kmu0 p:~6gmc8b r:~75hutk
+anticon achm: c:~1lkccqf s:~5fi06
+anticon acpp: n:~1lkccqf a:~1wnh0c5 s:~1wnh0c5 ab:~1wnh0c5
+anticon soma0: ~1lkccqf ~1lkccqf ~1lkccqf ~1lkccqf ~s8ewx5 ~1vymvno ~f1h2qy ~19atwxn ~hfghdg ~auwuam ~auwuam ~auwuam ~1xmvv5k ~1xmvv5k ~1xmvv5k ~1xmvv5k ~1xmvv5k ~1xmvv5k ~16nwx72 ~1n5ah3x ~1n5ah3x ~1n5ah3x ~1n5ah3x ~1n5ah3x ~1n5ah3x ~fcaezz ~sd3oy5 ~sd3oy5 ~sd3oy5 ~sd3oy5 ~sd3oy5 ~sd3oy5 ~sd3oy5 ~sd3oy5 ~sd3oy5 ~sd3oy5 ~us803v ~us803v ~jczabh ~1usrvj9 ~1usrvj9 ~1usrvj9 ~1usrvj9 ~zk3ahy ~10yrg46 ~10yrg46 ~hxtdst ~hxtdst ~hxtdst ~hxtdst ~hxtdst ~hxtdst ~hxtdst ~hxtdst ~hxtdst ~hxtdst ~hxtdst ~hxtdst ~hxtdst ~hxtdst ~hxtdst ~hxtdst ~hxtdst ~hxtdst ~hxtdst ~hxtdst ~hxtdst ~hxtdst ~hxtdst ~hxtdst ~hxtdst ~hxtdst ~tzwo7q ~4mtru1
+anticon soma1: ~1lkccqf ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~4mtru1
+anticon a acid: 40~dves3y
+anticon b acid: 21~4mtru1
+rotterdam base: ~vcash8
+rotterdam ro1: x:1/3~1kg9yts
+rotterdam ro2: x:1/3~1kg9yts
+rotterdam ro3: x:1/3~1kg9yts
+rotterdam ro4: x:0/3~14xhz75
+rotterdam soma0: 1/3~1kg9yts 2/3~7gcedc 3/3~mz4dzz 3/3~1eqcsxf
+rotterdam soma1: 0/3~14xhz75 1/3~1kg9yts 2/3~1ngxifo 3/3~1eqcsxf
+ferriman base: 0/36~1y9u8z9
+ferriman fg10: 0:0/36~1y9u8z9 1:1/36~1tfrems 2:2/36~1olokab 3:3/36~1jrlpxu 4:4/36~iyfldr
+ferriman fg11: 0:0/36~1y9u8z9 1:1/36~1tfrems 2:2/36~1olokab 3:3/36~1jrlpxu 4:4/36~iyfldr
+ferriman fg12: 0:0/36~1y9u8z9 1:1/36~1tfrems 2:2/36~1olokab 3:3/36~1jrlpxu 4:4/36~iyfldr
+ferriman fg13: 0:0/36~1y9u8z9 1:1/36~1tfrems 2:2/36~1olokab 3:3/36~1jrlpxu 4:4/36~iyfldr
+ferriman fg14: 0:0/36~1y9u8z9 1:1/36~1tfrems 2:2/36~1olokab 3:3/36~1jrlpxu 4:4/36~iyfldr
+ferriman fg15: 0:0/36~1y9u8z9 1:1/36~1tfrems 2:2/36~1olokab 3:3/36~1jrlpxu 4:4/36~iyfldr
+ferriman fg16: 0:0/36~1y9u8z9 1:1/36~1tfrems 2:2/36~1olokab 3:3/36~1jrlpxu 4:4/36~iyfldr
+ferriman fg17: 0:0/36~1y9u8z9 1:1/36~1tfrems 2:2/36~1olokab 3:3/36~1jrlpxu 4:4/36~iyfldr
+ferriman fg18: 0:0/36~1y9u8z9 1:1/36~1tfrems 2:2/36~1olokab 3:3/36~1jrlpxu 4:4/36~iyfldr
+ferriman soma0: 4/36~iyfldr 8/36~1v993ph 12/36~1hlue7w 16/36~dweygo 20/36~1vm7pdr 24/36~rws9mj 28/36~1n8gvuf 32/36~15x5kse 36/36~27q516
+ferriman soma1: 0/36~1y9u8z9 1/36~1tfrems 2/36~1olokab 3/36~1jrlpxu 4/36~iyfldr 4/36~iyfldr 5/36~1e03zby 6/36~1fleslj 7/36~1nfby5i 8/36~1v993ph 8/36~1v993ph 9/36~4227ac 10/36~11y033y 11/36~19rx8nx 12/36~1hlue7w 12/36~1hlue7w 13/36~1pfrjrv 14/36~1x9opbu 15/36~62hswp 16/36~dweygo 16/36~dweygo 17/36~lqc40n 18/36~tk99km 19/36~11e6f4l 20/36~1vm7pdr 20/36~1vm7pdr 21/36~4f0sym 22/36~c8xyil 23/36~k2v42k 24/36~rws9mj 24/36~rws9mj 25/36~zqpf6i 26/36~17kmkqh 27/36~1fejqag 28/36~1n8gvuf 28/36~1n8gvuf 29/36~1v2e1ee 30/36~q9b9og 31/36~y38f8f 32/36~15x5kse 32/36~15x5kse 33/36~1dr2qcd 34/36~1lkzvwc 35/36~1tex1gb 36/36~27q516
+ramsay base: 1/6~13i36li
+ramsay rm: 1:1/6~13i36li 2:2/6~jcrc4d 3:3/6~1fftxcj 4:4/6~azhrp7 5:5/6~1jt3ohe 6:6/6~14jrd9v
+ramsay soma0: 6/6~14jrd9v
+ramsay soma1: 1/6~13i36li 2/6~jcrc4d 3/6~1fftxcj 4/6~azhrp7 5/6~1jt3ohe 6/6~14jrd9v
+eva base: 0/10~1p06fe7
+eva ev: _0:0/10~1p06fe7 _1:1/10~5l7oiv _2:2/10~931nxk _3:3/10~ckvnc9 _4:4/10~yld9sd _5:5/10~1ehvzwu _6:6/10~1ueeq1b _7:7/10~1rekmf2 _8:8/10~t1utfj _9:9/10~1tq92f4 _10:10/10~18w3a7a
+eva soma0: 10/10~18w3a7a
+eva soma1: 0/10~1p06fe7 1/10~5l7oiv 2/10~931nxk 3/10~ckvnc9 4/10~yld9sd 5/10~1ehvzwu 6/10~1ueeq1b 7/10~1rekmf2 8/10~t1utfj 9/10~1tq92f4 10/10~18w3a7a
+borg base: 0/10~1nqv9qa
+borg bg: 0:0/10~1nqv9qa 0.5:0,5/10~29ft57 1:1/10~19s3b2b 2:2/10~vtbcec 3:3/10~16zw2i7 4:4/10~1ahq1ww 5:5/10~cr0pze 6:6/10~5zm76x 7:7/10~1y9bqdk 8:8/10~1rhx7l3 9:9/10~1kqiosm 10:10/10~4qid0g
+borg soma0: 10/10~4qid0g
+borg soma1: 0/10~1nqv9qa 0,5/10~29ft57 1/10~19s3b2b 2/10~vtbcec 3/10~16zw2i7 4/10~1ahq1ww 5/10~cr0pze 6/10~5zm76x 7/10~1y9bqdk 8/10~1rhx7l3 9/10~1kqiosm 10/10~4qid0g
+flebite base: 0/4~aghzx2
+flebite fl: 0:0/4~aghzx2 1:1/4~1r8jm0e 2:2/4~1n0vq19 3:3/4~isbi1v 4:4/4~you86c
+flebite soma0: 4/4~you86c
+flebite soma1: 0/4~aghzx2 1/4~1r8jm0e 2/4~1n0vq19 3/4~isbi1v 4/4~you86c
+fugulin base: 12/48~1prs6kp
+fugulin fu0: 1:12/48~1prs6kp 2:13/48~27bpai 3:14/48~dnz9zf 4:15/48~p4muoc
+fugulin fu1: 1:12/48~1prs6kp 2:13/48~27bpai 3:14/48~dnz9zf 4:15/48~p4muoc
+fugulin fu2: 1:12/48~1prs6kp 2:13/48~27bpai 3:14/48~dnz9zf 4:15/48~p4muoc
+fugulin fu3: 1:12/48~1prs6kp 2:13/48~27bpai 3:14/48~dnz9zf 4:15/48~p4muoc
+fugulin fu4: 1:12/48~1prs6kp 2:13/48~27bpai 3:14/48~dnz9zf 4:15/48~p4muoc
+fugulin fu5: 1:12/48~1prs6kp 2:13/48~27bpai 3:14/48~dnz9zf 4:15/48~p4muoc
+fugulin fu6: 1:12/48~1prs6kp 2:13/48~27bpai 3:14/48~dnz9zf 4:15/48~p4muoc
+fugulin fu7: 1:12/48~1prs6kp 2:13/48~27bpai 3:14/48~dnz9zf 4:15/48~p4muoc
+fugulin fu8: 1:12/48~1prs6kp 2:13/48~27bpai 3:14/48~dnz9zf 4:15/48~p4muoc
+fugulin fu9: 1:12/48~1prs6kp 2:13/48~27bpai 3:14/48~dnz9zf 4:15/48~p4muoc
+fugulin fu10: 1:12/48~1prs6kp 2:13/48~27bpai 3:14/48~dnz9zf 4:15/48~p4muoc
+fugulin fu11: 1:12/48~1prs6kp 2:13/48~27bpai 3:14/48~dnz9zf 4:15/48~p4muoc
+fugulin soma0: 15/48~p4muoc 18/48~17181yo 21/48~zssbmg 24/48~ibjhvf 27/48~zq42ri 30/48~ohsdbh 33/48~yh2a8a 36/48~1xnpaoq 39/48~wci0yl 42/48~hzc31x 45/48~1fp8vaw 48/48~ee1lkr
+fugulin soma1: 12/48~1prs6kp 13/48~27bpai 14/48~dnz9zf 15/48~p4muoc 15/48~p4muoc 16/48~10lafd9 17/48~1c1y026 18/48~17181yo 18/48~17181yo 19/48~499pan 20/48~3jmmbd 21/48~zssbmg 21/48~zssbmg 22/48~1w1y0xj 23/48~ciomwq 24/48~ibjhvf 24/48~ibjhvf 25/48~o4ecu4 26/48~tx97st 27/48~zq42ri 27/48~zq42ri 28/48~15iyxq7 29/48~1xoyf9f 30/48~ohsdbh 30/48~ohsdbh 31/48~1fhx0y4 32/48~7gxmln 33/48~yh2a8a 33/48~yh2a8a 34/48~1ph6xux 35/48~yqp0m1 36/48~1xnpaoq 36/48~1xnpaoq 37/48~xjlisb 38/48~1wglsv0 39/48~wci0yl 39/48~wci0yl 40/48~j6fkvn 41/48~1i3fuyc 42/48~hzc31x 42/48~hzc31x 43/48~1gwcd4m 44/48~gs8l87 45/48~1fp8vaw 45/48~1fp8vaw 46/48~fl53eh 47/48~1ei5dh6 48/48~ee1lkr
+charlson base: 0pontos~1o2qvso
+charlson ch1: x:1ponto~1wptj8b
+charlson ch2: x:1ponto~1wptj8b
+charlson ch3: x:1ponto~1wptj8b
+charlson ch4: x:1ponto~1wptj8b
+charlson ch5: x:1ponto~1wptj8b
+charlson ch6: x:1ponto~1wptj8b
+charlson ch7: x:1ponto~1wptj8b
+charlson ch8: x:1ponto~1wptj8b
+charlson ch9: x:2pontos~qiz8qi
+charlson ch10: x:2pontos~qiz8qi
+charlson ch11: x:2pontos~qiz8qi
+charlson ch12: x:2pontos~qiz8qi
+charlson ch13: x:6pontos~mk858v
+charlson chA: 0:0pontos~1o2qvso 1:1ponto~1wptj8b 2:2pontos~qiz8qi 3:3pontos~1577w41 4:4pontos~9ct13m
+charlson chL: 0:0pontos~1o2qvso 1:1ponto~1wptj8b 3:3pontos~1577w41
+charlson chD: 0:0pontos~1o2qvso 1:1ponto~1wptj8b 2:2pontos~qiz8qi
+charlson chT: 0:0pontos~1o2qvso 2:2pontos~qiz8qi 6:6pontos~mk858v
+charlson soma0: 1ponto~1wptj8b 2pontos~qiz8qi 3pontos~1577w41 4pontos~9ct13m 5pontos~9ua5v4 6pontos~mk858v 7pontos~za64mm 8pontos~1c0440d 10pontos~jjxati 12pontos~18zt9l0 14pontos~1yfp8ci 16pontos~ouh54w 22pontos~d5eekl 26pontos~1s16c3l 29pontos~v5w89q 31pontos~13m5m5j 37pontos~18wpggx
+charlson soma1: 0pontos~1o2qvso 2pontos~qiz8qi 6pontos~mk858v 6pontos~mk858v 7pontos~za64mm 8pontos~1c0440d 8pontos~1c0440d 9pontos~1oq23e4 11pontos~w9va79 11pontos~w9va79 12pontos~18zt9l0 13pontos~1lpr8yr 14pontos~1yfp8ci 15pontos~c4j5r5 21pontos~fgf6u 23pontos~pvcdyc 25pontos~1fb8cpu 27pontos~5q09i8 29pontos~v5w89q 30pontos~qw7mrs 31pontos~13m5m5j 32pontos~1gc3lja 33pontos~1t21kx1 34pontos~6qvibo 35pontos~jgthpf 36pontos~w6rh36 37pontos~18wpggx
+mnasf base: 0/14~1k6e74v
+mnasf mn1: 0:0/14~1k6e74v 1:1/14~ltoe5c 2:2/14~1mi2n4x
+mnasf mn2: 0:0/14~1k6e74v 1:1/14~ltoe5c 2:2/14~1mi2n4x 3:3/14~o5cu5e
+mnasf mn3: 0:0/14~1k6e74v 1:1/14~ltoe5c 2:2/14~1mi2n4x
+mnasf mn4: 0:0/14~1k6e74v 2:2/14~1mi2n4x
+mnasf mn5: 0:0/14~1k6e74v 1:1/14~ltoe5c 2:2/14~1mi2n4x
+mnasf mn6: 0:0/14~1k6e74v 1:1/14~ltoe5c 2:2/14~1mi2n4x 3:3/14~o5cu5e 0p:0/14~1k6e74v 3p:3/14~o5cu5e
+mnasf soma0: 2/14~1mi2n4x 5/14~qh1a5g 7/14~sspq5i 9/14~9wugzg 11/14~ci0iw3 14/14~174fm7p
+mnasf soma1: 0/14~1k6e74v 1/14~ltoe5c 2/14~1mi2n4x 3/14~o5cu5e 0/14~1k6e74v 3/14~o5cu5e 3/14~o5cu5e 4/14~1otr34z 5/14~qh1a5g 5/14~qh1a5g 7/14~sspq5i 7/14~sspq5i 8/14~1genhdn 9/14~9wugzg 9/14~9wugzg 10/14~1iztjaa 11/14~ci0iw3 12/14~1o5acxj 12/14~1o5acxj 13/14~g4ayl2 14/14~174fm7p
+man base: 1/30~1x1fgdc
+man ma1: 0:1/30~1x1fgdc 1:2/30~1h0ib9c 2:3/30~10zl65c
+man ma2: 0:1/30~1x1fgdc 1:2/30~1h0ib9c 2:3/30~10zl65c 3:4/30~kyo11c
+man ma3: 0:1/30~1x1fgdc 1:2/30~1h0ib9c 2:3/30~10zl65c
+man ma4: 0:1/30~1x1fgdc 2:3/30~10zl65c
+man ma5: 0:1/30~1x1fgdc 1:2/30~1h0ib9c 2:3/30~10zl65c
+man ma6: 0:1/30~1x1fgdc 1:2/30~1h0ib9c 2:3/30~10zl65c 3:4/30~kyo11c
+man ma7: 1:1/30~1x1fgdc 0:0/30~tgpn8i
+man ma8: 0:1/30~1x1fgdc 1:2/30~11l17j2
+man ma9: 0:1/30~1x1fgdc 1:2/30~11l17j2
+man ma10: 0:1/30~1x1fgdc 1:2/30~11l17j2 2:3/30~64myos
+man ma11: 0:1/30~1x1fgdc 0.5:1,5/30~1xdafj4 1:2/30~11l17j2
+man ma12: 0:1/30~1x1fgdc 1:2/30~11l17j2
+man ma13: 0:1/30~1x1fgdc 0.5:1,5/30~1xdafj4 1:2/30~11l17j2
+man ma14: 0:1/30~1x1fgdc 1:2/30~11l17j2 2:3/30~64myos
+man ma15: 0:1/30~1x1fgdc 1:2/30~11l17j2 2:3/30~64myos
+man ma16: 0:1/30~1x1fgdc 0.5:1,5/30~1xdafj4 1:2/30~11l17j2 2:3/30~64myos
+man ma17: 0:1/30~1x1fgdc 0.5:1,5/30~1xdafj4 1:2/30~11l17j2
+man ma18: 0:1/30~1x1fgdc 1:2/30~11l17j2
+man soma0: 3/30~10zl65c 6/30~1nxxssg 8/30~rw3ikg 10/30~193m7gb 12/30~pv89gm 15/30~ggezxo 14/30~bcgi6k 15/30~ggezxo 16/30~lkdhos 18/30~1f5zo80 19/30~1bkdy80 20/30~tga1x1 21/30~puobx1 23/30~ingvx1 25/30~fj2tr5 27/30~1jwhun5 28/30~14knc3l 29/30~p8stk1
+man soma1: 1/30~1x1fgdc 2/30~11l17j2 2/30~11l17j2 2,5/30~1wakgim 3/30~64myos 3/30~64myos 3,5/30~1v7uhi4 4/30~19pcrtm 5/30~e8yizc 5/30~e8yizc 6/30~1htoc46 7/30~mda39w 7/30~mda39w 8/30~1pxzweq 9/30~uhlnkg 9/30~uhlnkg 9,5/30~1orinf4 10/30~mrkt9u 10/30~mrkt9u 11/30~rvjb0y 11/30~rvjb0y 11,5/30~qa52mc 12/30~wzhss2 12/30~wzhss2 13/30~123gaj6 14/30~177esaa 14/30~177esaa 15/30~1cbda1e 15/30~1cbda1e 16/30~1hfbrsi 16/30~1hfbrsi 15/30~1cbda1e 15/30~1cbda1e 16/30~1cqm9f6 17/30~680lly 18/30~1wytf7q 18/30~1wytf7q 19/30~1ooi6ue 20/30~11vos63 20/30~11vos63 22/30~lb2bff 22/30~lb2bff 23/30~d0r323 24/30~qs3nsw 24/30~qs3nsw 25/30~y9wv8h 26/30~e9cubl 27/30~1t9wvdt 27/30~1t9wvdt 28/30~199cugx 29/30~p8stk1
+nrs base: 0/7~18mbio0
+nrs nr1: 0:0/7~18mbio0 1:1/7~bdk0m7 2:2/7~1d5wkji 3:3/7~h9qcq3
+nrs nr2: 0:0/7~18mbio0 1:1/7~bdk0m7 2:2/7~1d5wkji 3:3/7~h9qcq3
+nrs nr3: 0:0/7~18mbio0 1:1/7~bdk0m7
+nrs soma0: 3/7~h9qcq3 6/7~htxzgo 7/7~i0oj1j
+nrs soma1: 0/7~18mbio0 1/7~bdk0m7 1/7~bdk0m7 2/7~1d5wkji 3/7~h9qcq3 4/7~hggway 4/7~hggway 5/7~hn7fvt 6/7~htxzgo 7/7~i0oj1j
+cirsg base: 0/56~1wonc0l
+cirsg cg20: 0:0/56~1wonc0l 1:1/56~1itsfrx 2:2/56~ulj2gt 3:3/56~2zm40t 4:4/56~w9r0tb
+cirsg cg21: 0:0/56~1wonc0l 1:1/56~1itsfrx 2:2/56~ulj2gt 3:3/56~2zm40t 4:4/56~w9r0tb
+cirsg cg22: 0:0/56~1wonc0l 1:1/56~1itsfrx 2:2/56~ulj2gt 3:3/56~2zm40t 4:4/56~w9r0tb
+cirsg cg23: 0:0/56~1wonc0l 1:1/56~1itsfrx 2:2/56~ulj2gt 3:3/56~2zm40t 4:4/56~w9r0tb
+cirsg cg24: 0:0/56~1wonc0l 1:1/56~1itsfrx 2:2/56~ulj2gt 3:3/56~2zm40t 4:4/56~w9r0tb
+cirsg cg25: 0:0/56~1wonc0l 1:1/56~1itsfrx 2:2/56~ulj2gt 3:3/56~2zm40t 4:4/56~w9r0tb
+cirsg cg26: 0:0/56~1wonc0l 1:1/56~1itsfrx 2:2/56~ulj2gt 3:3/56~2zm40t 4:4/56~w9r0tb
+cirsg cg27: 0:0/56~1wonc0l 1:1/56~1itsfrx 2:2/56~ulj2gt 3:3/56~2zm40t 4:4/56~w9r0tb
+cirsg cg28: 0:0/56~1wonc0l 1:1/56~1itsfrx 2:2/56~ulj2gt 3:3/56~2zm40t 4:4/56~w9r0tb
+cirsg cg29: 0:0/56~1wonc0l 1:1/56~1itsfrx 2:2/56~ulj2gt 3:3/56~2zm40t 4:4/56~w9r0tb
+cirsg cg30: 0:0/56~1wonc0l 1:1/56~1itsfrx 2:2/56~ulj2gt 3:3/56~2zm40t 4:4/56~w9r0tb
+cirsg cg31: 0:0/56~1wonc0l 1:1/56~1itsfrx 2:2/56~ulj2gt 3:3/56~2zm40t 4:4/56~w9r0tb
+cirsg cg32: 0:0/56~1wonc0l 1:1/56~1itsfrx 2:2/56~ulj2gt 3:3/56~2zm40t 4:4/56~w9r0tb
+cirsg cg33: 0:0/56~1wonc0l 1:1/56~1itsfrx 2:2/56~ulj2gt 3:3/56~2zm40t 4:4/56~w9r0tb
+cirsg soma0: 4/56~w9r0tb 8/56~1w4s60z 12/56~50n618 16/56~14vob8w 20/56~3ro7vt 24/56~13mpd3h 28/56~4gmgc1 32/56~12dqey2 36/56~37ni6m 40/56~1a609dp 44/56~1qxioqr 48/56~8nx24p 52/56~5pjp7o 56/56~mh24kq
+cirsg soma1: 0/56~1wonc0l 1/56~1itsfrx 2/56~ulj2gt 3/56~2zm40t 4/56~w9r0tb 4/56~w9r0tb 5/56~n6wnnh 6/56~1gh1l6n 7/56~12un98h 8/56~1w4s60z 8/56~1w4s60z 9/56~uxd142 10/56~1oe0n60 11/56~1armb7u 12/56~50n618 12/56~50n618 13/56~12uc33f 14/56~p7xqek 15/56~bljege 16/56~14vob8w 16/56~14vob8w 17/56~3o96bz 18/56~1p2yvm8 19/56~1bgkjo2 20/56~3ro7vt 20/56~3ro7vt 21/56~11ld4y0 22/56~nyys95 23/56~ackgaz 24/56~13mpd3h 24/56~13mpd3h 25/56~2fa86k 26/56~1ntzxgt 27/56~1a7llin 28/56~4gmgc1 28/56~4gmgc1 29/56~12abde8 30/56~mpzu3q 31/56~93li5k 32/56~12dqey2 32/56~12dqey2 33/56~16ba15 34/56~1ml0zbe 35/56~18ymnd8 36/56~37ni6m 36/56~37ni6m 37/56~1cch67m 38/56~1g8sknl 39/56~1k53zu9 40/56~1a609dp 40/56~1a609dp 41/56~451u00 42/56~1hxr7s1 43/56~wpd6kh 44/56~1qxioqr 44/56~1qxioqr 45/56~kwk9d2 46/56~1yp9n53 47/56~1dgvlxj 48/56~8nx24p 48/56~8nx24p 49/56~11o2oq4 50/56~1vqwa82 51/56~1aii90i 52/56~5pjp7o 52/56~5pjp7o 53/56~yppbt3 54/56~dhanm0 55/56~1ra0odk 56/56~mh24kq
+carg base: ~vcash8
+carg cr1: x:2/23~fklsks
+carg cr2: x:2/23~fklsks
+carg cr3: x:2/23~fklsks
+carg cr4: x:2/23~fklsks
+carg cr5: x:3/23~bhyg6l
+carg cr6: x:3/23~bhyg6l
+carg cr7: x:2/23~fklsks
+carg cr8: x:3/23~bhyg6l
+carg cr9: x:2/23~fklsks
+carg cr10: x:1/23~jn94yz
+carg cr11: x:1/23~jn94yz
+carg soma0: 2/23~fklsks 4/23~7fb3se 6/23~ijkxpl 8/23~mim3vv 11/23~1nx7drw 14/23~1bp9clb 16/23~13jynsx 19/23~rc0mmc 21/23~4o7riz 22/23~lkf4s 23/23~1vk14pp
+carg soma1: 1/23~jn94yz 2/23~fklsks 4/23~7fb3se 7/23~kj3isq 9/23~oi4oz0 12/23~1juk1dp 15/23~17mm074 17/23~zhbbeq 19/23~rc0mmc 21/23~4o7riz 23/23~1vk14pp
+nyha base: ~1iwwlb9
+nyha ny: 1:~1iwwlb9 2:~7q5tfr 3:~1e7xtxw 4:~8q62v4
+nyha soma0: ~8q62v4
+nyha soma1: ~1iwwlb9 ~7q5tfr ~1e7xtxw ~8q62v4
+lpp base: ~10r511b
+lpp lp: 1:~10r511b 2:~1dosxqw 3:~1dosxqw 4:~1dosxqw N:~fxocmg T:~bpstzp
+lpp soma0: ~bpstzp
+lpp soma1: ~10r511b ~1dosxqw ~1dosxqw ~1dosxqw ~fxocmg ~bpstzp
+gold base: ~1caxomh
+gold gdr: x:~1mjhlw8
+gold gde: _0:~1caxomh _1:~1caxomh
+gold gds: _0:~1caxomh _1:~1caxomh
+gold soma0: ~1mjhlw8 ~ndka1h ~ndka1h
+gold soma1: ~1caxomh ~1caxomh ~1caxomh ~1caxomh ~ndka1h
+espiro base: ~13ba4rh
+espiro spsx: F:~13ba4rh M:~13ba4rh
+espiro soma0: ~13ba4rh
+espiro soma1: ~13ba4rh ~13ba4rh
+espiro a spa: 13~1b3xdil 20~13ba4rh 86~1vg84tl
+espiro a sph: 100.6~4cvqi9 123.2~1cltmn4 131.4~nrx36s 137~13ba4rh 182.1~nrx36s
+espiro a spf: 27 mudanças ~1usm0dp
+espiro a spv: 0.11~9yyjlu 0.13~hrlchs 0.16~tgjjtp 0.2~1jvcixw 0.24~fi2qo 0.29~jx32yj 0.36~1m0u9en 0.44~szssbm 0.54~7re44j 0.56~fk0x0h 0.67~1x91p8h 0.82~1v8wsbh 1.01~1mo4mvr
+espiro a spf2: 1~13ba4rh 1.26~yvngxp 1.86~1mzqf9x 2.41~1pbcu4l
+espiro a spv2: 1.01~1mo4mvr
+espiro b spa: 13~1b3xdil 25~13ba4rh 87~1vg84tl
+espiro b sph: 99~4cvqi9 112.7~6afs6q 118.3~1cltmn4 152~13ba4rh 192.1~nrx36s
+espiro b spf: 27 mudanças ~1aogsh1
+espiro b spv: 0.11~9yyjlu 0.13~hrlchs 0.16~tgjjtp 0.2~1jvcixw 0.24~fi2qo 0.29~jx32yj 0.36~1m0u9en 0.44~szssbm 0.54~7re44j 0.56~fk0x0h 0.67~1x91p8h 0.82~1v8wsbh 1.01~1mo4mvr
+espiro b spf2: 1~13ba4rh 1.33~yvngxp 2.29~1mzqf9x 2.98~1pbcu4l
+espiro b spv2: 1.01~1mo4mvr
+tencs base: 2/10~hmtedk
+tencs tc20: 0:2/10~hmtedk 1:3/10~1gp6ig7 2:4/10~gqfkjq 3:5/10~1fssomd
+tencs tc21: 0:2/10~hmtedk 1:3/10~1gp6ig7 2:4/10~gqfkjq 3:5/10~1fssomd 4:6/10~y36zj7
+tencs tc22: 0:2/10~hmtedk 1:3/10~1gp6ig7 2:4/10~gqfkjq 3:5/10~1fssomd
+tencs tc23: 2:2/10~hmtedk 1:1/10~1hlkca1 0:0/10~ij787e
+tencs soma0: 5/10~1fssomd 9/10~51lh4s 10/10~9jq8de 10/10~9jq8de
+tencs soma1: 2/10~hmtedk 1/10~1hlkca1 0/10~ij787e 0/10~ij787e 1/10~1hlkca1 2/10~hmtedk 3/10~1gp6ig7 3/10~1gp6ig7 4/10~gqfkjq 5/10~1fssomd 6/10~y36zj7 7/10~1jnso6c 7/10~1jnso6c 8/10~x668vv 9/10~51lh4s 10/10~9jq8de
+ginactl base: ~vcash8
+ginactl ga1: x:1/4~1vg0hcn
+ginactl ga2: x:1/4~1vg0hcn
+ginactl ga3: x:1/4~1vg0hcn
+ginactl ga4: x:1/4~1vg0hcn
+ginactl soma0: 1/4~1vg0hcn 2/4~1bvob6g 3/4~1uomlpn 4/4~1vnvwq4
+ginactl soma1: 1/4~1vg0hcn 2/4~1bvob6g 3/4~1uomlpn 4/4~1vnvwq4
+mmrc base: 0/4~163m664
+mmrc mr: 0:0/4~163m664 1:1/4~plzg7v 2:2/4~1vzpu1f 3:3/4~7dyp1w 4:4/4~htbm1h
+mmrc soma0: 4/4~htbm1h
+mmrc soma1: 0/4~163m664 1/4~plzg7v 2/4~1vzpu1f 3/4~7dyp1w 4/4~htbm1h
+epworth base: 0/24~bebs0t
+epworth ep0: 0:0/24~bebs0t 1:1/24~1wgnvby 2:2/24~1ihvwnz 3:3/24~14j3y00
+epworth ep1: 0:0/24~bebs0t 1:1/24~1wgnvby 2:2/24~1ihvwnz 3:3/24~14j3y00
+epworth ep2: 0:0/24~bebs0t 1:1/24~1wgnvby 2:2/24~1ihvwnz 3:3/24~14j3y00
+epworth ep3: 0:0/24~bebs0t 1:1/24~1wgnvby 2:2/24~1ihvwnz 3:3/24~14j3y00
+epworth ep4: 0:0/24~bebs0t 1:1/24~1wgnvby 2:2/24~1ihvwnz 3:3/24~14j3y00
+epworth ep5: 0:0/24~bebs0t 1:1/24~1wgnvby 2:2/24~1ihvwnz 3:3/24~14j3y00
+epworth ep6: 0:0/24~bebs0t 1:1/24~1wgnvby 2:2/24~1ihvwnz 3:3/24~14j3y00
+epworth ep7: 0:0/24~bebs0t 1:1/24~1wgnvby 2:2/24~1ihvwnz 3:3/24~14j3y00
+epworth soma0: 3/24~14j3y00 6/24~1xnw3z7 9/24~rrk7za 12/24~vo2v52 15/24~6nv609 18/24~1goriuk 21/24~1tqe3pg 24/24~14q6ekn
+epworth soma1: 0/24~bebs0t 1/24~1wgnvby 2/24~1ihvwnz 3/24~14j3y00 3/24~14j3y00 4/24~qkbzc1 5/24~clk0o2 6/24~1xnw3z7 6/24~1xnw3z7 7/24~1jp45b8 8/24~15qc6n9 9/24~rrk7za 9/24~rrk7za 10/24~z94h58 11/24~1rois6d 12/24~vo2v52 12/24~vo2v52 13/24~1yor02v 14/24~12ob31k 15/24~6nv609 15/24~6nv609 16/24~19ojay2 17/24~do3dwr 18/24~1goriuk 18/24~1goriuk 19/24~koblt9 20/24~qppyrn 21/24~1tqe3pg 21/24~1tqe3pg 22/24~xpy6o5 23/24~1pi9mu 24/24~14q6ekn
+forrest base: ~4omohs
+forrest fo: Ia:~4omohs Ib:~1di5oea IIa:~1vh6s96 IIb:~1sb5eff IIc:~m7i9ho III:~e0dr9o
+forrest soma0: ~e0dr9o
+forrest soma1: ~4omohs ~1di5oea ~1vh6s96 ~1sb5eff ~m7i9ho ~e0dr9o
+ofidico base: ~1ivnp15
+ofidico of0: bot:~1ivnp15 laq:~1wnh0c5 cro:~1wnh0c5 ela:~1wnh0c5
+ofidico ofb1: l:~1ivnp15 m:~zjsanu g:~7sbp1f
+ofidico soma0: ~1wnh0c5
+ofidico soma1: ~1ivnp15 ~zjsanu ~7sbp1f ~7sbp1f ~1wnh0c5 ~1wnh0c5 ~1wnh0c5
+tetano base: ~1jhwgiv
+tetano tt0: m:~1jhwgiv a:~1igay3h
+tetano tt1: i:~1jhwgiv v:~e27qif c:~e27qif d:~1n1n4m6 e:~1n1n4m6
+tetano soma0: ~1igay3h ~p12p3b
+tetano soma1: ~1jhwgiv ~e27qif ~e27qif ~1n1n4m6 ~1n1n4m6 ~1n1n4m6 ~p12p3b
+raiva base: ~1lxmvwj
+raiva rv0: i:~1lxmvwj l:~1gmcxb2 g:~6j57gy
+raiva rv1: a:~1lxmvwj b:~1lxmvwj c:~1lxmvwj d:~1lxmvwj
+raiva soma0: ~6j57gy ~16yav3h
+raiva soma1: ~1lxmvwj ~1lxmvwj ~1lxmvwj ~1lxmvwj ~1lxmvwj ~16yav3h ~16yav3h
+mfi5 base: ~vcash8
+mfi5 mf1: x:1/5~9l5326
+mfi5 mf2: x:1/5~9l5326
+mfi5 mf3: x:1/5~9l5326
+mfi5 mf4: x:1/5~9l5326
+mfi5 mf5: x:1/5~9l5326
+mfi5 soma0: 1/5~9l5326 2/5~texgfw 3/5~1nrxxuj 4/5~j3uda2 5/5~1dguuop
+mfi5 soma1: 1/5~9l5326 2/5~texgfw 3/5~1nrxxuj 4/5~j3uda2 5/5~1dguuop
+timist base: 0/14~1pvkobo
+timist ts1: x:1/14~1x7ot37
+timist ts2: x:3/14~1l7gzx3
+timist ts3: x:2/14~5iovvm
+timist ts4: x:2/14~5iovvm
+timist ts5: x:1/14~1x7ot37
+timist ts6: x:1/14~1x7ot37
+timist ts7: x:1/14~1x7ot37
+timist ts0: 0:0/14~1pvkobo 2:2/14~5iovvm 3:3/14~1l7gzx3
+timist soma0: 1/14~1x7ot37 4/14~4iip86 6/14~rtyj11 8/14~1kieel3 9/14~1yumcd4 10/14~1n08fi6 11/14~2bcbb3 14/14~19c04n6
+timist soma1: 0/14~1pvkobo 2/14~5iovvm 3/14~1l7gzx3 4/14~4iip86 5/14~dhql90 6/14~rtyj11 8/14~1kieel3 10/14~1n08fi6 13/14~uzs6v5 14/14~19c04n6
+apache2 base: 2/71~1o3uekj
+apache2 apr: x:2/71~1o3uekj
+apache2 apc: 0:2/71~1o3uekj 2:4/71~funpop 5:7/71~1k0jrbm
+apache2 soma0: 2/71~1o3uekj 7/71~1k0jrbm
+apache2 soma1: 2/71~1o3uekj 4/71~funpop 7/71~1k0jrbm 7/71~1k0jrbm
+apache2 a ap1: 30~17n7bdy 32~1d4r0g5 34~1imapic 36~1o3uekj 38.5~1imapic 39~17n7bdy 41~125nmbr
+apache2 a ap2: 50~1d4r0g5 70~1o3uekj 110~1d4r0g5 130~17n7bdy 160~125nmbr
+apache2 a ap3: 40~17n7bdy 55~1d4r0g5 70~1o3uekj 110~1d4r0g5 140~17n7bdy 180~125nmbr
+apache2 a ap4: 6~1d4r0g5 10~1imapic 12~1o3uekj 25~1imapic 35~17n7bdy 50~125nmbr
+apache2 a ap6: 55~17n7bdy 71~1o3uekj 150~12i1h56
+apache2 a ap8: 7.15~17n7bdy 7.25~1d4r0g5 7.33~1o3uekj 7.5~1imapic 7.6~17n7bdy 7.7~125nmbr
+apache2 a ap9: 111~17n7bdy 120~1d4r0g5 130~1o3uekj 150~1imapic 155~1d4r0g5 160~17n7bdy 180~125nmbr
+apache2 a ap10: 2.5~1d4r0g5 3~1imapic 3.5~1o3uekj 5.5~1imapic 6~17n7bdy 7~125nmbr
+apache2 a ap11: 0.6~1o3uekj 1.5~1d4r0g5 2~17n7bdy 3.5~125nmbr
+apache2 a ap12: 20~1d4r0g5 30~1o3uekj 46~1imapic 50~1d4r0g5 60~125nmbr
+apache2 a ap13: 1~1d4r0g5 3~1o3uekj 15~1imapic 20~1d4r0g5 40~125nmbr
+apache2 a ap14: 4~8z3uop 5~thh8ly 6~1h92zv5 7~1mqmoxc 8~lp0j56 9~r6k87d 10~wo3x9k 11~125nmbr 12~17n7bdy 13~1d4r0g5 14~1imapic 15~1o3uekj
+apache2 a ap15: 45~1o3uekj 55~p407c4 65~q5fuue 75~1q6ppl3
+apache2 b ap1: 30~b1yh0a 32~191gd78 34~1ej029f 36~1k0jrbm 38.5~1ej029f 39~b1yh0a 41~5kery3
+apache2 b ap2: 50~191gd78 70~1k0jrbm 110~191gd78 130~b1yh0a 160~5kery3
+apache2 b ap3: 40~b1yh0a 55~191gd78 70~1k0jrbm 110~191gd78 140~b1yh0a 180~5kery3
+apache2 b ap4: 6~191gd78 10~1ej029f 12~1k0jrbm 25~1ej029f 35~b1yh0a 50~5kery3
+apache2 b ap6: 55~b1yh0a 71~1k0jrbm 150~12i1h56
+apache2 b ap8: 7.15~b1yh0a 7.25~191gd78 7.33~1k0jrbm 7.5~1ej029f 7.6~b1yh0a 7.7~5kery3
+apache2 b ap9: 111~b1yh0a 120~191gd78 130~1k0jrbm 150~1ej029f 155~191gd78 160~b1yh0a 180~5kery3
+apache2 b ap10: 2.5~191gd78 3~1ej029f 3.5~1k0jrbm 5.5~1ej029f 6~b1yh0a 7~5kery3
+apache2 b ap11: 0.6~1k0jrbm 1.5~191gd78 2~b1yh0a 3.5~5kery3
+apache2 b ap12: 20~191gd78 30~1k0jrbm 46~1ej029f 50~191gd78 60~5kery3
+apache2 b ap13: 1~191gd78 3~1k0jrbm 15~1ej029f 20~191gd78 40~5kery3
+apache2 b ap14: 4~wmzx7s 5~5h34kl 6~b1c64q 7~1b810q1 8~1o4vqqm 9~1tmffst 10~2v2vw 11~5kery3 12~b1yh0a 13~191gd78 14~1ej029f 15~1k0jrbm
+apache2 b ap15: 45~1k0jrbm 55~l0pk37 65~1slb2fu 75~tlgv7f
+mottling base: 0/5~123tg1p
+mottling mt: 0:0/5~123tg1p 1:1/5~12fxcgs 2:2/5~155h9ph 3:3/5~981eh0 4:4/5~1c1wiqm 5:5/5~1mh9fq7
+mottling soma0: 5/5~1mh9fq7
+mottling soma1: 0/5~123tg1p 1/5~12fxcgs 2/5~155h9ph 3/5~981eh0 4/5~1c1wiqm 5/5~1mh9fq7
+saps3 base: 32pontos~1dztnsh
+saps3 s3c2: x:43pontos~191p5at
+saps3 s3c3: x:38pontos~hyjgqb
+saps3 s3c1: x:35pontos~1xhql8y
+saps3 s3c4: x:38pontos~hyjgqb
+saps3 s3c5: x:40pontos~9zy9e0
+saps3 s3c6: x:40pontos~9zy9e0
+saps3 s3c7: x:35pontos~1xhql8y
+saps3 s3m1: x:27pontos~1ag98i7
+saps3 s3m2: x:35pontos~12ac260
+saps3 s3m3: x:37pontos~ygou5t
+saps3 s3m4: x:37pontos~ygou5t
+saps3 s3m5: x:38pontos~1wdyey9
+saps3 s3m6: x:35pontos~12ac260
+saps3 s3m7: x:41pontos~shmv8b
+saps3 s3m8: x:28pontos~1us5ooh
+saps3 s3m9: x:36pontos~1mm8ica
+saps3 s3m10: x:39pontos~va3xrl
+saps3 s3m11: x:42pontos~u9i37d
+saps3 s3i1: x:36pontos~1mm8ica
+saps3 s3i2: x:37pontos~ygou5t
+saps3 s3a: 0a:32pontos~1dztnsh 5:37pontos~awjiur 9:41pontos~1p2u0t9 13:45pontos~n0ok38 15:47pontos~znyvn 18:50pontos~478pbk
+saps3 s3d: 0a:32pontos~1dztnsh 6:38pontos~hyjgqb 7:39pontos~p0jelv
+saps3 s3l: 0a:32pontos~1dztnsh 5:37pontos~awjiur 7:39pontos~p0jelv 8:40pontos~9zy9e0
+saps3 s3t: 0a:32pontos~1dztnsh 3:35pontos~12ac260
+saps3 s3s: 5:32pontos~1dztnsh 0a:~1wnh0c5 6:~1wnh0c5
+saps3 s3o: 0a:32pontos~1dztnsh 5:37pontos~1e19whf 7:39pontos~1tlcboz 11:43pontos~12jnkjd
+saps3 soma0: 43pontos~191p5at 49pontos~10dsz0m 52pontos~wdm714 58pontos~1hdlfvq 66pontos~1loyoke 74pontos~14b9tld 77pontos~1w432yo 72pontos~6jqffc 80pontos~bla49h 82pontos~ojeryx 82pontos~ojeryx 88pontos~f4pwb5 91pontos~1w7om1a 97pontos~orgp7r 93pontos~1btcmal 101pontos~1k5ea1u 104pontos~1cf5owl 107pontos~dlk725 111pontos~8bi9em 116pontos~1o3frp2 134pontos~1rmfmb6 141pontos~1absv9q 149pontos~1fj7iom 152pontos~1xjt4c4 ~1wnh0c5 ~1wnh0c5
+saps3 soma1: 32pontos~1dztnsh 37pontos~1e19whf 39pontos~1tlcboz 43pontos~12jnkjd 43pontos~12jnkjd ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5
+saps3 a s3g: 5~1l83c2j 6~1tlcboz 7~1rvt6tu 13~1dztnsh
+saps3 a s3sb: 40~fs8f7s 70~105adg2 120~1dztnsh
+saps3 a s3hr: 120~1e19whf 160~1tlcboz
+saps3 a s3tp: 35~1dztnsh
+saps3 a s3cr: 1.2~1rvt6tu 2~1tlcboz 3.5~fs8f7s
+saps3 a s3b: 2~1dztnsh 6~m9auep
+saps3 a s3w: 15~1dztnsh
+saps3 a s3p: 20~105adg2 50~1dztnsh 100~1a0gs8v
+saps3 a s3ph: 7.26~1dztnsh
+saps3 b s3g: 5~ho2y2u 6~1fjb3vo 7~t3lqx9 13~xvz370
+saps3 b s3sb: 40~mggacl 70~188lmtp 120~xvz370
+saps3 b s3hr: 120~1kbog5f 160~1fjb3vo
+saps3 b s3tp: 35~xvz370
+saps3 b s3cr: 1.2~t3lqx9 2~1fjb3vo 3.5~mggacl
+saps3 b s3b: 2~xvz370 6~1d0yz3g
+saps3 b s3w: 15~xvz370
+saps3 b s3p: 20~188lmtp 50~xvz370 100~cb2h8h
+saps3 b s3ph: 7.26~xvz370
+berg base: 56/56~1hwfibr
+berg bg1: 4:56/56~1hwfibr 3:55/56~1vadmug 2:54/56~9n7pe1 1:53/56~n15twq 0:52/56~10f3yff
+berg bg2: 4:56/56~1hwfibr 3:55/56~1vadmug 2:54/56~9n7pe1 1:53/56~n15twq 0:52/56~10f3yff
+berg bg3: 4:56/56~1hwfibr 3:55/56~1vadmug 2:54/56~9n7pe1 1:53/56~n15twq 0:52/56~10f3yff
+berg bg4: 4:56/56~1hwfibr 3:55/56~1vadmug 2:54/56~9n7pe1 1:53/56~n15twq 0:52/56~10f3yff
+berg bg5: 4:56/56~1hwfibr 3:55/56~1vadmug 2:54/56~9n7pe1 1:53/56~n15twq 0:52/56~10f3yff
+berg bg6: 4:56/56~1hwfibr 3:55/56~1vadmug 2:54/56~9n7pe1 1:53/56~n15twq 0:52/56~10f3yff
+berg bg7: 4:56/56~1hwfibr 3:55/56~1vadmug 2:54/56~9n7pe1 1:53/56~n15twq 0:52/56~10f3yff
+berg bg8: 4:56/56~1hwfibr 3:55/56~1vadmug 2:54/56~9n7pe1 1:53/56~n15twq 0:52/56~10f3yff
+berg bg9: 4:56/56~1hwfibr 3:55/56~1vadmug 2:54/56~9n7pe1 1:53/56~n15twq 0:52/56~10f3yff
+berg bg10: 4:56/56~1hwfibr 3:55/56~1vadmug 2:54/56~9n7pe1 1:53/56~n15twq 0:52/56~10f3yff
+berg bg11: 4:56/56~1hwfibr 3:55/56~1vadmug 2:54/56~9n7pe1 1:53/56~n15twq 0:52/56~10f3yff
+berg bg12: 4:56/56~1hwfibr 3:55/56~1vadmug 2:54/56~9n7pe1 1:53/56~n15twq 0:52/56~10f3yff
+berg bg13: 4:56/56~1hwfibr 3:55/56~1vadmug 2:54/56~9n7pe1 1:53/56~n15twq 0:52/56~10f3yff
+berg bg14: 4:56/56~1hwfibr 3:55/56~1vadmug 2:54/56~9n7pe1 1:53/56~n15twq 0:52/56~10f3yff
+berg soma0: 52/56~10f3yff 48/56~fy8tj8 44/56~1xi1bm0 40/56~1g0prpo 36/56~vjumth 32/56~e2j2x5 28/56~1sms002 24/56~1b5gg3q 20/56~to4w7e 16/56~979rb7 12/56~1qr29dz 8/56~342i4w 4/56~1knv07o 0/56~136jgbc
+berg soma1: 56/56~1hwfibr 55/56~1vadmug 54/56~9n7pe1 53/56~n15twq 52/56~10f3yff 52/56~10f3yff 51/56~1dt22y4 50/56~1r707gt 49/56~2kap0j 48/56~fy8tj8 48/56~fy8tj8 47/56~tc6y1x 46/56~16q52km 45/56~1k4373b 44/56~1xi1bm0 44/56~1xi1bm0 43/56~buve5l 42/56~p8tioa 41/56~12mrn6z 40/56~1g0prpo 40/56~1g0prpo 39/56~1qf4b8i 38/56~4ryds3 37/56~i5wias 36/56~vjumth 36/56~vjumth 35/56~18xsrc6 34/56~1mbqvuv 33/56~okyeg 32/56~e2j2x5 32/56~e2j2x5 31/56~rgh7fu 30/56~14ufbyj 29/56~1f8tvhd 28/56~1sms002 28/56~1sms002 27/56~6zm2jn 26/56~kdk72c 25/56~xribl1 24/56~1b5gg3q 24/56~1b5gg3q 23/56~1ojekmf 22/56~2w8n60 21/56~ga6rop 20/56~to4w7e 20/56~to4w7e 19/56~142jfq8 18/56~1hghk8x 17/56~1uuform 16/56~979rb7 16/56~979rb7 15/56~ml7vtw 14/56~zz60cl 13/56~1dd44va 12/56~1qr29dz 12/56~1qr29dz 11/56~53wbxk 10/56~ihugg9 9/56~1or8flb 8/56~342i4w 8/56~342i4w 7/56~gi0mnl 6/56~tvyr6a 5/56~179wvoz 4/56~1knv07o 4/56~1knv07o 3/56~1y1t4qd 2/56~cen79y 1/56~pslbsn 0/56~136jgbc
+tc6m base: ~1b6av5l
+tc6m tcsx: F:~1b6av5l M:~1b6av5l
+tc6m soma0: ~1b6av5l
+tc6m soma1: ~1b6av5l ~1b6av5l
+tc6m a tca: 19~1b6av5l 80~l4397m
+tc6m a tcw: 41 mudanças ~1pyoeoh
+tc6m a tch: 31 mudanças ~1mnazq2
+tc6m a tcd: 34 mudanças ~13h8t95
+tc6m b tca: 19~1b6av5l 80~l4397m
+tc6m b tcw: 41 mudanças ~1pyoeoh
+tc6m b tch: 31 mudanças ~1mnazq2
+tc6m b tcd: 34 mudanças ~13h8t95
+pimax base: ~izd3bv
+pimax rmsx: F:~izd3bv M:~w7fu03
+pimax soma0: ~w7fu03
+pimax soma1: ~izd3bv ~w7fu03
+pimax a rma: 38 mudanças ~1eovxza
+pimax a rmi: 40 mudanças ~niqvqx
+pimax a rme: 41 mudanças ~cs6dku
+pimax b rma: 40 mudanças ~zknw78
+pimax b rmi: 40 mudanças ~ql4xpy
+pimax b rme: 41 mudanças ~tkx81g
+mrc base: 0/60~1wll48j
+mrc mr1d: 0:0/60~1wll48j 1:1/60~1wgyt2s 2:2/60~1wcchx1 3:3/60~1w7q6ra 4:4/60~1w33vlj 5:5/60~1vyhkfs
+mrc mr1e: 0:0/60~1wll48j 1:1/60~1wgyt2s 2:2/60~1wcchx1 3:3/60~1w7q6ra 4:4/60~1w33vlj 5:5/60~1vyhkfs
+mrc mr2d: 0:0/60~1wll48j 1:1/60~1wgyt2s 2:2/60~1wcchx1 3:3/60~1w7q6ra 4:4/60~1w33vlj 5:5/60~1vyhkfs
+mrc mr2e: 0:0/60~1wll48j 1:1/60~1wgyt2s 2:2/60~1wcchx1 3:3/60~1w7q6ra 4:4/60~1w33vlj 5:5/60~1vyhkfs
+mrc mr3d: 0:0/60~1wll48j 1:1/60~1wgyt2s 2:2/60~1wcchx1 3:3/60~1w7q6ra 4:4/60~1w33vlj 5:5/60~1vyhkfs
+mrc mr3e: 0:0/60~1wll48j 1:1/60~1wgyt2s 2:2/60~1wcchx1 3:3/60~1w7q6ra 4:4/60~1w33vlj 5:5/60~1vyhkfs
+mrc mr4d: 0:0/60~1wll48j 1:1/60~1wgyt2s 2:2/60~1wcchx1 3:3/60~1w7q6ra 4:4/60~1w33vlj 5:5/60~1vyhkfs
+mrc mr4e: 0:0/60~1wll48j 1:1/60~1wgyt2s 2:2/60~1wcchx1 3:3/60~1w7q6ra 4:4/60~1w33vlj 5:5/60~1vyhkfs
+mrc mr5d: 0:0/60~1wll48j 1:1/60~1wgyt2s 2:2/60~1wcchx1 3:3/60~1w7q6ra 4:4/60~1w33vlj 5:5/60~1vyhkfs
+mrc mr5e: 0:0/60~1wll48j 1:1/60~1wgyt2s 2:2/60~1wcchx1 3:3/60~1w7q6ra 4:4/60~1w33vlj 5:5/60~1vyhkfs
+mrc mr6d: 0:0/60~1wll48j 1:1/60~1wgyt2s 2:2/60~1wcchx1 3:3/60~1w7q6ra 4:4/60~1w33vlj 5:5/60~1vyhkfs
+mrc mr6e: 0:0/60~1wll48j 1:1/60~1wgyt2s 2:2/60~1wcchx1 3:3/60~1w7q6ra 4:4/60~1w33vlj 5:5/60~1vyhkfs
+mrc soma0: 5/60~1vyhkfs 10/60~fqgcki 15/60~f3csrr 20/60~br8qm9 25/60~b456ti 30/60~7s14o0 35/60~74xkv9 40/60~3stipr 45/60~35pyx0 50/60~16pnld4 55/60~fw3g8z 60/60~49zm09
+mrc soma1: 0/60~1wll48j 1/60~1wgyt2s 2/60~1wcchx1 3/60~1w7q6ra 4/60~1w33vlj 5/60~1vyhkfs 5/60~1vyhkfs 6/60~1vtv9a1 7/60~1vp8y4a 8/60~1vkmmyj 9/60~1vg0bss 10/60~fqgcki 10/60~fqgcki 11/60~flu1er 12/60~fh7q90 13/60~fclf39 14/60~f7z3xi 15/60~f3csrr 15/60~f3csrr 16/60~eyqhm0 17/60~eu46g9 18/60~ephvai 19/60~ekvk4r 20/60~br8qm9 20/60~br8qm9 21/60~bmmfgi 22/60~bi04ar 23/60~bddt50 24/60~b8rhz9 25/60~b456ti 25/60~b456ti 26/60~azivnr 27/60~auwki0 28/60~aqa9c9 29/60~alny6i 30/60~7s14o0 30/60~7s14o0 31/60~7neti9 32/60~7isici 33/60~7e676r 34/60~79jw10 35/60~74xkv9 35/60~74xkv9 36/60~70b9pi 37/60~6voyjr 38/60~6r2ne0 39/60~6mgc89 40/60~3stipr 40/60~3stipr 41/60~3o77k0 42/60~3jkwe9 43/60~3eyl8i 44/60~3aca2r 45/60~35pyx0 45/60~35pyx0 46/60~313nr9 47/60~2whcli 48/60~1un9rq7 49/60~1b2qj3y 50/60~16pnld4 50/60~16pnld4 51/60~n54cqv 52/60~3kl44m 53/60~1j15xhh 54/60~zgmov8 55/60~fw3g8z 55/60~fw3g8z 56/60~1vco9lu 57/60~1bs50zl 58/60~s7lsdc 59/60~8n2jr3 60/60~49zm09
+ims base: 0/10~14wzojv
+ims im: 0:0/10~14wzojv 1:1/10~16wi9n0 2:2/10~18w0uq5 3:3/10~1avjfta 4:4/10~1cv20wf 5:5/10~1euklzk 6:6/10~1gu372p 7:7/10~1itls5u 8:8/10~1kt4d8z 9:9/10~1msmyc4 10:10/10~46d322
+ims soma0: 10/10~46d322
+ims soma1: 0/10~14wzojv 1/10~16wi9n0 2/10~18w0uq5 3/10~1avjfta 4/10~1cv20wf 5/10~1euklzk 6/10~1gu372p 7/10~1itls5u 8/10~1kt4d8z 9/10~1msmyc4 10/10~46d322
+irrs base: ~u3gdl
+irrs a ir1: 18.2~ie177v
+irrs a ir2: 96~u3gdl
+mecvent base: ~22p2te
+mecvent a mv1: 41 mudanças ~14k6puc
+mecvent a mv2: 0.2~1gdyv1 0.6~tzp0fy 1~1mj020v 1.4~g171mo 2~22p2te 2.8~gni5l1 3.7~1cacqxr 5.1~121pfun 5.6~1jq22e3 7.2~17arvmk 7.4~136bilk
+mecvent a mv3: 23 mudanças ~eubvyt
+mecvent a mv4: 31 mudanças ~1ty59g9
+mecvent a mv5: 15 mudanças ~6f36tk
+flacc base: 0/10~1p06fe7
+flacc fl1: 0:0/10~1p06fe7 1:1/10~5l7oiv 2:2/10~931nxk
+flacc fl2: 0:0/10~1p06fe7 1:1/10~5l7oiv 2:2/10~931nxk
+flacc fl3: 0:0/10~1p06fe7 1:1/10~5l7oiv 2:2/10~931nxk
+flacc fl4: 0:0/10~1p06fe7 1:1/10~5l7oiv 2:2/10~931nxk
+flacc fl5: 0:0/10~1p06fe7 1:1/10~5l7oiv 2:2/10~931nxk
+flacc soma0: 2/10~931nxk 4/10~yld9sd 6/10~1ueeq1b 8/10~t1utfj 10/10~18w3a7a
+flacc soma1: 0/10~1p06fe7 1/10~5l7oiv 2/10~931nxk 2/10~931nxk 3/10~ckvnc9 4/10~yld9sd 4/10~yld9sd 5/10~1ehvzwu 6/10~1ueeq1b 6/10~1ueeq1b 7/10~1rekmf2 8/10~t1utfj 8/10~t1utfj 9/10~1tq92f4 10/10~18w3a7a
+nips base: 0/7~1171px8
+nips ni1: 0:0/7~1171px8 1:1/7~1pd8g9n
+nips ni2: 0:0/7~1171px8 1:1/7~1pd8g9n 2:2/7~eib4my
+nips ni3: 0:0/7~1171px8 1:1/7~1pd8g9n
+nips ni4: 0:0/7~1171px8 1:1/7~1pd8g9n
+nips ni5: 0:0/7~1171px8 1:1/7~1pd8g9n
+nips ni6: 0:0/7~1171px8 1:1/7~1pd8g9n
+nips soma0: 1/7~1pd8g9n 3/7~12ohuzd 4/7~v3wn17 5/7~vmdi2i 6/7~w4ud3t 7/7~wnb854
+nips soma1: 0/7~1171px8 1/7~1pd8g9n 1/7~1pd8g9n 2/7~eib4my 2/7~eib4my 3/7~12ohuzd 3/7~12ohuzd 4/7~v3wn17 4/7~v3wn17 5/7~vmdi2i 6/7~w4ud3t 6/7~w4ud3t 7/7~wnb854
+norton base: 20/20~1ibcvaa
+norton no1: 4:20/20~1ibcvaa 3:19/20~18lb9sc 2:18/20~5em2tn 1:17/20~1190xu2
+norton no2: 4:20/20~1ibcvaa 3:19/20~18lb9sc 2:18/20~5em2tn 1:17/20~1190xu2
+norton no3: 4:20/20~1ibcvaa 3:19/20~18lb9sc 2:18/20~5em2tn 1:17/20~1190xu2
+norton no4: 4:20/20~1ibcvaa 3:19/20~18lb9sc 2:18/20~5em2tn 1:17/20~1190xu2
+norton no5: 4:20/20~1ibcvaa 3:19/20~18lb9sc 2:18/20~5em2tn 1:17/20~1190xu2
+norton soma0: 17/20~1190xu2 14/20~zvtlpi 11/20~j3lrs6 8/20~9hf20u 5/20~xzjl2z
+norton soma1: 20/20~1ibcvaa 19/20~18lb9sc 18/20~5em2tn 17/20~1190xu2 17/20~1190xu2 16/20~1x3fsuh 15/20~twqlvs 14/20~zvtlpi 14/20~zvtlpi 13/20~n5vmbr 12/20~afxmy0 11/20~j3lrs6 11/20~j3lrs6 10/20~1ey0msl 9/20~1co48zj 8/20~9hf20u 8/20~9hf20u 7/20~15btx19 6/20~254q2k 5/20~xzjl2z
+humpty base: 23/23~1y2pfpe
+humpty hd1: 4:23/23~1y2pfpe 3:22/23~z5p5mp 2:21/23~8ovk0 1:20/23~10csngf
+humpty hd2: 2:23/23~1y2pfpe 1:22/23~z5p5mp
+humpty hd3: 4:23/23~1y2pfpe 3:22/23~z5p5mp 2:21/23~8ovk0 1:20/23~10csngf
+humpty hd4: 3:23/23~1y2pfpe 2:22/23~z5p5mp 1:21/23~8ovk0
+humpty hd5: 4:23/23~1y2pfpe 3:22/23~z5p5mp 2:21/23~8ovk0 1:20/23~10csngf
+humpty hd6: 3:23/23~1y2pfpe 2:22/23~z5p5mp 1:21/23~8ovk0
+humpty hd7: 3:23/23~1y2pfpe 2:22/23~z5p5mp 1:21/23~8ovk0
+humpty soma0: 20/23~10csngf 19/23~1div3jd 16/23~fsybae 14/23~h01t44 11/23~xlzj7j 9/23~1e5xfrs 7/23~1fd0xli
+humpty soma1: 23/23~1y2pfpe 22/23~z5p5mp 21/23~8ovk0 21/23~8ovk0 20/23~10csngf 19/23~1div3jd 19/23~1div3jd 18/23~elutgo 17/23~1epyld3 16/23~fsybae 16/23~fsybae 15/23~1fx236t 14/23~h01t44 14/23~h01t44 13/23~1h45l0j 12/23~i75axu 11/23~xlzj7j 11/23~xlzj7j 10/23~1xq3b3y 10/23~1xq3b3y 9/23~1e5xfrs 8/23~f8x5p3 7/23~1fd0xli
+ottawat base: ~vcash8
+ottawat ot1: x:~1ayrin2
+ottawat ot2: x:~1ayrin2
+ottawat ot3: x:~1m17333
+ottawat ot4: x:~1m17333
+ottawat ot5: x:~11axeti
+ottawat soma0: ~1ayrin2 ~1ayrin2 ~11axeti ~11axeti ~11axeti
+ottawat soma1: ~11axeti ~11axeti ~11axeti ~11axeti ~11axeti
+ottawaj base: ~vcash8
+ottawaj oj1: x:~118btjp
+ottawaj oj2: x:~118btjp
+ottawaj oj3: x:~118btjp
+ottawaj oj4: x:~118btjp
+ottawaj oj5: x:~118btjp
+ottawaj soma0: ~118btjp ~118btjp ~118btjp ~118btjp ~118btjp
+ottawaj soma1: ~118btjp ~118btjp ~118btjp ~118btjp ~118btjp
+cspine base: ~vcash8
+cspine cs1: x:~lfb3yw
+cspine cs2: x:~lfb3yw
+cspine cs3: x:~lfb3yw
+cspine cs4: x:~1ihbf1g
+cspine cs5: x:~1ihbf1g
+cspine cs6: x:~1ihbf1g
+cspine cs7: x:~1ihbf1g
+cspine cs8: x:~1ihbf1g
+cspine soma0: ~lfb3yw ~lfb3yw ~lfb3yw
+cspine soma1: ~1ihbf1g ~1ihbf1g ~1ihbf1g ~1ihbf1g ~1ihbf1g ~lfb3yw ~lfb3yw ~lfb3yw
+indchoque base: ~1tf64kz
+indchoque icid: a:~1tf64kz 4:~rd8qoy 7:~rd8qoy 13:~rd8qoy
+indchoque soma0: ~rd8qoy
+indchoque soma1: ~1tf64kz ~rd8qoy ~rd8qoy ~rd8qoy
+indchoque a icfc: 71.4~1tf64kz 119.4~62sqw2 167.4~118zhgs
+indchoque a icps: 55.2~62sqw2 77.4~1tf64kz 129.5~1fv9d3i
+indchoque b icfc: 108.7~om4mo8
+indchoque b icps: 85.1~rd8qoy
+rockall base: 0/7~i75txq
+rockall rk1: 0:0/7~i75txq 1:1/7~wvhxnp 2:2/7~mtgqjq
+rockall rk2: 0:0/7~i75txq 1:1/7~wvhxnp 2:2/7~mtgqjq
+rockall rk3: 0:0/7~i75txq 2:2/7~mtgqjq 3:3/7~crfjfr
+rockall rkm: P:0/7~i75txq C:~1wnh0c5
+rockall soma0: 2/7~mtgqjq 4/7~1drb7wp 7/7~1v46cdi ~1wnh0c5
+rockall soma1: 0/7~i75txq ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5
+aims65 base: ~vcash8
+aims65 am1x: x:1/5~ndfs9s
+aims65 am2x: x:1/5~ndfs9s
+aims65 am3x: x:1/5~ndfs9s
+aims65 am4x: x:1/5~ndfs9s
+aims65 am5x: x:1/5~ndfs9s
+aims65 soma0: 1/5~ndfs9s 2/5~1envxz3 3/5~6x81pa 4/5~y7o7el 5/5~1eh454u
+aims65 soma1: 1/5~ndfs9s 2/5~1envxz3 3/5~6x81pa 4/5~y7o7el 5/5~1eh454u
+maddrey base: ~269yuz
+maddrey a mdp: 12.6~1ldv2nk 18.7~269yuz
+lille base: ~6ena2k
+lille lir: x:~6ena2k
+lille soma0: ~6ena2k
+lille soma1: ~6ena2k
+lille a lia: 50~6ena2k
+lille a lial: 1.92~1l3xr2k
+lille a lib0: 4.2~1l3xr2k
+lille a lib7: 4~6ena2k
+lille a lipt: 30~6ena2k
+four base: 16/16~dc6r3d
+four fo1: 4:16/16~dc6r3d 3:15/16~1fvy8x3 2:14/16~jelorp 1:13/16~1lyd6lf 0:12/16~ph0mg1
+four fo2: 4:16/16~dc6r3d 3:15/16~1ujsqjr 2:14/16~1cqao11 1:13/16~uwslib 0:12/16~d3aizl
+four fo3: 4:16/16~dc6r3d 3:15/16~1ukcief 2:14/16~1cre7qd 1:13/16~uyfx2b 0:12/16~d5hme9
+four fo4: 4:16/16~dc6r3d 3:15/16~1ukcj53 2:14/16~1cre97p 1:13/16~uyfzab 0:12/16~d5hpcx
+four soma0: 12/16~ph0mg1 8/16~8bz1mc 4/16~859wx8 0/16~7ykv6s
+four soma1: 16/16~dc6r3d 15/16~1ukcj53 14/16~1cre97p 13/16~uyfzab 12/16~d5hpcx 12/16~d5hpcx 11/16~1udngnz 10/16~1ckp5zx 9/16~dvlily 8/16~1v3r9x0 8/16~1v3r9x0 7/16~1da97ea 6/16~vgr4vk 5/16~dn92cu 4/16~1uuv1t8 4/16~1uuv1t8 3/16~ydihnu 2/16~1w5xig 1/16~14fxfc6 0/16~7ykv6s
+aspects base: ~vcash8
+aspects as1: x:9/10~9mn0mi
+aspects as2: x:9/10~9mn0mi
+aspects as3: x:9/10~9mn0mi
+aspects as4: x:9/10~9mn0mi
+aspects as5: x:9/10~9mn0mi
+aspects as6: x:9/10~9mn0mi
+aspects as7: x:9/10~9mn0mi
+aspects as8: x:9/10~9mn0mi
+aspects as9: x:9/10~9mn0mi
+aspects as10: x:9/10~9mn0mi
+aspects soma0: 9/10~9mn0mi 8/10~17c1mx7 7/10~18rm66r 6/10~1slb88k 5/10~ddw8b9 4/10~x7lad2 3/10~1h1acev 2/10~1tvchk 1/10~lnkejd 0/10~15h9gl6
+aspects soma1: 9/10~9mn0mi 8/10~17c1mx7 7/10~18rm66r 6/10~1slb88k 5/10~ddw8b9 4/10~x7lad2 3/10~1h1acev 2/10~1tvchk 1/10~lnkejd 0/10~15h9gl6
+cpis base: 0/12~2dzuhd
+cpis cp1: 0:0/12~2dzuhd 1:1/12~9ijw0i 2:2/12~gn3xjn
+cpis cp2: 0:0/12~2dzuhd 1:1/12~9ijw0i 2:2/12~gn3xjn
+cpis cp3: 0:0/12~2dzuhd 1:1/12~9ijw0i 2:2/12~gn3xjn
+cpis cp4: 0:0/12~2dzuhd 2:2/12~gn3xjn
+cpis cp5: 0:0/12~2dzuhd 1:1/12~9ijw0i 2:2/12~gn3xjn
+cpis cp6: 0:0/12~2dzuhd 1:1/12~9ijw0i 2:2/12~gn3xjn
+cpis soma0: 2/12~gn3xjn 4/12~uw80lx 6/12~195c3o7 8/12~16tedkw 10/12~1s8lcop 12/12~1a62dyv
+cpis soma1: 0/12~2dzuhd 1/12~9ijw0i 2/12~gn3xjn 2/12~gn3xjn 3/12~nrnz2s 4/12~uw80lx 4/12~uw80lx 6/12~195c3o7 6/12~195c3o7 7/12~gc3ty9 8/12~16tedkw 8/12~16tedkw 9/12~1xaox7j 10/12~1s8lcop 10/12~1s8lcop 11/12~joruc8 12/12~1a62dyv
+sic base: 0/6~xty5wf
+sic sc1: 0:0/6~xty5wf 1:1/6~rgifqa 2:2/6~l32pk5
+sic sc2: 0:0/6~xty5wf 1:1/6~rgifqa 2:2/6~l32pk5
+sic sc3: 0:0/6~xty5wf 1:1/6~rgiezk 2:2/6~l32o2p
+sic soma0: 2/6~l32pk5 4/6~1k5az4b 6/6~lsifpl
+sic soma1: 0/6~xty5wf 1/6~rgiezk 2/6~l32o2p 2/6~l32o2p 3/6~epmxwk 4/6~8c77qf 4/6~8c77qf 5/6~3gcnoo 6/6~lsifpl
+candida base: ~vcash8
+candida cn1: x:1/5~sqvdhi
+candida cn2: x:1/5~sqvdhi
+candida cn3: x:1/5~sqvdhi
+candida cn4: x:2/5~102zi91
+candida soma0: 1/5~sqvdhi 2/5~102zi91 3/5~9z029x 5/5~1e4q2mb
+candida soma1: 2/5~102zi91 3/5~9z029x 4/5~1tkf3fo 5/5~1e4q2mb
+rodwell base: 0/8~f5gmv
+rodwell rw1: x:1/8~irb7x2
+rodwell rw3: x:1/8~irb7x2
+rodwell rw4: x:1/8~irb7x2
+rodwell rw5: x:1/8~irb7x2
+rodwell rw6: x:1/8~irb7x2
+rodwell rw7: x:1/8~irb7x2
+rodwell rw2: 0:0/8~f5gmv 1:1/8~irb7x2 2:2/8~113gz79
+rodwell soma0: 1/8~irb7x2 2/8~113gz79 3/8~i58fxa 4/8~whgdpb 5/8~1ss1kjb 6/8~1jbxo9i 8/8~10fpvpw
+rodwell soma1: 0/8~f5gmv 1/8~irb7x2 2/8~113gz79 3/8~i58fxa 4/8~whgdpb 5/8~1ss1kjb 6/8~1jbxo9i 7/8~19vtrzp 8/8~10fpvpw
+finnegan base: 0pontos~1dsiox5
+finnegan fn6: x:1ponto~1a7beue
+finnegan fn7: x:1ponto~1a7beue
+finnegan fn8: x:3pontos~11xw1c6
+finnegan fn9: x:5pontos~1hpua9w
+finnegan fn10: x:1ponto~1a7beue
+finnegan fn12: x:1ponto~1a7beue
+finnegan fn13: x:1ponto~1a7beue
+finnegan fn14: x:1ponto~1a7beue
+finnegan fn15: x:1ponto~1a7beue
+finnegan fn16: x:2pontos~1tkgxuv
+finnegan fn18: x:1ponto~1a7beue
+finnegan fn19: x:2pontos~1tkgxuv
+finnegan fn20: x:2pontos~1tkgxuv
+finnegan fn21: x:3pontos~11xw1c6
+finnegan fn1: 0:0pontos~1dsiox5 2:2pontos~1tkgxuv 3:3pontos~11xw1c6
+finnegan fn2: 0:0pontos~1dsiox5 1:1ponto~1a7beue 2:2pontos~1tkgxuv 3:3pontos~11xw1c6
+finnegan fn3: 0:0pontos~1dsiox5 2:2pontos~1tkgxuv 3:3pontos~11xw1c6
+finnegan fn4: 0:0pontos~1dsiox5 1:1ponto~1a7beue 2:2pontos~1tkgxuv
+finnegan fn5: 0:0pontos~1dsiox5 3:3pontos~11xw1c6 4:4pontos~abb4th
+finnegan fn11: 0:0pontos~1dsiox5 1:1ponto~1a7beue 2:2pontos~1tkgxuv
+finnegan fn17: 0:0pontos~1dsiox5 1:1ponto~1a7beue 2:2pontos~1tkgxuv
+finnegan fn22: 0:0pontos~1dsiox5 2:2pontos~1tkgxuv 3:3pontos~11xw1c6
+finnegan soma0: 1ponto~1a7beue 2pontos~1tkgxuv 5pontos~1hpua9w 10pontos~1qgt7k7 11pontos~1j5svm0 12pontos~tzeej2 13pontos~tqwz1p 14pontos~tifjkc 15pontos~t9y42z 17pontos~ssz949 18pontos~skhtmw 20pontos~n5cxjl 22pontos~moe2kv 25pontos~lyxs4s 28pontos~l9hhop 31pontos~flv641 34pontos~ewevny 36pontos~efg0p8 40pontos~8jc9n7 42pontos~82deoh 44pontos~7lejpr 47pontos~6vy99o
+finnegan soma1: 0pontos~1dsiox5 2pontos~1tkgxuv 3pontos~11xw1c6 3pontos~11xw1c6 4pontos~abb4th 5pontos~1hpua9w 5pontos~1hpua9w 6pontos~q39dr7 7pontos~1xhsj7m 7pontos~1xhsj7m 10pontos~1qgt7k7 11pontos~1j5svm0 11pontos~1j5svm0 12pontos~tzeej2 13pontos~tqwz1p 13pontos~tqwz1p 15pontos~t9y42z 16pontos~t1golm 16pontos~t1golm 17pontos~ssz949 18pontos~skhtmw 19pontos~sc0e5j 19pontos~sc0e5j 21pontos~mwvi28 22pontos~moe2kv 25pontos~lyxs4s 27pontos~lhyx62 29pontos~l1027c 30pontos~fuclle 32pontos~fddqmo 33pontos~f4wb5b 34pontos~ewevny 35pontos~enxg6l 36pontos~efg0p8 37pontos~e6yl7v 42pontos~82deoh 45pontos~7cx48e 46pontos~74for1 47pontos~6vy99o
+rnclass base: ~1hnamkb
+rnclass rcsx: F:~1hnamkb M:~1hnamkb
+rnclass soma0: ~1hnamkb
+rnclass soma1: ~1hnamkb ~1hnamkb
+rnclass a rcd: 0.01~1hnamkb 3~1k4bgg4 3.01~1hnamkb 6~1k4bgg4
+rnclass b rcd: 0.01~1hnamkb 3~1k4bgg4 3.01~1hnamkb 6~1k4bgg4
+aldrete base: 10/10~e9bdco
+aldrete ad1: 2:10/10~e9bdco 1:9/10~2p3zlq 0:8/10~xg8u4s
+aldrete ad2: 2:10/10~e9bdco 1:9/10~2p3zlq 0:8/10~xg8u4s
+aldrete ad3: 2:10/10~e9bdco 1:9/10~2p3zlq 0:8/10~xg8u4s
+aldrete ad4: 2:10/10~e9bdco 1:9/10~2p3zlq 0:8/10~xg8u4s
+aldrete ad5: 2:10/10~e9bdco 1:9/10~2p3zlq 0:8/10~xg8u4s
+aldrete soma0: 8/10~xg8u4s 6/10~bjgkju 4/10~1onscy0 2/10~12r03d2 0/10~gu7ts4
+aldrete soma1: 10/10~e9bdco 9/10~2p3zlq 8/10~xg8u4s 8/10~xg8u4s 7/10~1m0eqbv 6/10~bjgkju 6/10~bjgkju 5/10~103mgqx 4/10~1onscy0 4/10~1onscy0 3/10~e6u75z 2/10~12r03d2 2/10~12r03d2 1/10~1rb5zk5 0/10~gu7ts4
+prevent base: ~zvs4pm
+prevent pvdm: x:~40ofp8
+prevent pvtb: x:~1pzlrtn
+prevent pvah: x:~1cxf1yy
+prevent pvst: x:~sn02ez
+prevent pvsx: F:~zvs4pm M:~1cxf1yy
+prevent soma0: ~40ofp8 ~14inv95 ~a3hdkp ~1un1ayj ~fww14r
+prevent soma1: ~zvs4pm ~1cxf1yy ~15omzob ~1pzlrtn ~b9ghzv ~fww14r
+prevent a pva: 16 mudanças ~1mvdfai
+prevent a pvtc: 173.5~zvs4pm 211.2~15omzob
+prevent a pvhd: 21.6~1cxf1yy 30.8~15omzob 47.9~zvs4pm 51.5~sn02ez 80.5~le804c 93.3~fld55n
+prevent a pvsb: 96.8~sn02ez 109~smg9tm 111.4~sn02ez 118.9~zvs4pm 121.9~15omzob 135.7~1cxf1yy 145.5~1iq9wxn 148.8~1pz1z8a 152.2~1pzlrtn 159.6~1x8du4a 168.8~b8wpei 175.9~b9ghzv 176.1~bfiv43
+prevent a pvim: 39.7~zwbxaz
+prevent a pvtf: 21 mudanças ~ph3imh
+prevent b pva: 19 mudanças ~2pyvpg
+prevent b pvtc: 188.5~1cxf1yy 224.2~1iq9wxn 294.7~1oj4rwc 312.5~1vrwu6z
+prevent b pvhd: 21.4~1pz1z8a 28.9~1iq9wxn 42.7~1cxf1yy 52.2~15omzob 72.7~zvs4pm 82.1~sn02ez
+prevent b pvsb: 91.3~1k6qwuy 98~1cxf1yy 103.3~15omzob 118.7~1cxf1yy 126.5~1iq9wxn 132.7~1iqtpj0 144.4~1x8du4a 145.1~404n3v 154.2~b8wpei 156~b9ghzv 160.3~bfiv43 170.6~px2zpd 172.7~vqhn9f 177.5~x9c0d5
+prevent b pvim: 33.5~1cxyukb 39.2~1cyin5o
+prevent b pvtf: 16 mudanças ~1j4i8ht
+crusade base: 44pontos~meisp
+crusade cr1: x:51pontos~eersrt
+crusade cr2: x:50pontos~a1b8mm
+crusade cr3: x:50pontos~a1b8mm
+crusade crsx: F:44pontos~meisp M:36pontos~1x86ifi
+crusade soma0: 51pontos~eersrt 57pontos~1mkok9v 63pontos~187xu3s 55pontos~k6cag5
+crusade soma1: 44pontos~meisp 36pontos~1x86ifi 42pontos~vhskff 48pontos~9wqhid 55pontos~k6cag5
+crusade a crh: 31~54a79l 34~vidoti 37~1wkgo4n 40~meisp
+crusade a crc: 15.1~meisp 30.1~s6bj2v 60.1~4wlgu3 90.1~97fdja 120.1~1w7wzrm
+crusade a crf: 70.1~1butp60 80.1~9fxye 90.1~uwg5v2 100.1~28j4co 110.1~1q8pp7q 120.1~y18n0n
+crusade a crp: 90.1~1qow37t 100.1~1vxuobp 120.1~meisp 180.1~ya4lk7 200.1~1vxuobp
+crusade b crh: 31~6rly3u 34~1lrvgq9 37~1plb5ao 40~1x86ifi
+crusade b crc: 15.1~1x86ifi 30.1~100b9ug 60.1~1qsgizg 90.1~1dw5hn7 120.1~1mmvhiw
+crusade b crf: 70.1~7n0vlb 80.1~qixpv5 90.1~1gcxhnv 100.1~4rjqg9 110.1~1s19clj 120.1~tfa2ug
+crusade b crp: 90.1~1sc7u22 100.1~4475lz 120.1~1x86ifi 180.1~raz2q8 200.1~4475lz
+peps4 base: −2pontos~41zfw1
+peps4 pp1: x:−3pontos~61i0z6
+peps4 pp2: x:−3pontos~61i0z6
+peps4 pp3: x:−1ponto~y02cb6
+peps4 pp4: x:0pontos~c6o1q5
+peps4 pp5: x:0pontos~c6o1q5
+peps4 pp6: x:0pontos~c6o1q5
+peps4 pp7: x:0pontos~c6o1q5
+peps4 pp8: x:0pontos~c6o1q5
+peps4 pp9: x:1ponto~f2ypy8
+peps4 pp10: x:1ponto~f2ypy8
+peps4 pp11: x:3pontos~1j7bv28
+peps4 pp0: -2:−2pontos~41zfw1 -1:−1ponto~y02cb6 0:0pontos~c6o1q5
+peps4 soma0: −3pontos~61i0z6 −4pontos~810m2b −3pontos~61i0z6 −1ponto~y02cb6 1ponto~f2ypy8 3pontos~1j7bv28 5pontos~cunon6 7pontos~1ccc1yu 10pontos~150bn66 13pontos~rulfmf 18pontos~jv8sws 20pontos~bk9x83
+peps4 soma1: −2pontos~41zfw1 −1ponto~y02cb6 0pontos~c6o1q5 5pontos~cunon6 8pontos~12w85p1 11pontos~vk7qwd 13pontos~rulfmf 15pontos~1v9x7q1 17pontos~zo4xuj 19pontos~42cnz1 21pontos~1ushu9g 22pontos~1ezlpbp 21pontos~1ushu9g 20pontos~bk9x83
+hama base: 0/56~1hdxo33
+hama ha1: 0:0/56~1hdxo33 1:1/56~elzbf2 2:2/56~1av50q5 3:3/56~836o24 4:4/56~14ccdd7
+hama ha2: 0:0/56~1hdxo33 1:1/56~elzbf2 2:2/56~1av50q5 3:3/56~836o24 4:4/56~14ccdd7
+hama ha3: 0:0/56~1hdxo33 1:1/56~elzbf2 2:2/56~1av50q5 3:3/56~836o24 4:4/56~14ccdd7
+hama ha4: 0:0/56~1hdxo33 1:1/56~elzbf2 2:2/56~1av50q5 3:3/56~836o24 4:4/56~14ccdd7
+hama ha5: 0:0/56~1hdxo33 1:1/56~elzbf2 2:2/56~1av50q5 3:3/56~836o24 4:4/56~14ccdd7
+hama ha6: 0:0/56~1hdxo33 1:1/56~elzbf2 2:2/56~1av50q5 3:3/56~836o24 4:4/56~14ccdd7
+hama ha7: 0:0/56~1hdxo33 1:1/56~elzbf2 2:2/56~1av50q5 3:3/56~836o24 4:4/56~14ccdd7
+hama ha8: 0:0/56~1hdxo33 1:1/56~elzbf2 2:2/56~1av50q5 3:3/56~836o24 4:4/56~14ccdd7
+hama ha9: 0:0/56~1hdxo33 1:1/56~elzbf2 2:2/56~1av50q5 3:3/56~836o24 4:4/56~14ccdd7
+hama ha10: 0:0/56~1hdxo33 1:1/56~elzbf2 2:2/56~1av50q5 3:3/56~836o24 4:4/56~14ccdd7
+hama ha11: 0:0/56~1hdxo33 1:1/56~elzbf2 2:2/56~1av50q5 3:3/56~836o24 4:4/56~14ccdd7
+hama ha12: 0:0/56~1hdxo33 1:1/56~elzbf2 2:2/56~1av50q5 3:3/56~836o24 4:4/56~14ccdd7
+hama ha13: 0:0/56~1hdxo33 1:1/56~elzbf2 2:2/56~1av50q5 3:3/56~836o24 4:4/56~14ccdd7
+hama ha14: 0:0/56~1hdxo33 1:1/56~elzbf2 2:2/56~1av50q5 3:3/56~836o24 4:4/56~14ccdd7
+hama soma0: 4/56~14ccdd7 8/56~feb0dh 12/56~1wp8eoe 16/56~1sf8uid 20/56~dxz4pa 24/56~1ss1v8v 28/56~13lk41f 32/56~161h9fw 36/56~guzi8g 40/56~jawnmx 44/56~1t5iyel 48/56~13z1775 52/56~16eyclm 56/56~h8gle6
+hama soma1: 0/56~1hdxo33 1/56~elzbf2 2/56~1av50q5 3/56~836o24 4/56~14ccdd7 4/56~14ccdd7 5/56~1ke0p6 6/56~xtjq09 7/56~1u2pfbc 8/56~feb0dh 8/56~feb0dh 9/56~vatqhy 10/56~10w6yfg 11/56~1gspojx 12/56~1wp8eoe 12/56~1wp8eoe 13/56~dkn2tr 14/56~th5sy8 15/56~ti8kfo 16/56~1sf8uid 16/56~1sf8uid 17/56~sb52ly 18/56~1r85con 19/56~r41ks8 20/56~dxz4pa 20/56~dxz4pa 21/56~1cuzerz 22/56~cqvmvk 23/56~1bnvwy9 24/56~1ss1v8v 24/56~1ss1v8v 25/56~57ldyo 26/56~go8ynl 27/56~s4wjci 28/56~13lk41f 28/56~13lk41f 29/56~1f27oqc 30/56~j46422 31/56~uktoqz 32/56~161h9fw 32/56~161h9fw 33/56~1hi4u4t 34/56~1sysetq 35/56~5ebxjj 36/56~guzi8g 36/56~guzi8g 37/56~sbn2xd 38/56~13sanma 39/56~1f8y8b7 40/56~jawnmx 40/56~jawnmx 41/56~urk8bu 42/56~1687t0r 43/56~1hovdpo 44/56~1t5iyel 44/56~1t5iyel 45/56~5l2h4e 46/56~h1q1tb 47/56~sidmi8 48/56~13z1775 48/56~13z1775 49/56~1fforw2 50/56~jhn77s 51/56~uyarwp 52/56~16eyclm 52/56~16eyclm 53/56~1hvlxaj 54/56~1tc9hzg 55/56~5rt0p9 56/56~h8gle6
+hamd base: 0/52~unizpi
+hamd hd_1: 0:0/52~unizpi 1:1/52~v5zuqt 2:2/52~vogps4 3:3/52~w6xktf 4:4/52~wpefuq
+hamd hd_2: 0:0/52~unizpi 1:1/52~v5zuqt 2:2/52~vogps4 3:3/52~w6xktf 4:4/52~wpefuq
+hamd hd_3: 0:0/52~unizpi 1:1/52~v5zuqt 2:2/52~vogps4 3:3/52~w6xktf 4:4/52~wpefuq
+hamd hd_4: 0:0/52~unizpi 1:1/52~v5zuqt 2:2/52~vogps4
+hamd hd_5: 0:0/52~unizpi 1:1/52~v5zuqt 2:2/52~vogps4
+hamd hd_6: 0:0/52~unizpi 1:1/52~v5zuqt 2:2/52~vogps4
+hamd hd_7: 0:0/52~unizpi 1:1/52~v5zuqt 2:2/52~vogps4 3:3/52~w6xktf 4:4/52~wpefuq
+hamd hd_8: 0:0/52~unizpi 1:1/52~v5zuqt 2:2/52~vogps4 3:3/52~w6xktf 4:4/52~wpefuq
+hamd hd_9: 0:0/52~unizpi 1:1/52~v5zuqt 2:2/52~vogps4 3:3/52~w6xktf 4:4/52~wpefuq
+hamd hd_10: 0:0/52~unizpi 1:1/52~v5zuqt 2:2/52~vogps4 3:3/52~w6xktf 4:4/52~wpefuq
+hamd hd_11: 0:0/52~unizpi 1:1/52~v5zuqt 2:2/52~vogps4 3:3/52~w6xktf 4:4/52~wpefuq
+hamd hd_12: 0:0/52~unizpi 1:1/52~v5zuqt 2:2/52~vogps4
+hamd hd_13: 0:0/52~unizpi 1:1/52~v5zuqt 2:2/52~vogps4
+hamd hd_14: 0:0/52~unizpi 1:1/52~v5zuqt 2:2/52~vogps4
+hamd hd_15: 0:0/52~unizpi 1:1/52~v5zuqt 2:2/52~vogps4 3:3/52~w6xktf 4:4/52~wpefuq
+hamd hd_16: 0:0/52~unizpi 1:1/52~v5zuqt 2:2/52~vogps4
+hamd hd_17: 0:0/52~unizpi 1:1/52~v5zuqt 2:2/52~vogps4
+hamd soma0: 4/52~wpefuq 8/52~en3hvb 12/52~1vy0w68 14/52~spyag2 16/52~1oizqp0 18/52~4hts9 22/52~koc5ya 26/52~1uvdiuf 30/52~1xbao8w 34/52~184sx1g 38/52~iyb5u0 40/52~1xi17tr 42/52~le8b8h 44/52~18bjgmb 48/52~j51pev 50/52~1xorrem 52/52~lkyutc
+hamd soma1: 0/52~unizpi 1/52~v5zuqt 2/52~vogps4 2/52~vogps4 3/52~w6xktf 4/52~wpefuq 4/52~wpefuq 5/52~x7vaw1 6/52~xqc5xc 7/52~y8t0yn 8/52~en3hvb 8/52~en3hvb 9/52~ujm7zs 10/52~104zfxa 10/52~104zfxa 11/52~1g1i61r 12/52~1vy0w68 12/52~1vy0w68 13/52~ctfkbl 14/52~spyag2 14/52~spyag2 15/52~18mh0kj 16/52~1oizqp0 17/52~108lloo 18/52~4hts9 18/52~4hts9 19/52~z1i3uy 20/52~lvfns0 21/52~1ksfxup 22/52~koc5ya 22/52~koc5ya 23/52~1jlcg0z 24/52~17y2dgl 25/52~1jepy5i 26/52~1uvdiuf 26/52~1uvdiuf 27/52~7ax1k8 28/52~irkm95 29/52~u886y2 30/52~1xbao8w 30/52~1xbao8w 31/52~9qu6yp 32/52~l7hrnm 33/52~wo5ccj 34/52~184sx1g 34/52~184sx1g 35/52~1jlghqd 36/52~1v242fa 36/52~1v242fa 37/52~7hnl53 38/52~iyb5u0 38/52~iyb5u0 39/52~ueyqix 40/52~1xi17tr 40/52~1xi17tr 41/52~9xkqjk 42/52~le8b8h 43/52~wuvvxe 44/52~18bjgmb 44/52~18bjgmb 45/52~1js71b8 46/52~1v8um05 47/52~7oe4py 48/52~j51pev 48/52~j51pev 49/52~ulpa3s 50/52~1xorrem 51/52~a4ba4f 52/52~lkyutc
+sgarbossa base: ~vcash8
+sgarbossa sg1: x:5/10~ki9zrb
+sgarbossa sg2: x:3/10~1g429mt
+sgarbossa sg3: x:2/10~hwk19n
+sgarbossa soma0: 5/10~ki9zrb 8/10~184pmx6 10/10~wtou29
+sgarbossa soma1: 2/10~hwk19n 5/10~ki9zrb 10/10~wtou29
+quatrots base: 8/8~1l0aix
+quatrots ft1: 2:8/8~1l0aix 1:7/8~vikt2i 0:6/8~1pg5bm3
+quatrots ft2: 2:8/8~1l0aix 1:7/8~vikt2i 0:6/8~1pg5bm3
+quatrots ft3: 2:8/8~1l0aix 1:7/8~vikt2i 0:6/8~1pg5bm3
+quatrots ft4: 2:8/8~1l0aix 1:7/8~vikt2i 0:6/8~1pg5bm3
+quatrots soma0: 6/8~1pg5bm3 4/8~1g4ckkk 2/8~1qtfnxi 0/8~1cxw9ew
+quatrots soma1: 8/8~1l0aix 7/8~vikt2i 6/8~1pg5bm3 6/8~1pg5bm3 5/8~pld79f 4/8~1g4ckkk 4/8~1g4ckkk 3/8~1xr7d6t 2/8~1qtfnxi 2/8~1qtfnxi 1/8~1jvnyo7 0/8~1cxw9ew
+genebra base: 0pontos~14tbyyd
+genebra gb1: x:1ponto~1wb393s
+genebra gb2: x:3pontos~1vhrn5k
+genebra gb3: x:2pontos~b8vprr
+genebra gb4: x:2pontos~b8vprr
+genebra gb5: x:3pontos~1vhrn5k
+genebra gb6: x:2pontos~b8vprr
+genebra gb7: x:4pontos~1pb3um6
+genebra gb0: 0:0pontos~14tbyyd 3:3pontos~1vhrn5k 5:5pontos~cf253x
+genebra soma0: 1ponto~1wb393s 4pontos~1pb3um6 6pontos~yk4hks 8pontos~7t54je 11pontos~1m3tfn1 13pontos~1ex4gz3 17pontos~10jqjn7 22pontos~e5u2z1
+genebra soma1: 0pontos~14tbyyd 3pontos~1vhrn5k 5pontos~cf253x 9pontos~ty7h09 11pontos~1m3tfn1 14pontos~bt7ynk 16pontos~4mizzm 18pontos~1wgy3as 21pontos~1h9qlak 22pontos~e5u2z1
+cisne base: ~vcash8
+cisne cs1: x:2/8~1lvnw3w
+cisne cs2: x:2/8~1lvnw3w
+cisne cs3: x:1/8~1qdv5aj
+cisne cs4: x:1/8~1qdv5aj
+cisne cs5: x:1/8~1qdv5aj
+cisne cs6: x:1/8~1qdv5aj
+cisne soma0: 2/8~1lvnw3w 4/8~snus24 5/8~1b00jcb 6/8~1tc6ami 7/8~cn7zxl 8/8~uzdr7s
+cisne soma1: 1/8~1qdv5aj 2/8~1lvnw3w 3/8~abp0rx 4/8~snus24 6/8~1tc6ami 8/8~uzdr7s
+ecog base: ~1eem4l0
+ecog ec: 0:~1eem4l0 1:~tld7kl 2:~w98zgb 3:~1sne9bo 4:~icvwlo 5:~1blhovy
+ecog soma0: ~1blhovy
+ecog soma1: ~1eem4l0 ~tld7kl ~w98zgb ~1sne9bo ~icvwlo ~1blhovy
+karnofsky base: ~16usm9v
+karnofsky kps: 100:~16usm9v 90:~16usm9v 80:~16usm9v 70:~1e43z5a 60:~1e43z5a 50:~1e43z5a 40:~1sy51dl 30:~1sy51dl 20:~1sy51dl 10:~1sy51dl 0:~1sy51dl
+karnofsky soma0: ~1sy51dl
+karnofsky soma1: ~16usm9v ~16usm9v ~16usm9v ~1e43z5a ~1e43z5a ~1e43z5a ~1sy51dl ~1sy51dl ~1sy51dl ~1sy51dl ~1sy51dl
+gds15 base: 10/15~1yoni14
+gds15 gq1: 0:10/15~1yoni14 1:11/15~14sb1yf
+gds15 gq2: 1:10/15~1yoni14 0:9/15~15r2ur2
+gds15 gq3: 1:10/15~1yoni14 0:9/15~15r2ur2
+gds15 gq4: 1:10/15~1yoni14 0:9/15~15r2ur2
+gds15 gq5: 0:10/15~1yoni14 1:11/15~14sb1yf
+gds15 gq6: 1:10/15~1yoni14 0:9/15~15r2ur2
+gds15 gq7: 0:10/15~1yoni14 1:11/15~14sb1yf
+gds15 gq8: 1:10/15~1yoni14 0:9/15~15r2ur2
+gds15 gq9: 1:10/15~1yoni14 0:9/15~15r2ur2
+gds15 gq10: 1:10/15~1yoni14 0:9/15~15r2ur2
+gds15 gq11: 0:10/15~1yoni14 1:11/15~14sb1yf
+gds15 gq12: 1:10/15~1yoni14 0:9/15~15r2ur2
+gds15 gq13: 0:10/15~1yoni14 1:11/15~14sb1yf
+gds15 gq14: 1:10/15~1yoni14 0:9/15~15r2ur2
+gds15 gq15: 1:10/15~1yoni14 0:9/15~15r2ur2
+gds15 soma0: 11/15~14sb1yf 10/15~1yoni14 9/15~15r2ur2 8/15~mb8un 9/15~15r2ur2 8/15~mb8un 9/15~15r2ur2 8/15~mb8un 7/15~uinoxc 6/15~1of0501 7/15~uinoxc 6/15~1of0501 7/15~uinoxc 6/15~1of0501 5/15~fvmxou
+gds15 soma1: 10/15~1yoni14 9/15~15r2ur2 9/15~15r2ur2 8/15~mb8un 8/15~mb8un 9/15~15r2ur2 9/15~15r2ur2 8/15~mb8un 8/15~mb8un 9/15~15r2ur2 9/15~15r2ur2 8/15~mb8un 8/15~mb8un 7/15~uinoxc 7/15~uinoxc 6/15~1of0501 6/15~1of0501 7/15~uinoxc 7/15~uinoxc 6/15~1of0501 6/15~1of0501 7/15~uinoxc 7/15~uinoxc 6/15~1of0501 6/15~1of0501 5/15~fvmxou 5/15~fvmxou 4/15~e7k1in 4/15~e7k1in 5/15~fvmxou
+epds base: 21/30~15dxeiv
+epds ep1: 0:21/30~15dxeiv 1:22/30~qlp9xk 2:23/30~bth5c9 3:24/30~1w2d2q2
+epds ep2: 0:21/30~15dxeiv 1:22/30~qlp9xk 2:23/30~bth5c9 3:24/30~1w2d2q2
+epds ep3: 3:21/30~15dxeiv 2:20/30~1k65j46 1:19/30~q9k29c 0:18/30~151s6un
+epds ep4: 0:21/30~15dxeiv 1:22/30~qlp9xk 2:23/30~bth5c9 3:24/30~1w2d2q2
+epds ep5: 3:21/30~15dxeiv 2:20/30~1k65j46 1:19/30~q9k29c 0:18/30~151s6un
+epds ep6: 3:21/30~15dxeiv 2:20/30~1k65j46 1:19/30~q9k29c 0:18/30~151s6un
+epds ep7: 3:21/30~15dxeiv 2:20/30~1k65j46 1:19/30~q9k29c 0:18/30~151s6un
+epds ep8: 3:21/30~15dxeiv 2:20/30~1k65j46 1:19/30~q9k29c 0:18/30~151s6un
+epds ep9: 3:21/30~15dxeiv 2:20/30~1k65j46 1:19/30~q9k29c 0:18/30~151s6un
+epds ep10: 3:21/30~15dxeiv 2:20/30~1k65j46 1:19/30~q9k29c 0:18/30~q9e7nv
+epds soma0: 24/30~1w2d2q2 27/30~npooy5 24/30~1w2d2q2 27/30~npooy5 24/30~1w2d2q2 21/30~15dxeiv 18/30~151s6un 15/30~edcing 12/30~1mq0wfd 9/30~l8wpzz
+epds soma1: 21/30~15dxeiv 20/30~1k65j46 19/30~q9k29c 18/30~q9e7nv 18/30~q9e7nv 17/30~aqm818 16/30~1u8yadp 15/30~1eq6ar2 15/30~1eq6ar2 14/30~z7eb4f 13/30~jombhs 12/30~45ubv5 12/30~45ubv5 11/30~1no6e7m 10/30~2cjzdu 9/30~l8wpzz 9/30~l8wpzz 8/30~57n8hs 7/30~1o7hsyp 6/30~1868bgi 6/30~1868bgi 5/30~s4ytyb 4/30~c3pcg4 3/30~1v3jwx1 3/30~1v3jwx1 4/30~c3pcg4 5/30~s4ytyb 6/30~1868bgi 6/30~1868bgi 5/30~s4ytyb 4/30~c3pcg4 3/30~1v3jwx1 3/30~1v3jwx1 4/30~c3pcg4 5/30~s4ytyb 6/30~1868bgi 6/30~1868bgi 7/30~1o7hsyp 8/30~57n8hs 9/30~l8wpzz
+rox base: ~1qukex6
+rox rxt: 2:~1qukex6 6:~1qukex6 12:~1qukex6
+rox soma0: ~1qukex6
+rox soma1: ~1qukex6 ~1qukex6 ~1qukex6
+rox a rxr: 31.7~2k2jac 54.2~1h0sc9n
+rox b rxr: 31.7~2k2jac 40.1~1h0sc9n
+gcsped base: 15/15~few4yd
+gcsped po: 4:15/15~few4yd 3:14/15~1949m5x 2:13/15~3sj1ed 1:12/15~woo56o
+gcsped pv: 5:15/15~few4yd 4:14/15~er3yzb 3:13/15~e3bt09 2:12/15~cmb9ly 1:11/15~1ex7zvs
+gcsped pm: 6:15/15~few4yd 5:14/15~f85kmt 4:13/15~f1f0b9 3:12/15~e1g2kg 2:11/15~1gteehs 1:10/15~kk8og0
+gcsped soma0: 12/15~woo56o 8/15~1utkbla 3/15~jy1k7i
+gcsped soma1: 15/15~few4yd 14/15~f85kmt 13/15~f1f0b9 12/15~e1g2kg 11/15~1gteehs 10/15~kk8og0 10/15~kk8og0 9/15~1759687 8/15~1d4fga2 7/15~av19yk 6/15~17mr5m6 6/15~17mr5m6 5/15~zqimha 4/15~rua3ce 3/15~jy1k7i
+ictsbp base: ~199jrbx
+ictsbp icgrp: p:~199jrbx t:~1wnh0c5 a:~1wnh0c5
+ictsbp soma0: ~1wnh0c5
+ictsbp soma1: ~199jrbx ~1wnh0c5 ~1wnh0c5
+ictsbp a icb: 8~dlhetk 13~1h1ligj
+ictsbp a icc: 28~scqjzw 30~199jrbx 32~xdhd4 34~572v3a 35~1hdjdk7
+ictsbp b ich: 24~p0zrok 36~28fp6d 48~cmgjzd 72~19jto3q 96~5e7epw 120~1bjbjcx 168.1~2sk8ny
+ictaap base: ~ljxl4m
+ictaap iar0: x:~z24zz6
+ictaap iar1: x:~z24zz6
+ictaap iar2: x:~z24zz6
+ictaap iar3: x:~z24zz6
+ictaap iar4: x:~z24zz6
+ictaap iar5: x:~z24zz6
+ictaap iag: _35:~ljxl4m _36:~i23q30 _37:~et3raj _38:~141ym37 _39:~141ym37 _40:~1fabpe8
+ictaap soma0: ~z24zz6 ~z24zz6 ~z24zz6 ~z24zz6 ~z24zz6 ~z24zz6 ~114zqyb
+ictaap soma1: ~ljxl4m ~i23q30 ~et3raj ~141ym37 ~141ym37 ~1fabpe8 ~114zqyb ~114zqyb ~114zqyb ~114zqyb ~114zqyb ~114zqyb
+ictaap a iab: 26 mudanças ~1foy0iq
+ictaap a iah: 37 mudanças ~1fvuawu
+ictaap b iab: 29 mudanças ~1u2tdz6
+ictaap b iah: 37 mudanças ~1302xmu
+asg base: ~1u5w0de
+asg asgs0: x:~1hyec5a
+asg asgs1: x:~1b7wxzj
+asg asgs2: x:~pjghey
+asg asgs3: x:~12fzde8
+asg asgw2: _a:~1u5w0de _s:~1u5w0de _d:~1u5w0de
+asg asgi: _s:~1u5w0de _a:~1wnh0c5
+asg asgf: _s:~1u5w0de _d:~1wnh0c5
+asg asgm: _0:~1u5w0de _1:~1u5w0de _2:~1u5w0de _3:~1u5w0de
+asg asge0: _0:~1u5w0de _1:~1u5w0de _2:~1u5w0de _3:~1u5w0de
+asg asge1: _0:~1u5w0de _1:~1u5w0de _2:~1u5w0de _3:~1u5w0de
+asg asge2: _0:~1u5w0de _1:~1u5w0de _2:~1u5w0de _3:~1u5w0de
+asg asge3: _0:~1u5w0de _1:~1u5w0de _2:~1u5w0de _3:~1u5w0de
+asg asge4: _0:~1u5w0de _1:~1u5w0de _2:~1u5w0de _3:~1u5w0de
+asg asgc: _A:~1u5w0de _B:~13ivt4w _C:~mgq40d
+asg soma0: ~1hyec5a ~tvr0sw ~nrjumz ~o103gs ~o103gs ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5
+asg soma1: ~1u5w0de ~13ivt4w ~mgq40d ~mgq40d ~mgq40d ~mgq40d ~mgq40d ~mgq40d ~mgq40d ~mgq40d ~mgq40d ~mgq40d ~mgq40d ~mgq40d ~mgq40d ~mgq40d ~mgq40d ~mgq40d ~mgq40d ~mgq40d ~mgq40d ~mgq40d ~mgq40d ~mgq40d ~mgq40d ~mgq40d ~mgq40d ~mgq40d ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5 ~1wnh0c5
+asg a asgw0: 77~1u5w0de
+asg a asgw1: 77.1~1stb1r7
+asg b asgw0: 77~mgq40d
+asg b asgw1: 77.1~l455e6
+tmb base: ~17kd2op
+tmb tmsx: F:~17kd2op M:~17kd2op
+tmb soma0: ~17kd2op
+tmb soma1: ~17kd2op ~17kd2op
+tmb a tmw: 20.1~35tzbw 23~1vxy1d 26.4~1yonxw1 30.2~1xmtqob 34.6~1f2bt8r 134.3~12pofh6 134.8~12l24bf 234.8~12gft5o 334.8~xh4use 350.6~smg7kv
+tmb a tmh: 100.1~1237v9s 104.4~1nfs5wq 107~1lydx73 108.8~zjzfcf 113.4~1f2bt8r 113.7~17kd2op
+tmb b tmw: 20.1~1wcojm 23~sha6uq 26.4~fyr5e1 103~12pofh6 118.2~12l24bf 177.6~xqdh3w 218.2~xlr5y5 252.3~sr2iqm 318.2~smg7kv
+tmb b tmh: 247.2~17fqriy
+gasa base: ~42ebo9
+gasa a gsa1: 1.7~42ebo9
+gasa a gsa2: 0.81~1g35s9w
+gasa a gsa3: 1.5~d7lpmr 2.5~lppc4o
+tsat base: ~rtm6hu
+tsat a tsfe: 45~rtm6hu 101~1smklpl
+tsat a tsct: 100~rtm6hu 226~1suyukz
+eag base: ~1fgtxgc
+eag a eg1: 42 mudanças ~1uloymk
+smet base: 4/5~1tu748z
+smet smt1: x:4/5~1tu748z
+smet smt2: x:4/5~1tu748z
+smet smt3: x:5/5~ukr00v
+smet smt4: x:4/5~1tu748z
+smet smcc: _i:4/5~1tu748z _e:4/5~1tu748z _a:4/5~1tu748z
+smet smsx: F:4/5~1tu748z M:3/5~10rlha9
+smet soma0: 4/5~1tu748z 4/5~1tu748z 5/5~ukr00v 5/5~ukr00v 5/5~ukr00v 4/5~ok3koz
+smet soma1: 4/5~1tu748z 3/5~10rlha9 3/5~10rlha9 3/5~10rlha9 2/5~1ljc33q 2/5~1ljc33q 3/5~1uilzpd 4/5~ok3koz 4/5~ok3koz
+smet a smw: 80~1tu748z
+smet a smt: 150~1tu748z
+smet a smh: 50~10rlha9
+smet a smps: 130~ukr00v
+smet a smpd: 85~ukr00v
+smet a smg: 100~1tu748z
+smet b smw: 102~10rlha9
+smet b smt: 150~1ljc33q
+smet b smh: 40~1ljc33q
+smet b smps: 130~1uilzpd
+smet b smpd: 85~1uilzpd
+smet b smg: 100~1ljc33q
+aracr base: 0/10~12ax08s
+aracr ar1: 0:0/10~12ax08s 1:1/10~1k3va65 2:2/10~2vpi4e 3:3/10~kons1r 5:5/10~1kakbwh
+aracr ar2: 0:0/10~12ax08s 2:2/10~2vpi4e 3:3/10~kons1r
+aracr ar3: 0:0/10~12ax08s 1:1/10~1k3va65
+aracr ar4: 0:0/10~12ax08s 1:1/10~1k3va65
+aracr soma0: 5/10~1kakbwh 8/10~91ctsr 9/10~qw35ru 10/10~1t6wmok
+aracr soma1: 0/10~12ax08s 1/10~1k3va65 1/10~1k3va65 2/10~2vpi4e 2/10~2vpi4e 4/10~12hm1z4 5/10~1kakbwh 5/10~1kakbwh 6/10~18d07tp 7/10~1q7qjss 8/10~91ctsr 10/10~1t6wmok
+lesacr base: 0pontos~c84un4
+lesacr lu1: 0:0pontos~c84un4 2:2pontos~z5sh42
+lesacr lu2: 0:0pontos~c84un4 3:3pontos~1ammacj 4a:4pontos~1m3g3l0 4b:4pontos~1m3g3l0
+lesacr lu3: 0:0pontos~c84un4 2:2pontos~z5sh42 3:3pontos~1ammacj 5:5pontos~1xk9wth
+lesacr lu4: 0:0pontos~c84un4 2a:2pontos~z5sh42 2b:2pontos~z5sh42 4:4pontos~1m3g3l0 6:6pontos~9zzo2u
+lesacr lu5: 0:0pontos~c84un4 5:5pontos~1xk9wth 6:6pontos~9zzo2u
+lesacr lu6: 0:0pontos~c84un4 6:6pontos~9zzo2u
+lesacr lu7: 0:0pontos~c84un4 4:4pontos~1m3g3l0 8:8pontos~wxnajs 10:10pontos~1c94pwy
+lesacr lu8: 0:0pontos~c84un4 2:2pontos~z5sh42
+lesacr lu9: 0:0pontos~c84un4 3:3pontos~1ammacj 4:4pontos~1m3g3l0
+lesacr lu10: 0:0pontos~c84un4 6:6pontos~9zzo2u
+lesacr lufan: s:0pontos~c84un4 n:0pontos~1uww9e
+lesacr soma0: 2pontos~z5sh42 6pontos~9zzo2u 11pontos~1vkn7wx 17pontos~15fi3yj 23pontos~1tul840 29pontos~13pg45m 39pontos~1ydh6bv 41pontos~hiiahg 45pontos~nrg8i8 51pontos~1c6jcnp 51pontos~1ucwiim
+lesacr soma1: 0pontos~c84un4 0pontos~1uww9e 0pontos~1uww9e 6pontos~t1yyjc 6pontos~t1yyjc 9pontos~74xyor 10pontos~1k6lakh 10pontos~1k6lakh 12pontos~15kkmo3 12pontos~15kkmo3 16pontos~ccjavb 20pontos~16sn61s 22pontos~s6mi5e 22pontos~s6mi5e 28pontos~1jdokfc 28pontos~1jdokfc 33pontos~7ho1oi 34pontos~6npqb 34pontos~6npqb 36pontos~1klr3t1 36pontos~1klr3t1 38pontos~15zqfwn 40pontos~g0qx0e 40pontos~g0qx0e 42pontos~1eq940 43pontos~1t4tz4x 45pontos~1eitb8j 45pontos~1eitb8j 48pontos~slsbdy 49pontos~larzfr 49pontos~larzfr 49pontos~larzfr 51pontos~1ucwiim
+hestia base: ~vcash8
+hestia hes1: x:1critério~1ir8lo4
+hestia hes2: x:1critério~1ir8lo4
+hestia hes3: x:1critério~1ir8lo4
+hestia hes4: x:1critério~1ir8lo4
+hestia hes5: x:1critério~1ir8lo4
+hestia hes6: x:1critério~1ir8lo4
+hestia hes7: x:1critério~1ir8lo4
+hestia hes8: x:1critério~1ir8lo4
+hestia hes9: x:1critério~1ir8lo4
+hestia hes10: x:1critério~1ir8lo4
+hestia hes11: x:1critério~1ir8lo4
+hestia soma0: 1critério~1ir8lo4 2critérios~1099v5p 3critérios~100sfoc 4critérios~zsb06z 5critérios~zjtkpm 6critérios~zbc589 7critérios~z2upqw 8critérios~yuda9j 9critérios~ylvus6 10critérios~xwcqgg 11critérios~xnvaz3
+hestia soma1: 1critério~1ir8lo4 2critérios~1099v5p 3critérios~100sfoc 4critérios~zsb06z 5critérios~zjtkpm 6critérios~zbc589 7critérios~z2upqw 8critérios~yuda9j 9critérios~ylvus6 10critérios~xwcqgg 11critérios~xnvaz3
+khorana base: 0/6~x6gcub
+khorana kh1: x:1/6~bcjli3
+khorana kh2: x:1/6~bcjli3
+khorana kh3: x:1/6~bcjli3
+khorana kh4: x:1/6~bcjli3
+khorana kh0: 0:0/6~x6gcub 1:1/6~bcjli3 2:2/6~1vqnrtm
+khorana soma0: 1/6~bcjli3 2/6~1vqnrtm 3/6~1vcf502 4/6~1azc9lf 6/6~696is5
+khorana soma1: 0/6~x6gcub 1/6~bcjli3 2/6~1vqnrtm 3/6~1vcf502 4/6~1azc9lf 5/6~qm9e6s 6/6~696is5
+ivcf base: 0/40~gytolc
+ivcf iv3: x:4/40~1brsy4k
+ivcf iv4: x:4/40~1brsy4k
+ivcf iv5: x:4/40~1brsy4k
+ivcf iv6: x:6/40~rnqjwm
+ivcf iv7: x:1/40~6wshhd
+ivcf iv8: x:1/40~6wshhd
+ivcf iv9: x:2/40~1vvvcci
+ivcf iv10: x:2/40~1vvvcci
+ivcf iv11: x:2/40~1vvvcci
+ivcf iv12: x:1/40~6wshhd
+ivcf iv13: x:1/40~6wshhd
+ivcf iv14: x:2/40~1vvvcci
+ivcf iv15: x:2/40~1vvvcci
+ivcf iv16: x:2/40~1vvvcci
+ivcf iv17: x:2/40~1vvvcci
+ivcf iv18: x:2/40~1vvvcci
+ivcf iv19: x:2/40~1vvvcci
+ivcf iv20: x:4/40~1brsy4k
+ivcf iv1: 0:0/40~gytolc 1:1/40~6wshhd 3:3/40~1ltu58j
+ivcf iv2: 0:0/40~gytolc 1:1/40~6wshhd
+ivcf soma0: 4/40~1brsy4k 4/40~1gf1xh5 4/40~1gf1xh5 10/40~r0y67a 11/40~y5i7qf 12/40~15a299k 14/40~1jj6cbu 16/40~11lp43q 18/40~74qgqs 19/40~ret61v 20/40~1bdsaz1 22/40~gwtnm3 24/40~1lgz289 26/40~r00evb 28/40~1vk5thh 30/40~10s3lqm 32/40~6b4ydo 36/40~gebpmw 39/40~67frl1 40/40~q6ewi7
+ivcf soma1: 0/40~gytolc 1/40~6wshhd 1/40~6wshhd 2/40~1vvvcci 4/40~1brsy4k 8/40~ymmpvi 10/40~10jzliv 12/40~11truk5 14/40~133k3lf 16/40~cbs593 18/40~1r8tt09 20/40~191efe8 21/40~yzd8a9 22/40~oxc16a 24/40~4t9myc 26/40~1jqbapi 28/40~zm8whk 29/40~pk7pdl 30/40~hetivj 36/40~s3qe6t 40/40~1otcoby 40/40~q6ewi7 40/40~q6ewi7
+goldman base: ~vcash8
+goldman gm1: x:5/53~1k5ylo
+goldman gm2: x:10/53~y4gf8f
+goldman gm3: x:11/53~19aquzk
+goldman gm4: x:3/53~214tke
+goldman gm5: x:7/53~17avtiv
+goldman gm6: x:7/53~17avtiv
+goldman gm7: x:3/53~214tke
+goldman gm8: x:3/53~214tke
+goldman gm9: x:4/53~1sne31
+goldman soma0: 5/53~1k5ylo 15/53~1xg80ca 26/53~1pmo9je 29/53~lgtvzb 36/53~1runbf 43/53~1h3zgmn 46/53~cy532k 49/53~17terhl 53/53~1sa9wds
+goldman soma1: 4/53~1sne31 7/53~17avtiv 10/53~y4gf8f 17/53~krotvg 24/53~1djcv2w 27/53~1c8q50p 38/53~1a12g95 48/53~1l7cw0a 53/53~1sa9wds
+detsky base: 0pontos~1c4puwm
+detsky dtk4: x:20pontos~n7undg
+detsky dtk5: x:5pontos~yjha8h
+detsky dtk6: x:5pontos~yjha8h
+detsky dtk7: x:5pontos~yjha8h
+detsky dtk8: x:5pontos~yjha8h
+detsky dtk9: x:10pontos~p39skn
+detsky dtv1: x:0pontos~w417m7
+detsky dtv2: x:0pontos~w417m7
+detsky dtv3: x:0pontos~w417m7
+detsky dtv4: x:0pontos~w417m7
+detsky dtv5: x:0pontos~w417m7
+detsky dtv6: x:0pontos~w417m7
+detsky dtv7: x:0pontos~w417m7
+detsky dtv8: x:0pontos~w417m7
+detsky dtk1: 0:0pontos~1c4puwm 5:5pontos~yjha8h 10:10pontos~p39skn
+detsky dtk2: 0:0pontos~1c4puwm 10:10pontos~p39skn 20:20pontos~n7undg
+detsky dtk3: 0:0pontos~1c4puwm 5:5pontos~yjha8h 10:10pontos~p39skn
+detsky soma0: 20pontos~n7undg 25pontos~cypwmn 30pontos~ggxac5 35pontos~1m0x3lf 40pontos~on1slp 50pontos~sjnqek 50pontos~sjnqek 50pontos~sjnqek 50pontos~sjnqek 50pontos~sjnqek 50pontos~sjnqek 50pontos~sjnqek 50pontos~sjnqek 50pontos~sjnqek 60pontos~wg9o7f 80pontos~149hjt5 90pontos~1863hm0
+detsky soma1: 0pontos~1c4puwm 5pontos~yjha8h 10pontos~p39skn 10pontos~p39skn 20pontos~n7undg 30pontos~ggxac5 30pontos~ggxac5 35pontos~1m0x3lf 40pontos~on1slp 40pontos~on1slp 40pontos~on1slp 40pontos~on1slp 40pontos~on1slp 40pontos~on1slp 40pontos~on1slp 40pontos~on1slp 40pontos~on1slp 50pontos~sjnqek 55pontos~1tu4z75 60pontos~wg9o7f 65pontos~1xqqx00 70pontos~10cvm0a 90pontos~1863hm0
+defbic base: ~1y8e0u2
+defbic a bdw: 37 mudanças ~188oxgf
+defbic a bdh: 15 mudanças ~13wqari
+defbic a bda: 6.1~1y8e0u2

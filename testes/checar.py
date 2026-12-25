@@ -2,9 +2,11 @@
 """Roda as checagens do MedPrumo e junta tudo num relatório só.
 
 Uso (de qualquer pasta):
-  python3 testes/checar.py              rápido (~30 s): lógica, páginas, lint, código morto
-  python3 testes/checar.py --completo   + temas, celular, cores, segurança, offline (~3 min)
+  python3 testes/checar.py              rápido (~40 s): lógica, páginas, lint, código morto
+  python3 testes/checar.py --completo   + temas, celular, cores, segurança, offline (~5 min)
+  python3 testes/checar.py --so ig tfg  só essas ferramentas (segundos), durante o trabalho
   python3 testes/checar.py --envio      escolhe sozinho pelo que mudou desde origin/main (usar antes de enviar)
+  python3 testes/checar.py --envio --ver  só mostra o que rodaria
   python3 testes/checar.py --seguido    um teste por vez (mais lento; para máquina fraca ou resultado instável)
 
 Os testes rodam em paralelo (dois por núcleo, até 4; a maior parte do tempo é espera). Cada um usa sua própria porta e só lê os arquivos do app.
@@ -20,39 +22,89 @@ T = os.path.dirname(os.path.abspath(__file__))
 R = os.path.dirname(T)
 
 
-def modo_envio():
-    """Escolhe o teste do envio pelo que mudou desde origin/main (regra em docs/testes.md, "Qual teste rodar")."""
-    git = lambda *a: subprocess.run(['git', *a], cwd=R, capture_output=True, text=True).stdout
-    arq = set(git('diff', '--name-only', 'origin/main').split()) | set(git('ls-files', '--others', '--exclude-standard').split())
-    arq = {a for a in arq if not a.endswith('.md') and a != 'sw.js' and not a.startswith(('docs/', 'testes/', '.github/'))}
-    if 'sw.js' in git('diff', '--name-only', 'origin/main').split():
-        # só o hash do cache muda sozinho; outra linha do service worker pede o completo
-        if [l for l in git('diff', '-U0', 'origin/main', '--', 'sw.js').splitlines() if re.match(r'[+-](?![+-])', l) and "const V='medprumo-" not in l]:
-            return 'completo', 'service worker mudou'
-    if not arq:
-        return 'rapido', 'só texto, testes ou workflows'
-    if arq - {'assets/js/app.js'}:
-        return 'completo', 'mudou ' + ', '.join(sorted(arq - {'assets/js/app.js'}))[:120]
-    # app.js: dentro da lista TOOLS, fora de form e sync, é conta, conduta ou texto
+# Teste pesado (navegador ou mais de 40 s) que cada área mexida pode quebrar. O rápido roda sempre
+PESADOS = ['temas', 'seguranca', 'telas', 'antigos', 'cron17', 'cores', 'axe', 'pwatest', 'pwa2']
+AREA = {'ferramenta': {'antigos'},                                   # conta, conduta ou texto dentro de TOOLS
+        'formulario': {'antigos', 'telas', 'axe'},                   # campo ou opção nova, ferramenta nova
+        'visual': {'telas', 'temas', 'cores', 'axe'},                # app.css
+        'cronometro': {'cron17', 'telas', 'axe'},
+        'dados': {'antigos'},                                        # CID-10, medicamentos, curvas
+        'offline': {'seguranca', 'pwatest', 'pwa2', 'telas'},        # index.html, manifest, sw.js, pwa.js, ícones, letras
+        'geral': set(PESADOS)}                                       # resto do app.js ou arquivo desconhecido
+
+
+def areas_app(git):
+    """Áreas mexidas no app.js, pela linha de cada trecho do diff."""
     lin = open(os.path.join(R, 'assets/js/app.js'), encoding='utf-8').read().split('\n')
-    ini = next(i for i, l in enumerate(lin, 1) if l.startswith('const TOOLS='))
-    fim = next(i for i, l in enumerate(lin, 1) if i > ini and l.startswith('];'))
+    acha = lambda t, d=0: next(i for i, l in enumerate(lin, 1) if i > d and l.startswith(t))
+    ini = acha('const TOOLS='); fim = acha('];', ini)
+    c0 = acha('const now=()=>Date.now()'); c1 = acha('}', acha('function cronDU('))
+    ar = {}
     for m in re.finditer(r'^@@ -\S+ \+(\d+)(?:,(\d+))? @@.*\n((?:[+-].*\n?)*)', git('diff', '-U0', 'origin/main', '--', 'assets/js/app.js'), re.M):
         n, corpo = int(m[1]), [l for l in m[3].splitlines() if 'const CHANGES=' not in l and 'APP_VERSION=' not in l]
         if not corpo:
             continue
-        if not ini < n < fim:
-            return 'completo', f'app.js linha {n}, fora das ferramentas'
         ids = lambda c: sorted(re.findall(r"(?:field|chkw?0?|sel|segd?|radios)\('(\w+)'", '\n'.join(l for l in corpo if l[0] == c)))
-        if ids('+') != ids('-') or any('sync(' in l for l in corpo):
-            return 'completo', f'app.js linha {n}, campo ou formulário mudou'
-    return 'antigos', 'conta, conduta ou texto de ferramenta que já existe'
+        a = 'cronometro' if c0 <= n <= c1 else 'geral' if not ini < n < fim else 'formulario' if ids('+') != ids('-') or any('sync(' in l for l in corpo) else 'ferramenta'
+        ar.setdefault(a, f'app.js linha {n}')
+    return ar
 
 
+def modo_envio():
+    """Escolhe os testes pelo que mudou desde origin/main (tabela AREA; docs/testes.md, "Qual teste rodar")."""
+    git = lambda *a: subprocess.run(['git', *a], cwd=R, capture_output=True, text=True).stdout
+    arq = set(git('diff', '--name-only', 'origin/main').split()) | set(git('ls-files', '--others', '--exclude-standard').split())
+    ar, extra = {}, set()
+    for a in sorted(arq):
+        if a.endswith('.md') or a.startswith(('docs/', '.github/')):
+            continue
+        if a.startswith('testes/'):  # teste mexido roda também; do golden e dos testes do antigos.py, o antigos
+            n = os.path.basename(a).split('.')[0]
+            if n in PESADOS:
+                extra.add(n)
+            elif a.startswith('testes/golden/') or re.match(r'(dom[36789]|mapa|formato|busca)$', n):
+                extra.add('antigos')
+        elif a == 'sw.js':  # só o hash do cache muda sozinho
+            if [l for l in git('diff', '-U0', 'origin/main', '--', 'sw.js').splitlines() if re.match(r'[+-](?![+-])', l) and "const V='medprumo-" not in l]:
+                ar.setdefault('offline', a)
+        elif a == 'assets/js/app.js':
+            for k, v in areas_app(git).items():
+                ar.setdefault(k, v)
+        else:
+            ar.setdefault('visual' if a.endswith('.css') else 'dados' if a.startswith('assets/data/') else
+                          'offline' if a in ('index.html', 'manifest.webmanifest', 'assets/js/pwa.js', 'assets/js/viewport.js') or a.startswith(('assets/icons/', 'assets/fonts/')) else 'geral', a)
+    t = extra.union(*[AREA[k] for k in ar]) if ar else extra
+    return t, '; '.join(f'{k}: {v}' for k, v in ar.items()) or 'só texto, testes ou workflows'
+
+
+def so(ids):
+    """--so ig hasbled: durante o trabalho, só as ferramentas mexidas (segundos). Não vale como teste de envio."""
+    ruim = 0
+    for c in (f'node --check "{R}/assets/js/app.js"', f'python3 "{R}/tools/bundle.py" "{T}/medcalc.html"'):
+        ruim |= subprocess.run(c, shell=True, stdout=subprocess.DEVNULL).returncode
+    if ruim:
+        sys.exit('Erro de sintaxe ou no bundle')
+    for n in ('ref', 'contas'):
+        p = subprocess.run(['node', n + '.js', *ids], cwd=T, capture_output=True, text=True)
+        print('\n'.join(l for l in p.stdout.splitlines() if not l.startswith('OK'))); ruim |= p.returncode
+    novo = subprocess.run(['node', 'mapa.js', *ids], cwd=T, capture_output=True, text=True).stdout.splitlines()
+    velho = [l for l in open(os.path.join(T, 'golden/mapa.txt'), encoding='utf-8').read().splitlines() if l.split(' ')[0] in ids]
+    dif = [('- ' + l) for l in velho if l not in novo] + [('+ ' + l) for l in novo if l not in velho]
+    print(f'mapa: {len(dif)} linhas mudaram (conferir se é o esperado; aceitar só no fim, com antigos.py --aceitar)')
+    print('\n'.join(l[:200] for l in dif[:12]))
+    sys.exit(1 if ruim else 0)
+
+
+if '--so' in sys.argv:
+    so(sys.argv[sys.argv.index('--so') + 1:])
 MODO = 'tudo' if '--tudo' in sys.argv else 'completo' if '--completo' in sys.argv else 'rapido'
+EXTRA = set(PESADOS) if MODO != 'rapido' else set()
 if '--envio' in sys.argv:
-    MODO, motivo = modo_envio()
-    print(f'Envio: {MODO} ({motivo})')
+    EXTRA, motivo = modo_envio()
+    MODO = 'envio'
+    print(f'Envio: rápido{"".join(" + " + n for n in PESADOS if n in EXTRA)}\n  Motivo: {motivo}')
+    if '--ver' in sys.argv:
+        sys.exit(0)
 HTMLF = os.path.join(T, 'medcalc.html')
 
 # Avisos do lint que são intencionais (regra, trecho da linha)
@@ -129,7 +181,7 @@ def cache_ok():
 cache_ok()
 
 # ---------------------------------------------------------------- lógica
-LOGICA = ['audit', 'allpages', 'fuzz', 'numero', 'nenhum', 'dom19', 'dom20', 'ref', 'branco', 'relogio', 'fontes']
+LOGICA = ['audit', 'allpages', 'fuzz', 'numero', 'nenhum', 'dom19', 'dom20', 'termos', 'ref', 'cortes', 'contas', 'branco', 'relogio', 'fontes']
 
 # ---------------------------------------------------------------- lint com linha no arquivo original
 FONTES = ['assets/data/growth.js', 'assets/data/cid10.js', 'assets/data/medicamentos.js', 'assets/js/viewport.js', 'assets/js/app.js', 'assets/js/pwa.js']
@@ -151,12 +203,9 @@ FILA = [(n, f'node {n}.js', 900) for n in LOGICA] + [
     ('lint', 'npx eslint -c eslint.config.js -f json all.js', 900),
     ('limpeza', 'node limpeza.js', 900),
     ('fixas', 'python3 fixas.py', 120)]  # foco visível, contraste do tema, sw só apaga o próprio cache
-if MODO in ('completo', 'tudo'):
-    FILA += [('temas', f'node temas.js "{HTMLF}" shoot.py', 900), ('seguranca', 'python3 seguranca.py', 900),
-             ('telas', 'python3 telas.py', 900), ('antigos', 'python3 antigos.py', 900), ('cron17', f'node cron17.js "{HTMLF}"', 900),
-             ('cores', 'python3 colors.py', 900), ('axe', 'python3 axe.py', 900), ('pwatest', 'python3 pwatest.py', 900), ('pwa2', 'python3 pwa2.py', 900)]
-if MODO == 'antigos':
-    FILA += [('antigos', 'python3 antigos.py', 900)]
+FILA += [(n, c, 900) for n, c in (
+    ('temas', f'node temas.js "{HTMLF}" shoot.py'), ('seguranca', 'python3 seguranca.py'), ('telas', 'python3 telas.py'), ('antigos', 'python3 antigos.py'),
+    ('cron17', f'node cron17.js "{HTMLF}"'), ('cores', 'python3 colors.py'), ('axe', 'python3 axe.py'), ('pwatest', 'python3 pwatest.py'), ('pwa2', 'python3 pwa2.py')) if n in EXTRA]
 if MODO == 'tudo':
     FILA += [('aparelhos', 'python3 telas.py --todos', 1800), ('macaco', 'python3 macaco.py', 1800)]
 N = 1 if '--seguido' in sys.argv else max(1, min(4, 2 * (os.cpu_count() or 1)))
@@ -197,23 +246,18 @@ except Exception as e:  # noqa
     add('Erro', 'limpeza', f'Falha ao ler limpeza.js: {e}')
 
 # ---------------------------------------------------------------- interface (completo)
-if MODO in ('completo', 'tudo'):
-    out = OUT['temas']
-    listas_cheias('temas', out)
-    for ln in OUT['telas'].splitlines():
-        if ln.startswith('AVISO '):
-            add('Aviso', 'telas', ln[6:].strip()[:400], dica='Rodar python3 testes/telas.py para ver a lista.')
-    listas_cheias('telas', OUT['telas'])
-    out = OUT['cron17']
-    for ln in out.splitlines():
-        if ln.startswith('ERRO '):
-            add('Erro', 'cron17', ln[5:].strip()[:400])
-    out = OUT['cores']
-    for ln in out.splitlines():
-        if 'NAO-TOKEN' in ln and not all(re.search(CORES_OK, x) for x in re.findall(r"'([^']*)'", ln)):
-            add('Aviso', 'cores', 'Cor fora dos tokens: ' + ln.strip()[:300], dica='Trocar por var(--...) se não for intencional.')
-    for n in ['seguranca', 'pwatest', 'pwa2']:
+for n in ('temas', 'telas', 'seguranca', 'pwatest', 'pwa2'):
+    if n in OUT:
         listas_cheias(n, OUT[n])
+for ln in OUT.get('telas', '').splitlines():
+    if ln.startswith('AVISO '):
+        add('Aviso', 'telas', ln[6:].strip()[:400], dica='Rodar python3 testes/telas.py para ver a lista.')
+for ln in OUT.get('cron17', '').splitlines():
+    if ln.startswith('ERRO '):
+        add('Erro', 'cron17', ln[5:].strip()[:400])
+for ln in OUT.get('cores', '').splitlines():
+    if 'NAO-TOKEN' in ln and not all(re.search(CORES_OK, x) for x in re.findall(r"'([^']*)'", ln)):
+        add('Aviso', 'cores', 'Cor fora dos tokens: ' + ln.strip()[:300], dica='Trocar por var(--...) se não for intencional.')
 
 for ln in OUT.get('antigos', '').splitlines():
     if ln.startswith('MUDOU '):

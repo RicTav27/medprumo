@@ -963,7 +963,7 @@
   "ciclo": "diretriz"
  },
  {
-  "nome": "Gineco e Obstetrícia (13 ferramentas)",
+  "nome": "Gineco e Obstetrícia (12 ferramentas)",
   "ids": [
    "amsel",
    "nugent",
@@ -973,7 +973,6 @@
    "pbf",
    "ila",
    "epds",
-   "ig",
    "gpg",
    "hadlock",
    "tace",
@@ -982,6 +981,17 @@
   "fonte": "MS 2022, FEBRASGO 2025, ACOG, SOP 2023, PCDT IST 2022",
   "conferida": "2026-12-09",
   "revisar_ate": "2027-12-09",
+  "motivo": "Prazo padrão de 12 meses",
+  "ciclo": "diretriz"
+ },
+ {
+  "nome": "IG e DPP",
+  "ids": [
+   "ig"
+  ],
+  "fonte": "FEBRASGO, Femina 2025;53(6); CBR/FEBRASGO 2020; ACOG 700",
+  "conferida": "2026-12-24",
+  "revisar_ate": "2027-12-24",
   "motivo": "Prazo padrão de 12 meses",
   "ciclo": "diretriz"
  },

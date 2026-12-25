@@ -93,4 +93,52 @@ for(const [w,h] of [[320,568],[360,640],[390,844]]){
 
 // H) salvar ao ocultar a página
 {const p=await nova();await p.click('#b1');await p.clock.runFor(2500);const s=await p.evaluate(()=>{Object.defineProperty(document,'visibilityState',{value:'hidden',configurable:true});document.dispatchEvent(new Event('visibilitychange'));return JSON.parse(localStorage.getItem('cron')).s.run});out(s===true,'H) estado salvo ao ocultar a página (simples rodando)');await p.context().close()}
+// I) conduta por ritmo (vindo de cron14 a cron16). c/n = chocável/não chocável, S/A/M = choque, adrenalina, amiodarona, número = esperar ms
+// não chocável: adrenalina já, repetir a cada 3 a 5 min; chocável: choque, adrenalina após o 2º choque, amiodarona após o 3º (300 mg) e o 5º (150 mg)
+{const F=['c','S','c','S','A','c','S','M'];
+ const X=[['sem ritmo',[],'-','-','-'],['AESP',['n'],'due','off','off'],['AESP + adrenalina',['n','A'],'prox','off','off'],['AESP → FV',['n','A','c'],'prox','-','due'],
+  ['FV',['c'],'-','-','due'],['FV, choque 1',['c','S'],'-','-','ha'],['FV mantida',['c','S','c'],'-','-','due'],['FV, choque 2',['c','S','c','S'],'due','-','ha'],
+  ['FV, choque 3',['c','S','c','S','A','c','S'],'prox','due','ha'],['FV, choque 3 + amiodarona',F,'prox','ha','ha'],['FV → assistolia',['c','S','n'],'due','off','off'],
+  ['adrenalina há 1 min',['n','A',59000],'prox','off','off'],['adrenalina há 3 min, vira FV',['n','A',180000,'c'],'due','-','due'],['adrenalina há 5 min',['n','A',300000],'late','off','off'],
+  ['FV com adrenalina há 2 min → AESP',['c','S','c','S','A',120000,'n'],'prox','off','off'],['2ª adrenalina há 1 min → FV',['n','A',200000,'A',60000,'c'],'prox','-','due'],
+  ['choque 4',[...F,'c','S'],'prox','ha','ha'],['choque 5',[...F,'c','S','c','S'],'prox','due','ha'],['choque 5 + amiodarona 150',[...F,'c','S','c','S','M'],'prox','ha','ha'],['choque 6, amiodarona completa',[...F,'c','S','c','S','M','c','S'],'prox','ha','ha'],
+  ['amiodarona tardia no choque 5, choque 6',['c','S','c','S','c','S','c','S','c','S','M','c','S'],'due','ha','ha'],['amiodarona tardia no choque 5, choque 7',['c','S','c','S','c','S','c','S','c','S','M','c','S','c','S'],'due','due','ha'],
+  ['choque 5, vira AESP',[...F,'c','S','c','S','n'],'prox','off','off'],['AESP → FV no choque 5',[...F,'c','S','n','c','S'],'prox','due','ha']];
+ let bad=0,doses='';
+ for(const [nome,seq,...exp] of X){const p=await nova();await p.click('.modes [data-m="rcp"]');await p.click('#b1');await p.clock.runFor(1000);
+  for(const k of seq){if(typeof k==='number')await p.clock.runFor(k);else if(k==='c'||k==='n')await p.click(`#rit [data-k="${k}"]`);else await p.click('#d'+k);await p.clock.runFor(1000)}
+  const got=await p.evaluate(()=>['dA','dM','dS'].map(i=>{const d=document.getElementById(i),t=d.querySelector('.dt').textContent;return d.dataset.off==='true'?'off':d.dataset.state||(/^próx/.test(t)?'prox':/^há/.test(t)?'ha':'-')}));
+  if(got.join()!==exp.join()||p.errs.length){bad++;console.log(`   difere: ${nome}: esperado ${exp} | saiu ${got} ${p.errs}`)}
+  if(/150$/.test(nome))doses=await T(p,'#log');await p.context().close()}
+ out(!bad,`I) RCP: ${X.length-bad}/${X.length} sequências de ritmo com a conduta certa`);
+ out(/Amiodarona 300 mg/.test(doses)&&/Amiodarona 150 mg/.test(doses),'I) amiodarona: 1ª dose 300 mg, 2ª dose 150 mg')}
+
+// J) ciclo de 2 min: alarme, 10 s de checagem, Novo ciclo, alarme com outra tela aberta, pausa congela
+{const p=await nova();await p.evaluate(()=>{window.__v=0;Object.defineProperty(navigator,'vibrate',{configurable:true,value:()=>{window.__v++;return true}})});const go=ms=>p.clock.runFor(ms),v=()=>p.evaluate(()=>window.__v),due=()=>p.evaluate(()=>document.getElementById('b2').classList.contains('due'));
+ await p.click('.modes [data-m="rcp"]');await p.click('#b1');await go(119000);out(await v()===0&&/Próxima checagem/i.test(await T(p,'#cl')),'J) 1:59 sem alarme');
+ await go(1300);out(await v()===1&&/Checar ritmo/i.test(await T(p,'#cl')),'J) 2:00 alarme e "Checar ritmo"');
+ await go(10500);out(await v()===2&&await due(),'J) 2:10 segundo alarme e Novo ciclo em destaque');
+ await p.click('#b2');await go(300);out(/^01:59|^02:00/.test(await T(p,'#cr'))&&!await due(),'J) Novo ciclo volta a contar 2 min');
+ await p.evaluate(()=>location.hash='#imc');await go(121000);out(await v()===3,'J) alarme do 2º ciclo com outra tela aberta');
+ await p.evaluate(()=>location.hash='#cron');await go(300);await p.click('#b1');await go(300);const a=await T(p,'#w')+await T(p,'#cr');await go(60000);out(a===await T(p,'#w')+await T(p,'#cr'),'J) pausa congela o tempo e o ciclo');
+ await p.click('#rz');await go(100);await p.click('.dlg [data-a="y"]');await go(1200);out(await T(p,'#w')==='00:00'&&await T(p,'#cA')==='0'&&/Iniciar/.test(await T(p,'#b1')),'J) zerar limpa tempo e medicamentos');out(!p.errs.length,'J) sem erro de JavaScript '+p.errs);await p.context().close()}
+
+// K) reabrir o app mantém RCP, ritmo, choque e registro; DEA sem ritmo marcado vira chocável; zerada continua zerada
+{const c=await b.newContext({viewport:{width:390,height:844}}),p=await c.newPage();await p.goto(F+'#cron');await p.waitForTimeout(300);
+ await p.click('.modes [data-m="rcp"]');await p.click('#b1');await p.click('#dS');await p.waitForTimeout(1200);const rit=()=>p.getAttribute('#rit [data-k="c"]','aria-pressed');
+ out(await rit()==='true','K) choque sem ritmo marcado (DEA) marca chocável');await p.reload();await p.waitForTimeout(600);
+ out(/Pausar/.test(await T(p,'#b1'))&&await rit()==='true'&&await T(p,'#cS')==='1'&&/Choque 1/.test(await T(p,'#log')),'K) reabrir mantém RCP, ritmo, choque e registro');
+ await p.click('#rz');await p.click('.dlg [data-a="y"]');await p.waitForTimeout(1200);await p.reload();await p.waitForTimeout(600);out(await T(p,'#w')==='00:00'&&/Iniciar/.test(await T(p,'#b1')),'K) RCP zerada continua zerada ao reabrir');await c.close()}
+
+// L) metrônomo: intervalo entre bipes = 60 / bpm (relógio de verdade), e não dispara rajada depois de travar 3 s
+{const b2=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']}),p=await b2.newPage();
+ await p.addInitScript(()=>{window.__f=[];const O=window.AudioContext;window.AudioContext=class extends O{createOscillator(){const o=super.createOscillator(),st=o.start.bind(o);o.start=t=>{window.__f.push(t);st(t)};return o}}});
+ await p.goto(F+'#cron');await p.waitForTimeout(300);await p.click('.modes [data-m="rcp"]');await p.click('#tm');
+ for(const bpm of [110,120]){await p.click(`#bpm [data-b="${bpm}"]`);await p.waitForTimeout(300);await p.evaluate(()=>{__f=[]});await p.waitForTimeout(4000);const f=await p.evaluate(()=>__f),m=(f[f.length-1]-f[0])/(f.length-1);out(f.length>5&&Math.abs(m-60/bpm)<.005,`L) metrônomo ${bpm}: ${m.toFixed(3)} s entre bipes (esperado ${(60/bpm).toFixed(3)})`)}
+ await p.evaluate(()=>{const e=Date.now()+3000;while(Date.now()<e){}__f=[]});await p.waitForTimeout(150);const n=await p.evaluate(()=>__f.length);out(n<=2,`L) depois de travar 3 s: ${n} bipe(s) agendado(s), sem rajada`);await b2.close()}
+
+// M) simples: volta, pausa, zerar com confirmação; navegar não para
+{const p=await nova();const go=ms=>p.clock.runFor(ms);await p.click('#b1');await go(65000);await p.click('#b2');await go(200);out(/Volta 1 01:05/.test(await T(p,'#laps')),'M) volta 1 em 01:05');
+ await p.evaluate(()=>location.hash='#imc');await go(5000);await p.evaluate(()=>location.hash='#cron');await go(300);out(/^01:10/.test(await T(p,'#w')),'M) segue contando em outra tela');
+ await p.click('#b1');await go(200);const a=await T(p,'#w');await go(5000);out(a===await T(p,'#w'),'M) pausa congela');await p.click('#b2');await go(100);await p.click('.dlg [data-a="y"]');await go(200);out(/^00:00/.test(await T(p,'#w'))&&!await T(p,'#laps'),'M) zerar limpa tempo e voltas');await p.context().close()}
 await b.close()})();

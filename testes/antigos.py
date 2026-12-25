@@ -1,4 +1,4 @@
-"""Testes antigos que só imprimem valores (dom3 a dom18, rev, fmt2, formato, meem, busca).
+"""Testes que só imprimem valores (dom3, dom6 a dom9, formato, busca e mapa, que descobre todos os cortes do app).
 Compara a saída de cada um com a cópia guardada em golden/. Só mostra o que mudou.
   python3 antigos.py            compara
   python3 antigos.py --aceitar  grava a saída atual como a nova referência (depois de conferir a mudança)
@@ -7,7 +7,7 @@ import difflib, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 T = os.path.dirname(os.path.abspath(__file__))
 G = os.path.join(T, 'golden')
-NOMES = [f'dom{i}' for i in range(3, 19)] + ['rev', 'fmt2', 'formato', 'meem', 'busca']
+NOMES = ['dom3', 'dom6', 'dom7', 'dom8', 'dom9', 'formato', 'busca', 'mapa']
 
 
 def roda(n):

@@ -48,6 +48,11 @@ const out={};for(const h of pages){location.hash='#'+h;await new Promise(r=>setT
   const s=getComputedStyle(e);if(+s.opacity<1||s.visibility==='hidden')continue;const b=bg(e);if(!b)continue;const f=over(P(s.color),b);const a=L(f),c=L(b);const r=(Math.max(a,c)+.05)/(Math.min(a,c)+.05);
   const px=parseFloat(s.fontSize),big=px>=24||(px>=18.66&&+s.fontWeight>=700);if(r<(big?3:4.5)){const k=e.tagName+'.'+String(e.className).split(' ')[0]+' '+s.color+' sobre rgb('+b.slice(0,3).map(Math.round)+')';(out[k]=out[k]||{r:r.toFixed(2),ex:h+': '+e.textContent.trim().slice(0,30),n:0}).n++}}}
 return out}"""
+# Caixa alta: nota em texto corrido não herda o estilo do título (Atkinson em maiúsculas só em selo) e unidade ou símbolo não muda (µL viraria ΜL, lido como mL)
+CAIXA = r"""async pages=>{const R=new Set();for(const id of pages){location.hash='#'+id;route();await new Promise(r=>setTimeout(r,15));
+ const w=document.createTreeWalker(document.getElementById('app'),NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const e=n.parentElement,t=n.textContent;if(!t.trim())continue;const c=getComputedStyle(e);if(c.textTransform!=='uppercase')continue;
+  if(/^.?Atkinson/.test(c.fontFamily)&&!e.closest('.pill,.tag'))R.add(id+': texto corrido em maiúsculas: '+t.trim().slice(0,50));
+  if(/(^|[^A-Za-zÀ-ÿ])(p[HC]O?₂?|[PSF][ai][CO]*O₂|SpO₂|µ\w+|m[gLm]|mmHg|dL|kg|mEq|mmol|ClCr|HbA1c)(?![A-Za-zÀ-ÿ])|\d\s(min|h|s)(?![A-Za-zÀ-ÿ])/.test(t))R.add(id+': símbolo ou unidade em maiúsculas: '+t.trim().slice(0,50))}}return [...R]}"""
 falha = aviso = 0
 with sync_playwright() as p:
     b = p.chromium.launch()
@@ -86,6 +91,9 @@ with sync_playwright() as p:
         c = b.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True)
         pg = c.new_page(); pg.goto(URL); pg.wait_for_timeout(200)
         pg.evaluate("t=>{document.documentElement.dataset.theme=t}", tema)
+        if tema == 'light':
+            for e in pg.evaluate(CAIXA, pages):
+                falha += 1; print('FALHA caixa alta: ' + e)
         r = pg.evaluate(CONTR, [pages, FILL])
         for k, v in sorted(r.items(), key=lambda kv: float(kv[1]['r'])):
             aviso += 1; print(f'AVISO contraste {v["r"]} no tema {"claro" if tema == "light" else "escuro"}: {k} ({v["n"]}x, ex. {v["ex"]})')

@@ -52,7 +52,7 @@ Obrigatório, não opcional. Os erros de 23/12/2026 foram de regra que existia e
 ## Testes
 
 - Não rodar a cada mudança: só antes de enviar ou quando o dono pedir ("bug testing", "checa", "testa").
-- Mudança pequena: só `node --check` e, se for visual, uma captura. Sem checar.py nem relatório não pedido.
+- Mudança pequena: só `node --check` e, se for visual, uma captura. Conta, corte ou conduta: `python3 testes/checar.py --so ID`. Nada de checar.py inteiro, `telas.py`, `temas.js` ou `antigos.py` durante o trabalho, nem repetir teste que passou sem o app ter mudado.
 - **Antes do envio: `python3 testes/checar.py --envio`** (escolhe sozinho). Erro bloqueia o envio. A regra completa está em docs/testes.md, "Qual teste rodar".
 - Ferramenta nova ou com corte mudado: 2 a 3 casos no `testes/ref.js`, um de cada lado de cada corte, com o valor da fonte (nunca copiado do app).
 - Antes de versão grande (0.X.0): auditoria de segurança da Cloudflare (docs/testes.md).
@@ -69,13 +69,13 @@ Obrigatório, não opcional. Os erros de 23/12/2026 foram de regra que existia e
 - Itens e pontos de escore seguem o artigo original; conduta e limites seguem a diretriz mais recente, brasileira primeiro. Número sem fonte primária sai do app.
 - **Antes de mudar fórmula, corte ou conduta (23/12/2026, dono: "Não pode fazer erros assim, nunca mais"):** na Gasometria o Claude trocou 3,5 por 5 com base em um estudo, sem ler a revisão de 2025 que já sabia existir, e o app passou a errar casos clássicos. Ordem obrigatória:
   1. Ler o original E a revisão ou diretriz mais nova. Se uma delas não abrir, pedir o PDF ao dono e não mudar o código.
-  2. Fontes divergentes: mostrar a divergência e o efeito no resultado ao dono e esperar a escolha dele.
+  2. Fontes divergentes: brasileira x internacional → aplicar a brasileira direto e citar a internacional como comparação (dono, 24/12/2026); entre duas brasileiras, a mais recente. Mostrar a divergência e o efeito ao dono e esperar a escolha só se a brasileira for omissa no ponto, mais antiga que evidência nova que muda a conduta, ou houver risco de segurança.
   3. Rodar no app casos clínicos publicados, com resposta conhecida, de cada fonte, antes e depois da mudança. Caso que piora bloqueia a mudança.
   4. Pôr esses casos no `testes/ref.js` e só então atualizar o artefato.
 - Escalas: preferir a versão brasileira validada (texto dos itens) e citar o original junto.
 - Se a fonte não define algo, não completar: dizer o que falta e perguntar.
 - Cada ferramenta tem "Fonte: …" no rodapé.
-- Toda conferência de fonte atualiza `testes/fontes_registro.json` (uma linha por ferramenta: tipo, data, o que foi lido) e a validade em `testes/fontes_revisao.json` (prazos e gatilhos: docs/fontes.md, seção 6; `node fontes.js` mostra o que venceu ou vence em 30 dias). Detalhe longo vai para claude/AUDITORIA_FONTES.md (Project). **Só rechecar** se passou do prazo, se saiu versão nova da fonte, se o tipo não é P ou se o dono pedir. Secundária não fecha conferência. Passo a passo, rotas que funcionam e as que não funcionam: docs/fontes.md.
+- Toda conferência de fonte atualiza `testes/fontes_registro.json` (uma linha por ferramenta: tipo, data, o que foi lido) e a validade em `testes/fontes_revisao.json` (prazos e gatilhos: docs/fontes.md, seção 6; `node fontes.js` mostra o que venceu ou vence em 30 dias). Detalhe longo vai para claude/AUDITORIA_FONTES.md (Project). **Só rechecar** se passou do prazo, se saiu versão nova da fonte, se o tipo não é P ou se o dono pedir. Vale também para pedido aberto ("pesquisa e ajusta"): começar por `node fontes.js` e `node fontes.js --fila` e não reler código nem fonte das outras "por garantia"; suspeita em ferramenta na validade: dizer ao dono em 1 linha. Secundária não fecha conferência. Passo a passo, rotas que funcionam e as que não funcionam: docs/fontes.md.
 - Sinônimos de busca (CID_SIN, MED_SIN): cada trecho tem que existir no texto da tabela do app.
 - Z-Library e pirataria: não. Caminho legal para texto pago: CAPES/CAFe, COMUT, biblioteca, ou pedir o PDF ao dono.
 
@@ -127,6 +127,8 @@ O dono apaga o chat no fim de cada tarefa. Nunca depender do histórico de chats
 - **Um fato, um lugar.** Regra nova só se não existir ainda; não duplicar entre CLAUDE.md, docs/, skills e CONTEXTO. Regra nova vai para "Regras novas" do CONTEXTO e para este arquivo (ou o docs/ do assunto) no clone. Regra de envio, artefato ou pendente fica na skill: avisar o dono para atualizar.
 - Onde skills ou instruções do Project dizem "CONTEXTO" ou "DECISOES", gravar em CONTEXTO_ATUAL.md; onde dizem "CONTEXTO_2", em HISTORICO.md.
 - Mudar doc existente só com project_write + `edits`, relendo antes e editando só o próprio tema (pode haver outro chat: cada um tem o próprio clone e o próprio PENDENTE; artefato, Project e GitHub são compartilhados). Nunca apagar e recriar.
+- No fim de cada tarefa: `project_info` e conferir que não surgiu caminho repetido nem PENDENTE já enviado.
+- Barrinha FC e Boquinhas são projetos separados: não misturar arquivos nem regras.
 - Doc novo só PENDENTE_<tema>.md, patch ou FONTE_<tema>.md, depois de conferir com project_info que o caminho não existe. Preferir reaproveitar arquivo.
 - **Organização de arquivo é do Claude, nunca tarefa para o dono** (23/12/2026: "Se vira claude"). Caminho com 2 cópias não aceita gravar nem apagar: usar como arquivo morto, contornar e registrar no CONTEXTO. Em "Só o dono pode fazer" só entra o que depende do aparelho ou dos olhos dele.
 - Não gravar planilha grande no Project (limite de cerca de 2 MB de conhecimento).

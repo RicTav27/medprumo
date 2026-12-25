@@ -3,6 +3,16 @@
 Notas de versão (Keep a Changelog + SemVer), em lista única por versão, no máximo 8 itens de uma linha, só o que muda para quem usa o app.
 Ordem: correção que mudou um resultado clínico ("Corrigido o resultado do ..., que ..."), "Novas ferramentas: ...", outras novidades e melhorias, "Fontes atualizadas: ...", por fim as outras correções ("Corrigido o ...", sem dois-pontos).
 
+## 0.29.5 Beta (25/12/2026)
+- Corrigido o resultado da IG e DPP, que escolhia o limite de dias pela idade do USG e não pela DUM
+- Corrigidos os resultados de Infusão contínua, PCR pediátrica, Dose por peso, Dose em gotas, Diluição, Gotejamento, Raiva, Holliday-Segar, Déficit de água livre e Déficit de bicarbonato, que arredondavam demais valores pequenos
+- IG e DPP segue a FEBRASGO, com o ACOG para comparar
+- HAS-BLED segue os itens da SBC
+- GRACE mostra a mortalidade em faixa quando o escore fica entre dois pontos da tabela
+- Busca reconhece mais termos do dia a dia na CID-10 e leva aos Cronômetros
+- Fontes atualizadas: IG e DPP, HAS-BLED
+- Corrigida a unidade das plaquetas no SOFA e no SOFA-2, que podia ser lida como mL
+
 ## 0.29.4 Beta (24/12/2026)
 - Corrigido o resultado da Gasometria, que apontava distúrbio misto em parte das alterações respiratórias simples
 - Gasometria aceita amostra venosa, como triagem, e avisa quando o pH indica acidemia ou alcalemia grave

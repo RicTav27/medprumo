@@ -4,14 +4,31 @@ Ler antes de rodar, criar ou mudar um teste. Comandos e tabela de cada modo: tes
 
 ## Qual teste rodar
 
-- Não rodar a cada mudança. Rodar só antes de enviar ou quando o dono pedir ("bug testing", "checa", "testa").
-- Mudança pequena: só `node --check` e, se for visual, uma captura. Sem checar.py, sem teste extra e sem relatório não pedido.
-- **Antes do envio: `python3 testes/checar.py --envio`**, que escolhe sozinho pelo que mudou desde o GitHub (na dúvida, o completo). Mexeu em teste, rodar também o teste mexido; na busca, `macaco.py` com semente nova; no cronômetro, os testes extras. A regra que ele aplica:
-  - **Só o rápido (`checar.py`, 0 Erro, 0 Aviso, 0 Limpeza):** texto, cor ou token de cor (o contraste já está no `fixas.py`), versão e CHANGELOG, dados de ferramenta com caso no `ref.js`, testes e workflows (rodar também o teste mexido), e volta a um estado já testado. Vale também para versão nova (0.X.0) sem mudança estrutural.
-  - **Rápido + `antigos.py` (cerca de 1 min no total):** conta, conduta ou texto de ferramenta que já existe, inclusive Dosagem, sem mudar campos nem CSS. O `antigos.py` acusa se outra ferramenta mudou junto. Busca: idem, mais `macaco.py` com semente nova.
-  - **`--completo`:** CSS de layout (tamanho, grid, espaçamento, área segura), HTML gerado ou componente novo, muitas ferramentas novas de uma vez (telas e axe), CSP, service worker, `pwa.js`, cronômetro (mais os testes extras de docs/testes.md), campo novo em formulário, e mudança de texto que afete muitas ferramentas (golden do `antigos.py`).
-  - **Dúvida:** rodar o completo. Pedido do dono ("checa", "bug testing") também manda rodar o completo.
-  - Erro bloqueia o envio. O job "completo" do GitHub Actions roda a cada push que mexe em app ou testes e é a segunda rede (o site publica mesmo se ele falhar, por isso o teste local vem antes): conferir depois do push. Sem Playwright no ambiente, vale só o rápido + Actions.
+**Três momentos. Um teste só roda no momento dele (dono, 24/12/2026: "pra nao ficar rodando a cada mudança atoa").**
+
+1. **Durante o trabalho (segundos):**
+   - Texto, cor, espaçamento: só `node --check` e uma captura da tela mexida.
+   - Conta, corte ou conduta: `python3 testes/checar.py --so ID [ID...]` (casos do `ref.js`, fórmulas do `contas.js` e o `mapa.js` só dessas ferramentas).
+   - Cronômetro: `cron17.js`, uma vez, no fim da mudança. Teste mexido: só ele.
+   - Não rodar aqui: `checar.py` sem opção, `antigos.py`, `telas.py`, `temas.js`, `axe.py`, segurança e offline.
+2. **Fim da tarefa, antes do artefato:** nada além do momento 1. Várias mudanças juntas = um teste só, no fim.
+3. **Envio, ou o dono pediu ("checa", "bug testing"): `python3 testes/checar.py --envio`**, uma vez. Soma as áreas mexidas desde o GitHub (`--ver` só mostra o que rodaria). Se passou e o app não mudou depois, não repetir.
+
+| Mudou | Roda, além do rápido |
+|---|---|
+| Só texto de docs, CHANGELOG, workflow | nada |
+| Conta, conduta ou texto de ferramenta | `antigos` |
+| Campo, opção ou ferramenta nova | `antigos`, `telas`, `axe` |
+| CSS | `telas`, `temas`, `cores`, `axe` |
+| Cronômetro | `cron17`, `telas`, `axe` |
+| CID-10, medicamentos, curvas | `antigos` |
+| `index.html`, `sw.js` (além do hash), `pwa.js`, manifest, ícones, letras | `seguranca`, `pwatest`, `pwa2`, `telas` |
+| Resto do `app.js` (funções usadas por todas) ou arquivo desconhecido | todos |
+| Um teste | ele mesmo |
+
+- `--completo` e `--tudo`: só se o dono pedir, ou `--tudo` antes de versão grande (0.X.0). Busca mexida: também `macaco.py` com semente nova. `mutacao.js`: só ao criar casos.
+- Tempos de 24/12/2026, rodando juntos: rápido cerca de 40 s; completo 310 s (antigos 196, temas 186, segurança 159, cron17 107, axe 99, telas 92).
+- Erro bloqueia o envio. O job "completo" do GitHub Actions roda a cada push que mexe em app ou testes e é a segunda rede (o site publica mesmo se ele falhar, por isso o teste local vem antes): conferir depois do push. Sem Playwright no ambiente, vale só o rápido + Actions.
 - Ferramenta nova ou com corte mudado: 2 a 3 casos no `testes/ref.js`, um de cada lado de cada corte, com o valor da fonte (nunca copiado do app).
 - Mandar o relatório (testes/relatorio.html) quando o dono pedir checagem.
 - `./preparar.sh` (de dentro de testes/) só ao testar.
@@ -21,7 +38,7 @@ Ler antes de rodar, criar ou mudar um teste. Comandos e tabela de cada modo: tes
 
 ## Detalhe de cada teste
 
-**Rotina padrão: `python3 testes/checar.py`** (~25 s: `tools/version.py` + hash do cache, bundle, audit, allpages, fuzz, numero, nenhum, dom19, dom20, ref, branco, relogio, fontes, lint, `limpeza.js` e `fixas.py`); **`--completo`** (~3 min: + telas, antigos, temas, cores, cron17, seguranca, pwatest, pwa2); **`--tudo`** (+ `telas.py --todos` com 45 aparelhos e macaco, rodar em segundo plano); **`--seguido`** roda um teste por vez. Gera `testes/relatorio.html` e `.json` (Erro, Aviso, Limpeza; Erro bloqueia o envio; Aviso e Limpeza devem ser zero antes de enviar). Preparar com `./preparar.sh` (rodar de dentro de `testes/`).
+**Só o rápido: `python3 testes/checar.py`** (~40 s: `tools/version.py` + hash do cache, bundle, audit, allpages, fuzz, numero, nenhum, dom19, dom20, termos, ref, cortes, contas, branco, relogio, fontes, lint, `limpeza.js` e `fixas.py`); **`--completo`** (~5 min: + telas, antigos, temas, cores, axe, cron17, seguranca, pwatest, pwa2); **`--tudo`** (+ `telas.py --todos` com 45 aparelhos e macaco, rodar em segundo plano); **`--seguido`** roda um teste por vez. Gera `testes/relatorio.html` e `.json` (Erro, Aviso, Limpeza; Erro bloqueia o envio; Aviso e Limpeza devem ser zero antes de enviar). Preparar com `./preparar.sh` (rodar de dentro de `testes/`).
 - O `checar.py` roda `tools/version.py` no início e acusa Erro se o hash do `sw.js` não bater com os arquivos ou se um arquivo faltar na lista offline.
 - **Checagens fixas (`testes/fixas.py`, Python puro, entra no rápido; FALHA vira Erro):** foco visível (regra global de `:focus-visible` com contorno; contorno desligado só com substituto, hoje `.search input` → `.search:focus-within`; anel claro na opção marcada), contraste das cores do tema nos dois temas (texto ≥ 4,5:1, borda de campo ≥ 3:1; par novo de cor entra na lista `PARES`) e service worker que só apaga caches com nome `medprumo-` (o site rictav27.github.io é de outros apps também e o Cache Storage é por origem).
 - **`testes/axe.py` (no `--completo`):** axe-core (WCAG 2.0 a 2.2 A e AA + boas práticas) em todas as telas e nos dois temas, 390 px; violação vira Erro. Precisa de `testes/node_modules/axe-core` (`./preparar.sh`). Não substitui leitor de tela nem zoom 200%. Em 14/12/2026: 0 violações nas 241 telas. A checagem fixa também exige `html{scroll-padding-top}` (foco do teclado não fica atrás da barra do topo).
@@ -29,17 +46,22 @@ Ler antes de rodar, criar ou mudar um teste. Comandos e tabela de cada modo: tes
 - **Não deixar servidor local ligado nas portas dos testes** (ex.: 8766 do `seguranca.py`): dá falha falsa em "sem internet abre o app". Encerrar com `pkill -f http.server` antes do `checar.py`.
 - `allpages.js`: abre todas as páginas e acusa texto inválido, falta de aviso e título, travessão e selo de pontos com letra (valor interno de `sel` aparecendo; ferramenta sem pontos usa `np`, sexto parâmetro de `sel`).
 - `limpeza.js`: ícone sem uso, id inexistente em `TIPO_ESP`/`KW`, sinônimo da CID-10 que não acha código, alvo de `MED_SIN` inexistente, seletor CSS sem uso, declaração sobrescrita.
-- **`telas.py`:** telas de base (celular, deitado, tablet, computador): tela inicial cabe e não vaza; todas as páginas em 11 larguras: estouro lateral, texto cortado, campo com fonte < 16 px, alvo de toque < 32 px; contraste WCAG nos dois temas. `--todos`: 45 aparelhos. `--fotos`: capturas em `telas_shots/` (ignorada pelo Git).
-- **`antigos.py`:** roda `dom3` a `dom18`, `rev`, `fmt2`, `formato`, `meem` e `busca` e compara a saída com `testes/golden/`. Só mostra o que mudou. `--aceitar` regrava a referência, só depois de conferir a mudança.
+- **`telas.py`:** telas de base (celular, deitado, tablet, computador): tela inicial cabe e não vaza; todas as páginas em 11 larguras: estouro lateral, texto cortado, campo com fonte < 16 px, alvo de toque < 32 px; contraste WCAG nos dois temas; caixa alta (nota que herda o estilo do título, unidade ou símbolo deformado como µL). `--todos`: 45 aparelhos. `--fotos`: capturas em `telas_shots/` (ignorada pelo Git).
+- **`antigos.py`:** roda `dom3`, `dom6` a `dom9`, `formato`, `busca` e `mapa` e compara a saída com `testes/golden/`. Só mostra o que mudou. `--aceitar` regrava a referência, só depois de conferir a mudança.
 - `colors.py` (no `--completo` como `cores`): cores fora dos tokens; ignora mistura com transparência e desenhos SVG.
-- `cron17.js` (no `--completo`): relógio que pula, dados corrompidos, DU, layout 320/360/390, trava de 1 s, metrônomo ao pausar, relógio -1 h, salvar ao ocultar.
-- `ref.js`: valores esperados por ferramenta (cálculo à mão ou fonte); falha vira Erro. Todos os testes de lógica saem com código 1 quando acham problema.
+- `cron17.js` (no `--completo`): relógio que pula, dados corrompidos, DU, layout 320/360/390, trava de 1 s, metrônomo ao pausar, relógio -1 h, salvar ao ocultar; conduta por ritmo em 24 sequências (choque, adrenalina, amiodarona), alarmes de 2:00 e 2:10, pausa, zerar, reabrir, intervalo do metrônomo.
+- `cortes.js` (no rápido): tabela inteira de pontos de NEWS2, GRACE, APACHE II, CRUSADE e LRINEC, escrita do artigo original; confere cada corte e o passo logo abaixo.
+- `contas.js` (no rápido, cerca de 5 s): 43 fórmulas escritas de novo, sem olhar a do app, comparadas em sorteios com semente fixa; `node contas.js 200 7` faz mais sorteios. Fórmula nova com número contínuo ganha uma linha aqui.
+- `termos.js` (no rápido): cerca de 190 termos do dia a dia que têm que achar o código da CID-10 ou o princípio ativo entre os 3 primeiros. Termo novo em `CID_SIN` ou `MED_SIN`: linha nova.
+- `mapa.js` (no `antigos.py`): varre todas as ferramentas e registra em que valor o resultado muda de classe ou de pontos; compara com `golden/mapa.txt`. Diz que mudou, não se está certo.
+- `mutacao.js` (à mão): troca cortes e números de propósito e mostra o que os casos do `ref.js` não percebem. Ideia do StrykerJS.
+- `ref.js`: valores esperados por ferramenta (cálculo à mão ou fonte); `'^N'` exige que o resultado comece com esse número e `'>'` faz cliques em ordem; falha vira Erro. Todos os testes de lógica saem com código 1 quando acham problema.
 - `dom19.js`: Dosagem contra valores calculados à mão. `dom20.js`: busca com índice pela metade ou vazio dá o mesmo resultado que o índice completo.
 - `numero.js`: tabela de 43 formas de digitar (ponto e vírgula decimais, sem milhar, texto inválido) e, em todas as ferramentas, "x.y" igual a "x,y" em todo campo não inteiro; preenche com inteiro os campos de `isInt`.
 - `pwa2.py` (no `--completo`): título da aba, cor da barra do sistema por tema, atualização automática, abertura com rede lenta pela cópia guardada, servidor fora do ar, relógio dos cronômetros parado fora de uso.
 - `branco.js`: abre cada ferramenta vazia (não pode mostrar número), preenche tudo pelo meio do LIM e apaga um campo numérico obrigatório de cada vez; erro se aparecer NaN, "Não foi possível" ou outro número. Campo que pode ficar vazio de propósito vai na lista `PODE` com o motivo; `--avisos` lista campos que não mudaram o resultado. `relogio.js`: roda o app com o relógio de hoje e um ano à frente e compara a saída; só as ferramentas da lista `DATA` podem mudar. `fontes.js`: confere `testes/fontes_pmid.json` (PMID, DOI, autor e ano do artigo principal de 88 ferramentas) contra o `src` de cada uma e lista as fontes de `testes/fontes_revisao.json` com "revisar até" vencido (só avisa). `node fontes.js --rede` (à mão, precisa de internet) busca cada PMID no PubMed e cada DOI no Crossref; autor e ano diferentes = link para outro artigo. Ao trocar a fonte de uma ferramenta, atualizar a linha dela nos dois arquivos. Também confere que toda ferramenta tem linha em `testes/fontes_registro.json` (faltar = erro); `node fontes.js --fila` lista o que falta conferir (docs/fontes.md). Ideias do sophiewell.com (MIT).
-- **Testes extras do envio (mexeu em Dosagem, busca, service worker, atualização automática ou cronômetro):** Dosagem → `dom19.js` (já no rápido) e `antigos.py`; busca → `dom20.js` (já no rápido), `antigos.py` e `macaco.py` com sementes novas; service worker e atualização → `seguranca.py`, `pwatest.py`, `pwa2.py`; cronômetro → `cron17.js` e o `cron_manual/cronN.js` do trecho mexido.
-- **Só à mão (fora do `checar.py`):** `testes/cron_manual/` (`cron.js` e `cron2` a `cron16`, alguns números faltam; `node testes/cron_manual/cronN.js "$PWD/testes/medcalc.html"`; o `cron.js` leva ~8 min), `fmtaudit.py`, `dump.js` (exporta o texto de todas as ferramentas em `testes/rev/`), `medchk.js`, `macaco.py [ações] [semente]` (vale rodar com sementes novas antes de versão grande), **`anticon.py`** (Escolha da anticoncepção contra a tabela da MEC 6; rodar ao mexer na ferramenta) e **`anticon_ordem.py [semente]`** (ordem aleatória e troca de idade no meio contra preenchimento limpo).
+- **Testes extras do envio (mexeu em Dosagem, busca, service worker, atualização automática ou cronômetro):** Dosagem → `dom19.js` (já no rápido) e `antigos.py`; busca → `dom20.js` (já no rápido), `antigos.py` e `macaco.py` com sementes novas; service worker e atualização → `seguranca.py`, `pwatest.py`, `pwa2.py`; cronômetro → `cron17.js`.
+- **Só à mão (fora do `checar.py`):** `fmtaudit.py`, `dump.js` (exporta o texto de todas as ferramentas em `testes/rev/`), `medchk.js`, `macaco.py [ações] [semente]` (vale rodar com sementes novas antes de versão grande), **`anticon.py`** (Escolha da anticoncepção contra a tabela da MEC 6; rodar ao mexer na ferramenta) e **`anticon_ordem.py [semente]`** (ordem aleatória e troca de idade no meio contra preenchimento limpo).
 - **Revisão geral de resultados (scripts não guardados):** jsdom ou Playwright abre cada ferramenta, preenche (2 cenários; 40 preenchimentos aleatórios; ou mínimo, meio e máximo do LIM com a primeira, a do meio e a última opção), lê `#out` e procura NaN, ponto decimal, "1 pontos", nota sem ponto, hífen no lugar do sinal de menos, etiqueta repetida e valor do LIM recusado. Teclado: digitar "a1b 2,5c%e", "-3", "1.200" e colar "70kg" em todos os campos visíveis. Vale repetir ao criar muitas ferramentas. Demora ~4 min por semente, rodar em segundo plano.
 - **Teste de uma ferramenta no navegador:** carregar `testes/medcalc.html#id` no Playwright, preencher por `evaluate` (valor com vírgula + evento `input`) e ler `#res` ou `.result`.
 - **Auditorias à mão (scripts não guardados):** axe-core (npm, injetado com Playwright e `bypass_csp=True`) em todas as rotas nos dois temas; Lighthouse (`npx lighthouse` com `CHROME_PATH=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome` e `--chrome-flags="--headless=new --no-sandbox"`); downloads da primeira visita com servidor que registra 200/304 e perfil limpo (`launch_persistent_context`).
