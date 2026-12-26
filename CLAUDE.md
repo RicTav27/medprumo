@@ -21,7 +21,7 @@ Obrigatório, não opcional. Os erros de 23/12/2026 foram de regra que existia e
 | Enviar ao GitHub ou mexer no CHANGELOG | skill medprumo-enviar + docs/testes.md |
 | Atualizar o artefato de teste | skill medprumo-artefato (slug 2cb0af96-88d5-47cb-b536-c2266df43776) |
 | Terminar tarefa sem envio | skill medprumo-pendente |
-| Propor ideia ao dono | buscar o tema em claude/DECISOES.md e no CONTEXTO_ATUAL (pode já ter sido recusada) |
+| Propor ideia ao dono | ler claude/DECISOES_ATUAIS.md e buscar o tema em claude/DECISOES.md (pode já ter sido recusada) |
 
 - Não especular sobre ambiente, conta ou ferramentas: sem saber, dizer "não sei" e, se der, olhar.
 - Número em resposta vem de comando rodado, não de memória.
@@ -76,6 +76,8 @@ Obrigatório, não opcional. Os erros de 23/12/2026 foram de regra que existia e
 - Se a fonte não define algo, não completar: dizer o que falta e perguntar.
 - Cada ferramenta tem "Fonte: …" no rodapé.
 - Toda conferência de fonte atualiza `testes/fontes_registro.json` (uma linha por ferramenta: tipo, data, o que foi lido) e a validade em `testes/fontes_revisao.json` (prazos e gatilhos: docs/fontes.md, seção 6; `node fontes.js` mostra o que venceu ou vence em 30 dias). Detalhe longo vai para claude/AUDITORIA_FONTES.md (Project). **Só rechecar** se passou do prazo, se saiu versão nova da fonte, se o tipo não é P ou se o dono pedir. Vale também para pedido aberto ("pesquisa e ajusta"): começar por `node fontes.js` e `node fontes.js --fila` e não reler código nem fonte das outras "por garantia"; suspeita em ferramenta na validade: dizer ao dono em 1 linha. Secundária não fecha conferência. Passo a passo, rotas que funcionam e as que não funcionam: docs/fontes.md.
+- **Medicamento: pesquisar sempre nas fontes confiáveis (26/12/2026, pedido do dono).** Ordem: 1. cadastro da Anvisa (dados abertos, `tools/confere_registro.py`) para princípio ativo, registro e situação; 2. PDF da bula do fabricante, ou cópia dele, para dose, via e forma; 3. norma no AnvisaLegis para tipo de receita. A planilha da CMED erra: nunca é prova sozinha. Site de farmácia ou de bula serve para achar o PDF, não para decidir. Sem bula lida: não mudar e anotar no PENDENTE. Rotas: docs/fontes.md, seção 2.
+- **CID-10: mesma regra.** Conferir no CC BR-FIC do Ministério da Saúde (versão em vigor) e no `tb_cid` do SIGTAP (o que o SUS aceita). Site de busca de CID não decide. Rotas: docs/fontes.md, seção 2.
 - Sinônimos de busca (CID_SIN, MED_SIN): cada trecho tem que existir no texto da tabela do app.
 - Z-Library e pirataria: não. Caminho legal para texto pago: CAPES/CAFe, COMUT, biblioteca, ou pedir o PDF ao dono.
 
@@ -91,6 +93,7 @@ Obrigatório, não opcional. Os erros de 23/12/2026 foram de regra que existia e
 - CSP: sem `style="..."`, `on...=`, `<script>` ou `<style>` embutidos no HTML gerado.
 - Service worker: instalação com `cache:'no-cache'`; nunca `'reload'`, `'force-cache'` nem `'default'`. Ao ativar, apagar só caches `medprumo-`.
 - Dados não vão para `JSON.parse('...')` (medido pior com o app guardado).
+- Não usar ponto no meio (·) para separar itens no app: vírgula, ou ponto e vírgula quando o item já tem vírgula.
 - Fontes das letras: só arquivos 400 e 700; não declarar outros pesos nem acrescentar itálico.
 - Não deixar servidor local ligado nas portas dos testes (`pkill -f http.server` antes do `checar.py`).
 - Navegador antigo: sem lookbehind em regex (`(?<=`, `(?<!`): o Safari < 16.4 recusa o app.js inteiro e o app abre em branco (o lint barra). `:has()` só para enfeite: estado que a pessoa precisa ver leva classe também (opção de `radios()` escolhida = `.opt.on`, posta pelo `run0`).
@@ -115,17 +118,18 @@ O dono apaga o chat no fim de cada tarefa. Nunca depender do histórico de chats
 
 | Arquivo (Project) | O que |
 |---|---|
-| claude/CONTEXTO_ATUAL.md | Estado de hoje, regras novas, decisões, pendências, cores. Curto; o que ficou velho vai para o HISTORICO |
-| claude/PENDENTE_<tema>.md + claude/pendente_testes/ | Trabalho ainda não enviado. Quem cria apaga no envio |
+| claude/CONTEXTO_ATUAL.md | Só o que toda conversa precisa: estado, regras novas, pendências. Curto; o que ficou velho vai para o HISTORICO |
+| claude/DECISOES_ATUAIS.md | Decisões do dono de 22/12/2026 em diante, recusas, cores, ideias abertas, lojas. Ler antes de propor ideia ou mexer no visual |
+| claude/PENDENTE_<tema>.md + claude/pendente_testes/ | Trabalho ainda não enviado: um patch único e um script de dados por PENDENTE, regerados a cada mudança (nunca empilhar patch novo). Quem cria apaga no envio |
 | claude/HISTORICO.md | O que cada versão, commit e tarefa contém. Só busca |
-| claude/FERRAMENTAS.md | Lista gerada do app.js por claude/pendente_testes/gen_ferramentas.py (não editar à mão). Só busca |
+| claude/FERRAMENTAS.md | Lista gerada do app.js por tools/gen_ferramentas.py (não editar à mão). Só busca |
 | claude/AUDITORIA_FONTES.md | Detalhe longo das conferências de fonte. Validade: só em testes/fontes_revisao.json |
-| claude/DECISOES.md, CONTEXTO_2.md, CONTEXTO.md | Arquivo morto até 16/12/2026. Só busca |
+| claude/DECISOES.md, CONTEXTO_2.md, CONTEXTO.md | Arquivo morto até 16/12/2026 (não gravar). Só busca |
 | FONTE_<tema>.md | Transcrições de fontes oficiais, citadas na AUDITORIA_FONTES (não mover) |
 | claude/IDEIAS_*, FMB_*, FETALMED_*, REFERENCIAS_* | Apoio por tema; ler só quando a tarefa for desse tema |
 
 - **Um fato, um lugar.** Regra nova só se não existir ainda; não duplicar entre CLAUDE.md, docs/, skills e CONTEXTO. Regra nova vai para "Regras novas" do CONTEXTO e para este arquivo (ou o docs/ do assunto) no clone. Regra de envio, artefato ou pendente fica na skill: avisar o dono para atualizar.
-- Onde skills ou instruções do Project dizem "CONTEXTO" ou "DECISOES", gravar em CONTEXTO_ATUAL.md; onde dizem "CONTEXTO_2", em HISTORICO.md.
+- Onde skills ou instruções do Project dizem "CONTEXTO", gravar em CONTEXTO_ATUAL.md; onde dizem "DECISOES", em DECISOES_ATUAIS.md; onde dizem "CONTEXTO_2", em HISTORICO.md.
 - Mudar doc existente só com project_write + `edits`, relendo antes e editando só o próprio tema (pode haver outro chat: cada um tem o próprio clone e o próprio PENDENTE; artefato, Project e GitHub são compartilhados). Nunca apagar e recriar.
 - No fim de cada tarefa: `project_info` e conferir que não surgiu caminho repetido nem PENDENTE já enviado.
 - Barrinha FC e Boquinhas são projetos separados: não misturar arquivos nem regras.

@@ -1,0 +1,33 @@
+name: Relatar um erro
+description: Resultado errado, fonte desatualizada, tela quebrada ou texto com erro
+title: "Erro: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Não inclua nome nem dados de pacientes.
+  - type: input
+    id: tela
+    attributes:
+      label: Tela ou ferramenta
+      placeholder: "Ex.: Gasometria"
+    validations:
+      required: true
+  - type: textarea
+    id: ocorrido
+    attributes:
+      label: O que aconteceu
+      description: Se for cálculo, informe os valores digitados e o resultado mostrado.
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que era esperado
+      description: Se tiver, informe a fonte (diretriz ou artigo).
+  - type: input
+    id: aparelho
+    attributes:
+      label: Aparelho e versão do app
+      description: A versão fica em Sobre o app.
+      placeholder: "Ex.: iPhone 16, Safari, 0.29.5"

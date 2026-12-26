@@ -1,23 +1,23 @@
-results 29
-  DipironaCafilisador, Aberalgina, Aspdip, Atroveran Dip, Belspan Dip, Difebril, Dipbe, Dipidor, Dipifarma, Dipi
-  Dipirona monoidratadaNovalgina, Anador, Aspdip, Atroveran Dip, Dipimed, Dipirona Sodica, Dodoy, Dorageo, Doral
-  Cafeína anidra + dipironaDorona Cafi›
-  Dipirona + dipirona monoidratadaGenéricos›
-  Cafeína anidra + dipirona monoidratadaNovalgina Flash, Doril Dc 500›
-  Butilbrometo de escopolamina + dipirona monoidratadaBuscopan Composto, Atrovex, Belspan, Buscoplex Composto, B
-  Cafeína anidra + citrato de orfenadrina + dipirona monoidratadaDorflex, Lisador Muscular, Neosaldina Muscular 
-  Dipirona + maleato de clorfeniramina + ácido ascórbicoApracur›
-dorflex -> Cafeína anidra + citrato de orfenadrina + dipirona monoidratadaDorflex, Lisador Muscular, Neosaldina
+results 12
+  DipironaAberalgina, Aspdip, Atroveran Dip, Belspan Dip, Difebril, Dipbe, Dipidor, Dipifarma, Dipimed, Diprin, 
+  Butilbrometo de escopolamina + dipironaBelspan, Binospan Composto, Dorspan, Hypocina Composta, Buscopan Compos
+  Cafeína + citrato de orfenadrina + dipironaFenaflex-ODC, Ana-Flex, Doricin, Dortrirelax, Nevralgex, Dorflex, L
+  Cafeína + dipirona + mucato de isometeptenoNeosaldina, Dipbe DC, Nevralgex DC, Ressalivdor, Sedamed, Doralgina
+  Cafeína + dipironaDoralgina Dipcaf, Dorona Cafi, Novalgina Flash, Doril DC 500, Cafilisador›
+  Cafeína + dipirona + maleato de clorfeniraminaGripinew, Drenogrip, Apracur Duo, Agiigrip Duo, Benegrip›
+  Cafeína + dipirona + mesilato de di-hidroergotaminaCefaliv, Enxak, Izenxaq, Migraliv, Xaqueliv›
+  Cloridrato de adifenina + cloridrato de prometazina + dipironaDorilen, Doriless, Lisador›
+dorflex -> Cafeína + citrato de orfenadrina + dipironaFenaflex-ODC, Ana-Flex, Doricin, Dortrirelax, Nevralgex, 
 detail Losartana potássicaBloqueadores do receptor de angiotensina II (BRA)
 pres [
   '25 mg, comprimido revestido',
   '50 mg, comprimido revestido',
   '100 mg, comprimido revestido'
 ]
-prods 25 [
-  'CorusReferência›',
-  'CozaarReferência›',
-  'AradoisSimilar›',
-  'ArartanSimilar›'
+prods 24 [
+  'CorusAché›',
+  'CozaarOrganon›',
+  'AradoisBiolab Sanus›',
+  'ArartanGeolab›'
 ]
 errors []

@@ -5,6 +5,7 @@
 const {JSDOM}=require('jsdom');const fs=require('fs');
 const dom=new JSDOM('<!doctype html><body>'+fs.readFileSync(__dirname+'/medcalc.html','utf8')+'</body>',{runScripts:'dangerously',url:'https://x.test/'});
 const w=dom.window;w.scrollTo=()=>{};w.matchMedia=()=>({matches:false});const errs=[];w.addEventListener('error',e=>errs.push(e.message));
+const MEC=(...v)=>['Anticoncepcional oral combinado','Injetável combinado mensal','Progestágeno isolado oral','Injetável trimestral (AMPD)','Implante de etonogestrel','DIU de cobre','SIU-LNG'].map((n,i)=>new RegExp(n.replace(/[()]/g,'\\$&')+'(?:(?!Categoria).)*Categoria '+v[i]+'(?! ou)'));
 const C=[
  // Curvas OMS: valores das tabelas oficiais (anthro e anthroplus 1.1.0). 0 a 5 anos até 1826 dias; peso/idade até antes de 121 meses
  ['oms',{odm:'2026-12-21',obd:'2021-12-21',owt:'16',oht:'107'},{osx:'1',opos:'H'},['OMS 2006','z −1,02','z −0,64','z −0,99']],
@@ -1013,18 +1014,431 @@ const C=[
 ['ofidico',{of0:'laq',ofl1:'m'},{},['^10']],
 ['ofidico',{of0:'cro',ofc1:'g'},{},['^20']],
 ['ofidico',{of0:'ela',ofe1:'g'},{},['^10']],
+// 25/12/2026: cortes que a mutação mostrou sem caso; valor da tabela da fonte, um de cada lado
+['psi',{psa:50},{pss:'M'},['^50','Classe I']],                                // Fine 1997: classe I até 50 anos
+['psi',{psa:51},{pss:'M'},['^51','Classe II']],
+['psi',{psa:70},{pss:'M'},['^70','Classe II','0,6%']],
+['psi',{psa:71},{pss:'M'},['^71','Classe III','0,9%']],
+['psi',{psa:90},{pss:'M'},['^90','Classe III','0,9%']],
+['psi',{psa:91},{pss:'M'},['^91','Classe IV','9,3%']],
+['psi',{psa:70,ps2:true,ps12:true},{pss:'M'},['^130','Classe IV','9,3%']],
+['psi',{psa:71,ps2:true,ps12:true},{pss:'M'},['^131','Classe V','27,0%']],
+['psi',{psa:80},{pss:'F'},['^70','Classe II']],                               // mulher: idade − 10
+['gcs',{'>':['input[name="o"][value="3"]','input[name="v"][value="4"]','input[name="m"][value="6"]']},{},['^13','Leve']], // ATLS: 13 a 15 leve, 9 a 12 moderado, 3 a 8 grave
+['gcs',{'>':['input[name="o"][value="3"]','input[name="v"][value="3"]','input[name="m"][value="6"]']},{},['^12','Moderado']],
+['gcs',{'>':['input[name="o"][value="2"]','input[name="v"][value="2"]','input[name="m"][value="5"]']},{},['^9','Moderado']],
+['gcs',{'>':['input[name="o"][value="2"]','input[name="v"][value="2"]','input[name="m"][value="4"]']},{},['^8','Grave']],
+['barthel',{bt1:10,bt2:5,bt3:10,bt4:5,bt5:10,bt6:10,bt7:10,bt8:15,bt9:15,bt10:10},{},['^100','Independente']],
+['barthel',{bt1:10,bt2:5,bt3:10,bt4:5,bt5:10,bt6:10,bt7:10,bt8:15,bt9:15,bt10:5},{},['^95','Dependência leve']],
+['barthel',{bt1:10,bt2:5,bt3:10,bt4:5,bt5:10,bt6:10,bt7:10,bt8:5,bt9:0,bt10:0},{},['^65','Dependência moderada']],
+['barthel',{bt1:10,bt2:5,bt3:10,bt4:5,bt5:10,bt6:10,bt7:10,bt8:0,bt9:0,bt10:0},{},['^60','Dependência grave']],
+['barthel',{bt1:10,bt2:5,bt3:10,bt4:0,bt5:0,bt6:0,bt7:0,bt8:0,bt9:0,bt10:0},{},['^25','Dependência grave']],
+['barthel',{bt1:10,bt2:0,bt3:10,bt4:0,bt5:0,bt6:0,bt7:0,bt8:0,bt9:0,bt10:0},{},['^20','Dependência total']],
+['gold',{gdv:80,gdr:1,gde:'_0',gds:'_1'},{},['GOLD 1','Grupo B','LABA + LAMA']],    // GOLD 2027: ≥ 80, 50 a 79, 30 a 49, < 30
+['gold',{gdv:79,gdr:1,gde:'_0',gds:'_0'},{},['GOLD 2']],
+['gold',{gdv:50,gdr:1,gde:'_0',gds:'_0'},{},['GOLD 2']],
+['gold',{gdv:49,gdr:1,gde:'_0',gds:'_0'},{},['GOLD 3']],
+['gold',{gdv:30,gdr:1,gde:'_0',gds:'_0'},{},['GOLD 3']],
+['gold',{gdv:29,gdr:1,gde:'_0',gds:'_0'},{},['GOLD 4']],
+['gold',{gdv:60,gdr:1,gde:'_1',gds:'_0',gdeo:300},{},['Grupo E','LABA + LAMA + CI (']],
+['gold',{gdv:60,gdr:1,gde:'_1',gds:'_0',gdeo:299},{},['Grupo E','LABA + LAMA (eos']],
+['gold',{gdv:60,gde:'_0',gds:'_0'},{},['Sem obstrução confirmada']],
+['gpg',{gwp:47.36,gwh:160},{},['Eutrofia','8,0 a 12,0']],                       // IMC 18,5
+['gpg',{gwp:47.3,gwh:160},{},['Baixo peso','9,7 a 12,2']],
+['gpg',{gwp:64,gwh:160},{},['Sobrepeso','7,0 a 9,0']],                          // IMC 25
+['gpg',{gwp:63.9,gwh:160},{},['Eutrofia']],
+['gpg',{gwp:76.8,gwh:160},{},['Obesidade','5,0 a 7,2']],                        // IMC 30
+['gpg',{gwp:76.7,gwh:160},{},['Sobrepeso']],
+['ldl',{ct:300,hdl:50,tg:399},{},['Friedewald170']],                            // Friedewald só com TG < 400
+['ldl',{ct:300,hdl:50,tg:400},{},['Friedewaldinválido','TG ≥ 400']],
+['pedem',{pa:0,pm:11},{},['^9,5kg','3,0 com cuff']],                            // APLS: 0,5 × meses + 4
+['pedem',{pa:1,pm:0},{},['^10,0kg','4,25 sem cuff, 3,5 com cuff']],               // 2 × idade + 8
+['pedem',{pa:2,pm:0},{},['^12,0kg','4,50 sem cuff, 4,00 com cuff']],
+['pedem',{pa:5,pm:0},{},['^18,0kg']],
+['pedem',{pa:6,pm:0},{},['^25,0kg']],                                             // 3 × idade + 7
+['pedem',{pa:12,pm:0},{},['^43,0kg','Fórmula vale até 8 anos']],
+['pedem',{pa:13,pm:0},{},['Informe o peso']],
+['pedem',{pa:8,pm:0},{},['^31,0kg','6,00 sem cuff, 5,50 com cuff']],
+['pedem',{pa:9,pm:0},{},['^34,0kg','Fórmula vale até 8 anos']],
+['ferroped',{frs:'_T',fri:5},{},['Ainda não indicado']],                        // SBP 2026: 6 a 9, pausa 9 a 12, 12 a 15 meses
+['ferroped',{frs:'_T',fri:6},{},['1º ciclo','10 a 12,5']],
+['ferroped',{frs:'_T',fri:8},{},['1º ciclo']],
+['ferroped',{frs:'_T',fri:9},{},['Pausa']],
+['ferroped',{frs:'_T',fri:12},{},['2º ciclo','10 a 12,5']],
+['ferroped',{frs:'_T',fri:15},{},['Dois ciclos previstos concluídos']],
+['ferroped',{frs:'_T',fri:24},{},['Fora da faixa']],
+['ferroped',{frs:'_P',fri:3,frp:4,frn:999},{},['^16,0','4 mg/kg/dia']],
+['ferroped',{frs:'_P',fri:3,frp:4,frn:1000},{},['^12,0','3 mg/kg/dia']],
+['ferroped',{frs:'_P',fri:3,frp:4,frn:1499},{},['^12,0','3 mg/kg/dia']],
+['ferroped',{frs:'_P',fri:3,frp:4,frn:1501},{},['^8,0','2 mg/kg/dia']],
+['ferroped',{frs:'_P',fri:3,frp:4,frn:2499},{},['^8,0','2 mg/kg/dia']],
+['ferroped',{frs:'_P',fri:3,frp:4,frn:2500},{},['Fora da tabela']],
+['ferroped',{frs:'_P',fri:0,frp:3,frn:1200},{},['Ainda não indicado','30 dias']],
+['ferroped',{frs:'_P',fri:1,frp:3,frn:1200},{},['^9,0','3 mg/kg/dia']],
+['ferroped',{frs:'_P',fri:11,frp:8,frn:1200},{},['^24,0','3 mg/kg/dia']],
+['ferroped',{frs:'_P',fri:12,frp:9,frn:1200},{},['^9,0','1 mg/kg/dia']],
+['ferroped',{frs:'_P',fri:24,frp:9,frn:1200},{},['Fora da faixa']],
+['ferroped',{frs:'_D',frp:10},{},['30 a 60','3 a 6 mg/kg/dia']],
+['ferroped',{frs:'_D',frp:10,frd:true},{},['^30','Desnutrição grave']],
+['pf',{pfp:150,pff:50},{},['SDRA leve (Berlim)']],                              // P/F 300; Berlim 2012
+['pf',{pfp:151,pff:50},{},['P/F: Acima de 300']],
+['pf',{pfp:101,pff:50},{},['SDRA leve (Berlim)']],
+['pf',{pfp:50,pff:50},{},['SDRA grave (Berlim)']],
+['pf',{pfp:51,pff:50},{},['SDRA moderada (Berlim)']],
+['pf',{pff:30,pfs:94.5},{},['^315','S/F ≤ 315: critério']],                     // definição global 2024
+['pf',{pff:30,pfs:95},{},['S/F > 315.']],
+['pf',{pff:50,pfs:98},{},['S/F só é válida com SpO₂ ≤ 97%']],
+['pf',{pff:50,pfs:97},{},['^194']],
+['pf',{pfp:80,pff:50,pfe:4},{},['PEEP < 5: classificação de Berlim não se aplica']],
+['blatch',{bur:48,bhb:14,bpa:120},{bsx:'M'},['^2']],                            // Blatchford 2000, ureia em mmol/L: 6,5; 8; 10; 25
+['blatch',{bur:49,bhb:14,bpa:120},{bsx:'M'},['^3']],
+['blatch',{bur:60,bhb:14,bpa:120},{bsx:'M'},['^3']],
+['blatch',{bur:61,bhb:14,bpa:120},{bsx:'M'},['^4']],
+['blatch',{bur:30,bhb:13,bpa:120},{bsx:'M'},['^0']],                            // Hb homem 13, 12, 10
+['blatch',{bur:30,bhb:12,bpa:120},{bsx:'M'},['^1']],
+['blatch',{bur:30,bhb:11.9,bpa:120},{bsx:'M'},['^3']],
+['blatch',{bur:30,bhb:10,bpa:120},{bsx:'M'},['^3']],
+['blatch',{bur:30,bhb:9.9,bpa:120},{bsx:'M'},['^6']],
+['blatch',{bur:30,bhb:12,bpa:120},{bsx:'F'},['^0']],                            // Hb mulher 12, 10
+['blatch',{bur:30,bhb:11.9,bpa:120},{bsx:'F'},['^1']],
+['blatch',{bur:30,bhb:10,bpa:120},{bsx:'F'},['^1']],
+['blatch',{bur:30,bhb:9.9,bpa:120},{bsx:'F'},['^6']],
+['blatch',{bur:30,bhb:14,bpa:110},{bsx:'M'},['^0']],                            // PAS 110, 100, 90
+['blatch',{bur:30,bhb:14,bpa:109},{bsx:'M'},['^1']],
+['blatch',{bur:30,bhb:14,bpa:100},{bsx:'M'},['^1']],
+['blatch',{bur:30,bhb:14,bpa:99},{bsx:'M'},['^2']],
+['blatch',{bur:30,bhb:14,bpa:90},{bsx:'M'},['^2']],
+['blatch',{bur:30,bhb:14,bpa:89},{bsx:'M'},['^3']],
+['phoenix',{px0:'_3',px1:'_2',px2:'0',px3:'0',pxp:99,pxf:100},{},['Respiratório3']],     // Phoenix, JAMA 2024, Tabela 2
+['phoenix',{px0:'_3',px1:'_2',px2:'0',px3:'0',pxp:101,pxf:50},{},['Respiratório1']],
+['phoenix',{px0:'_3',px1:'_2',px2:'0',px3:'0',pxp:100,pxf:25},{},['Respiratório0']],
+['phoenix',{px0:'_3',px1:'_1',px2:'0',px3:'0',pxp:60,pxf:80},{},['Respiratório1']],
+['phoenix',{px0:'_3',px1:'_2',px2:'0',px3:'0',pxs:88,pxf:60},{},['Respiratório3']],
+['phoenix',{px0:'_3',px1:'_2',px2:'0',px3:'0',pxs:88.8,pxf:60},{},['Respiratório2']],    // S/F 148
+['phoenix',{px0:'_3',px1:'_2',px2:'0',px3:'0',pxs:88,pxf:40},{},['Respiratório2']],      // S/F 220
+['phoenix',{px0:'_3',px1:'_2',px2:'0',px3:'0',pxs:89,pxf:40},{},['Respiratório1']],
+['phoenix',{px0:'_3',px1:'_2',px2:'0',px3:'0',pxs:73,pxf:25},{},['Respiratório0']],      // S/F 292
+['phoenix',{px0:'_3',px1:'_0',px2:'0',px3:'0',pxl:4.9},{},['Cardiovascular0']],
+['phoenix',{px0:'_3',px1:'_0',px2:'0',px3:'0',pxl:5},{},['Cardiovascular1']],
+['phoenix',{px0:'_3',px1:'_0',px2:'0',px3:'0',pxl:10.9},{},['Cardiovascular1']],
+['phoenix',{px0:'_3',px1:'_0',px2:'0',px3:'0',pxl:11},{},['Cardiovascular2']],
+['phoenix',{px0:'_3',px1:'_0',px2:'0',px3:'1',pxi:true},{},['^1','Não preenche sepse']],
+['phoenix',{px0:'_3',px1:'_0',px2:'0',px3:'2',pxi:true},{},['^2','Sepse']],
+['phoenix',{px0:'_3',px1:'_0',px2:'1',px3:'1',pxi:true},{},['^2','Choque séptico']],
+['air',{ai4:'0',ai5:9.9,ai6:69,ai7:9.9},{},['^0']],                             // Andersson: leucócitos 10 e 15 mil, segmentados 70 e 85%, PCR 10 e 50 mg/L
+['air',{ai4:'0',ai5:10,ai6:69,ai7:5},{},['^1']],
+['air',{ai4:'0',ai5:15,ai6:69,ai7:5},{},['^2']],
+['air',{ai4:'0',ai5:8,ai6:70,ai7:5},{},['^1']],
+['air',{ai4:'0',ai5:8,ai6:85,ai7:5},{},['^2']],
+['air',{ai4:'0',ai5:8,ai6:60,ai7:10},{},['^1']],
+['air',{ai4:'0',ai5:8,ai6:60,ai7:50},{},['^2']],
+['ila',{ilb:1.9},{},['Oligoidrâmnio']],                                         // FEBRASGO 2025: bolsão 2 e 8 cm, ILA 5 e 24 cm
+['ila',{ilb:2},{},['Normal']],
+['ila',{ilb:7.9},{},['Normal']],
+['ila',{ilb:8},{},['Polidrâmnio']],
+['ila',{il1:6,il2:6,il3:6,il4:5.9},{},['ILA: Normal']],
+['ila',{il1:6,il2:6,il3:6,il4:6},{},['ILA: Polidrâmnio']],
+['ila',{il1:1,il2:1,il3:1,il4:1.9},{},['ILA: Oligoidrâmnio']],
+['pecarnfi',{pf1:'0',pf2:4000,pf3:0.5},{},['Infecção bacteriana grave improvável']],     // PECARN 4.090 e 1,71; AAP 2021 4.000 e 0,5
+['pecarnfi',{pf1:'0',pf2:4001,pf3:0.5},{},['Baixo risco só pelo PECARN']],
+['pecarnfi',{pf1:'0',pf2:4090,pf3:0.5},{},['Baixo risco só pelo PECARN']],
+['pecarnfi',{pf1:'0',pf2:4091,pf3:0.5},{},['Não é baixo risco']],
+['pecarnfi',{pf1:'0',pf2:3000,pf3:0.51},{},['Baixo risco só pelo PECARN']],
+['pecarnfi',{pf1:'0',pf2:3000,pf3:1.71},{},['Baixo risco só pelo PECARN']],
+['pecarnfi',{pf1:'0',pf2:3000,pf3:1.72},{},['Não é baixo risco']],
+['khorana',{kh0:0},{},['^0','0,8%']],                                           // Khorana 2008: 0; 1 a 2; ≥ 3
+['khorana',{kh0:0,kh1:true},{},['^1','1,8%']],
+['khorana',{kh0:2},{},['^2','considerar profilaxia']],
+['khorana',{kh0:2,kh1:true},{},['^3','Alto risco','7,1%']],
+// 25/12/2026: ferramentas que não tinham caso; pontos e faixas da fonte de cada uma
+['lrinec',{"lr1": 10, "lr2": 8000, "lr3": 14, "lr4": 140, "lr5": 1, "lr6": 100},{},["^0", "Abaixo do corte"]], // Wong 2004: suspeita com 6 ou mais
+['lrinec',{"lr1": 150, "lr2": 8000, "lr3": 14, "lr4": 140, "lr5": 1, "lr6": 181},{},["^5", "Abaixo do corte"]],
+['lrinec',{"lr1": 150, "lr2": 8000, "lr3": 14, "lr4": 134, "lr5": 1, "lr6": 100},{},["^6", "Suspeita"]],
+['lrinec',{"lr1": 150, "lr2": 8000, "lr3": 14, "lr4": 134, "lr5": 1, "lr6": 181},{},["^7", "Suspeita"]],
+['lrinec',{"lr1": 150, "lr2": 8000, "lr3": 14, "lr4": 134, "lr5": 1.7, "lr6": 100},{},["^8", "Alta suspeita"]],
+['lrinec',{"lr1": 200, "lr2": 26000, "lr3": 10, "lr4": 130, "lr5": 2, "lr6": 200},{},["^13"]],
+['sofa',{"so1": 1, "so2": 0, "so3": 0, "so4": 0, "so5": 0, "so6": 0},{},["^1"]], // Vincent 1996: seis sistemas de 0 a 4
+['sofa',{"so1": 1, "so2": 0, "so3": 0, "so4": 0, "so5": 0, "so6": 1},{},["^2"]],
+['sofa',{"so1": 4, "so2": 4, "so3": 4, "so4": 4, "so5": 4, "so6": 4},{},["^24"]],
+['marshall',{"msp": 401, "msf": 100, "msc": 1.0},{"mscv": "0"},["^0", "Respiratório0", "Renal0"]], // Banks 2013, Tabela 1
+['marshall',{"msp": 400, "msf": 100, "msc": 1.0},{"mscv": "0"},["Respiratório1", "Sem falência"]],
+['marshall',{"msp": 301, "msf": 100, "msc": 1.0},{"mscv": "0"},["Respiratório1"]],
+['marshall',{"msp": 300, "msf": 100, "msc": 1.0},{"mscv": "0"},["Respiratório2", "Falência respiratória"]],
+['marshall',{"msp": 201, "msf": 100, "msc": 1.0},{"mscv": "0"},["Respiratório2"]],
+['marshall',{"msp": 200, "msf": 100, "msc": 1.0},{"mscv": "0"},["Respiratório3"]],
+['marshall',{"msp": 102, "msf": 100, "msc": 1.0},{"mscv": "0"},["Respiratório3"]],
+['marshall',{"msp": 101, "msf": 100, "msc": 1.0},{"mscv": "0"},["Respiratório4"]],
+['marshall',{"msp": 450, "msf": 100, "msc": 1.4},{"mscv": "0"},["Renal1", "Sem falência"]],
+['marshall',{"msp": 450, "msf": 100, "msc": 1.8},{"mscv": "0"},["Renal1"]],
+['marshall',{"msp": 450, "msf": 100, "msc": 1.9},{"mscv": "0"},["Renal2", "Falência renal"]],
+['marshall',{"msp": 450, "msf": 100, "msc": 3.6},{"mscv": "0"},["Renal2"]],
+['marshall',{"msp": 450, "msf": 100, "msc": 3.7},{"mscv": "0"},["Renal3"]],
+['marshall',{"msp": 450, "msf": 100, "msc": 4.9},{"mscv": "0"},["Renal3"]],
+['marshall',{"msp": 450, "msf": 100, "msc": 5},{"mscv": "0"},["Renal4"]],
+['marshall',{"msp": 300, "msf": 100, "msc": 1.9},{"mscv": "2"},["^3", "respiratória, renal, cardiovascular"]],
+['apache2',{"ap1": 37, "ap2": 90, "ap3": 80, "ap4": 16, "ap5": 21, "ap6": 90, "ap8": 7.4, "ap9": 140, "ap10": 4, "ap11": 1, "ap12": 40, "ap13": 8, "ap14": 15, "ap15": 30, "apc": 0},{},["^0"]], // Knaus 1985
+['apache2',{"ap1": 37, "ap2": 90, "ap3": 80, "ap4": 16, "ap5": 21, "ap6": 90, "ap8": 7.4, "ap9": 140, "ap10": 4, "ap11": 1, "ap12": 40, "ap13": 8, "ap14": 3, "ap15": 30, "apc": 0},{},["^12"]],
+['apache2',{"ap1": 37, "ap2": 90, "ap3": 80, "ap4": 16, "ap5": 21, "ap6": 90, "ap8": 7.4, "ap9": 140, "ap10": 4, "ap11": 3.5, "ap12": 40, "ap13": 8, "ap14": 15, "ap15": 30, "apc": 0, "apr": true},{},["^8"]],
+['apache2',{"ap1": 37, "ap2": 90, "ap3": 80, "ap4": 16, "ap5": 21, "ap6": 90, "ap8": 7.4, "ap9": 140, "ap10": 4, "ap11": 1, "ap12": 40, "ap13": 8, "ap14": 15, "ap15": 75, "apc": 5},{},["^11"]],
+['apache2',{"ap1": 37, "ap2": 90, "ap3": 80, "ap4": 16, "ap5": 21, "ap6": 90, "ap8": 7.4, "ap9": 140, "ap10": 4, "ap11": 1, "ap12": 40, "ap13": 8, "ap14": 15, "ap15": 30, "apc": 2},{},["^2"]],
+['apache2',{"ap1": 41, "ap2": 160, "ap3": 180, "ap4": 50, "ap5": 21, "ap6": 50, "ap8": 7.7, "ap9": 180, "ap10": 7, "ap11": 3.5, "ap12": 60, "ap13": 40, "ap14": 3, "ap15": 75, "apc": 5, "apr": true},{},["^71"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a"},{},["^16"]], // Moreno 2005: base 16; pontos das 3 caixas
+['saps3',{"s3a": "18", "s3d": "7", "s3l": "8", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a"},{},["^49"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3c2": true, "s3c3": true, "s3c1": true, "s3c4": true, "s3c5": true, "s3c6": true, "s3c7": true},{},["^61"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3m1": true, "s3m8": true},{},["^12"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3m3": true, "s3m2": true},{},["^21"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "3", "s3s": "5", "s3sl": "0a", "s3o": "0a"},{},["^24"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "6", "s3sl": "-11", "s3o": "0a"},{},["^11"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3i1": true, "s3i2": true},{},["^25"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3g": 4},{},["^31"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3g": 5},{},["^26"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3g": 6},{},["^23"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3g": 7},{},["^18"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3g": 12},{},["^18"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3g": 13},{},["^16"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3sb": 39},{},["^27"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3sb": 40},{},["^24"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3sb": 69},{},["^24"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3sb": 70},{},["^19"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3sb": 119},{},["^19"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3sb": 120},{},["^16"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3hr": 119},{},["^16"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3hr": 120},{},["^21"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3hr": 159},{},["^21"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3hr": 160},{},["^23"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3tp": 34.9},{},["^23"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3tp": 35},{},["^16"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3cr": 1.1},{},["^16"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3cr": 1.2},{},["^18"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3cr": 1.9},{},["^18"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3cr": 2},{},["^23"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3cr": 3.4},{},["^23"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3cr": 3.5},{},["^24"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3b": 1.9},{},["^16"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3b": 2},{},["^20"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3b": 5.9},{},["^20"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3b": 6},{},["^21"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3w": 14.9},{},["^16"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3w": 15},{},["^18"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3p": 19},{},["^29"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3p": 20},{},["^24"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3p": 49},{},["^24"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3p": 50},{},["^21"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3p": 99},{},["^21"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3p": 100},{},["^16"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3ph": 7.25},{},["^19"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "0a", "s3ph": 7.26},{},["^16"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "5"},{},["^21"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "7"},{},["^23"]],
+['saps3',{"s3a": "0a", "s3d": "0a", "s3l": "0a", "s3t": "0a", "s3s": "0a", "s3sl": "0a", "s3o": "11"},{},["^27"]],
+['findrisc',{"fda": 40, "fdw": 60, "fdh": 170, "fdc": 70, "fd1": 0, "fd2": 0, "fd3": 0, "fd4": 0, "fd5": 0},{"fds": "M"},["^0", "Baixo"]], // formulário da Finnish Diabetes Association
+['findrisc',{"fda": 44, "fdw": 60, "fdh": 170, "fdc": 70, "fd1": 0, "fd2": 0, "fd3": 0, "fd4": 0, "fd5": 0},{"fds": "M"},["^0"]],
+['findrisc',{"fda": 45, "fdw": 60, "fdh": 170, "fdc": 70, "fd1": 0, "fd2": 0, "fd3": 0, "fd4": 0, "fd5": 0},{"fds": "M"},["^2"]],
+['findrisc',{"fda": 54, "fdw": 60, "fdh": 170, "fdc": 70, "fd1": 0, "fd2": 0, "fd3": 0, "fd4": 0, "fd5": 0},{"fds": "M"},["^2"]],
+['findrisc',{"fda": 55, "fdw": 60, "fdh": 170, "fdc": 70, "fd1": 0, "fd2": 0, "fd3": 0, "fd4": 0, "fd5": 0},{"fds": "M"},["^3"]],
+['findrisc',{"fda": 64, "fdw": 60, "fdh": 170, "fdc": 70, "fd1": 0, "fd2": 0, "fd3": 0, "fd4": 0, "fd5": 0},{"fds": "M"},["^3"]],
+['findrisc',{"fda": 65, "fdw": 60, "fdh": 170, "fdc": 70, "fd1": 0, "fd2": 0, "fd3": 0, "fd4": 0, "fd5": 0},{"fds": "M"},["^4"]],
+['findrisc',{"fda": 40, "fdw": 72.2, "fdh": 170, "fdc": 70, "fd1": 0, "fd2": 0, "fd3": 0, "fd4": 0, "fd5": 0},{"fds": "M"},["^0"]],
+['findrisc',{"fda": 40, "fdw": 72.25, "fdh": 170, "fdc": 70, "fd1": 0, "fd2": 0, "fd3": 0, "fd4": 0, "fd5": 0},{"fds": "M"},["^1"]],
+['findrisc',{"fda": 40, "fdw": 86.7, "fdh": 170, "fdc": 70, "fd1": 0, "fd2": 0, "fd3": 0, "fd4": 0, "fd5": 0},{"fds": "M"},["^1"]],
+['findrisc',{"fda": 40, "fdw": 86.8, "fdh": 170, "fdc": 70, "fd1": 0, "fd2": 0, "fd3": 0, "fd4": 0, "fd5": 0},{"fds": "M"},["^3"]],
+['findrisc',{"fda": 40, "fdw": 60, "fdh": 170, "fdc": 93, "fd1": 0, "fd2": 0, "fd3": 0, "fd4": 0, "fd5": 0},{"fds": "M"},["^0"]],
+['findrisc',{"fda": 40, "fdw": 60, "fdh": 170, "fdc": 94, "fd1": 0, "fd2": 0, "fd3": 0, "fd4": 0, "fd5": 0},{"fds": "M"},["^3"]],
+['findrisc',{"fda": 40, "fdw": 60, "fdh": 170, "fdc": 102, "fd1": 0, "fd2": 0, "fd3": 0, "fd4": 0, "fd5": 0},{"fds": "M"},["^3"]],
+['findrisc',{"fda": 40, "fdw": 60, "fdh": 170, "fdc": 103, "fd1": 0, "fd2": 0, "fd3": 0, "fd4": 0, "fd5": 0},{"fds": "M"},["^4"]],
+['findrisc',{"fda": 40, "fdw": 60, "fdh": 170, "fdc": 79, "fd1": 0, "fd2": 0, "fd3": 0, "fd4": 0, "fd5": 0},{"fds": "F"},["^0"]],
+['findrisc',{"fda": 40, "fdw": 60, "fdh": 170, "fdc": 80, "fd1": 0, "fd2": 0, "fd3": 0, "fd4": 0, "fd5": 0},{"fds": "F"},["^3"]],
+['findrisc',{"fda": 40, "fdw": 60, "fdh": 170, "fdc": 88, "fd1": 0, "fd2": 0, "fd3": 0, "fd4": 0, "fd5": 0},{"fds": "F"},["^3"]],
+['findrisc',{"fda": 40, "fdw": 60, "fdh": 170, "fdc": 89, "fd1": 0, "fd2": 0, "fd3": 0, "fd4": 0, "fd5": 0},{"fds": "F"},["^4"]],
+['findrisc',{"fda": 45, "fdw": 60, "fdh": 170, "fdc": 70, "fd1": 2, "fd2": 0, "fd3": 2, "fd4": 0, "fd5": 0},{"fds": "M"},["^6", "Baixo", "1 em 100"]],
+['findrisc',{"fda": 40, "fdw": 60, "fdh": 170, "fdc": 70, "fd1": 2, "fd2": 0, "fd3": 0, "fd4": 0, "fd5": 5},{"fds": "M"},["^7", "Levemente elevado", "1 em 25"]],
+['findrisc',{"fda": 65, "fdw": 60, "fdh": 170, "fdc": 70, "fd1": 2, "fd2": 0, "fd3": 0, "fd4": 5, "fd5": 0},{"fds": "M"},["^11", "Levemente elevado"]],
+['findrisc',{"fda": 40, "fdw": 60, "fdh": 170, "fdc": 70, "fd1": 2, "fd2": 0, "fd3": 0, "fd4": 5, "fd5": 5},{"fds": "M"},["^12", "Moderado", "1 em 6"]],
+['findrisc',{"fda": 45, "fdw": 60, "fdh": 170, "fdc": 70, "fd1": 2, "fd2": 0, "fd3": 0, "fd4": 5, "fd5": 5},{"fds": "M"},["^14", "Moderado"]],
+['findrisc',{"fda": 55, "fdw": 60, "fdh": 170, "fdc": 70, "fd1": 2, "fd2": 0, "fd3": 0, "fd4": 5, "fd5": 5},{"fds": "M"},["^15", "Alto", "1 em 3"]],
+['findrisc',{"fda": 65, "fdw": 60, "fdh": 170, "fdc": 103, "fd1": 2, "fd2": 0, "fd3": 0, "fd4": 5, "fd5": 5},{"fds": "M"},["^20", "Alto"]],
+['findrisc',{"fda": 65, "fdw": 60, "fdh": 170, "fdc": 103, "fd1": 2, "fd2": 1, "fd3": 0, "fd4": 5, "fd5": 5},{"fds": "M"},["^21", "Muito alto", "1 em 2"]],
+['findrisc',{"fda": 70, "fdw": 100, "fdh": 170, "fdc": 110, "fd1": 2, "fd2": 1, "fd3": 2, "fd4": 5, "fd5": 5},{"fds": "M"},["^26"]],
+['indchoque',{"icfc": 59, "icps": 100},{"icid": "a"},["0,59", "Sem choque"]], // Mutschler 2013; SIPA: Acker 2015
+['indchoque',{"icfc": 60, "icps": 100},{"icid": "a"},["0,6", "Choque leve"]],
+['indchoque',{"icfc": 99, "icps": 100},{"icid": "a"},["0,99", "Choque leve"]],
+['indchoque',{"icfc": 100, "icps": 100},{"icid": "a"},["Choque moderado"]],
+['indchoque',{"icfc": 139, "icps": 100},{"icid": "a"},["Choque moderado"]],
+['indchoque',{"icfc": 140, "icps": 100},{"icid": "a"},["Choque grave"]],
+['indchoque',{"icfc": 122, "icps": 100},{"icid": "4"},["SIPA normal"]],
+['indchoque',{"icfc": 123, "icps": 100},{"icid": "4"},["SIPA elevado"]],
+['indchoque',{"icfc": 100, "icps": 100},{"icid": "7"},["SIPA normal"]],
+['indchoque',{"icfc": 101, "icps": 100},{"icid": "7"},["SIPA elevado"]],
+['indchoque',{"icfc": 90, "icps": 100},{"icid": "13"},["SIPA normal"]],
+['indchoque',{"icfc": 91, "icps": 100},{"icid": "13"},["SIPA elevado"]],
+['eag',{"eg1": 5},{},["^97"]], // ADAG 2008 e tabela da ADA
+['eag',{"eg1": 6},{},["^126"]],
+['eag',{"eg1": 7},{},["^154"]],
+['eag',{"eg1": 8},{},["^183"]],
+['eag',{"eg1": 9},{},["^212"]],
+['eag',{"eg1": 10},{},["^240"]],
+['eag',{"eg1": 11},{},["^269"]],
+['eag',{"eg1": 12},{},["^298"]],
+['capurro',{"cpu1": 0, "cpu2": 0, "cpu3": 0, "cpu4": 0, "cpu5": 0},{},["29s 1d"]], // IG = soma + 204 dias
+['capurro',{"cpu1": 24, "cpu2": 10, "cpu3": 10, "cpu4": 10, "cpu5": 0},{},["36s 6d", "Pré-termo"]],
+['capurro',{"cpu1": 24, "cpu2": 15, "cpu3": 10, "cpu4": 10, "cpu5": 0},{},["37s 4d", "Termo"]],
+['katz',{"kz1": true, "kz2": true, "kz3": true, "kz4": true, "kz5": true, "kz6": true},{},["^0", "Independente nas 6"]],
+['katz',{"kz1": true, "kz2": true, "kz3": true, "kz4": true, "kz5": true},{},["^1", "alimentação"]],
+['katz',{"kz1": true},{},["^5"]],
+['lawton',{"lw1": 3, "lw2": 3, "lw3": 3, "lw4": 3, "lw5": 3, "lw6": 3, "lw7": 3, "lw8": 3, "lw9": 3},{},["^27", "Independente"]],
+['lawton',{"lw1": 2, "lw2": 3, "lw3": 3, "lw4": 3, "lw5": 3, "lw6": 3, "lw7": 3, "lw8": 3, "lw9": 3},{},["^26", "Dependente em 1 de 9"]],
+['lawton',{"lw1": 1, "lw2": 1, "lw3": 1, "lw4": 1, "lw5": 1, "lw6": 1, "lw7": 1, "lw8": 1, "lw9": 1},{},["^9", "Dependente em 9 de 9"]],
+['nrs',{"nr1": 1, "nr2": 1, "nr3": 0},{},["^2", "Sem risco"]], // Kondrup 2003: risco com 3 ou mais
+['nrs',{"nr1": 1, "nr2": 1, "nr3": 1},{},["^3", "Risco nutricional"]],
+['tencs',{"tc20": 3, "tc21": 4, "tc22": 3, "tc23": 2},{},["^10", "Normal"]],
+['tencs',{"tc20": 3, "tc21": 3, "tc22": 2, "tc23": 0},{},["^8", "Normal"]],
+['tencs',{"tc20": 3, "tc21": 3, "tc22": 1, "tc23": 0},{},["^7", "Possível"]],
+['tencs',{"tc20": 3, "tc21": 3, "tc22": 0, "tc23": 0},{},["^6", "Possível"]],
+['tencs',{"tc20": 3, "tc21": 2, "tc22": 0, "tc23": 0},{},["^5", "Provável"]],
+['eva',{"ev": "_0"},{},["^0", "Sem dor"]],
+['eva',{"ev": "_3"},{},["^3", "Dor leve"]],
+['eva',{"ev": "_4"},{},["^4", "Dor moderada"]],
+['eva',{"ev": "_6"},{},["^6", "Dor moderada"]],
+['eva',{"ev": "_7"},{},["^7", "Dor intensa"]],
+['mmrc',{">": ["input[name=\"mr\"][value=\"1\"]"]},{},["^1"]],
+['mmrc',{">": ["input[name=\"mr\"][value=\"2\"]"]},{},["^2", "mais sintomático"]],
+['snap',{"sn0": 2, "sn1": 2, "sn2": 2, "sn3": 2, "sn4": 2, "sn5": 1, "sn6": 1, "sn7": 1, "sn8": 1, "sn9": 3, "sn10": 3, "sn11": 3, "sn12": 3, "sn13": 3, "sn14": 0, "sn15": 0, "sn16": 0, "sn17": 0},{},["5, 5", "Abaixo do corte"]], // 6 itens "bastante" ou "demais" por domínio
+['snap',{"sn0": 2, "sn1": 2, "sn2": 2, "sn3": 2, "sn4": 2, "sn5": 2, "sn6": 1, "sn7": 1, "sn8": 1, "sn9": 3, "sn10": 3, "sn11": 3, "sn12": 3, "sn13": 3, "sn14": 0, "sn15": 0, "sn16": 0, "sn17": 0},{},["Predomínio desatento"]],
+['snap',{"sn0": 2, "sn1": 2, "sn2": 2, "sn3": 2, "sn4": 2, "sn5": 1, "sn6": 1, "sn7": 1, "sn8": 1, "sn9": 3, "sn10": 3, "sn11": 3, "sn12": 3, "sn13": 3, "sn14": 3, "sn15": 0, "sn16": 0, "sn17": 0},{},["Predomínio hiperativo"]],
+['snap',{"sn0": 2, "sn1": 2, "sn2": 2, "sn3": 2, "sn4": 2, "sn5": 2, "sn6": 1, "sn7": 1, "sn8": 1, "sn9": 3, "sn10": 3, "sn11": 3, "sn12": 3, "sn13": 3, "sn14": 3, "sn15": 0, "sn16": 0, "sn17": 0},{},["Combinado"]],
+['fois',{">": ["input[name=\"fo\"][value=\"3\"]"]},{},["^3", "dependência de sonda"]],
+['fois',{">": ["input[name=\"fo\"][value=\"4\"]"]},{},["^4", "com restrições"]],
+['fois',{">": ["input[name=\"fo\"][value=\"6\"]"]},{},["^6", "com restrições"]],
+['fois',{">": ["input[name=\"fo\"][value=\"7\"]"]},{},["^7", "sem restrições"]],
+['pas',{">": ["input[name=\"pa\"][value=\"1\"]"]},{},["^1", "Sem entrada"]],
+['pas',{">": ["input[name=\"pa\"][value=\"2\"]"]},{},["^2", "Penetração"]],
+['pas',{">": ["input[name=\"pa\"][value=\"5\"]"]},{},["^5", "Penetração"]],
+['pas',{">": ["input[name=\"pa\"][value=\"6\"]"]},{},["^6", "Aspiração"]],
+['eat10',{},{"ea1": "1", "ea2": "1", "ea3": "0", "ea4": "0", "ea5": "0", "ea6": "0", "ea7": "0", "ea8": "0", "ea9": "0", "ea10": "0"},["^2", "Abaixo do corte"]], // Belafsky 2008: 3 ou mais
+['eat10',{},{"ea1": "1", "ea2": "1", "ea3": "1", "ea4": "0", "ea5": "0", "ea6": "0", "ea7": "0", "ea8": "0", "ea9": "0", "ea10": "0"},["^3", "Risco de disfagia"]],
+['brugada',{">": ["input[name=\"bg1\"][value=\"s\"]"]},{},["Taquicardia ventricular", "Critério 1"]],
+['brugada',{">": ["input[name=\"bg1\"][value=\"n\"]", "input[name=\"bg2\"][value=\"n\"]", "input[name=\"bg3\"][value=\"n\"]", "input[name=\"bg4\"][value=\"s\"]"]},{},["Critério 4"]],
+['brugada',{">": ["input[name=\"bg1\"][value=\"n\"]", "input[name=\"bg2\"][value=\"n\"]", "input[name=\"bg3\"][value=\"n\"]", "input[name=\"bg4\"][value=\"n\"]"]},{},["TSV com aberrância"]],
+['steurer',{">": ["input[name=\"st1\"][value=\"n\"]", "input[name=\"st2\"][value=\"n\"]", "input[name=\"st3\"][value=\"s\"]"]},{},["Taquicardia ventricular", "Critério 3"]],
+['steurer',{">": ["input[name=\"st1\"][value=\"n\"]", "input[name=\"st2\"][value=\"n\"]", "input[name=\"st3\"][value=\"n\"]"]},{},["Taquicardia pré-excitada"]],
+['frail',{"fr1": true},{},["^1", "Pré-frágil"]], // Morley 2012: 0; 1 a 2; 3 a 5. Doenças pontuam com 5 ou mais
+['frail',{"fr1": true, "fr2": true},{},["^2", "Pré-frágil"]],
+['frail',{"fr1": true, "fr2": true, "fr3": true},{},["^3", "Frágil"]],
+['frail',{"fr1": true, "frd0": true, "frd1": true, "frd2": true, "frd3": true},{},["^1", "4 de 11"]],
+['frail',{"fr1": true, "frd0": true, "frd1": true, "frd2": true, "frd3": true, "frd4": true},{},["^2", "5 de 11"]],
+['ramsay',{">": ["input[name=\"rm\"][value=\"1\"]"]},{},["^1"]],
+['ramsay',{">": ["input[name=\"rm\"][value=\"2\"]"]},{},["^2"]],
+['ramsay',{">": ["input[name=\"rm\"][value=\"3\"]"]},{},["^3"]],
+['ramsay',{">": ["input[name=\"rm\"][value=\"4\"]"]},{},["^4"]],
+['ramsay',{">": ["input[name=\"rm\"][value=\"5\"]"]},{},["^5"]],
+['ramsay',{">": ["input[name=\"rm\"][value=\"6\"]"]},{},["^6"]],
+['flebite',{">": ["input[name=\"fl\"][value=\"0\"]"]},{},["^0", "Sem flebite"]],
+['flebite',{">": ["input[name=\"fl\"][value=\"4\"]"]},{},["^4", "Flebite grau 4"]],
+['fugulin',{"fu0": 4, "fu1": 3, "fu2": 1, "fu3": 1, "fu4": 1, "fu5": 1, "fu6": 1, "fu7": 1, "fu8": 1, "fu9": 1, "fu10": 1, "fu11": 1},{},["^17", "mínimos"]],
+['fugulin',{"fu0": 4, "fu1": 4, "fu2": 1, "fu3": 1, "fu4": 1, "fu5": 1, "fu6": 1, "fu7": 1, "fu8": 1, "fu9": 1, "fu10": 1, "fu11": 1},{},["^18", "intermediários"]],
+['fugulin',{"fu0": 4, "fu1": 4, "fu2": 4, "fu3": 2, "fu4": 1, "fu5": 1, "fu6": 1, "fu7": 1, "fu8": 1, "fu9": 1, "fu10": 1, "fu11": 1},{},["^22", "intermediários"]],
+['fugulin',{"fu0": 4, "fu1": 4, "fu2": 4, "fu3": 3, "fu4": 1, "fu5": 1, "fu6": 1, "fu7": 1, "fu8": 1, "fu9": 1, "fu10": 1, "fu11": 1},{},["^23", "Alta dependência"]],
+['fugulin',{"fu0": 4, "fu1": 4, "fu2": 4, "fu3": 4, "fu4": 4, "fu5": 2, "fu6": 1, "fu7": 1, "fu8": 1, "fu9": 1, "fu10": 1, "fu11": 1},{},["^28", "Alta dependência"]],
+['fugulin',{"fu0": 4, "fu1": 4, "fu2": 4, "fu3": 4, "fu4": 4, "fu5": 3, "fu6": 1, "fu7": 1, "fu8": 1, "fu9": 1, "fu10": 1, "fu11": 1},{},["^29", "semi-intensivos"]],
+['fugulin',{"fu0": 4, "fu1": 4, "fu2": 4, "fu3": 4, "fu4": 4, "fu5": 4, "fu6": 4, "fu7": 2, "fu8": 1, "fu9": 1, "fu10": 1, "fu11": 1},{},["^34", "semi-intensivos"]],
+['fugulin',{"fu0": 4, "fu1": 4, "fu2": 4, "fu3": 4, "fu4": 4, "fu5": 4, "fu6": 4, "fu7": 3, "fu8": 1, "fu9": 1, "fu10": 1, "fu11": 1},{},["^35", "Cuidados intensivos"]],
+['cirsg',{"cg20": 3, "cg21": 4, "cg22": 2, "cg23": 0, "cg24": 0, "cg25": 0, "cg26": 0, "cg27": 0, "cg28": 0, "cg29": 0, "cg30": 0, "cg31": 0, "cg32": 0, "cg33": 0},{},["^9", "3 sistemas", "Índice de gravidade3", "grau 31", "grau 41"]],
+['nyha',{">": ["input[name=\"ny\"][value=\"1\"]"]},{},["Classe I"]],
+['nyha',{">": ["input[name=\"ny\"][value=\"2\"]"]},{},["Classe II"]],
+['nyha',{">": ["input[name=\"ny\"][value=\"3\"]"]},{},["Classe III"]],
+['nyha',{">": ["input[name=\"ny\"][value=\"4\"]"]},{},["Classe IV"]],
+['lpp',{">": ["input[name=\"lp\"][value=\"T\"]"]},{},["Lesão tissular profunda"]],
+['lpp',{">": ["input[name=\"lp\"][value=\"3\"]"]},{},["Estágio 3"]],
+['ginactl',{"ga1": true},{},["^1", "Parcialmente"]], // GINA: 0; 1 a 2; 3 a 4
+['ginactl',{"ga1": true, "ga2": true},{},["^2", "Parcialmente"]],
+['ginactl',{"ga1": true, "ga2": true, "ga3": true},{},["^3", "Não controlada"]],
+['forrest',{">": ["input[name=\"fo\"][value=\"IIa\"]"]},{},["Alto risco"]],
+['forrest',{">": ["input[name=\"fo\"][value=\"IIb\"]"]},{},["intermediário"]],
+['forrest',{">": ["input[name=\"fo\"][value=\"IIc\"]"]},{},["Baixo risco"]],
+['mottling',{">": ["input[name=\"mt\"][value=\"3\"]"]},{},["^3"]],
+['ims',{">": ["input[name=\"im\"][value=\"10\"]"]},{},["^10"]],
+['berg',{"bg1": 4, "bg2": 4, "bg3": 4, "bg4": 4, "bg5": 4, "bg6": 4, "bg7": 4, "bg8": 4, "bg9": 4, "bg10": 4, "bg11": 4, "bg12": 4, "bg13": 4, "bg14": 4},{},["^56"]],
+['berg',{"bg1": 1, "bg2": 1, "bg3": 1, "bg4": 1, "bg5": 1, "bg6": 1, "bg7": 1, "bg8": 1, "bg9": 1, "bg10": 1, "bg11": 1, "bg12": 1, "bg13": 1, "bg14": 1},{},["^14"]],
+['aracr',{"ar1": 5, "ar2": 0, "ar3": 0, "ar4": 0},{},["^5", "Não classifica"]], // Aletaha 2010: 6 ou mais
+['aracr',{"ar1": 5, "ar2": 0, "ar3": 0, "ar4": 1},{},["^6", "Classifica como AR"]],
+['aracr',{"ar1": 5, "ar2": 3, "ar3": 1, "ar4": 1},{},["^10"]],
+['ivcf',{"iv1": 0, "iv2": 0, "iv3": true, "iv4": true, "iv9": true},{},["^6", "Baixo risco"]], // IVCF-20: 0 a 6; 7 a 14; 15 a 40; AVD instrumental no máximo 4
+['ivcf',{"iv1": 0, "iv2": 1, "iv3": true, "iv9": true},{},["^7", "Risco moderado"]],
+['ivcf',{"iv1": 0, "iv2": 0, "iv6": true, "iv3": true, "iv20": true},{},["^14", "Risco moderado"]],
+['ivcf',{"iv1": 0, "iv2": 1, "iv6": true, "iv3": true, "iv20": true},{},["^15", "Alto risco"]],
+['detsky',{"dtk1": 10, "dtk2": 0, "dtk3": 0, "dtk5": true},{},["^15", "Classe I", "baixo risco"]], // ACP: 0 a 15; 20 a 30; mais de 30
+['detsky',{"dtk1": 10, "dtk2": 0, "dtk3": 0, "dtk9": true},{},["^20", "Classe II"]],
+['detsky',{"dtk1": 10, "dtk2": 20, "dtk3": 0},{},["^30", "Classe II"]],
+['detsky',{"dtk1": 10, "dtk2": 20, "dtk3": 0, "dtk5": true},{},["^35", "Classe III"]],
+['detsky',{"dtk1": 0, "dtk2": 0, "dtk3": 0, "dtv1": true},{},["Classe I: baixo risco", "abaixo de 3%"]],
+['detsky',{"dtk1": 0, "dtk2": 0, "dtk3": 0, "dtv1": true, "dtv2": true},{},["Classe I: risco intermediário", "entre 3% e 15%"]],
+['asa',{">": ["input[name=\"asa\"][value=\"3\"]"]},{},["ASA III"]],
+['asa',{">": ["input[name=\"asa\"][value=\"4\"]"], "asae": true},{},["ASA IVE"]],
+['anosmaco',{"am1": 20, "am2": 30},{},["^30,0"]],
+['tmb',{"tmw": 70, "tmh": 175, "tma": 40},{"tmsx": "M"},["1.599"]], // Mifflin: 700 + 1093,75 − 200 + 5
+// 25/12/2026: metade exata que a conta decimal deixava um pouco abaixo (61,49999) e arredondava para baixo
+['gotas',{goc:1,gon:15,god:4.1},{gou:'mg',gob:'c'},['^62','61,5 gotas']],
+['indchoque',{icfc:46,icps:80},{icid:'a'},['^0,58']],
+// SOFA-2 (JAMA 2025): 6 sistemas de 0 a 4, soma de 0 a 24
+['sofa2',{s21:0,s22:0,s23:1,s24:0,s25:0,s26:0},{},['^1','/ 24']],
+['sofa2',{s21:1,s22:2,s23:3,s24:1,s25:2,s26:4},{},['^13']],
+['sofa2',{s21:4,s22:4,s23:4,s24:4,s25:4,s26:4},{},['^24']],
+// IHO-S (Greene e Vermillion 1964): média por superfície examinada; 9/6 + 3/6 = 2,00; com 2 dentes ausentes, 6/4 + 1/4 = 1,75
+['ohis',{},{oh0d:'2',oh1d:'2',oh2d:'1',oh3d:'1',oh4d:'2',oh5d:'1',oh0c:'1',oh1c:'0',oh2c:'0',oh3c:'0',oh4c:'1',oh5c:'1'},['2,00','DI-S (debris)1,50','CI-S (cálculo)0,50']],
+['ohis',{},{oh0d:'x',oh1d:'x',oh2d:'2',oh3d:'1',oh4d:'1',oh5d:'2',oh0c:'x',oh1c:'x',oh2c:'0',oh3c:'1',oh4c:'0',oh5c:'0'},['1,75','DI-S (debris)1,50','CI-S (cálculo)0,25']],
+['ohis',{},{oh0d:'x',oh1d:'x',oh2d:'x',oh3d:'x',oh4d:'x',oh5d:'2',oh0c:'x',oh1c:'x',oh2c:'x',oh3c:'x',oh4c:'x',oh5c:'1'},['Marque ao menos 2']],
+// CPO-D e ceo-d: soma simples, até 32 dentes permanentes e 20 decíduos
+['cpod',{cpoc:3,cpop:2,cpoo:4},{cpt:'p'},['^9','/ 32']],
+['cpod',{cpoc:30,cpop:2,cpoo:1},{cpt:'p'},['passa de 32']],
+['cpod',{ceoc:10,ceoe:5,ceoo:5},{cpt:'d'},['^20','/ 20','ceo-d']],
+['cpod',{ceoc:10,ceoe:5,ceoo:6},{cpt:'d'},['passa de 20']],
+// Barcelona (protocolo BCNatal, Martínez et al., relido em 25/12/2026): estágios II a IV só com PFE < p10; vale o pior achado
+['fgrbcn',{bcw:30,bcp:900,bc1:'u'},{bcs:'m'},['RCF estágio I','a partir de 37 semanas','1 a 2 semanas']],
+['fgrbcn',{bcw:30,bcp:900,bc1:'u',bc2:'2'},{bcs:'m'},['RCF estágio II','a partir de 34 semanas, por cesariana','2 a 4 dias']],
+['fgrbcn',{bcw:30,bcp:900,bc1:'u',bc2:'3'},{bcs:'m'},['RCF estágio III','a partir de 30 semanas','24 a 48 horas']],
+['fgrbcn',{bcw:30,bcp:900,bc1:'u',bc3:'3'},{bcs:'m'},['RCF estágio III']],
+['fgrbcn',{bcw:30,bcp:900,bc1:'u',bc3:'4'},{bcs:'m'},['RCF estágio IV','a partir de 26 semanas','12 a 48 horas']],
+['fgrbcn',{bcw:30,bcp:900,bc1:'g',bc4:'4'},{bcs:'m'},['RCF estágio IV','a partir de 28 semanas']],
+['fgrbcn',{bcw:30,bcp:1600,bc1:'u'},{bcs:'m'},['Sem critério de RCF']],
+['fgrbcn',{bcw:30,bcp:1600,bc1:'u',bc2:'2'},{bcs:'m'},['Sem critério de RCF','exigem PFE < p10']],
+['fgrbcn',{bcw:30,bcp:1600,bc1:'u',bc5:true},{bcs:'m'},['RCF estágio I']],
+// Borg CR-10 (1982 e ATS 2002): valor marcado, de 0 a 10, com 0,5
+['borg',{'>':['input[name="bg"][value="0.5"]']},{},['^0,5','/ 10']],
+['borg',{'>':['input[name="bg"][value="10"]']},{},['^10','/ 10']],
+// ASG (Detsky 1987): sem pontuação, classe A, B ou C dada pelo avaliador; perda de peso = (70 − 63)/70
+['asg',{asgw0:70,asgw1:63,asgw2:'_s',asgi:'_s',asgf:'_s',asgm:'_0',asge0:'_0',asge1:'_0',asge2:'_0',asge3:'_0',asge4:'_0',asgc:'_B'},{},['^B','Moderadamente desnutrido','Perda de 10,0%']],
+['asg',{asgw0:60,asgw1:63,asgw2:'_s',asgi:'_s',asgf:'_s',asgm:'_0',asge0:'_0',asge1:'_0',asge2:'_0',asge3:'_0',asge4:'_0',asgc:'_A'},{},['^A','Bem nutrido','Ganho de 5,0%']],
+['asg',{asgw2:'_s',asgi:'_s',asgf:'_s',asgm:'_0',asge0:'_0',asge1:'_0',asge2:'_0',asge3:'_0',asge4:'_0',asgc:'_C'},{},['^C','Gravemente desnutrido']],
+// Anticoncepção (OMS, MEC 6ª ed. 2025, tabela 5.12, relida em 25/12/2026). Ordem: COC, CIC, POP, AMPD, implante, DIU de cobre, SIU
+['anticon',{acid:34,acms:true},{acut:'s',acdg:'m',acpp:'n'},MEC(2,2,1,2,2,1,2)], // enxaqueca sem aura, < 35 anos
+['anticon',{acid:35,acms:true},{acut:'s',acdg:'m',acpp:'n'},MEC(3,3,1,2,2,1,2)], // ≥ 35 anos
+['anticon',{acid:25,acma:true},{acut:'s',acdg:'m',acpp:'n'},MEC(4,4,2,2,2,1,2)], // enxaqueca com aura
+['anticon',{acid:25,acta:true},{acut:'s',acdg:'m',acpp:'n'},MEC(4,4,3,3,3,1,3)], // TEV agudo
+['anticon',{acid:25,actv:true},{acut:'s',acdg:'m',acpp:'n'},MEC(4,4,2,2,2,1,2)], // TEV prévio
+['anticon',{acid:35,act1:true},{acut:'s',acdg:'m',acpp:'n'},MEC(3,2,1,1,1,1,1)], // < 15 cigarros, ≥ 35 anos
+['anticon',{acid:35,act2:true},{acut:'s',acdg:'m',acpp:'n'},MEC(4,3,1,1,1,1,1)], // ≥ 15 cigarros
+['anticon',{acid:25,acm1:true},{acut:'s',acdg:'m',acpp:'n'},MEC(4,4,4,4,4,1,4)], // câncer de mama atual
+['anticon',{acid:25,acsg:true},{acut:'s',acdg:'m',acpp:'n'},MEC(2,2,2,3,3,4,4)], // sangramento inexplicado
+['anticon',{acid:25,ach2:true},{acut:'s',acdg:'m',acpp:'n'},MEC(3,3,1,2,1,1,1)], // PA 140 a 159
+['anticon',{acid:25,ach3:true},{acut:'s',acdg:'m',acpp:'n'},MEC(4,4,2,3,2,1,2)], // PA ≥ 160/100
+['anticon',{acid:25,acdi:true},{acut:'s',acdg:'m',acpp:'n'},MEC(1,1,1,1,1,4,4)], // DIP atual
+['anticon',{acid:25,acnu:true},{acut:'s',acdg:'m',acpp:'n'},MEC(1,1,1,1,1,2,2)], // nulípara
+['anticon',{acid:25,acmi:true},{acut:'s',acdg:'m',acpp:'n'},MEC(1,1,1,1,1,4,4)], // cavidade distorcida
+['anticon',{acid:25,acac:true},{acut:'s',acdg:'m',acpp:'n'},MEC(3,2,3,1,2,1,1)], // anticonvulsivante indutor
+['anticon',{acid:25,achw:true},{acut:'s',acdg:'m',acpp:'n'},MEC(1,1,1,1,1,3,3)], // HIV estágio 3 ou 4
+['anticon',{acid:25,acci2:true},{acut:'s',acdg:'m',acpp:'n'},MEC(4,3,3,3,3,1,3)], // cirrose descompensada
 ];
 setTimeout(()=>{const d=w.document;let fail=0;
  // '>': cliques em ordem: seletor; '*' na frente = todos; '!N' = opção N das listas; ':nth(N)' no fim = o N-ésimo
  const clica=c=>{const a=s=>[...d.querySelectorAll('#app '+s)],m=c.match(/^(.*):nth\((\d+)\)$/);const L=c[0]==='*'?a(c.slice(1)):c[0]==='!'?[a('.po button')[+c.slice(1)]]:m?[a(m[1])[+m[2]]]:a(c).slice(0,1);if(!L.length||!L[0])throw Error(c);L.forEach(e=>e.click())};
  // '^N' = resultado começa com exatamente esse número ou texto
- const tem=(t,x)=>x[0]==='^'?t.startsWith(x.slice(1))&&!/^[\d,.]*\d/.test(t.slice(x.length-1)):t.includes(x);
+ const tem=(t,x)=>x instanceof RegExp?x.test(t):x[0]==='^'?t.startsWith(x.slice(1))&&!/^[\d,.]*\d/.test(t.slice(x.length-1)):t.includes(x);
  const SO=process.argv.slice(2),CS=SO.length?C.filter(c=>SO.includes(c[0])):C;
  for(const [id,f,sg,exp] of CS){w.location.hash='#'+id;w.eval('route()');
   try{for(const [k,v] of Object.entries(f)){const i=d.getElementById(k);if(k==='>'){v.forEach(clica);continue}if(i.type==='checkbox'||i.type==='radio'){i.checked=!!v;i.dispatchEvent(new w.Event('change'))}else{i.value=String(v);i.dispatchEvent(new w.Event(i.tagName==='SELECT'?'change':'input'))}}
    for(const [k,v] of Object.entries(sg)){d.querySelector(`#${k} [data-v="${v}"]`).click()}}
   catch(e){fail++;console.log('FALHA',id,'campo ou opção não achado:',e.message);continue}
   const t=d.getElementById('out').textContent.replace(/\s+/g,' '),falta=exp.filter(x=>!tem(t,x));
-  if(falta.length){fail++;console.log('FALHA',id,JSON.stringify(f),'faltou',JSON.stringify(falta),'em:',t.slice(0,150))}
+  if(falta.length){fail++;console.log('FALHA',id,JSON.stringify(f),'faltou',JSON.stringify(falta.map(String)),'em:',t.slice(0,150))}
   else console.log('OK    '+id)}
  console.log('casos',CS.length,'falhas',fail,'erros',errs);process.exit(fail||errs.length?1:0)},300);

@@ -131,6 +131,25 @@ try:
                 check(f'busca salva corrompida {v} em {h}', len(errs) == n and e['app'] > 50, f'erros={errs[n:]} app={e["app"]}')
         pg.evaluate('sessionStorage.clear()')
 
+        # 3b. Campos salvos ao atualizar ('ff'): texto malicioso, seletor injetado e tipos errados não executam nem travam a ferramenta
+        for t in ['imc', 'gaso', 'cha', 'anticon']:
+            for nome, v in [('HTML', [['t', 'wt', XSS], ['v', 'wt', XSS], ['c', XSS], [XSS, XSS, XSS]]), ('seletor', [['s', '"],body *,[x="', 0], ['b', '"]', 1e9]]),
+                            ('tipos', [None, 5, {}, [], [None, None], ['t']]), ('objeto', {'a': 1}), ('texto', XSS), ('número', 7)]:
+                abrir(BASE + '#' + t)
+                pg.evaluate("([t,v])=>sessionStorage.setItem('ff',JSON.stringify({[t]:v,__proto__x:1}))", [t, v])
+                n = len(errs)
+                pg.reload()
+                pg.wait_for_timeout(300)
+                e = estado()
+                check(f'campo salvo malicioso ({nome}) em {t}', e['xss'] == 0 and len(errs) == n and e['app'] > 50, f"xss={e['xss']} erros={errs[n:]}")
+        for v in ['null', '5', '[1]', '{', '"x"']:
+            pg.evaluate("v=>sessionStorage.setItem('ff',v)", v)
+            n = len(errs)
+            pg.reload()
+            pg.wait_for_timeout(200)
+            check(f'campos salvos corrompidos {v}', len(errs) == n and estado()['app'] > 50, str(errs[n:]))
+        pg.evaluate('sessionStorage.clear()')
+
         # 4. Texto digitado nas buscas: sem XSS e o campo mantém exatamente o que foi digitado
         for h, sel in [('#', '#q'), ('#med', '#mq'), ('#cid10', '#cq')]:
             for txt in [XSS, '&lt;b&gt; &amp; "aspas" \'simples\'', 'a&quot;b', '&#39;x']:

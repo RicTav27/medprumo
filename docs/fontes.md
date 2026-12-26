@@ -36,6 +36,24 @@ Ler antes de conferir a fonte de qualquer ferramenta. As regras de conteúdo (qu
 12. **Documento de instituição brasileira (ILAS, sociedades):** procurar o PDF dentro do site da própria instituição (`ilas.org.br/wp-content/uploads/`), não só protocolo de hospital que a cita. O protocolo de hospital mistura critérios próprios.
 13. **Manuscrito do autor:** repositório da universidade (lup.lub.lu.se, monash.edu, core.ac.uk) costuma ter o artigo inteiro.
 
+### Medicamentos: cadastro e bula (26/12/2026)
+
+- **Fonte oficial:** dados abertos da Anvisa, `https://dados.anvisa.gov.br/dados/` (`DADOS_ABERTOS_MEDICAMENTOS.csv`, `CONSULTAS/PRODUTOS/TA_CONSULTA_MEDICAMENTOS.CSV`, `TA_PRECO_MEDICAMENTO.csv`, `TA_RESTRICAO_MEDICAMENTO.csv`). Traz registro, princípio ativo, situação e restrição. O shell não alcança o site; o navegador em nuvem abre a pasta.
+- **Mesmos arquivos pelo shell:** `git clone --depth 1 https://github.com/Diorgerb/medicamento-aberto` (pasta `public/fontes`, atualizado sozinho, com SHA-256 no manifesto). É cópia de terceiro: conferir o SHA-256 e que os produtos batem com os do app antes de usar.
+- **Conferir a base:** `python3 tools/confere_registro.py PASTA`. Rodar a cada tabela nova da CMED. Mostra só o que não bate e ainda não foi lido (o lido fica em `tools/registro_ok.json`).
+- **O cadastro não decide sozinho:** lista excipiente e fórmula antiga do mesmo registro, e às vezes erra a forma (tofacitinibe 5 mg da Fiocruz como liberação prolongada). Diferença → ler a bula.
+- **Bula:** WebSearch com nome + laboratório + "bula" + dose. Preferir o PDF do fabricante (cristalia.com.br, eurofarma.com.br, zambon.com); depois a cópia do PDF em farmácia ou no bula.gratis. bulas.med.br e consultaremedios servem para achar, não para decidir sozinhos.
+- **Não funciona:** Bulário Eletrônico (abre, mas a busca volta vazia no navegador em nuvem), smerp.com.br (sem dados), bula-anvisa.s3 pelo shell (bloqueado).
+
+### CID-10 (26/12/2026)
+
+- **Fonte oficial:** CC BR-FIC, centro da OMS no Ministério da Saúde: `http://plataforma.saude.gov.br/cc-br-fic/` (só http; abre no navegador em nuvem). Traz a tabela da versão 2019, a lista de códigos incluídos, excluídos e alterados e as notas técnicas.
+- **Versão em vigor:** o SIM usa a CID-10 versão 2019 desde 01/2025 (antes, 2008). CID-11: a Nota Técnica 45/2026 diz que não entra em 2027. Rever quando sair o novo cronograma.
+- **O que o SUS aceita:** `tb_cid.txt` do SIGTAP (cópia em github.com/raphaelfh/omnisus, `sources/sigtap/`). Em 11/2026 só trazia parte dos códigos novos e mantinha os que saíram.
+- **Tabela 2019 pelo shell:** github.com/almeidava93/intrepid-datasus, PR 39, `cid10_sim.csv` (gerado dos CNV do DATASUS; 186 novos, 235 alterados e 105 excluídos, igual ao documento do DATASUS).
+- **Título em inglês da OMS:** `icd10-to-icd11.json` em github.com/SidneyBissoli/medical-terminologies-mcp (tabela de transição da OMS). Serve para conferir a tradução.
+- **Nomes alterados em 2019:** a tradução do DATASUS tem erros ("Peludo - leucemia de células"). Dos 235, entraram os que mudaram de sentido ou de termo, conferidos com o inglês; ficaram fora os que só mudaram a grafia.
+
 ## 3. O que não funciona (não tentar de novo)
 
 | Onde | O que acontece |

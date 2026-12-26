@@ -23,12 +23,12 @@ R = os.path.dirname(T)
 
 
 # Teste pesado (navegador ou mais de 40 s) que cada área mexida pode quebrar. O rápido roda sempre
-PESADOS = ['temas', 'seguranca', 'telas', 'antigos', 'cron17', 'cores', 'axe', 'pwatest', 'pwa2']
+PESADOS = ['temas', 'seguranca', 'telas', 'antigos', 'cron17', 'cores', 'axe', 'pwatest', 'pwa2', 'pessoas']
 AREA = {'ferramenta': {'antigos'},                                   # conta, conduta ou texto dentro de TOOLS
-        'formulario': {'antigos', 'telas', 'axe'},                   # campo ou opção nova, ferramenta nova
-        'visual': {'telas', 'temas', 'cores', 'axe'},                # app.css
+        'formulario': {'antigos', 'telas', 'axe', 'pessoas'},                   # campo ou opção nova, ferramenta nova
+        'visual': {'telas', 'temas', 'cores', 'axe', 'pessoas'},                # app.css
         'cronometro': {'cron17', 'telas', 'axe'},
-        'dados': {'antigos'},                                        # CID-10, medicamentos, curvas
+        'dados': {'antigos', 'pessoas'},                                        # CID-10, medicamentos, curvas
         'offline': {'seguranca', 'pwatest', 'pwa2', 'telas'},        # index.html, manifest, sw.js, pwa.js, ícones, letras
         'geral': set(PESADOS)}                                       # resto do app.js ou arquivo desconhecido
 
@@ -181,7 +181,7 @@ def cache_ok():
 cache_ok()
 
 # ---------------------------------------------------------------- lógica
-LOGICA = ['audit', 'allpages', 'fuzz', 'numero', 'nenhum', 'dom19', 'dom20', 'termos', 'ref', 'cortes', 'contas', 'branco', 'relogio', 'fontes']
+LOGICA = ['audit', 'allpages', 'fuzz', 'numero', 'nenhum', 'dom19', 'dom20', 'termos', 'ref', 'cortes', 'contas', 'branco', 'relogio', 'fontes', 'receitas']
 
 # ---------------------------------------------------------------- lint com linha no arquivo original
 FONTES = ['assets/data/growth.js', 'assets/data/cid10.js', 'assets/data/medicamentos.js', 'assets/js/viewport.js', 'assets/js/app.js', 'assets/js/pwa.js']
@@ -205,7 +205,7 @@ FILA = [(n, f'node {n}.js', 900) for n in LOGICA] + [
     ('fixas', 'python3 fixas.py', 120)]  # foco visível, contraste do tema, sw só apaga o próprio cache
 FILA += [(n, c, 900) for n, c in (
     ('temas', f'node temas.js "{HTMLF}" shoot.py'), ('seguranca', 'python3 seguranca.py'), ('telas', 'python3 telas.py'), ('antigos', 'python3 antigos.py'),
-    ('cron17', f'node cron17.js "{HTMLF}"'), ('cores', 'python3 colors.py'), ('axe', 'python3 axe.py'), ('pwatest', 'python3 pwatest.py'), ('pwa2', 'python3 pwa2.py')) if n in EXTRA]
+    ('cron17', f'node cron17.js "{HTMLF}"'), ('cores', 'python3 colors.py'), ('axe', 'python3 axe.py'), ('pwatest', 'python3 pwatest.py'), ('pwa2', 'python3 pwa2.py'), ('pessoas', 'python3 pessoas.py')) if n in EXTRA]
 if MODO == 'tudo':
     FILA += [('aparelhos', 'python3 telas.py --todos', 1800), ('macaco', 'python3 macaco.py', 1800)]
 N = 1 if '--seguido' in sys.argv else max(1, min(4, 2 * (os.cpu_count() or 1)))
@@ -219,8 +219,9 @@ logs.sort(key=lambda l: ordem.index(l['nome']) if l['nome'] in ordem else -1)
 os.remove(allp)
 for n in LOGICA + ['fixas']:
     listas_cheias(n, OUT[n])
-if 'axe' in OUT:
-    listas_cheias('axe', OUT['axe'])
+for n in ('axe', 'pessoas'):
+    if n in OUT:
+        listas_cheias(n, OUT[n])
 out = OUT['lint']
 try:
     res = json.loads(out[out.index('['):])

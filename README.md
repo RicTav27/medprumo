@@ -1,73 +1,102 @@
 <p align="center">
-  <img src="docs/img/logo.svg" width="112" alt="Logo do MedPrumo">
+  <img src="docs/img/logo.svg" width="96" alt="Logo do MedPrumo">
 </p>
 
 <h1 align="center">MedPrumo</h1>
 
 <p align="center">
   Calculadoras, escores, dosagem, medicamentos, CID-10 e cronômetros para consulta rápida no plantão.<br>
-  Grátis, sem anúncios e offline. Para profissionais e estudantes da saúde, no celular e no computador.
+  Gratuito, sem anúncios e offline, no celular e no computador.
 </p>
 
-<p align="center"><b>Em beta.</b> O app ainda está em teste e pode ter erros.</p>
+<h3 align="center"><a href="https://rictav27.github.io/medprumo/">Abrir o app</a></h3>
 
 <p align="center">
-  <a href="https://rictav27.github.io/medprumo/"><b>Abrir o app</b></a> · <a href="#instalar">Instalar</a> · <a href="CHANGELOG.md">Novidades</a>
+  <img src="docs/img/telas.webp" width="900" alt="Quatro telas do app: início, Gasometria com resultado, busca por losartana e cronômetro de RCP no tema escuro">
 </p>
+
+> **Aviso:** não substitui o julgamento clínico, confira antes de usar. O app está em beta e pode ter erros.
+
+## Recursos
+
+| Área | Conteúdo |
+|---|---|
+| **Ferramentas** | 238 escores, calculadoras, condutas, regras de decisão e classificações, em 29 especialidades |
+| **Dosagem** | Dose por peso, gotas, diluição, eletrólitos e infusão |
+| **Medicamentos** | Busca por princípio ativo, marca ou classe, com apresentações, fabricantes e tipo de receita |
+| **CID-10** | Busca por código ou termo e navegação por capítulos |
+| **Cronômetros** | Simples, RCP e dinâmica uterina |
+
+Tem favoritos, tema claro e escuro e funciona sem internet depois da primeira abertura.
+
+## Fontes
+
+- Cada ferramenta mostra a própria fonte no rodapé da tela.
+- Diretrizes brasileiras vêm primeiro. A internacional é citada quando diverge.
+- Medicamentos: lista CMED/ANVISA. Receita: Portaria 344/1998 e normas da ANVISA.
+- CID-10: tabela oficial do DATASUS.
+
+## Privacidade
+
+- Sem cadastro. O que você digita não sai do aparelho.
+- O app conta acessos pelo GoatCounter, sem cookies: envia só a tela aberta.
 
 ## Instalar
 
-**iPhone (Safari)**
-1. Abra o link no Safari
-2. Compartilhar > Adicionar à Tela de Início
+Abra **[rictav27.github.io/medprumo](https://rictav27.github.io/medprumo/)** e siga o passo do seu aparelho. Também funciona direto no navegador, sem instalar.
+
+<details>
+<summary><b>iPhone</b></summary>
+
+1. Abra o link no Safari ou no Chrome
+2. Toque em Compartilhar e em Adicionar à Tela de Início
 3. Confirme em Adicionar
 
-**iPhone (Chrome)**
-1. Abra o link no Chrome
-2. Compartilhar (na barra de endereço) > Adicionar à Tela de Início
-3. Confirme em Adicionar
+</details>
 
-**Android (Chrome)**
+<details>
+<summary><b>Android</b></summary>
+
 1. Abra o link no Chrome
-2. Menu ⋮ > Adicionar à tela inicial > Instalar app
+2. Abra o menu (três pontos) e toque em Adicionar à tela inicial, depois em Instalar app
 3. Confirme em Instalar
 
-**Computador**
-- Chrome ou Edge: abra o link e clique no ícone de instalar na barra de endereço
-- Safari (Mac): abra o link e use Arquivo > Adicionar ao Dock
-- Também funciona direto no navegador, sem instalar
+</details>
 
-**Offline:** abra uma vez com internet. Depois funciona sem conexão. As atualizações chegam sozinhas quando o app é aberto com internet.
+<details>
+<summary><b>Computador</b></summary>
 
-## Funcionalidades
+- Chrome ou Edge: clique no ícone de instalar, no fim da barra de endereço
+- Safari (Mac): Arquivo, Adicionar ao Dock
 
-- **238 ferramentas** (escores, calculadoras, condutas, regras de decisão e classificações), organizadas em 29 especialidades, com busca e filtros
-- **Dosagem:** dose por peso, gotas, diluição, eletrólitos e infusão
-- **Medicamentos:** busca por princípio ativo ou marca, com apresentações, fabricantes, tipo de receita e classe farmacológica
-- **CID-10:** busca por código ou termo, navegação por capítulos
-- **Cronômetros:** modo simples, RCP e dinâmica uterina
-- **Favoritos** para fixar as ferramentas mais usadas
-- **Tema claro e escuro**
-- **Funciona offline** depois da primeira abertura
+</details>
 
-Histórico de versões: [CHANGELOG.md](CHANGELOG.md)
-
-## Aviso
-
-Não substitui o julgamento clínico, confira antes de usar
+As atualizações chegam sozinhas quando o app é aberto com internet. O que mudou em cada versão está em [CHANGELOG.md](CHANGELOG.md).
 
 ## Erros e sugestões
 
-Abra uma [issue](https://github.com/RicTav27/medprumo/issues/new) ou escreva para ricardotaveira123@gmail.com.
+[Relatar um erro ou sugerir uma melhoria](https://github.com/RicTav27/medprumo/issues/new/choose), ou escrever para ricardotaveira123@gmail.com. Não envie dados de pacientes.
+
+## Código
+
+Site estático, sem etapa de compilação: HTML, CSS e JavaScript puros, com service worker para o uso offline.
+
+| Pasta | Conteúdo |
+|---|---|
+| [`assets/`](assets) | O app: código, estilos, dados, fontes e ícones |
+| [`docs/`](docs) | Referência técnica: [código](docs/codigo.md), [fontes médicas](docs/fontes.md), [testes](docs/testes.md) e [cronômetros](docs/cronometros.md) |
+| [`testes/`](testes) | Testes automáticos dos cálculos, das telas, da segurança e do uso offline |
+| [`tools/`](tools) | Scripts que atualizam a versão e a base de medicamentos |
+
+Para rodar no computador: `python3 -m http.server` na raiz e abrir `http://localhost:8000`.
 
 ## Licença
 
 Código-fonte disponível para uso **sem fins lucrativos**, sob a [PolyForm Noncommercial 1.0.0](LICENSE.md).
 
+- **Pode:** usar no atendimento e no trabalho clínico, inclusive em consultório, clínica ou hospital privado, sem cobrar pelo acesso ao app.
 - **Pode:** ver, estudar, modificar e compartilhar para uso pessoal, ensino, pesquisa ou em instituições sem fins lucrativos, mantendo o aviso de autoria.
-- **Pode:** usar o app no atendimento e no trabalho clínico, inclusive em consultório, clínica ou hospital privado, sem cobrar pelo acesso ao app.
-- **Não pode:** usar para ganhar dinheiro (vender, cobrar acesso, colocar anúncios, usar em produto comercial) sem autorização do autor.
-- Para outros usos, escreva para ricardotaveira123@gmail.com.
+- **Não pode:** vender, cobrar acesso, colocar anúncios ou usar em produto comercial sem autorização do autor.
 
 Os dados públicos (lista CMED/ANVISA, CID-10 do DATASUS, tabelas da OMS) seguem os termos das fontes originais. O nome MedPrumo e a logo não estão incluídos na licença.
 
@@ -75,6 +104,4 @@ Os dados públicos (lista CMED/ANVISA, CID-10 do DATASUS, tabelas da OMS) seguem
 
 Ricardo Jardim T. Privado, médico, CRM-GO 42094.
 
-## Agradecimentos
-
-Ao **MedKit**, de Pedro H. Affonso e Rodolfo A. Xavier, pela inspiração.
+Agradecimentos ao **MedKit**, de Pedro H. Affonso e Rodolfo A. Xavier, pela inspiração.

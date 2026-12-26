@@ -18,10 +18,10 @@ Ler antes de rodar, criar ou mudar um teste. Comandos e tabela de cada modo: tes
 |---|---|
 | Só texto de docs, CHANGELOG, workflow | nada |
 | Conta, conduta ou texto de ferramenta | `antigos` |
-| Campo, opção ou ferramenta nova | `antigos`, `telas`, `axe` |
-| CSS | `telas`, `temas`, `cores`, `axe` |
+| Campo, opção ou ferramenta nova | `antigos`, `telas`, `axe`, `pessoas` |
+| CSS | `telas`, `temas`, `cores`, `axe`, `pessoas` |
 | Cronômetro | `cron17`, `telas`, `axe` |
-| CID-10, medicamentos, curvas | `antigos` |
+| CID-10, medicamentos, curvas | `antigos`, `pessoas` |
 | `index.html`, `sw.js` (além do hash), `pwa.js`, manifest, ícones, letras | `seguranca`, `pwatest`, `pwa2`, `telas` |
 | Resto do `app.js` (funções usadas por todas) ou arquivo desconhecido | todos |
 | Um teste | ele mesmo |
@@ -38,9 +38,10 @@ Ler antes de rodar, criar ou mudar um teste. Comandos e tabela de cada modo: tes
 
 ## Detalhe de cada teste
 
-**Só o rápido: `python3 testes/checar.py`** (~40 s: `tools/version.py` + hash do cache, bundle, audit, allpages, fuzz, numero, nenhum, dom19, dom20, termos, ref, cortes, contas, branco, relogio, fontes, lint, `limpeza.js` e `fixas.py`); **`--completo`** (~5 min: + telas, antigos, temas, cores, axe, cron17, seguranca, pwatest, pwa2); **`--tudo`** (+ `telas.py --todos` com 45 aparelhos e macaco, rodar em segundo plano); **`--seguido`** roda um teste por vez. Gera `testes/relatorio.html` e `.json` (Erro, Aviso, Limpeza; Erro bloqueia o envio; Aviso e Limpeza devem ser zero antes de enviar). Preparar com `./preparar.sh` (rodar de dentro de `testes/`).
+**Só o rápido: `python3 testes/checar.py`** (~40 s: `tools/version.py` + hash do cache, bundle, audit, allpages, fuzz, numero, nenhum, dom19, dom20, termos, ref, cortes, contas, branco, relogio, fontes, receitas, lint, `limpeza.js` e `fixas.py`); **`--completo`** (~5 min: + telas, antigos, temas, cores, axe, cron17, seguranca, pwatest, pwa2); **`--tudo`** (+ `telas.py --todos` com 45 aparelhos e macaco, rodar em segundo plano); **`--seguido`** roda um teste por vez. Gera `testes/relatorio.html` e `.json` (Erro, Aviso, Limpeza; Erro bloqueia o envio; Aviso e Limpeza devem ser zero antes de enviar). Preparar com `./preparar.sh` (rodar de dentro de `testes/`).
 - O `checar.py` roda `tools/version.py` no início e acusa Erro se o hash do `sw.js` não bater com os arquivos ou se um arquivo faltar na lista offline.
 - **Checagens fixas (`testes/fixas.py`, Python puro, entra no rápido; FALHA vira Erro):** foco visível (regra global de `:focus-visible` com contorno; contorno desligado só com substituto, hoje `.search input` → `.search:focus-within`; anel claro na opção marcada), contraste das cores do tema nos dois temas (texto ≥ 4,5:1, borda de campo ≥ 3:1; par novo de cor entra na lista `PARES`) e service worker que só apaga caches com nome `medprumo-` (o site rictav27.github.io é de outros apps também e o Cache Storage é por origem).
+- **`testes/pessoas.py` (~10 s; no `--completo` e no `--envio` quando muda tela, campo, CSS ou dados):** 4 caminhos inteiros (só teclado, tema escuro, 320 px, digitação errada): busca, abre, preenche, confere o resultado e volta. Único que confere para onde vai o foco na troca de tela. Ideia do web-agent-testers (MIT), avaliado em 25/12/2026: o plugin em si não entrou (testadores de IA gastam uso e não dão sempre o mesmo resultado; o alerta de sobreposição no zoom conta texto de caixa fechada).
 - **`testes/axe.py` (no `--completo`):** axe-core (WCAG 2.0 a 2.2 A e AA + boas práticas) em todas as telas e nos dois temas, 390 px; violação vira Erro. Precisa de `testes/node_modules/axe-core` (`./preparar.sh`). Não substitui leitor de tela nem zoom 200%. Em 14/12/2026: 0 violações nas 241 telas. A checagem fixa também exige `html{scroll-padding-top}` (foco do teclado não fica atrás da barra do topo).
 - **Não regravar `testes/medcalc.html` (bundle) enquanto o `checar.py` roda:** o lint lê o arquivo pela metade e acusa Erro falso.
 - **Não deixar servidor local ligado nas portas dos testes** (ex.: 8766 do `seguranca.py`): dá falha falsa em "sem internet abre o app". Encerrar com `pkill -f http.server` antes do `checar.py`.
@@ -52,7 +53,8 @@ Ler antes de rodar, criar ou mudar um teste. Comandos e tabela de cada modo: tes
 - `cron17.js` (no `--completo`): relógio que pula, dados corrompidos, DU, layout 320/360/390, trava de 1 s, metrônomo ao pausar, relógio -1 h, salvar ao ocultar; conduta por ritmo em 24 sequências (choque, adrenalina, amiodarona), alarmes de 2:00 e 2:10, pausa, zerar, reabrir, intervalo do metrônomo.
 - `cortes.js` (no rápido): tabela inteira de pontos de NEWS2, GRACE, APACHE II, CRUSADE e LRINEC, escrita do artigo original; confere cada corte e o passo logo abaixo.
 - `contas.js` (no rápido, cerca de 5 s): 43 fórmulas escritas de novo, sem olhar a do app, comparadas em sorteios com semente fixa; `node contas.js 200 7` faz mais sorteios. Fórmula nova com número contínuo ganha uma linha aqui.
-- `termos.js` (no rápido): cerca de 190 termos do dia a dia que têm que achar o código da CID-10 ou o princípio ativo entre os 3 primeiros. Termo novo em `CID_SIN` ou `MED_SIN`: linha nova.
+- `receitas.js` (no rápido, menos de 1 s): cruza o tipo de receita de todos os medicamentos com as listas oficiais guardadas em `receita_listas.json` (Portaria 344, IN 360/2025, IN 285/2024). Exceção nova entra em `EXC` com o adendo. Saiu norma nova: atualizar o JSON pela norma, depois `RX` em `tools/cmed_regras.py`. Também acusa o mesmo produto em duas páginas (juntar em `IGUAIS`), genérico na página de outra substância, classe trocada nos casos já vistos, classe que cita uma via que o remédio não tem, via perigosa (anestésico local ou penicilina benzatina IV, vinca intratecal), dose fora da ordem do nome nas associações mais usadas e sigla em minúscula.
+- `termos.js` (no rápido): cerca de 255 termos do dia a dia que têm que achar o código da CID-10 ou o princípio ativo entre os 3 primeiros, inclusive com 3 a 5 letras ("met" → metformina) e por classe ("betabloqueador"). Confere também o texto das apresentações (sigla da planilha à mostra é falha). Termo novo em `CID_SIN` ou `MED_SIN`: linha nova.
 - `mapa.js` (no `antigos.py`): varre todas as ferramentas e registra em que valor o resultado muda de classe ou de pontos; compara com `golden/mapa.txt`. Diz que mudou, não se está certo.
 - `mutacao.js` (à mão): troca cortes e números de propósito e mostra o que os casos do `ref.js` não percebem. Ideia do StrykerJS.
 - `ref.js`: valores esperados por ferramenta (cálculo à mão ou fonte); `'^N'` exige que o resultado comece com esse número e `'>'` faz cliques em ordem; falha vira Erro. Todos os testes de lógica saem com código 1 quando acham problema.

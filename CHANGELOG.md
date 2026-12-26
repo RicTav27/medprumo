@@ -3,6 +3,16 @@
 Notas de versão (Keep a Changelog + SemVer), em lista única por versão, no máximo 8 itens de uma linha, só o que muda para quem usa o app.
 Ordem: correção que mudou um resultado clínico ("Corrigido o resultado do ..., que ..."), "Novas ferramentas: ...", outras novidades e melhorias, "Fontes atualizadas: ...", por fim as outras correções ("Corrigido o ...", sem dois-pontos).
 
+## 0.29.6 Beta (26/12/2026)
+- Corrigidos os resultados de Glicemia média estimada, Dose em gotas, Gotejamento do soro, Índice de choque e MELD, que arredondavam para baixo em alguns valores
+- Corrigido o resultado da consulta de Medicamentos, que mostrava tipo de receita, classe ou via errada em alguns remédios
+- Medicamentos mostra a validade da receita e a quantidade máxima dos controlados
+- Medicamentos também busca pela classe e mostra as doses das associações na ordem do nome
+- Medicamentos separa as marcas por tipo e segue a lista de referência da ANVISA
+- Lista de medicamentos da CMED atualizada, sem nomes repetidos, e CID-10 com os códigos e nomes da versão em vigor
+- Melhorado o uso no computador, com teclado e com leitor de tela
+- Corrigida a busca, que podia repetir letras no teclado do Android, e os erros de digitação da CID-10
+
 ## 0.29.5 Beta (25/12/2026)
 - Corrigido o resultado da IG e DPP, que escolhia o limite de dias pela idade do USG e não pela DUM
 - Corrigidos os resultados de Infusão contínua, PCR pediátrica, Dose por peso, Dose em gotas, Diluição, Gotejamento, Raiva, Holliday-Segar, Déficit de água livre e Déficit de bicarbonato, que arredondavam demais valores pequenos

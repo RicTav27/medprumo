@@ -4,6 +4,7 @@
 @font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:700;font-display:swap;src:url("../fonts/atkinson-hyperlegible-latin-700.woff2") format("woff2")}
 @font-face{font-family:"MedPrumo Símbolos";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/simbolos-400.woff2") format("woff2")}
 @font-face{font-family:"MedPrumo Símbolos";font-style:normal;font-weight:700;font-display:swap;src:url("../fonts/simbolos-700.woff2") format("woff2")}
+@font-face{font-family:"MedPrumo Símbolos Título";font-style:normal;font-weight:700;font-display:swap;src:url("../fonts/simbolos-titulo-700.woff2") format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url("../fonts/barlow-condensed-latin-700.woff2") format("woff2")}
 
 /* Layout: ficha de plantão. Tela inicial = busca + lista por sistema. Ferramenta = formulário, resultado destacado, "como é calculado". */
@@ -12,7 +13,7 @@
   --accent:#1f3158; --accent-soft:#e3e9f2;
   --ok:#256b3d; --warn:#946000; --warn-t:#7a4f00; --bad:#b3261e; --field:#8492a6;
   --r-ok:#24804a; --r-warn:#9a6e00; --r-bad:#d3312f;
-  --display:"Barlow Condensed","MedPrumo Símbolos","Arial Narrow",sans-serif;
+  --display:"Barlow Condensed","MedPrumo Símbolos Título","Arial Narrow",sans-serif;
   --body:"Atkinson Hyperlegible","MedPrumo Símbolos",system-ui,sans-serif;
   --mono:"Atkinson Hyperlegible",system-ui,sans-serif;
 }
@@ -32,7 +33,7 @@ h1{font-family:var(--display);font-size:2rem;letter-spacing:.02em;margin:0;text-
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #q{font:400 1.05rem var(--body)}
 .group{display:grid;gap:6px}
-.group h2{font:700 .95rem var(--display);letter-spacing:.1em;text-transform:uppercase;margin:6px 0 0}
+.group h2{margin:6px 0 2px}
 .item{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;text-decoration:none;color:var(--fg);background:var(--surface);border:1px solid var(--line)}
 .item b{display:block}
 .item span{font-size:.9rem;color:var(--muted)}
@@ -94,23 +95,20 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .medh h2{font:700 1.5rem/1.15 var(--display);margin:0}
 .tag{display:inline-block;font:700 .8rem var(--body);text-transform:uppercase;letter-spacing:.04em;padding:3px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent)}
 .tag.red{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
-.tag.tGen{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
 .rx{display:grid;gap:3px;margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent)}.rx b{font-size:1rem}.rx span{font-size:.9rem}
-.legend{display:grid;grid-template-columns:max-content 1fr;gap:8px 12px;align-items:start;margin-top:6px;font-size:.9rem;color:var(--muted)}.legend div{display:contents}.legend .tag{justify-self:start}
-.tag.tSim{background:color-mix(in srgb,var(--warn) 10%,transparent);color:var(--warn-t)}
-.tag.tRef{background:var(--accent);color:var(--surface)}
+.legend{display:grid;grid-template-columns:max-content 1fr;gap:8px 12px;align-items:start;margin-top:6px;font-size:.9rem;color:var(--muted)}.legend div{display:contents}.legend .tag{justify-self:start;background:var(--surface);color:var(--fg);box-shadow:inset 0 0 0 1px var(--line)}
 .plist{display:grid;gap:0;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
 .plist div{padding:9px 14px;border-top:1px solid var(--line);font-size:.9rem}.plist div:first-child{border-top:0}
 .prod{padding:10px 14px}.prod summary{display:flex;align-items:center;gap:6px;list-style:none}.prod summary::-webkit-details-marker{display:none}
 .pn{font-weight:700;margin-right:auto}
 .prod{cursor:pointer}.prod summary{cursor:pointer}.prod .chev{font-size:1.4rem;line-height:1;color:var(--accent);font-weight:700;transition:transform .15s;display:inline-block}
 .prod[open] .chev{transform:rotate(90deg)}
-.prod{border:1px solid var(--line);border-radius:10px;background:var(--surface)}.pa{font-size:.9rem;padding:4px 0;border-top:1px solid var(--line)}
+.prod{border:1px solid var(--line);border-radius:10px;background:var(--surface)}.pa{font-size:.9rem;line-height:1.35;padding:3px 0}
 
-.item.cid.cat b{color:var(--accent)}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:99px;font-weight:700;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .item.cid{width:100%;text-align:left;font:inherit;cursor:pointer}
+.cnv{display:block;margin-top:2px;font-size:.85rem;color:var(--muted)}
 .pick{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:start;padding-block:10px}
 /* Nas pontas da lista a folga da pergunta não soma com a da tela nem com a do resultado */
 .tf>.stack:first-child>.pick:first-child{padding-top:0}
@@ -172,7 +170,7 @@ body.nobar::before{background:var(--bg)}
 .row span.t{flex:1;font-size:1.1rem;min-width:0}
 .row .chev{color:var(--accent);font-size:1.5rem;font-weight:700}
 .row.off{opacity:.55;pointer-events:none}
-.sec{font:700 .9rem var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:4px 0 -6px}
+.sec{margin:4px 0 -6px}
 .card{display:grid;gap:10px;align-content:space-between;min-height:118px;text-decoration:none;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px}
 .card b{font:700 1.35rem/1.05 var(--display);text-transform:uppercase;letter-spacing:.03em}
 .card small{display:block;font-size:.8rem;color:var(--muted);margin-top:2px}
@@ -183,7 +181,7 @@ body.nobar::before{background:var(--bg)}
 .watch{font:700 3.6rem/1 var(--mono);font-variant-numeric:tabular-nums;text-align:center;padding:18px 0}
 .watch small{font-size:.45em;color:var(--muted)}
 .watch.big{font-size:4.6rem;padding:8px 0 4px}
-.wl{text-align:center;font-size:.8rem;text-transform:uppercase;color:var(--lab,var(--muted));margin-bottom:-14px}
+.wl{text-align:center;text-transform:uppercase;color:var(--fg);margin-bottom:-14px}
 .modes{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px}
 .modes button{font:700 1rem var(--body);border:0;background:transparent;color:var(--muted);padding:10px 4px;border-radius:8px;cursor:pointer}
 .modes button[aria-selected="true"]{background:var(--accent);color:var(--surface)}
@@ -255,7 +253,6 @@ input,select,.seg button,.btns button,.mini,.modes button{border-radius:var(--r-
 .item{padding:14px;border-radius:var(--r-md)}
 .item i{color:var(--accent);font-size:1.5rem;font-weight:700}
 .item b{font-size:1rem}
-.group h2,.sec{color:var(--muted)}
 .result{border-left-width:5px}
 .chips a{border-radius:99px}
 footer{text-align:center}
@@ -342,6 +339,7 @@ fieldset:has(input[type=radio]) legend{margin-inline:14px}
 .srcs[open] summary{margin-bottom:8px}
 .srcs .src{padding:5px 0;border-top:1px solid var(--line)}
 .plist b{font-weight:700}
+#app>.stack:empty{display:none}
 .cpy{font:700 .9rem var(--body);padding:9px 14px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);border-radius:var(--r-sm);cursor:pointer;flex:none}
 .safe ul{margin:0;padding-left:1.2em;display:grid;gap:8px}
 .safe li{font-size:1rem;line-height:1.4}
@@ -385,10 +383,9 @@ body.nobar .hhead{padding-block:0}
 .tgl{border-radius:var(--r-md)}
 @media (max-width:380px){.watch,.watch.big{font-size:3.6rem}}
 /* CID-10 */
-.chh{display:grid;gap:2px;padding:4px 2px 2px}
-.chh small{font:700 .8rem var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+.chh{display:grid;gap:3px;padding:4px 0 2px}
 .chh b{font-size:1rem;line-height:1.3}
-.item .chn{display:block;color:var(--muted);margin-top:2px;text-transform:uppercase}
+.item .chn{display:block;color:var(--muted);margin-bottom:3px;text-transform:uppercase}
 .item .cpi{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:0}
 /* Caixa de confirmação */
 .dlg{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:grid;place-items:center}
@@ -399,7 +396,8 @@ body.nobar .hhead{padding-block:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 a,button,label,input,select,summary{-webkit-tap-highlight-color:transparent}
 button,a.item,a.hcard,a.htile,a.slink,.po button,.seg button,.opt{touch-action:manipulation;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-a.item:active,a.hcard:active,a.htile:active,a.slink:active,button.item:active{background:var(--accent-soft)}
+a.item,a.hcard,a.htile,a.slink,button.item{transition:background-color .2s}
+a.item:active,a.hcard:active,a.htile:active,a.slink:active,button.item:active{background:var(--accent-soft);transition:none}
 .btns button:active{opacity:.75;transform:scale(.97)}
 #bar{padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
 body.nobar #bar{padding-top:0}
@@ -433,7 +431,7 @@ details{min-width:0;max-width:100%}
 /* ===== Identidade visual unificada =====
    Um título de seção, um estado "selecionado", um tipo de caixa, um chevron. */
 /* Títulos de seção: listas, formulários, fichas, CID e Sobre */
-.group h2,.sec,.ssub,.chh small{font:700 .95rem var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--lab,var(--muted))}
+.chh small{font:700 .95rem var(--display);letter-spacing:.05em;text-transform:uppercase;color:var(--lab,var(--muted))}
 .ssub{margin:12px 0 4px}
 /* Selecionado: sempre preenchido com a cor do app */
 .seg button[aria-pressed="true"],.seg3 button[aria-pressed="true"],.seg4 button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
@@ -459,6 +457,13 @@ details:not(.prod)>p:last-child,details:not(.prod)>ul:last-child,details:not(.pr
 details.srcs>summary{margin-inline:-14px;padding-inline:14px}
 details.prod>summary{margin:-10px -14px;padding:10px 14px}
 details.prod[open]>summary{margin-bottom:-2px}
+/* Marcas e fabricantes: caixa por tipo, linhas dentro */
+.mgn{text-transform:none;font:400 .9rem var(--body);letter-spacing:0;color:var(--muted);margin-left:4px}
+section.mgr{padding:9px 14px 12px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface)}
+.mgr h3{margin:0 0 9px;font:700 .9rem/1.25 var(--display);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.mgl{margin:0 -14px -12px}
+.mgl .prod{border:0;border-top:1px solid var(--line);border-radius:0;background:none}
+.mgl .pn small{display:block;font:400 .9rem/1.3 var(--body);color:var(--muted)}
 /* Atalhos da tela inicial: mesma caixa e mesmo ícone dos cartões */
 .htile{border:1px solid var(--line)}
 .hti{width:34px;height:34px;border-radius:10px;background:var(--accent-soft);place-items:center}
@@ -502,7 +507,7 @@ body.nobar .brand:has(.inst) .hname b{font-size:clamp(1.45rem,calc(var(--h1,1vh)
 @media (hover:hover) and (pointer:fine){
  a.item:hover,a.hcard:hover,a.slink:hover,button.item:hover{background:var(--accent-soft)}
  a.htile:hover{filter:brightness(.96)}
- .po button:hover:not([aria-checked="true"]),.seg button:hover:not([aria-pressed="true"]),.modes button:hover:not([aria-selected="true"]){background:var(--accent-soft)}
+ .po button:hover:not([aria-checked="true"]),.seg button:hover:not([aria-pressed="true"]),.modes button:hover:not([aria-selected="true"]){background:var(--accent-soft);transition:background-color .15s}
  .opt:hover span,summary:hover{color:var(--accent)}
  .brand .inst:hover,.btns button.primary:hover{filter:brightness(1.1)}
  .thm2:hover,.cpy:hover{border-color:var(--accent)}
@@ -517,7 +522,7 @@ body.nobar .brand:has(.inst) .hname b{font-size:clamp(1.45rem,calc(var(--h1,1vh)
 .po button b{font-style:normal;order:-1}
 /* Caixa de receita: cor da faixa e do ícone segue o tipo de receita */
 .rx.instok{background:var(--accent);color:var(--surface);border:0}
-.rx2{display:grid;gap:10px;margin-top:10px;padding:14px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line)}
+.rx2{display:grid;gap:8px;padding:14px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line)}
 .rxh{display:flex;align-items:center;gap:12px}
 .rxh b{display:block;font-size:1.1rem;line-height:1.3}
 .rxc{display:flex;flex-wrap:wrap;gap:6px}
@@ -608,7 +613,6 @@ fieldset:has(input[type=radio]) .opt b{flex:none}
 .ctl .seg3{align-self:stretch}
 @media (max-width:360px){.ctl .seg3 button{padding-inline:6px}}
 /* Títulos das especialidades nas listas */
-.group h2{color:var(--muted);font-size:1.1rem}
 /* MEEM: frase e desenho para o paciente em caixa fixa */
 div.pac{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px 4px;text-align:center}
 /* Passos ainda bloqueados (ex.: Brugada) */
@@ -652,13 +656,14 @@ details>.sec{margin:22px 0 6px}details>summary+.sec{margin-top:10px}
 .fclear{font:700 .9rem var(--body);color:var(--accent);background:transparent;border:0;padding:8px 6px;cursor:pointer;touch-action:manipulation}
 .fclear:disabled{color:var(--muted);cursor:default}
 .fact{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.fpill{display:inline-flex;align-items:center;gap:8px;font:700 .9rem var(--body);color:var(--surface);background:var(--accent);border:0;border-radius:99px;padding:6px 8px 6px 12px;min-height:36px;cursor:pointer;touch-action:manipulation}
+.fpill{display:inline-flex;align-items:center;gap:8px;font:700 .9rem var(--body);color:var(--surface);background:var(--accent);border:0;border-radius:var(--r-md);padding:6px 8px 6px 12px;min-height:36px;cursor:pointer;touch-action:manipulation}
 .fpill span{font-size:1.1rem;line-height:1}
 .fcount{font-size:.9rem;color:var(--muted);margin:0}
 .fchips{display:flex;gap:8px}
 .fchips.fw{flex-wrap:wrap}
-.fchip{font:700 .9rem var(--body);color:var(--accent);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer;touch-action:manipulation}
-.fchip small{font-weight:400;margin-left:6px;color:var(--muted)}
+/* Opção em texto comum; cor só na marcada, como nas opções das ferramentas */
+.fchip{font:400 1rem/1.25 var(--body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:var(--r-md);min-height:42px;padding:8px 12px;cursor:pointer;touch-action:manipulation}
+.fchip small{font-size:.8rem;font-weight:400;margin-left:6px;color:var(--muted)}
 .fchip[aria-pressed="true"] small{color:inherit;opacity:.9}
 .fchip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
 .fchip:disabled{opacity:.4;cursor:not-allowed}
@@ -666,8 +671,9 @@ details>.sec{margin:22px 0 6px}details>summary+.sec{margin-top:10px}
 .fsb{background:var(--surface);color:var(--fg);width:100%;max-width:560px;max-height:min(88vh,var(--hpx,88vh));border-radius:var(--r-md) var(--r-md) 0 0;border:1px solid var(--line);display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;box-shadow:0 -10px 30px rgba(0,0,0,.25)}
 .fsb .boxh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px}
 .fsb .boxh b{font-size:1.1rem}
-.fsc{overflow-y:auto;padding:0 16px 12px;display:grid;gap:10px;align-content:start;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-.fsc h3{font:700 .95rem var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--lab,var(--muted));margin:6px 0 0}
+.fsc{overflow-y:auto;padding:16px;display:grid;gap:10px;align-content:start;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.fsc h3{font:700 .95rem var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--lab,var(--muted));margin:0}
+.fsc .fchips+h3{margin-top:14px}
 .fsf{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
 .fdone{font:700 1rem var(--body);color:var(--surface);background:var(--accent);border:0;border-radius:var(--r-md);padding:13px;cursor:pointer;touch-action:manipulation}
 body.nobar .hcards.one{max-height:280px}
@@ -695,7 +701,12 @@ body.nobar .hcards.one .chev{font-size:clamp(1.6rem,calc(var(--h1,1vh)*3.6),2.3r
 .upd button{font:700 1rem var(--body);min-height:44px;min-width:44px;padding:0 14px;border:0;border-radius:var(--r-md);cursor:pointer;background:var(--accent);color:var(--surface)}
 .upd button[data-a="n"]{background:none;color:var(--muted);font-size:1.4rem;padding:0}
 /* Movimento reduzido: sem transição em nenhum elemento */
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+/* Caixas por cima da tela: a de filtros sobe, as outras aparecem. Curtas para não atrasar o uso */
+@keyframes surge{from{opacity:0}}
+@keyframes sobe{from{transform:translateY(100%)}}
+.dlg{animation:surge .15s ease-out}
+.fsb{animation:sobe .22s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 /* Área de toque de 40 px sem mudar o tamanho visível */
 .hfoot a,.inst,button.ver{position:relative}
 .hfoot a::after,.inst::after,button.ver::after{content:"";position:absolute;inset:-4px 0}
@@ -738,11 +749,11 @@ body:not(.nobar) .wrap{padding-top:12px}
 /* iPhone com o app instalado: 100lvh é a tela inteira, mesmo se innerHeight e dvh vierem menores (iPhone 17 Pro Max deixava um vão embaixo) */
 @supports (height:100lvh){@media (display-mode:standalone){body.nobar .wrap{min-height:max(var(--hpx,0px),100dvh,100lvh)}}}
 /* Cronômetros: rótulo em maiúsculas na fonte dos rótulos; bpm da RCP com item marcado arredondado, como as abas */
-.wl{font:700 .95rem var(--display);letter-spacing:.1em}
+.wl{font:700 .95rem var(--display);letter-spacing:.05em}
 .ctl .seg3{padding:4px;gap:4px}
 .ctl .seg3 button{border-radius:var(--r-sm);padding:10px 6px}
 /* CID-10: capítulo em maiúsculas na fonte dos rótulos */
-.item .chn{font:700 .85rem var(--display);letter-spacing:.08em}
+.item .chn{font:700 .85rem var(--display);letter-spacing:.05em}
 /* CID-10: a descrição é o que confirma o código; mesma cor do texto e tamanho de leitura */
 .item.cid span,a.item[href^="#cid10-"] span{font-size:1rem;color:var(--fg)}
 /* Escala de texto: corpo 16, secundário 14,4, rodapé 12,8 */
@@ -755,6 +766,12 @@ button.ver{font-size:.8rem}
    ::-webkit-scrollbar: Safari e Chromium antigos, que não conhecem scrollbar-width. */
 html,body,*{scrollbar-width:none;scrollbar-color:transparent transparent;-ms-overflow-style:none}
 html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:none;width:0;height:0;background:transparent}
+/* Só no computador (mouse ou touchpad): barra fina, para arrastar e ver a posição. O espaço dela fica sempre reservado na
+   página, para o conteúdo não andar para o lado entre uma tela curta e uma longa. No celular continua escondida */
+@media (hover:hover) and (pointer:fine){
+ html{scrollbar-gutter:stable}
+ html,.boxc,.fsc,#app.split>#out{scrollbar-width:thin;scrollbar-color:var(--muted) transparent}
+}
 
 /* Título de grupo, rótulo de campo (label) e título de escolha (.pick .pl) no mesmo estilo: negrito, cor do texto, sem
    maiúsculas. O título de grupo fica fora e acima da caixa. Etapa do formulário (.tf .sec) é um nível acima (16/12/2026). */
@@ -773,8 +790,8 @@ fieldset.pickfs>legend+.po button:first-child{border-radius:11px 11px 0 0}
 fieldset+fieldset:has(>legend),fieldset+div>fieldset:first-child:has(>legend){margin-top:46px}
 
 /* Estilo final dos títulos (17/12/2026), vale sobre as regras acima: todo título dentro da ferramenta em Barlow maiúsculo, no mesmo estilo; "[opcional]" vira nota pequena. */
-label:not(.opt),fieldset>legend,.pick .pl,.sec.tit,.ssub,.fsc h3,.tf .sec,details>.sec,details:not(.prod)>summary{font:700 .95rem/1.25 var(--display);letter-spacing:.05em;text-transform:uppercase;color:var(--fg)}
-.tf .sec{font-size:1.1rem}
+label:not(.opt),fieldset>legend,.pick .pl,.group h2,.sec,.sec.tit,.ssub,.fsc h3,.tf .sec,details>.sec,details:not(.prod)>summary{font:700 .95rem/1.25 var(--display);letter-spacing:.05em;text-transform:uppercase;color:var(--fg)}
+.tf .sec,.group h2{font-size:1.1rem}
 label .u{text-transform:none;letter-spacing:0}
 .opc{font:700 .95rem var(--display);letter-spacing:0;text-transform:none;color:inherit;margin-left:4px}
 /* Espaço acima do título de grupo igual em todo o app: 56px entre a caixa anterior e a caixa do grupo (grade com 16px ou 10px de intervalo) */

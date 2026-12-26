@@ -194,9 +194,23 @@ if rol and any('scrollbar-width:none' in b and re.search(r'scrollbar-color:\s*tr
 else:
     falha('rolagem: faltou html,body,*{scrollbar-width:none;scrollbar-color:transparent transparent} ou '
           'html::-webkit-scrollbar,*::-webkit-scrollbar{display:none}; a barra volta no Samsung Internet')
-for s, b in RG:
+# exceção (dono, 26/12/2026): barra fina só no computador, dentro de um @media de mouse; fora dele nada pode trazê-la de volta
+PC = re.search(r'@media \(hover:hover\) and \(pointer:fine\)\{\s*html\{scrollbar-gutter:stable\}(.*?\})\s*\}', css_nc, re.S)
+if PC and 'scrollbar-width:thin' in PC.group(1):
+    ok('rolagem: barra fina só com mouse (computador)')
+else:
+    falha('rolagem: faltou a barra fina do computador dentro de @media (hover:hover) and (pointer:fine)')
+for s, b in regras(css_nc.replace(PC.group(0), '') if PC else css_nc):
     if re.search(r'scrollbar-(width|color)', b) and not ('scrollbar-width:none' in b):
         falha(f'rolagem: {s[:60]} muda a barra de rolagem e pode trazê-la de volta')
+
+# ponto no meio separando itens (dono, 25/12/2026: "parece muito IA"): só vale em unidade (mg·h/L)
+js = ''.join(open(os.path.join(R, 'assets', 'js', f), encoding='utf-8').read() for f in ('app.js', 'pwa.js'))
+meio = re.findall(r'.{0,25}·.{0,25}', re.sub(r'mg·h/L', '', re.sub(r'/\*.*?\*/', '', js, flags=re.S)))
+if meio:
+    falha(f'texto: ponto no meio (·) separando itens: {meio[:3]}')
+else:
+    ok('texto: sem ponto no meio (·) entre itens')
 
 print(f'falhas: {len(falhas)}')
 sys.exit(1 if falhas else 0)

@@ -18,7 +18,7 @@ ach, paginas = {}, 0
 with sync_playwright() as p:
     b = p.chromium.launch()
     for tema in ('light', 'dark'):
-        ctx = b.new_context(viewport={'width': 390, 'height': 844}, color_scheme=tema, bypass_csp=True)
+        ctx = b.new_context(viewport={'width': 390, 'height': 844}, color_scheme=tema, bypass_csp=True, reduced_motion='reduce')
         pg = ctx.new_page()
         pg.goto(URL)
         pg.wait_for_timeout(800)

@@ -56,9 +56,9 @@ try:
         # título da aba
         ok(pg.title() == 'MedPrumo', 'título na tela inicial: ' + pg.title())
         pg.goto(U + '#curb'); pg.wait_for_selector('.bar h1')
-        ok(pg.title() == 'CURB-65 · MedPrumo', 'título da ferramenta: ' + pg.title())
+        ok(pg.title() == 'CURB-65 - MedPrumo', 'título da ferramenta: ' + pg.title())
         pg.goto(U + '#cron'); pg.wait_for_selector('.bar h1')
-        ok(pg.title() == 'Cronômetros · MedPrumo', 'título dos cronômetros: ' + pg.title())
+        ok(pg.title() == 'Cronômetros - MedPrumo', 'título dos cronômetros: ' + pg.title())
         pg.goto(U + '#'); pg.wait_for_timeout(200)
         ok(pg.title() == 'MedPrumo', 'título ao voltar para a tela inicial: ' + pg.title())
 

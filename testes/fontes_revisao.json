@@ -2,22 +2,11 @@
  {
   "nome": "Medicamentos (lista CMED)",
   "ids": [],
-  "fonte": "Lista PMC da Anvisa",
-  "conferida": "2026-12-14",
-  "revisar_ate": "2027-01-14",
-  "motivo": "Lista sai todo mês",
+  "fonte": "Lista PMC da Anvisa de 24/12/2026; receita: Portaria 344/1998 (validade e quantidade), RDC 1.036/2026 (listas), IN 360/2025 e RDC 471/2021 (antimicrobianos) e IN 285/2024 com a alteração da IN 404/2025 (isentos)",
+  "conferida": "2026-12-25",
+  "revisar_ate": "2027-01-25",
+  "motivo": "Lista sai todo mês; proposta de mudar a lista de isentos entrou em pauta na Anvisa em 10/2026",
   "ciclo": "mensal"
- },
- {
-  "nome": "Hanseníase",
-  "ids": [
-   "hansen"
-  ],
-  "fonte": "PCDT 2022; Portaria SCTIE/MS 47/2026 (claritromicina)",
-  "conferida": "2026-12-24",
-  "revisar_ate": "2027-03-24",
-  "motivo": "Claritromicina incorporada em 07/2026; falta o PCDT atualizado",
-  "ciclo": "pendente"
  },
  {
   "nome": "Profilaxia antirrábica",
@@ -53,54 +42,9 @@
   "ciclo": "anual"
  },
  {
-  "nome": "Tuberculose adulto",
-  "ids": [
-   "tbrhze"
-  ],
-  "fonte": "Manual TB 2019",
-  "conferida": "2026-12-15",
-  "revisar_ate": "2027-12-15",
-  "motivo": "Prazo padrão de 12 meses",
-  "ciclo": "diretriz"
- },
- {
-  "nome": "Aranha e Lonomia",
-  "ids": [
-   "aranha",
-   "lonomia"
-  ],
-  "fonte": "GVS 2024",
-  "conferida": "2026-12-15",
-  "revisar_ate": "2027-12-15",
-  "motivo": "Prazo padrão de 12 meses",
-  "ciclo": "diretriz"
- },
- {
-  "nome": "Chagas",
-  "ids": [
-   "chagas"
-  ],
-  "fonte": "PCDT 2018",
-  "conferida": "2026-12-15",
-  "revisar_ate": "2027-12-15",
-  "motivo": "Prazo padrão de 12 meses",
-  "ciclo": "diretriz"
- },
- {
   "nome": "Acidente ofídico",
   "ids": [
    "ofidico"
-  ],
-  "fonte": "PCDT 2026",
-  "conferida": "2026-12-15",
-  "revisar_ate": "2027-12-15",
-  "motivo": "Prazo padrão de 12 meses",
-  "ciclo": "diretriz"
- },
- {
-  "nome": "Acidente escorpiônico",
-  "ids": [
-   "escorpiao"
   ],
   "fonte": "PCDT 2026",
   "conferida": "2026-12-15",

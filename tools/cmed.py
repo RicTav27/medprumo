@@ -16,13 +16,14 @@ Regras:
   (nota iii da CMED: embalagem hospitalar ou de uso restrito não tem PMC).
 - Apresentação: texto até a embalagem (CT, CX, FR, BL, ENV...).
 - Substância que saiu da planilha sai da base.
+- No fim, cmed_regras.py junta nomes repetidos, encurta o fabricante e aplica a receita conferida nas normas.
 """
 import sys, re, json, unicodedata, collections, os
 import openpyxl
+import cmed_regras as regras
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DST = os.path.join(ROOT, 'assets', 'data', 'medicamentos.js')
-HEAD = '/* Medicamentos: lista CMED/ANVISA completa, com tipo de receita e classe farmacológica (ATC/OMS) */\n'
 
 EMB = re.compile(r'(\s\d+)?\s(CTBL|CT|CX|CXA|FR|BL|ENV|BG|BS|STR|KIT|EMB|AMP|FA|SER|BAN|BIS|TB|POT|DISP|CAR|PCT|FL|LT|SACHE|SACH|BOLS)\b')
 AO = [(r'óide', 'oide'), (r'óico', 'oico'), (r'éia', 'eia'), (r'óia', 'oia')]
@@ -50,6 +51,11 @@ def chave(s):
     return ' + '.join(sorted(p.strip() for p in s.split(' + ')))
 
 
+def limpa(n):
+    """Chave do nome já sem hidrato e com a grafia corrigida (a mesma da base arrumada)."""
+    return chave(regras.ordem(regras.componentes(n)))
+
+
 FORMA = r'\b(micronizad[oa]|(mono|di|tri|hemi)?-?h?idratad[oa]|anidr[oa]|propanodiol|butanodiol)\b'
 
 
@@ -65,7 +71,10 @@ RX_S = ['S', 'Receita simples (sem retenção)', '', '']
 def apres(a):
     a = sp(a)
     m = EMB.search(a)
-    return re.sub(r'\s+X$', '', a[:m.start()].strip()) if m else a
+    if not m:
+        return a
+    f = re.sub(r'\s+X$', '', a[:m.start()].strip())
+    return re.sub(r'\b(SOL|SUS|EMU) OR$', r'\1 GOT OR', f) if re.search(r'\bGOT\b', a[m.start():]) else f  # frasco gotejador: "solução oral em gotas"
 
 
 def classe_cmed(c):
@@ -90,7 +99,7 @@ def ler(xlsx):
         if not r[ix['SUBSTÂNCIA']]:
             continue
         rows.append(dict(
-            sub=sp(r[ix['SUBSTÂNCIA']]), lab=sp(r[ix['LABORATÓRIO']]), prod=sp(r[ix['PRODUTO']]),
+            sub=sp(r[ix['SUBSTÂNCIA']]), lab=regras.lab(sp(r[ix['LABORATÓRIO']])), prod=regras.limpa(sp(r[ix['PRODUTO']])),
             apr=apres(r[ix['APRESENTAÇÃO']]), cls=sp(r[ix['CLASSE TERAPÊUTICA']]), tipo=sp(r[ix['TIPO']]),
             tarja=sp(r[ix['TARJA']]),
             hosp=all(r[i] in (None, '') or sp(r[i]) in ('', '0', '0,00') for i in pmc)))
@@ -104,10 +113,11 @@ def main():
     base_f = sys.argv[sys.argv.index('--base') + 1] if '--base' in sys.argv else DST
     manter = sys.argv[sys.argv.index('--manter') + 1].split(';') if '--manter' in sys.argv else []
     s = open(base_f, encoding='utf8').read()
-    old = json.loads(s[s.index('{'):s.rindex('}') + 1])['d']
+    base = json.loads(s[s.index('{'):s.rindex('}') + 1])
+    old = base['d']
     okey = {}
     for e in old:
-        okey.setdefault(chave(e[0]), e)
+        okey.setdefault(limpa(e[0]), e)
     obase = {}
     for e in old:
         obase.setdefault(base(e[0]), e)
@@ -123,7 +133,7 @@ def main():
     out = {}
     novas, por_par = [], []
     for sub, rs in grp.items():
-        e = okey.get(chave(sub))
+        e = okey.get(limpa(nome(sub)))
         if e is None:
             cand = collections.Counter()
             for r in {(r['prod'], r['lab']) for r in rs}:
@@ -166,9 +176,9 @@ def main():
         if e[0] in mantidas:
             out[e[0]] = e
     saiu = sorted({e[0] for e in old} - set(out))
-    d = [out[k] for k in sorted(out)]
-    with open(DST, 'w', encoding='utf8') as f:
-        f.write(HEAD + 'const MED=' + json.dumps({'pub': pub, 'd': d}, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c') + ';\n')
+    regras.PRONTAS = {n: n in {old[i][0] for i in base.get('ord', [])} for n in mantidas}
+    d = regras.arrumar([out[k] for k in sorted(out)])
+    regras.gravar(pub, d)
     txt = [pub, f'substâncias: {len(old)} → {len(d)}', f'novas ({len(novas)}): ' + '; '.join(sorted(novas)),
            f'saíram ({len(saiu)}): ' + '; '.join(saiu),
            f'mantidas fora da CMED ({len(mantidas)}): ' + '; '.join(mantidas),
